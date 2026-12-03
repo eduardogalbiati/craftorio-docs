@@ -580,3 +580,19 @@ h1,h2,h3,.req,.raw{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--b
 .istage.guess{outline:1px dashed var(--warn);outline-offset:1px}
 .istage i{font-style:normal;color:var(--warn)}
 .istage-row{margin:4px 0 10px}
+
+/* craftorio-docs: the stage strip always fits the bar, with no scrollbar and no text over text. Every
+   stage shrinks to its share of the width (names cut with an ellipsis); only the current stage keeps its
+   status pill; on narrow screens the other stages show their number only. */
+.flow{overflow:hidden;scrollbar-width:none}
+.flow::-webkit-scrollbar{display:none}
+.stage{min-width:0;overflow:hidden}
+.stage.here{min-width:0;flex-grow:1.6}
+.st-text{overflow:hidden;flex:1 1 auto}
+.st-name,.st-file{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage .pill{flex:0 0 auto}
+.stage:not(.here) .pill{display:none}
+@media (max-width:1100px){.st-file{display:none}.flow{gap:4px}.flow-arrow{display:none}}
+@media (max-width:900px){.stage:not(.here){flex:0 0 auto}.stage:not(.here) .st-text{display:none}.stage.here{flex:1 1 auto}}
+@media (max-width:560px){.flow{gap:1px;padding:0}.stage,.stage.here{flex:0 0 auto;padding:0;border:0;background:transparent;box-shadow:none}.stage .st-text,.stage.here .st-text{display:none}.st-num{width:20px;height:20px;font-size:10.5px}}
+@media (max-width:380px){.bar .actions .ibtn:last-child:not([data-appearance]){display:none}.bar-in{gap:6px}}

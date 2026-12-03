@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a91a3"/></marker>
+    <style>
+      .st{fill:#151820;stroke:#262b37;stroke-width:1.5}
+      .new{fill:#1b1f29;stroke:#7c9cff;stroke-width:1.8}
+      .n{fill:#7c9cff;font-size:11.5px;font-weight:700;letter-spacing:.06em}
+      .t{fill:#e6e8ee;font-size:14.5px;font-weight:600}
+      .s{fill:#8a91a3;font-size:11.5px}
+      .l{stroke:#8a91a3;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .d{stroke:#8a91a3;stroke-width:1.4;fill:none;stroke-dasharray:5 5;marker-end:url(#a)}
+      .lbl{fill:#8a91a3;font-size:12px;font-style:italic}
+    </style>
+  </defs>
+  <rect width="1200" height="390" fill="#0e1014"/>
+  <text x="24" y="36" fill="#e6e8ee" font-size="19" font-weight="700">New project: the wizard's steps (blue: new; owner's choice of 2026-12-02, five steps)</text>
+
+  <g transform="translate(24,70)"><rect width="128" height="104" rx="10" class="st"/>
+    <text x="12" y="26" class="n">1 · TODAY</text><text x="12" y="50" class="t">Add a project</text>
+    <text x="12" y="72" class="s">Import · Create new</text><text x="12" y="90" class="s">Folder · Git URL</text></g>
+  <g transform="translate(170,70)"><rect width="128" height="104" rx="10" class="new"/>
+    <text x="12" y="26" class="n">2 · NEW</text><text x="12" y="50" class="t">Type</text>
+    <text x="12" y="72" class="s">6 cards + "start</text><text x="12" y="90" class="s">empty" (as today)</text></g>
+  <g transform="translate(316,70)"><rect width="128" height="104" rx="10" class="new"/>
+    <text x="12" y="26" class="n">3 · NEW</text><text x="12" y="50" class="t">Stack</text>
+    <text x="12" y="72" class="s">recommended + one</text><text x="12" y="90" class="s">alternative, layout</text></g>
+  <g transform="translate(462,70)"><rect width="128" height="104" rx="10" class="new"/>
+    <text x="12" y="26" class="n">4 · NEW</text><text x="12" y="50" class="t">Design system</text>
+    <text x="12" y="72" class="s">shadcn/ui (+ AI),</text><text x="12" y="90" class="s">style and colour</text></g>
+  <g transform="translate(608,70)"><rect width="128" height="104" rx="10" class="new"/>
+    <text x="12" y="26" class="n">5 · NEW</text><text x="12" y="50" class="t">Template</text>
+    <text x="12" y="72" class="s">gallery of</text><text x="12" y="90" class="s">screenshots, preview</text></g>
+  <g transform="translate(754,70)"><rect width="128" height="104" rx="10" class="st"/>
+    <text x="12" y="26" class="n">6 · TODAY+</text><text x="12" y="50" class="t">Name and place</text>
+    <text x="12" y="72" class="s">today's questions</text><text x="12" y="90" class="s">+ install now?</text></g>
+  <g transform="translate(900,70)"><rect width="128" height="104" rx="10" class="st"/>
+    <text x="12" y="26" class="n">7 · TODAY</text><text x="12" y="50" class="t">Workflows</text>
+    <text x="12" y="72" class="s">suggested set,</text><text x="12" y="90" class="s">work model</text></g>
+  <g transform="translate(1046,70)"><rect width="130" height="104" rx="10" class="st"/>
+    <text x="12" y="26" class="n">8 · TODAY</text><text x="12" y="50" class="t">Review</text>
+    <text x="12" y="72" class="s">next steps,</text><text x="12" y="90" class="s">first idea</text></g>
+
+  <path d="M152 122H170" class="l"/><path d="M298 122H316" class="l"/><path d="M444 122H462" class="l"/><path d="M590 122H608" class="l"/>
+  <path d="M736 122H754" class="l"/><path d="M882 122H900" class="l"/><path d="M1028 122H1046" class="l"/>
+
+  <path d="M234 174V230H808V176" class="d"/>
+  <text x="262" y="222" class="lbl">"Start empty": README only or nothing, as today</text>
+  <path d="M380 174V266H836V176" class="d"/>
+  <text x="408" y="258" class="lbl">Backend: no Design system, no Template</text>
+
+  <g transform="translate(24,302)">
+    <rect width="1152" height="66" rx="10" fill="#1b1f29" stroke="#262b37"/>
+    <text x="16" y="27" fill="#e6e8ee" font-size="13.5">Import (repository, folder, Git URL) keeps steps 1 → repository → analysis → review: no template is ever written into an existing repository.</text>
+    <text x="16" y="49" fill="#8a91a3" font-size="13">Step 6 makes the folder and the first commit; the project is "ready" at once (no clone, no analysis), as today's Create new.</text>
+  </g>
+</svg>

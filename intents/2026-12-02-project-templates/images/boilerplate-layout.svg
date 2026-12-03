@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a91a3"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+    <style>
+      .app{fill:#151820;stroke:#7c9cff;stroke-width:1.5}
+      .mod{fill:#151820;stroke:#c084fc;stroke-width:1.5}
+      .pkg{fill:#151820;stroke:#262b37;stroke-width:1.5}
+      .ct{fill:#2a2140;stroke:#c084fc;stroke-width:1.2}
+      .sl{fill:#1b1f29;stroke:#262b37;stroke-width:1}
+      .t{fill:#e6e8ee;font-size:15px;font-weight:600}
+      .s{fill:#8a91a3;font-size:12px}
+      .m{fill:#e6e8ee;font-size:12px;font-family:Consolas,monospace}
+      .h{fill:#8a91a3;font-size:12px;font-weight:700;letter-spacing:.08em}
+      .l{stroke:#8a91a3;stroke-width:1.5;fill:none;marker-end:url(#a)}
+      .x{stroke:#f87171;stroke-width:1.5;fill:none;stroke-dasharray:5 4;marker-end:url(#r)}
+    </style>
+  </defs>
+  <rect width="1200" height="600" fill="#0e1014"/>
+  <text x="24" y="36" fill="#e6e8ee" font-size="19" font-weight="700">The shared layout: web app template (desktop and backend follow it)</text>
+  <text x="24" y="58" class="s">Apps are thin adapters. Modules own the logic, one folder per slice. A module is used only through its contract. pnpm check refuses the red arrows.</text>
+
+  <text x="24" y="96" class="h">APPS (ADAPTERS)</text>
+  <rect x="24" y="106" width="360" height="74" rx="10" class="app"/>
+  <text x="40" y="132" class="t">apps/web</text><text x="40" y="152" class="s">Next.js App Router: routes, layouts, server actions</text><text x="40" y="168" class="s">imports modules' ui/ and the oRPC client only</text>
+  <rect x="420" y="106" width="360" height="74" rx="10" class="app"/>
+  <text x="436" y="132" class="t">apps/api</text><text x="436" y="152" class="s">Hono: mounts each module's router, auth, OpenAPI</text><text x="436" y="168" class="s">no business logic here</text>
+  <rect x="816" y="106" width="360" height="74" rx="10" class="app" stroke-dasharray="5 4"/>
+  <text x="832" y="132" class="t">apps/desktop (desktop type)</text><text x="832" y="152" class="s">Electron main + preload; the renderer is apps/web</text><text x="832" y="168" class="s">built as a static SPA; IPC = the same contracts</text>
+
+  <text x="24" y="222" class="h">MODULES (VERTICAL SLICES INSIDE)</text>
+  <!-- module accounts -->
+  <rect x="24" y="232" width="560" height="218" rx="10" class="mod"/>
+  <text x="40" y="258" class="t">modules/accounts</text><text x="200" y="258" class="s">AGENTS.md · README · tests next to code</text>
+  <rect x="40" y="272" width="240" height="60" rx="8" class="ct"/>
+  <text x="54" y="294" class="m">contract.ts</text><text x="54" y="314" class="s">zod schemas + oRPC procedures</text>
+  <rect x="300" y="272" width="268" height="60" rx="8" class="ct"/>
+  <text x="314" y="294" class="m">index.ts</text><text x="314" y="314" class="s">the only import other code may use</text>
+  <rect x="40" y="346" width="160" height="88" rx="8" class="sl"/>
+  <text x="52" y="368" class="m">features/sign-up/</text><text x="52" y="388" class="s">handler.ts · ui.tsx</text><text x="52" y="404" class="s">sign-up.test.ts</text><text x="52" y="420" class="s">sign-up.e2e.ts</text>
+  <rect x="210" y="346" width="160" height="88" rx="8" class="sl"/>
+  <text x="222" y="368" class="m">features/invite/</text><text x="222" y="388" class="s">handler.ts · ui.tsx</text><text x="222" y="404" class="s">invite.test.ts</text>
+  <rect x="380" y="346" width="188" height="88" rx="8" class="sl"/>
+  <text x="392" y="368" class="m">domain/  db/</text><text x="392" y="388" class="s">entities, rules, tables</text><text x="392" y="404" class="s">(private to the module)</text>
+
+  <!-- module billing -->
+  <rect x="616" y="232" width="560" height="218" rx="10" class="mod"/>
+  <text x="632" y="258" class="t">modules/billing</text><text x="776" y="258" class="s">same shape</text>
+  <rect x="632" y="272" width="240" height="60" rx="8" class="ct"/>
+  <text x="646" y="294" class="m">contract.ts</text><text x="646" y="314" class="s">plans, subscriptions</text>
+  <rect x="892" y="272" width="268" height="60" rx="8" class="ct"/>
+  <text x="906" y="294" class="m">index.ts</text><text x="906" y="314" class="s">uses accounts through its index</text>
+  <rect x="632" y="346" width="528" height="88" rx="8" class="sl"/>
+  <text x="644" y="368" class="m">features/checkout/  features/invoices/  domain/  db/</text>
+  <text x="644" y="390" class="s">a new feature = a new folder under features/, plus its line in contract.ts</text>
+  <text x="644" y="410" class="s">contract.test.ts pins the contract (the #178 idea, per module)</text>
+
+  <path d="M616 302H586" class="l"/>
+  <path d="M700 434V462H470V437" class="x"/>
+  <text x="500" y="482" fill="#f87171" font-size="12">billing → accounts/db: refused (deep import)</text>
+
+  <text x="24" y="510" class="h">PACKAGES (SHARED, NO DOMAIN)</text>
+  <rect x="24" y="520" width="270" height="60" rx="10" class="pkg"/><text x="40" y="546" class="m">packages/ui</text><text x="40" y="566" class="s">shadcn components (owned code), theme</text>
+  <rect x="314" y="520" width="270" height="60" rx="10" class="pkg"/><text x="330" y="546" class="m">packages/db</text><text x="330" y="566" class="s">Drizzle client, migrations runner</text>
+  <rect x="604" y="520" width="270" height="60" rx="10" class="pkg"/><text x="620" y="546" class="m">packages/config</text><text x="620" y="566" class="s">tsconfig, Biome, boundaries rule</text>
+  <rect x="894" y="520" width="282" height="60" rx="10" class="pkg"/><text x="910" y="546" class="m">e2e/  .craftorio/  AGENTS.md</text><text x="910" y="566" class="s">Playwright smoke, project.yaml, kit/</text>
+
+  <path d="M204 180V232" class="l"/><path d="M600 180V200H880V232" class="l"/><path d="M600 180V200H300V232" class="l"/>
+</svg>

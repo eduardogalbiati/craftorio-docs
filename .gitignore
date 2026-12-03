@@ -1,0 +1,5 @@
+# Private SDLC documents: never committed, never published (see README).
+private/
+# Built portal
+site/
+node_modules/

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Craftorio · New project from a template (mock)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{--bg:#0e1014;--panel:#151820;--panel-2:#1b1f29;--border:#262b37;--text:#e6e8ee;--muted:#8a91a3;--accent:#7c9cff;--green:#4ade80;--purple:#c084fc;--radius:10px}
+  *{box-sizing:border-box}
+  body{margin:0;background:#07080b;color:var(--text);font:14px/1.45 "Segoe UI",system-ui,sans-serif;padding:28px}
+  .note{max-width:1180px;margin:0 auto 14px;color:var(--muted);font-size:13px}
+  .note b{color:var(--text)}
+  .tabs{max-width:1180px;margin:0 auto 14px;display:flex;flex-wrap:wrap}
+  .tabs button{margin:0 8px 8px 0;background:var(--panel);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}
+  .tabs button[aria-pressed=true]{color:var(--text);border-color:var(--accent)}
+  .wizard{max-width:1180px;margin:0 auto;background:var(--bg);border:1px solid var(--border);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+  .head{display:flex;align-items:center;padding:16px 22px;border-bottom:1px solid var(--border)}
+  .steps{display:flex;list-style:none;margin:0;padding:0;flex:1;flex-wrap:wrap}
+  .steps li{display:flex;align-items:center;color:var(--muted);font-size:13px;margin-right:18px}
+  .steps .n{width:22px;height:22px;border-radius:50%;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:12px;margin-right:7px}
+  .steps li.done{color:var(--text)} .steps li.done .n{background:var(--green);border-color:var(--green);color:#0e1014}
+  .steps li.cur{color:var(--text);font-weight:600} .steps li.cur .n{border-color:var(--accent);color:var(--accent)}
+  .x{color:var(--muted);font-size:20px}
+  .body{padding:22px 26px;min-height:520px}
+  h2{margin:0 0 4px;font-size:20px} .sub{color:var(--muted);margin:0 0 18px}
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;position:relative}
+  .card:hover{border-color:#3a4150}
+  .card.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .card h3{margin:10px 0 4px;font-size:15px}
+  .card p{margin:0;color:var(--muted);font-size:12.5px}
+  .ico{width:36px;height:36px;border-radius:9px;background:var(--panel-2);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+  .tag{display:inline-block;font-size:11px;border:1px solid var(--border);border-radius:999px;padding:1px 8px;margin:8px 4px 0 0;color:var(--muted)}
+  .tag.rec{color:var(--green);border-color:rgba(74,222,128,.4)}
+  .tag.ai{color:var(--purple);border-color:rgba(192,132,252,.4)}
+  .badge{position:absolute;top:12px;right:12px}
+  .foot{display:flex;align-items:center;padding:14px 22px;border-top:1px solid var(--border)}
+  .sp{flex:1}
+  .btn{background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font:inherit;margin-left:8px}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#0e1014;font-weight:600}
+  .muted{color:var(--muted)} .small{font-size:12.5px}
+  .row{display:flex;align-items:flex-start}
+  .chips{display:flex;flex-wrap:wrap;margin:0 0 16px}
+  .chip{border:1px solid var(--border);border-radius:999px;padding:5px 12px;margin:0 8px 8px 0;color:var(--muted);background:var(--panel);font-size:13px}
+  .chip.on{border-color:var(--accent);color:var(--text)}
+  .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:4px 0 8px}
+  /* template thumbnails: drawn in CSS, standing for the pre-rendered screenshots */
+  .thumb{height:150px;border-radius:8px;overflow:hidden;background:#fff;position:relative;border:1px solid var(--border)}
+  .thumb.dark{background:#09090b}
+  .tb{position:absolute;left:0;right:0;top:0;height:16px;background:#f4f4f5;border-bottom:1px solid #e4e4e7}
+  .dark .tb{background:#18181b;border-color:#27272a}
+  .blk{position:absolute;border-radius:4px;background:#e4e4e7}
+  .dark .blk{background:#27272a}
+  .acc{background:#18181b}.dark .acc{background:#fafafa}
+  .vio{background:#7c3aed}.grn{background:#16a34a}.org{background:#ea580c}.blu{background:#2563eb}
+  .lines i{display:block;height:5px;border-radius:3px;background:#d4d4d8;margin:5px 0}
+  .dark .lines i{background:#3f3f46}
+  .tcard h3{margin:10px 0 2px}
+  .split{display:grid;grid-template-columns:1fr 330px;gap:22px}
+  .field{margin-bottom:14px} .field span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .input{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text)}
+  .mono{font-family:"Cascadia Code",Consolas,monospace;font-size:12.5px}
+  .tree{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;white-space:pre;line-height:1.55}
+  .tree b{color:var(--accent);font-weight:400} .tree em{color:var(--muted);font-style:normal}
+  .callout{background:var(--panel-2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;margin-top:12px}
+  .pv{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:12px}
+  .pv .thumb{height:220px}
+  .check{display:block;margin:8px 0}
+  .box{width:16px;height:16px;border-radius:4px;border:1px solid #3a4150;margin-right:9px;vertical-align:-3px;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+  .box.on{background:var(--accent);border-color:var(--accent);color:#0e1014}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<p class="note"><b>Mock, not the app.</b> Craftorio's new-project wizard with templates (docs/work/2026-12-02-project-templates). The steps after "Name and place" (Workflows, Review) stay as they are today. Thumbnails are drawn in CSS here; the app shows the screenshots the templates repository renders.</p>
+<div class="tabs" id="tabs"></div>
+
+<div class="wizard">
+  <div class="head">
+    <ol class="steps" id="steps"></ol>
+    <span class="x">×</span>
+  </div>
+
+  <!-- Step 2: type -->
+  <section class="body" data-step="type">
+    <h2>What are you building?</h2>
+    <p class="sub">The type picks the boilerplates on the next step. Every one comes with AGENTS.md, tests, a single check command and Craftorio's project file.</p>
+    <div class="grid g3">
+      <div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 5.5h13M4 8.5h5M4 10.5h3"/></svg></div>
+        <h3>Landing page</h3><p>One page that sells one thing: hero, features, pricing, a form.</p><span class="tag">Astro</span><span class="tag">static</span></div>
+      <div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 14V6l6-4 6 4v8zM6 14v-4h4v4"/></svg></div>
+        <h3>Institutional site</h3><p>Several pages, a blog, two languages, content in Markdown.</p><span class="tag">Astro</span><span class="tag">content</span></div>
+      <div class="card sel"><span class="tag rec badge">Most used</span><div class="ico"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2 11 0 13M8 1.5c-2 2-2 11 0 13"/></svg></div>
+        <h3>Web app (full-stack monorepo)</h3><p>Sign-in, a dashboard, an API and a database, in modules with contracts.</p><span class="tag">Next.js</span><span class="tag">Hono</span><span class="tag">Turborepo</span></div>
+      <div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14h5M8 11.5V14"/></svg></div>
+        <h3>Desktop app (full-stack monorepo)</h3><p>A window app for Windows, macOS and Linux with a local core.</p><span class="tag">Electron</span><span class="tag">or Tauri</span></div>
+      <div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="12" height="4" rx="1"/><rect x="2" y="10" width="12" height="4" rx="1"/><path d="M4.5 4h.01M4.5 12h.01"/></svg></div>
+        <h3>Backend (generic)</h3><p>An HTTP API with modules, a database and OpenAPI. No UI.</p><span class="tag">Rust + Axum</span><span class="tag">or Node + Hono</span></div>
+      <div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 4L1.5 8 5 12M11 4l3.5 4-3.5 4M9.5 2.5l-3 11"/></svg></div>
+        <h3>Frontend (generic)</h3><p>A single-page app that talks to an API you already have.</p><span class="tag">Vite + React</span><span class="tag">TanStack Router</span></div>
+    </div>
+    <p class="muted small" style="margin-top:16px">Or start empty, as today: <u>README only</u> · <u>nothing at all</u></p>
+  </section>
+
+  <!-- Step 3: stack -->
+  <section class="body" data-step="stack" hidden>
+    <h2>Web app: pick a stack</h2>
+    <p class="sub">Both are monorepos with the same layout: modules with a public contract, slices inside, one check and one test command.</p>
+    <div class="split">
+      <div class="grid g2">
+        <div class="card sel"><span class="tag rec badge">Recommended</span>
+          <h3>Next.js + Hono</h3><p>Next.js (App Router) for the UI, Hono for the API, oRPC contracts, Drizzle + Postgres, Better Auth. pnpm + Turborepo.</p>
+          <span class="tag">TypeScript</span><span class="tag">Vitest</span><span class="tag">Playwright</span><span class="tag">Biome</span></div>
+        <div class="card">
+          <h3>Vite SPA + Hono</h3><p>Vite + React + TanStack Router for the UI, the same API and contracts. No server rendering: simpler to host and to test.</p>
+          <span class="tag">TypeScript</span><span class="tag">Vitest</span><span class="tag">Playwright</span><span class="tag">Biome</span></div>
+        <div class="card" style="grid-column:span 2">
+          <div class="label">What every template brings</div>
+          <div class="check"><span class="box on">✓</span>AGENTS.md at the root and in each module; CLAUDE.md points to it</div>
+          <div class="check"><span class="box on">✓</span><span class="mono">pnpm check</span> (types, lint, boundaries) and <span class="mono">pnpm test</span>, under a minute on a fresh project</div>
+          <div class="check"><span class="box on">✓</span>One Playwright smoke test tagged <span class="mono">@smoke</span></div>
+          <div class="check"><span class="box on">✓</span><span class="mono">.craftorio/project.yaml</span> with the workflows you pick later</div>
+          <div class="check"><span class="box">&nbsp;</span>GitHub Actions CI (follows your CI answer on the next step)</div>
+        </div>
+      </div>
+      <div>
+        <div class="label">Layout</div>
+<div class="tree mono"><b>apps/</b>
+  web/          <em>Next.js, routes only</em>
+  api/          <em>Hono, HTTP only</em>
+<b>modules/</b>
+  accounts/
+    contract.ts <em>the public API</em>
+    index.ts
+    features/   <em>one folder per slice</em>
+    AGENTS.md
+  billing/  …
+<b>packages/</b>
+  ui/           <em>shadcn components</em>
+  db/  config/
+<b>e2e/</b>
+AGENTS.md  CLAUDE.md
+.craftorio/project.yaml</div>
+        <p class="muted small">Template <span class="mono">web-next-hono</span> 1.4.0 · MIT · from craftorio-app-templates v1.4</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 4: design system -->
+  <section class="body" data-step="design" hidden>
+    <h2>Pick a design system</h2>
+    <p class="sub">The components and the theme your project starts with. The code is copied into the project, so agents can change it; Mockups starts from this kit.</p>
+    <div class="grid g3">
+      <div class="card sel"><span class="tag rec badge">Recommended</span>
+        <div style="margin:4px 0 12px"><span class="btn primary" style="margin:0 6px 0 0;padding:4px 10px;font-size:12px">Button</span><span class="btn" style="margin:0 6px 0 0;padding:4px 10px;font-size:12px">Outline</span></div>
+        <h3>shadcn/ui + AI Elements</h3><p>Tailwind 4, Base UI, owned code. Includes the AI chat parts: messages, prompt, tools, sources, reasoning.</p>
+        <span class="tag">MIT</span><span class="tag ai">AI chat</span><span class="tag">MCP server</span></div>
+      <div class="card">
+        <div style="margin:4px 0 12px"><span class="btn primary" style="margin:0 6px 0 0;padding:4px 10px;font-size:12px">Button</span><span class="btn" style="margin:0 6px 0 0;padding:4px 10px;font-size:12px">Outline</span></div>
+        <h3>shadcn/ui</h3><p>The same components without the AI chat parts, for projects with no assistant.</p>
+        <span class="tag">MIT</span><span class="tag">MCP server</span></div>
+      <div class="card">
+        <div style="margin:4px 0 12px;height:30px" class="muted small">Plain Tailwind, your own components</div>
+        <h3>No design system</h3><p>Only Tailwind 4 and the theme tokens, for people who bring their own kit.</p>
+        <span class="tag">MIT</span></div>
+      <div class="card" style="opacity:.45">
+        <h3>Mantine</h3><p>120+ components, CSS Modules. In a later catalogue.</p><span class="tag">MIT</span><span class="tag">later</span></div>
+      <div class="card" style="opacity:.45">
+        <h3>daisyUI</h3><p>Pure CSS, 35 themes, for landing pages and sites. In a later catalogue.</p><span class="tag">MIT</span><span class="tag">later</span></div>
+    </div>
+    <div class="label" style="margin-top:18px">Style and colour <span style="text-transform:none;letter-spacing:0">(shadcn styles; they change only the theme)</span></div>
+    <div class="chips">
+      <span class="chip on">Nova</span><span class="chip">Vega</span><span class="chip">Maia</span><span class="chip">Lyra</span><span class="chip">Mira</span><span class="chip">Luma</span><span class="chip">Sera</span><span class="chip">Rhea</span>
+      <span class="chip" style="margin-left:14px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7c3aed;margin-right:6px"></span>Violet</span>
+      <span class="chip"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#18181b;border:1px solid #555;margin-right:6px"></span>Neutral</span>
+      <span class="chip"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#16a34a;margin-right:6px"></span>Green</span>
+    </div>
+  </section>
+
+  <!-- Step 5: template -->
+  <section class="body" data-step="template" hidden>
+    <h2>Pick a template</h2>
+    <p class="sub">The screens your project starts with, drawn in shadcn/ui + AI Elements · Nova · Violet. Open one to see all its screens.</p>
+    <div class="label">Template · 6 for web apps</div>
+    <div class="grid g3">
+      <div class="card tcard sel"><span class="tag rec badge" style="z-index:2">Recommended</span>
+        <div class="thumb"><div class="tb"></div>
+          <div class="blk" style="left:0;top:16px;width:22%;bottom:0;border-radius:0"></div>
+          <div class="blk acc" style="left:4%;top:26px;width:12%;height:7px"></div>
+          <div class="blk" style="left:26%;top:26px;width:20%;height:34px;background:#f4f4f5;border:1px solid #e4e4e7"></div>
+          <div class="blk" style="left:50%;top:26px;width:20%;height:34px;background:#f4f4f5;border:1px solid #e4e4e7"></div>
+          <div class="blk" style="left:74%;top:26px;width:22%;height:34px;background:#f4f4f5;border:1px solid #e4e4e7"></div>
+          <div class="blk vio" style="left:26%;top:70px;width:44%;height:66px;opacity:.18"></div>
+          <div class="blk" style="left:74%;top:70px;width:22%;height:66px;background:#f4f4f5;border:1px solid #e4e4e7"></div>
+        </div>
+        <h3>Dashboard</h3><p>Sidebar, KPIs, charts, a data table, settings and sign-in.</p><span class="tag">auth</span><span class="tag">settings</span><span class="tag">light + dark</span></div>
+      <div class="card tcard">
+        <div class="thumb dark"><div class="tb"></div>
+          <div class="blk" style="left:0;top:16px;width:22%;bottom:0;border-radius:0;background:#18181b"></div>
+          <div class="lines" style="position:absolute;left:3%;top:24px;width:16%"><i></i><i></i><i></i><i></i></div>
+          <div class="blk" style="left:30%;top:30px;width:40%;height:16px;background:#27272a"></div>
+          <div class="blk vio" style="left:48%;top:56px;width:44%;height:16px"></div>
+          <div class="blk" style="left:30%;top:82px;width:46%;height:22px;background:#27272a"></div>
+          <div class="blk" style="left:28%;top:116px;width:66%;height:20px;border:1px solid #3f3f46;background:#09090b"></div>
+        </div>
+        <h3>AI chat app</h3><p>Conversation list, streaming chat, tools and sources, model picker.</p><span class="tag ai">AI Elements</span><span class="tag">AI SDK</span></div>
+      <div class="card tcard">
+        <div class="thumb"><div class="tb"></div>
+          <div class="blk acc" style="left:36%;top:34px;width:28%;height:9px"></div>
+          <div class="lines" style="position:absolute;left:30%;top:50px;width:40%"><i></i><i></i></div>
+          <div class="blk acc" style="left:43%;top:76px;width:14%;height:12px"></div>
+          <div class="blk" style="left:8%;top:104px;width:26%;height:36px"></div>
+          <div class="blk" style="left:37%;top:104px;width:26%;height:36px"></div>
+          <div class="blk" style="left:66%;top:104px;width:26%;height:36px"></div>
+        </div>
+        <h3>SaaS starter</h3><p>Marketing page, pricing, sign-up, a team area and billing screens.</p><span class="tag">marketing</span><span class="tag">auth</span></div>
+      <div class="card tcard">
+        <div class="thumb"><div class="tb"></div>
+          <div class="blk" style="left:6%;top:28px;width:88%;height:12px"></div>
+          <div class="blk" style="left:6%;top:48px;width:88%;height:1px;background:#e4e4e7"></div>
+          <div class="lines" style="position:absolute;left:6%;top:56px;width:88%"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <h3>Admin / CRUD</h3><p>Lists, filters, forms with validation, detail pages.</p><span class="tag">data table</span><span class="tag">forms</span></div>
+      <div class="card tcard">
+        <div class="thumb"><div class="tb"></div>
+          <div class="blk" style="left:0;top:16px;width:30%;bottom:0;border-radius:0;background:#f4f4f5"></div>
+          <div class="blk grn" style="left:6%;top:30px;width:18%;height:10px;opacity:.7"></div>
+          <div class="blk" style="left:40%;top:30px;width:50%;height:14px"></div>
+          <div class="blk" style="left:40%;top:52px;width:50%;height:14px"></div>
+          <div class="blk acc" style="left:40%;top:78px;width:50%;height:14px"></div>
+        </div>
+        <h3>Auth only</h3><p>Sign-in, sign-up, reset and profile on an empty shell.</p><span class="tag">minimal</span></div>
+      <div class="card tcard">
+        <div class="thumb"><div class="tb"></div>
+          <div class="blk" style="left:6%;top:26px;width:20%;height:8px"></div>
+          <div class="blk" style="left:6%;top:44px;width:88%;height:1px;background:#e4e4e7"></div>
+          <div class="lines" style="position:absolute;left:30%;top:60px;width:40%"><i></i><i></i></div>
+        </div>
+        <h3>Blank shell</h3><p>Only the layout, the theme and one example module.</p><span class="tag">minimal</span></div>
+    </div>
+  </section>
+
+  <!-- Step 4b: preview of one template -->
+  <section class="body" data-step="preview" hidden>
+    <div class="row" style="justify-content:space-between"><div><h2>Dashboard · shadcn/ui + AI Elements</h2>
+      <p class="sub">Screens rendered by the templates repository at 1.4.0. Nothing is installed to show them.</p></div>
+      <div class="chips"><span class="chip on">Light</span><span class="chip">Dark</span><span class="chip">Desktop</span><span class="chip">Phone</span></div></div>
+    <div class="grid g3">
+      <div class="pv"><div class="thumb"><div class="tb"></div>
+        <div class="blk" style="left:0;top:16px;width:22%;bottom:0;border-radius:0"></div>
+        <div class="blk" style="left:26%;top:28px;width:20%;height:44px;background:#f4f4f5;border:1px solid #e4e4e7"></div>
+        <div class="blk" style="left:50%;top:28px;width:20%;height:44px;background:#f4f4f5;border:1px solid #e4e4e7"></div>
+        <div class="blk" style="left:74%;top:28px;width:22%;height:44px;background:#f4f4f5;border:1px solid #e4e4e7"></div>
+        <div class="blk vio" style="left:26%;top:84px;width:70%;height:120px;opacity:.15"></div></div>
+        <p class="small" style="margin:8px 0 0">Overview</p></div>
+      <div class="pv"><div class="thumb"><div class="tb"></div>
+        <div class="blk" style="left:30%;top:50px;width:40%;height:150px;background:#fff;border:1px solid #e4e4e7"></div>
+        <div class="blk" style="left:35%;top:70px;width:30%;height:14px"></div>
+        <div class="blk" style="left:35%;top:94px;width:30%;height:14px"></div>
+        <div class="blk acc" style="left:35%;top:122px;width:30%;height:16px"></div></div>
+        <p class="small" style="margin:8px 0 0">Sign in</p></div>
+      <div class="pv"><div class="thumb"><div class="tb"></div>
+        <div class="blk" style="left:0;top:16px;width:22%;bottom:0;border-radius:0"></div>
+        <div class="lines" style="position:absolute;left:28%;top:30px;width:60%"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <p class="small" style="margin:8px 0 0">Settings</p></div>
+    </div>
+    <div class="callout small"><b>Live preview</b> opens the template's static export in a sandboxed frame inside Craftorio (no network, no install). · <span class="muted">Licence: MIT (template), MIT (shadcn/ui and its AI Elements, Base UI, Lucide). The list goes into the project's NOTICE.</span></div>
+  </section>
+
+  <!-- Step 5: name and place -->
+  <section class="body" data-step="name" hidden>
+    <h2>Name and place</h2>
+    <p class="sub">The same questions as today's "Create new project", plus what the template writes.</p>
+    <div class="split">
+      <div>
+        <div class="field"><span>Project name</span><div class="input">Acme Portal</div></div>
+        <div class="field"><span>Folder</span><div class="input mono">&lt;workspace&gt;/repos/acme-portal</div></div>
+        <div class="field"><span>Where changes land</span><div class="chips"><span class="chip on">Local</span><span class="chip">Local + remote</span></div></div>
+        <div class="field"><span>CI</span><div class="chips"><span class="chip">None</span><span class="chip">On releases</span><span class="chip on">On PRs and releases</span></div></div>
+        <div class="check"><span class="box">&nbsp;</span>Also create a private repository on GitHub (gh signed in)</div>
+        <div class="check"><span class="box on">✓</span>Install dependencies now <span class="muted small" style="margin-left:6px">pnpm install · about 1 min, needs network</span></div>
+      </div>
+      <div>
+        <div class="label">What will be written</div>
+        <div class="pv small">
+          <p style="margin:0 0 6px"><b>Web app · Next.js + Hono</b> · template 1.4.0</p>
+          <p style="margin:0 0 6px">shadcn/ui + AI Elements · Dashboard · violet, Inter</p>
+          <p class="muted" style="margin:0 0 6px">212 files, one first commit on <span class="mono">main</span> in a new folder. Nothing outside that folder is touched.</p>
+          <p class="muted" style="margin:0">Mockups kit ready (22 components). Check: <span class="mono">pnpm check</span> · Tests: <span class="mono">pnpm test</span> · E2E: <span class="mono">pnpm e2e</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot"><span class="muted small" id="footnote"></span><span class="sp"></span><button class="btn">Back</button><button class="btn primary" id="next">Next</button></div>
+</div>
+
+<script>
+  var STEPS = [['start','Add a project'],['type','Type'],['stack','Stack'],['design','Design system'],['template','Template'],['name','Name and place'],['workflows','Workflows'],['review','Review']];
+  var SCREENS = [['type','2 · Type'],['stack','3 · Stack'],['design','4 · Design system'],['template','5 · Template'],['preview','5 · Template preview'],['name','6 · Name and place']];
+  var FOOT = {type:'Import an existing repository instead: Back', stack:'Templates from craftorio-app-templates v1.4 (bundled; v1.5 available)', design:'More design systems arrive with later catalogue releases', template:'Previews are images rendered by the templates repository', preview:'', name:'Create makes the folder and the first commit'};
+  function show(id){
+    document.querySelectorAll('section[data-step]').forEach(function(s){ s.hidden = s.getAttribute('data-step') !== id; });
+    var at = id === 'preview' ? 'template' : id, idx = STEPS.findIndex(function(s){return s[0]===at;});
+    document.getElementById('steps').innerHTML = STEPS.map(function(s,i){ return '<li class="'+(i<idx?'done':i===idx?'cur':'')+'"><span class="n">'+(i<idx?'✓':i+1)+'</span>'+s[1]+'</li>'; }).join('');
+    document.querySelectorAll('#tabs button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.id===id); });
+    document.getElementById('footnote').textContent = FOOT[id] || '';
+    document.getElementById('next').textContent = id === 'name' ? 'Create project' : 'Next';
+  }
+  document.getElementById('tabs').innerHTML = SCREENS.map(function(s){ return '<button data-id="'+s[0]+'">'+s[1]+'</button>'; }).join('');
+  document.querySelectorAll('#tabs button').forEach(function(b){ b.onclick = function(){ show(b.dataset.id); }; });
+  var start = (location.hash || '#type').slice(1);
+  show(SCREENS.some(function(s){return s[0]===start;}) ? start : 'type');
+</script>
+</body>
+</html>

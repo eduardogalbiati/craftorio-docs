@@ -20,6 +20,21 @@
   var NONE = /^(not started|no incidents|missing)$/;
   var BAD = /^(rejected|failed|blocked)$/;
   var WORKING = /^(draft|in progress|writing|running)$/;
+  // The initiative's stage (craftorio-docs): `stage:` in the lead file's front matter (intent.md or
+  // milestone.md), with `stage_guess: true` when it was inferred and not confirmed. When present it
+  // decides the item's group (planned / in progress / shipped) and shows as a badge; otherwise the
+  // reader infers the stage from the documents, as before.
+  var ISTAGES = {
+    intent: { group: 'planned', en: 'Intent', pt: 'Intent' },
+    spec: { group: 'planned', en: 'Spec', pt: 'Spec' },
+    plan: { group: 'planned', en: 'Plan', pt: 'Plano' },
+    building: { group: 'progress', en: 'Building', pt: 'Em construção' },
+    released: { group: 'shipped', en: 'Released', pt: 'Entregue' }
+  };
+  function initiativeStage(meta) {
+    var st = String((meta && meta.stage) || '').toLowerCase();
+    return ISTAGES[st] ? { stage: st, guess: String(meta.stage_guess).toLowerCase() === 'true' } : null;
+  }
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem('sdlc-reader:' + k)); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem('sdlc-reader:' + k, JSON.stringify(v)); } catch (e) { /* private window */ } },
@@ -361,7 +376,10 @@
     var deploy = stages[4], released = deploy.meta.released ? day(deploy.meta.released) : NaN;
     var shipped = statusCls(deploy.meta.status) === 'ok' || here === 5;
     var group = shipped ? 'shipped' : here < 2 || (here === 2 && statusCls(stages[2].meta.status) !== 'ok') ? 'planned' : 'progress';
+    var istage = first.missing ? null : initiativeStage(first.meta);
+    if (istage) group = ISTAGES[istage.stage].group;
     return {
+      istage: istage,
       deps: first.missing ? [] : window.SdlcOrder.dependsOn(first.meta.depends_on), depHint: first.missing ? '' : (first.hints.depends_on || ''),
       group: group, created: stages[0].at, released: released, release: deploy.meta.release || '', target: first.meta.target || '',
       plan: stages[2].missing ? null : planProgress(stages[2].body),
@@ -387,7 +405,8 @@
     return {
       deps: window.SdlcOrder.dependsOn(M.depends_on), depHint: fm.hints.depends_on || '',
       kind: 'milestone', name: name, base: base, here: -1, stages: [], issue: '', release: '', target: '', lead: null,
-      group: st === 'done' ? 'shipped' : WORKING.test(st) ? 'progress' : 'planned', status: st, after: str(M.after),
+      group: initiativeStage(M) ? ISTAGES[initiativeStage(M).stage].group : st === 'done' ? 'shipped' : WORKING.test(st) ? 'progress' : 'planned', status: st, after: str(M.after),
+      istage: initiativeStage(M),
       created: M.date ? day(M.date) : NaN, expected: M.expected ? day(M.expected) : NaN, reached: M.reached ? day(M.reached) : NaN,
       title: { en: str(M.title) || name, pt: (tf && str(tf.meta.title)) || str(M.title) || name },
       summary: { en: str(M.summary), pt: (tf && str(tf.meta.summary)) || str(M.summary) },
@@ -445,6 +464,12 @@
   }
   function cleanTitle(t) { t = t.replace(/[*_`]/g, '').replace(/^[^:]+:\s*/, ''); return t.charAt(0).toUpperCase() + t.slice(1); }
   function fmtDate(t) { return new Date(t).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' }); }
+  function stageBadge(it) {
+    if (!it.istage) return '';
+    var lbl = ISTAGES[it.istage.stage][lang];
+    var tip = it.istage.guess ? (lang === 'pt' ? 'estágio ainda não confirmado' : 'stage not confirmed yet') : (lang === 'pt' ? 'estágio da iniciativa' : 'initiative stage');
+    return '<span class="istage is-' + it.istage.stage + (it.istage.guess ? ' guess' : '') + '" title="' + esc(tip) + '">' + esc(lbl) + (it.istage.guess ? '<i aria-hidden="true">?</i><span class="sr"> (' + esc(tip) + ')</span>' : '') + '</span>';
+  }
   function pill(s) { var st = s.meta.status || ''; return '<span class="pill ' + statusCls(st) + '"' + (s.hints.status ? ' title="' + esc(s.hints.status) + '"' : '') + '>' + esc(st) + '</span>'; }
 
   // ---------- home ----------
@@ -559,7 +584,7 @@
     else { if (cur.days != null) foot.push(days(cur.days) + ' in ' + SHORT[it.here]); if (it.target) foot.push('target <b>' + esc(it.target) + '</b>'); }
     if (lastPr(it)) foot.push(esc(lastPr(it)));
     return '<a class="wcard g-' + it.group + '" href="' + itemHref(it.name) + '" data-item="' + esc(it.name) + '">' +
-      '<div class="wc-top"><span class="gtag">' + GROUPS[it.group] + (it.group === 'shipped' ? '' : ' · ' + (cur.missing ? 'next: ' : '') + SHORT[it.here]) + '</span>' + refHtml(it) + '</div>' +
+      '<div class="wc-top">' + (it.istage ? stageBadge(it) : '<span class="gtag">' + GROUPS[it.group] + (it.group === 'shipped' ? '' : ' · ' + (cur.missing ? 'next: ' : '') + SHORT[it.here]) + '</span>') + refHtml(it) + '</div>' +
       '<h3>' + esc(it.title[lang]) + '</h3>' + flowDots(it) +
       '<div class="wc-foot">' + foot.join(' · ') + '</div></a>';
   }
@@ -721,7 +746,7 @@
       if (it.kind === 'milestone') return milestoneCard(it);
       var sum = it.summary && it.summary[lang], p = it.plan;
       return '<div class="cblock"><a class="wcard now g-progress" href="' + itemHref(it.name) + '" data-item="' + esc(it.name) + '">' +
-        '<div class="wc-top"><span class="gtag">In progress · ' + SHORT[it.here] + '</span>' + refHtml(it) + '</div>' +
+        '<div class="wc-top">' + (it.istage ? stageBadge(it) : '<span class="gtag">In progress · ' + SHORT[it.here] + '</span>') + refHtml(it) + '</div>' +
         '<h3>' + esc(it.title[lang]) + '</h3>' + (sum ? '<p class="msum">' + esc(sum) + '</p>' : '') + flowDots(it) +
         (p ? '<div class="pbar"><span><i style="width:' + Math.max(3, Math.round(p.done / p.total * 100)) + '%"></i></span><b>plan: ' + p.done + ' of ' + p.total + ' steps</b></div>' : '') +
         (lastPr(it) ? '<div class="wc-foot">' + esc(lastPr(it)) + '</div>' : '') + '</a>' + subsHtml(it) + '</div>';
@@ -965,7 +990,12 @@
     var pdf = document.createElement('button'); pdf.className = 'ibtn'; pdf.type = 'button'; pdf.setAttribute('aria-label', 'Export PDF');
     pdf.innerHTML = ICON.pdf + '<span class="lbl">Export PDF</span>';
     header.querySelector('.actions').appendChild(pdf);
-    var langEl = langSwitch(function () { header.querySelector('.title b').textContent = document.title = it.title[lang]; document.dispatchEvent(new CustomEvent('reader:lang')); });
+    var langEl = langSwitch(function () {
+      header.querySelector('.title b').textContent = document.title = it.title[lang];
+      var b = side.querySelector('.istage'); if (b) b.outerHTML = stageBadge(it);
+      var bl = side.querySelector('.istage-label'); if (bl) bl.textContent = lang === 'pt' ? 'Estágio' : 'Stage';
+      document.dispatchEvent(new CustomEvent('reader:lang'));
+    });
     header.querySelector('.actions').before(langEl);
     root.appendChild(header);
 
@@ -1021,7 +1051,7 @@
       });
     });
     await loadDepTitles(it);
-    side.innerHTML = '<div class="sidebox loopnote">' + (depsHtml(it) ? '<b>Builds on</b>' + depsHtml(it) : '') + '<b>History</b>' + historyHtml(it) + issueHtml(it) + '</div>';
+    side.innerHTML = '<div class="sidebox loopnote">' + (it.istage ? '<b class="istage-label">' + (lang === 'pt' ? 'Estágio' : 'Stage') + '</b><p class="istage-row">' + stageBadge(it) + '</p>' : '') + (depsHtml(it) ? '<b>Builds on</b>' + depsHtml(it) : '') + '<b>History</b>' + historyHtml(it) + issueHtml(it) + '</div>';
 
     wire(it, pdf);
   }

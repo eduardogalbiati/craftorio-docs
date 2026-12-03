@@ -152,6 +152,7 @@ The October items cite issues of `eduardogalbiati/multiagent-orchestrator`, and 
 
 **Q5. The initiative stage on the page.**
 The reader infers an item's stage from which documents exist and their `status`; it does not read the new `stage`, `stage_guess`, `issues` (lists) or `visibility` fields yet. Should the page show the front-matter stage (a "Building" or "Released" badge, the guess marked), or keep inferring it?
+**Decided (owner, 2026-12-03):** show the front-matter stage. When the lead file has `stage:`, it decides the item's group (intent, spec and plan are Planned; building is In progress; released is Shipped) and shows as a badge on the cards and in the item's Stage box, with a "?" while `stage_guess: true`. Without it, the reader infers the stage as before.
 
 **Q6. When does `docs/work/` leave the product repository?**
 As soon as this repository is live, or with step 2, when the Documents screen and the agents write here?

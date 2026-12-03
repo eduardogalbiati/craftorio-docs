@@ -138,6 +138,7 @@ Os itens de outubro citam issues de `eduardogalbiati/multiagent-orchestrator`, e
 
 **Q5. O estágio da iniciativa na página.**
 O leitor deduz o estágio de um item pelos documentos que existem e pelo `status` deles; ele ainda não lê os campos novos `stage`, `stage_guess`, `issues` (listas) nem `visibility`. A página deve mostrar o estágio do front matter (um selo "Em construção" ou "Entregue", com o palpite marcado), ou continuar deduzindo?
+**Decidido (dono, 2026-12-03):** mostrar o estágio do front matter. Quando o arquivo principal tem `stage:`, ele decide o grupo do item (intent, spec e plano são Planejado; building é Em andamento; released é Entregue) e aparece como um selo nos cards e no quadro Estágio do item, com um "?" enquanto `stage_guess: true`. Sem ele, o leitor deduz o estágio como antes.
 
 **Q6. Quando o `docs/work/` sai do repositório do produto?**
 Assim que este repositório estiver no ar, ou com o passo 2, quando a tela Documentos e os agentes escreverem aqui?

@@ -20,7 +20,7 @@ Os documentos de SDLC do [Craftorio](https://github.com/eduardogalbiati/craftori
 O arquivo principal da iniciativa (`intent.md`, ou `study.md` / `milestone.md` quando não há intent) traz o estado no front matter:
 
 ```yaml
-stage: plan              # iniciativa: intent | spec | plan | building | released
+stage: plan              # iniciativa: study | intent | spec | plan | building | released
 stage_guess: false       # true quando inferido, não confirmado pelo dono
 visibility: public       # public | private: só as públicas são publicadas
 kind: feature            # feature | study | milestone

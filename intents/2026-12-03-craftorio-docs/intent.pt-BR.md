@@ -24,7 +24,7 @@ Por que agora: o roadmap roda várias iniciativas por dia, mais intents estão s
 - **Um repositório separado, `craftorio-docs`,** guarda os documentos do SDLC. O repositório do produto fica só com a documentação do produto como ele é (`docs/features`, `ARCHITECTURE.md`).
 - **Cada iniciativa é uma pasta com seus estágios:** `intents/AAAA-MM-DD-<nome>/` com `intent.md`, `spec.md`, `plan.md`, `test.md`, `deploy.md`, `maintain.md`, ou `study.md` e `milestone.md`, cada um com a tradução pt-BR ao lado. As convenções do repositório do produto (`CONVENTIONS.md`) continuam valendo.
 - **O front matter do arquivo principal guarda o estado:**
-  - `stage`: `intent`, `spec`, `plan`, `building` ou `released`;
+  - `stage`: `study`, `intent`, `spec`, `plan`, `building` ou `released` (um estudo tem `study.md` no lugar do `intent.md`);
   - `stage_guess` quando o estágio foi inferido e não confirmado;
   - as `issues` ligadas, os `prs`, a `release` e o item do `roadmap`;
   - `visibility: public | private`.

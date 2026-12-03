@@ -24,7 +24,7 @@ Por que agora: o roadmap roda vários runs por dia e a noite fica quase ociosa; 
 
 ## Resultado proposto
 
-- **Uma rotina é um workflow mais um agendamento.** O dono cadastra uma rotina nas configurações do projeto, ao lado de `triggers:` (`.craftorio/project.yaml`): qual workflow (ou pipeline salvo) iniciar, com quais entradas fixas, os seus limites próprios, e quando: os dias e o horário (por exemplo toda noite às 03:00, ou todo domingo às 02:00). O engine a inicia nesse horário como um run normal (pasta de run própria, eventos, custo e um lugar no Night watch) e pausa o dispatch do roadmap enquanto ela roda, então nada fora do engine (cron, Agendador de Tarefas) é necessário. Uma rotina perdida porque a máquina estava desligada não roda; o app mostra há quantos dias ela está sem rodar. Depois de 3 runs falhos seguidos, a rotina é pausada.
+- **Uma rotina é um workflow mais um agendamento.** O dono cadastra uma rotina nas configurações do projeto, ao lado de `triggers:` (`.craftorio/project.yaml`): qual workflow (ou pipeline salvo) iniciar, com quais entradas fixas, os seus limites próprios, e quando: os dias e o horário (por exemplo toda noite às 03:00, ou todo domingo às 02:00). O engine a inicia nesse horário como um run normal (pasta de run própria, eventos, custo e um lugar no Night watch) e pausa o dispatch do roadmap enquanto ela roda, então nada fora do engine (cron, Agendador de Tarefas) é necessário. Uma rotina perdida porque a máquina estava desligada não roda; o app mostra há quantos dias ela está sem rodar. Um run falho não é tentado de novo; depois de 3 runs falhos seguidos, a rotina é pausada.
 - **Toda rotina termina com duas saídas:**
   - um **relatório HTML legível** do que fez e encontrou, guardado para sempre na pasta do run e acessível pelo app;
   - uma **lista de issues sugeridas**, cada uma com título, corpo com evidências, as labels de triagem (`complexity:n`, `impact:n`, `area:*`) e o seu destino. Uma sugestão igual a uma issue aberta vira um comentário nessa issue, não uma nova.
@@ -80,7 +80,7 @@ flowchart LR
 **Decidido (dono, 03/12/2026):** na pasta do run (`<workspace>/runs/<run id>/`), guardados para sempre.
 
 **Q5. O que acontece quando uma rotina falha.** Uma suíte vermelha é o achado normal da verificação pré-release, não uma falha. Depois de quantos runs falhos seguidos da própria rotina (erro de ambiente, limite, travamento) ela é pausada?
-**Decidido (dono, 03/12/2026):** depois de 3 runs falhos seguidos a rotina é pausada, até o dono ligá-la de novo.
+**Decidido (dono, 03/12/2026):** um run falho não é tentado de novo, e não há opção de retentativa: a rotina espera o próximo horário agendado. Depois de 3 runs falhos seguidos a rotina é pausada, até o dono ligá-la de novo.
 
 **Q6. Onde ficam as issues de autoaprimoramento.** O backlog local hoje é por projeto (`<workspace>/backlog/<project id>.local-issues.json`). As issues de autoaprimoramento ganham um backlog do próprio workspace?
 **Decidido (dono, 03/12/2026):** não, continuam por projeto. A diferença é o assunto: o workspace do próprio projeto, os workflows e agentes que esse projeto usa, não o código do produto. Elas vão para o backlog local desse projeto.

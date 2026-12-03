@@ -7,7 +7,7 @@ author: Claude (Code session), from the owner's request of 2026-12-03
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-03
 translation: intent.pt-BR.md
-stage: intent          # initiative: intent | spec | plan | building | released
+stage: intent          # initiative: study | intent | spec | plan | building | released
 stage_guess: false
 visibility: public
 kind: feature
@@ -15,7 +15,7 @@ issues: []
 prs: []
 release: null
 roadmap: null            # unknown at migration
-state_note: "intent accepted, no spec yet, no issue filed. Migrated from the unpushed branch docs/workflow-schedules"
+state_note: "intent accepted, no spec yet, no issue filed. Migrated from the unpushed branch docs/workflow-schedules, re-synced at its tip 0383ebe2 (Q5: a failed run is never retried)"
 ---
 
 # Intent: scheduled workflow routines
@@ -33,7 +33,7 @@ Why now: the roadmap runs several runs a day and the night is mostly idle; the o
 
 ## Proposed outcome
 
-- **A routine is a workflow plus a schedule.** The owner registers a routine in the project's settings, next to `triggers:` (`.craftorio/project.yaml`): which workflow (or saved pipeline) to start, with which fixed inputs, its own limits, and when: the days and the time (for example every night at 03:00, or every Sunday at 02:00). The engine starts it at that time as a normal run (its own run folder, events, cost and a place in the Night watch) and pauses the roadmap's dispatch while it runs, so nothing outside the engine (cron, Task Scheduler) is needed. A routine missed because the machine was off does not run; the app shows how many days it has gone without running. After 3 failed runs in a row a routine is paused.
+- **A routine is a workflow plus a schedule.** The owner registers a routine in the project's settings, next to `triggers:` (`.craftorio/project.yaml`): which workflow (or saved pipeline) to start, with which fixed inputs, its own limits, and when: the days and the time (for example every night at 03:00, or every Sunday at 02:00). The engine starts it at that time as a normal run (its own run folder, events, cost and a place in the Night watch) and pauses the roadmap's dispatch while it runs, so nothing outside the engine (cron, Task Scheduler) is needed. A routine missed because the machine was off does not run; the app shows how many days it has gone without running. A failed run is not retried; after 3 failed runs in a row a routine is paused.
 - **Every routine ends with two outputs:**
   - a **readable HTML report** of what it did and found, kept forever in the run's folder and reachable from the app;
   - a **list of suggested issues**, each with a title, a body with evidence, the triage labels (`complexity:n`, `impact:n`, `area:*`) and its destination. A suggestion that matches an open issue becomes a comment on that issue, not a new one.
@@ -89,7 +89,7 @@ flowchart LR
 **Decided (owner, 2026-12-03):** in the run's folder (`<workspace>/runs/<run id>/`), kept forever.
 
 **Q5. What happens when a routine fails.** A red suite is the pre-release check's normal finding, not a failure. After how many failed runs of the routine itself (an environment error, a limit, a crash) in a row is a routine paused?
-**Decided (owner, 2026-12-03):** after 3 failed runs in a row the routine is paused, until the owner turns it on again.
+**Decided (owner, 2026-12-03):** a failed run is not retried, and there is no retry option: the routine waits for its next scheduled time. After 3 failed runs in a row the routine is paused, until the owner turns it on again.
 
 **Q6. Where the self-improvement issues live.** The local backlog is per project today (`<workspace>/backlog/<project id>.local-issues.json`). Do self-improvement issues get a backlog of the workspace itself?
 **Decided (owner, 2026-12-03):** no, they stay per project. The difference is their subject: the project's own workspace, the workflows and agents that project uses, not its product code. They go to that project's local backlog.

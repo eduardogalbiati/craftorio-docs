@@ -7,7 +7,7 @@ author: Claude (Code session), from the owner's request of 2026-12-03
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-03
 translation: intent.pt-BR.md
-stage: intent          # initiative: intent | spec | plan | building | released
+stage: intent          # initiative: study | intent | spec | plan | building | released
 stage_guess: false
 visibility: public
 kind: feature
@@ -38,7 +38,7 @@ Why now: the roadmap runs several initiatives a day, more intents are being writ
 - **A separate repository, `craftorio-docs`,** holds the SDLC documents. The product repository keeps only docs of the product as it is (`docs/features`, `ARCHITECTURE.md`).
 - **Each initiative is a folder with its stages:** `intents/YYYY-MM-DD-<name>/` with `intent.md`, `spec.md`, `plan.md`, `test.md`, `deploy.md`, `maintain.md`, or `study.md` and `milestone.md`, each with its pt-BR translation beside it. The conventions of the product repository (`CONVENTIONS.md`) carry over.
 - **The lead file's front matter holds the state:**
-  - `stage`: `intent`, `spec`, `plan`, `building` or `released`;
+  - `stage`: `study`, `intent`, `spec`, `plan`, `building` or `released` (a study has `study.md` in place of `intent.md`);
   - `stage_guess` when the stage was inferred and not confirmed;
   - the linked `issues`, the `prs`, the `release` and the `roadmap` item;
   - `visibility: public | private`.

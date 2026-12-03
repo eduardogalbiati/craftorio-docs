@@ -7,7 +7,7 @@ author: Claude (Code session), from the owner's request
 approver: Eduardo Galbiati (product owner)
 date: 2026-10-31
 translation: intent.pt-BR.md
-stage: released        # initiative: intent | spec | plan | building | released
+stage: released        # initiative: study | intent | spec | plan | building | released
 stage_guess: true          # inferred during the migration of 2026-12-03
 visibility: public
 kind: feature

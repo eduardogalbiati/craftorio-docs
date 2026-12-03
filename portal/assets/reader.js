@@ -16,6 +16,7 @@
     { f: 'deploy', name: 'Deploy', fills: 'Created by the review, the PR and the release workflow.' },
     { f: 'maintain', name: 'Maintain', fills: 'Created by the Monitor and the Night watch after the release.' }
   ];
+  var STUDY = { f: 'study', name: 'Study', fills: 'Research and options for the owner, before any intent.' };
   var OK = /^(accepted|signed off|approved|built|done|passed|merged|released|shipped|resolved)$/;
   var NONE = /^(not started|no incidents|missing)$/;
   var BAD = /^(rejected|failed|blocked)$/;
@@ -25,6 +26,7 @@
   // decides the item's group (planned / in progress / shipped) and shows as a badge; otherwise the
   // reader infers the stage from the documents, as before.
   var ISTAGES = {
+    study: { group: 'planned', en: 'Study', pt: 'Estudo' },
     intent: { group: 'planned', en: 'Intent', pt: 'Intent' },
     spec: { group: 'planned', en: 'Spec', pt: 'Spec' },
     plan: { group: 'planned', en: 'Plan', pt: 'Plano' },
@@ -338,8 +340,14 @@
     var base = ROOT + name + '/';
     if (MILESTONES[name]) return loadMilestone(name, base);
     var files = await Promise.all(STAGES.map(function (s) { return getText(base + s.f + '.md').catch(function () { return null; }); }));
+    // craftorio-docs: an initiative that is a study has study.md in the first stage's place
+    var STG = STAGES;
+    if (!files[0]) {
+      var study = await getText(base + 'study.md').catch(function () { return null; });
+      if (study) { files[0] = study; STG = [STUDY].concat(STAGES.slice(1)); }
+    }
     if (!files.some(Boolean)) return loadMilestone(name, base);
-    var stages = await Promise.all(STAGES.map(async function (s, i) {
+    var stages = await Promise.all(STG.map(async function (s, i) {
       var r = files[i];
       if (!r) return { f: s.f, name: s.name, fills: s.fills, missing: true, meta: { status: 'not started' }, hints: {}, body: '', raw: '', file: s.f + '.md' };
       var fm = frontMatter(r.text);

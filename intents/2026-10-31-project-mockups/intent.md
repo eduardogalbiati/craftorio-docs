@@ -8,7 +8,7 @@ approver: Eduardo Galbiati (product owner)
 date: 2026-10-31
 depends_on: 2026-10-31-write-doc     # its shared artifact editor (#636)
 translation: intent.pt-BR.md
-stage: released        # initiative: intent | spec | plan | building | released
+stage: released        # initiative: study | intent | spec | plan | building | released
 stage_guess: true          # inferred during the migration of 2026-12-03
 visibility: public
 kind: feature

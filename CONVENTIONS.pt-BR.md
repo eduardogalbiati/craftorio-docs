@@ -26,7 +26,7 @@ A pasta de um item começa com o dia em que ele foi criado, em formato ISO: `int
 
 ## Estado da iniciativa (craftorio-docs)
 
-O arquivo principal de cada iniciativa (`intent.md`, ou `study.md` / `milestone.md`) também traz o estado da iniciativa: `stage` (`intent | spec | plan | building | released`), `stage_guess`, `visibility` (`public | private`), `kind`, `issues`, `prs`, `release` e `roadmap`. Veja o [README.pt-BR.md](README.pt-BR.md#estado-da-iniciativa). Neste repositório o estágio de cada documento, abaixo, se escreve `doc_stage:`, para `stage` ser só o estágio da iniciativa. Só iniciativas `visibility: public` chegam ao portal; as privadas ficam na pasta `private/`, que está no gitignore.
+O arquivo principal de cada iniciativa (`intent.md`, ou `study.md` / `milestone.md`) também traz o estado da iniciativa: `stage` (`study | intent | spec | plan | building | released`; um estudo tem `study.md` no lugar do `intent.md`), `stage_guess`, `visibility` (`public | private`), `kind`, `issues`, `prs`, `release` e `roadmap`. Veja o [README.pt-BR.md](README.pt-BR.md#estado-da-iniciativa). Neste repositório o estágio de cada documento, abaixo, se escreve `doc_stage:`, para `stage` ser só o estágio da iniciativa. Só iniciativas `visibility: public` chegam ao portal; as privadas ficam na pasta `private/`, que está no gitignore.
 
 ## Front matter
 

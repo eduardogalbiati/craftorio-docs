@@ -20,7 +20,7 @@ The SDLC documents of [Craftorio](https://github.com/eduardogalbiati/craftorio):
 The lead file of an initiative (`intent.md`, or `study.md` / `milestone.md` when there is no intent) carries the state in its front matter:
 
 ```yaml
-stage: plan              # initiative: intent | spec | plan | building | released
+stage: plan              # initiative: study | intent | spec | plan | building | released
 stage_guess: false       # true when inferred, not confirmed by the owner
 visibility: public       # public | private: only public initiatives are published
 kind: feature            # feature | study | milestone

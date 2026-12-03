@@ -40,7 +40,9 @@ const {
   issueRefs,
 } = require('./site-data');
 
-const STAGES = ['intent', 'spec', 'plan', 'test', 'deploy', 'maintain', 'milestone'];
+// an item's documents (study.md stands in for intent.md when an initiative is a study), then a milestone
+const STAGES = ['intent', 'spec', 'plan', 'test', 'deploy', 'maintain', 'study', 'milestone'];
+const ITEM_DOCS = STAGES.filter((s) => s !== 'milestone');
 const LEADS = ['intent.md', 'milestone.md', 'study.md'];
 const COPIED = /\.(md|png|jpe?g|webp|gif|svg)$/i;
 const ITEM = /^[a-z0-9][a-z0-9._-]*$/i;
@@ -78,7 +80,7 @@ function workItems(root) {
 
 function kindOf(root, name) {
   const dir = path.join(root, SOURCE, name);
-  return STAGES.slice(0, 6).some((s) => fs.existsSync(path.join(dir, `${s}.md`))) ? 'item' : 'milestone';
+  return ITEM_DOCS.some((s) => fs.existsSync(path.join(dir, `${s}.md`))) ? 'item' : 'milestone';
 }
 
 function leakIn(text) {

@@ -26,7 +26,7 @@ An item's folder starts with the day it was created, in ISO form: `intents/YYYY-
 
 ## Initiative state (craftorio-docs)
 
-The lead file of each initiative (`intent.md`, or `study.md` / `milestone.md`) also carries the initiative's state: `stage` (`intent | spec | plan | building | released`), `stage_guess`, `visibility` (`public | private`), `kind`, `issues`, `prs`, `release` and `roadmap`. See [README.md](README.md#initiative-state). In this repository the per-document stage below is written `doc_stage:`, so that `stage` means the initiative's stage only. Only `visibility: public` initiatives reach the portal; private ones live in the gitignored `private/` folder.
+The lead file of each initiative (`intent.md`, or `study.md` / `milestone.md`) also carries the initiative's state: `stage` (`study | intent | spec | plan | building | released`; a study has `study.md` in place of `intent.md`), `stage_guess`, `visibility` (`public | private`), `kind`, `issues`, `prs`, `release` and `roadmap`. See [README.md](README.md#initiative-state). In this repository the per-document stage below is written `doc_stage:`, so that `stage` means the initiative's stage only. Only `visibility: public` initiatives reach the portal; private ones live in the gitignored `private/` folder.
 
 ## Front matter
 

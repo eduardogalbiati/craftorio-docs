@@ -11,7 +11,7 @@ depends_on:
   - 2026-10-31-project-mockups            # the kit a template seeds
   - 2026-11-29-modular-monolith           # the module-with-contract layout the boilerplates use
 translation: intent.pt-BR.md
-stage: plan            # initiative: intent | spec | plan | building | released
+stage: plan            # initiative: study | intent | spec | plan | building | released
 stage_guess: false
 visibility: public
 kind: feature

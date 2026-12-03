@@ -7,7 +7,7 @@ after: 2026-10-31-write-doc          # shown after this item in Next
 expected: 2026-11-05      # the day the beta opens
 date: 2026-10-31
 translation: milestone.pt-BR.md
-stage: released        # initiative: intent | spec | plan | building | released
+stage: released        # initiative: study | intent | spec | plan | building | released
 stage_guess: true          # inferred during the migration of 2026-12-03
 visibility: public
 kind: milestone

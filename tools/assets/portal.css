@@ -1,0 +1,54 @@
+:root {
+  --bg: #ffffff; --fg: #1d2130; --muted: #5b6275; --line: #e3e6ee; --card: #f6f7fb; --accent: #3b55d4;
+  --intent: #7a5af5; --spec: #2f80ed; --plan: #0f9d8a; --building: #e08a00; --released: #2e9d4a;
+  --note: #2f80ed; --tip: #2e9d4a; --warning: #c77700; --caution: #d0393e; --important: #7a5af5;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141720; --fg: #e6e8f0; --muted: #9aa1b5; --line: #2a2f3d; --card: #1b1f2b; --accent: #8fa6ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+.top { display: flex; align-items: baseline; gap: 1rem; padding: .8rem 1.5rem; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; text-decoration: none; color: var(--fg); }
+.kicker { color: var(--muted); font-size: .9rem; }
+.lang { margin-left: auto; font-size: .9rem; }
+main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+footer { max-width: 1200px; margin: 0 auto; padding: 1.5rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+.hero h1 { margin: .2rem 0; font-size: 2rem; }
+.tagline { font-size: 1.15rem; color: var(--muted); margin-top: 0; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+@media (max-width: 900px) { .board { grid-template-columns: 1fr; } }
+.col h3 { margin: 0 0 .5rem; font-size: 1rem; padding-bottom: .4rem; border-bottom: 3px solid var(--line); }
+.col.s-intent h3 { border-color: var(--intent); } .col.s-spec h3 { border-color: var(--spec); } .col.s-plan h3 { border-color: var(--plan); }
+.col.s-building h3 { border-color: var(--building); } .col.s-released h3 { border-color: var(--released); }
+.count { color: var(--muted); font-weight: 400; }
+.col ul { list-style: none; margin: 0; padding: 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .7rem .8rem; margin-bottom: .7rem; }
+.card a { font-weight: 600; text-decoration: none; }
+.card .meta { display: block; color: var(--muted); font-size: .8rem; margin: .2rem 0; }
+.card p { margin: .3rem 0 0; font-size: .88rem; }
+.empty { color: var(--muted); font-size: .9rem; }
+.guess { color: var(--building); font-weight: 600; font-size: .85rem; }
+.stage { display: inline-block; padding: .05rem .55rem; border-radius: 999px; color: #fff; font-size: .85rem; font-weight: 600; }
+.s-intent.stage { background: var(--intent); } .s-spec.stage { background: var(--spec); } .s-plan.stage { background: var(--plan); }
+.s-building.stage { background: var(--building); } .s-released.stage { background: var(--released); }
+.crumb { margin: 0 0 .5rem; font-size: .9rem; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; }
+.toc { margin: 1rem 0 0; color: var(--muted); }
+.doc { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: .5rem; max-width: 900px; }
+.doc > h2 { font-size: 1.5rem; color: var(--accent); }
+.doc img { max-width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+pre.code { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .8rem; overflow-x: auto; font-size: .85rem; }
+code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .9em; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; margin: .8rem 0; font-size: .9rem; }
+th, td { border: 1px solid var(--line); padding: .35rem .6rem; text-align: left; vertical-align: top; }
+th { background: var(--card); }
+blockquote { margin: 1rem 0; padding: .3rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+blockquote.alert { color: var(--fg); background: var(--card); border-radius: 0 6px 6px 0; }
+.alert.note { border-color: var(--note); } .alert.tip { border-color: var(--tip); } .alert.warning { border-color: var(--warning); }
+.alert.caution { border-color: var(--caution); } .alert.important { border-color: var(--important); }
+li.task-item { list-style: none; margin-left: -1.2rem; }
+li.task-item.done > .task { color: var(--released); font-weight: 700; }

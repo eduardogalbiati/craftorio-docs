@@ -1012,14 +1012,14 @@
     other: MI('<path d="M4 7h16M4 12h16M4 17h10"/>')
   };
   function metaIcon(k) {
-    return META_ICON[k === 'issues' ? 'issue' : /^(spec|plan|intent|study)$/.test(k) ? 'doc' : /note$/.test(k) ? 'note' : /^(roadmap|target)$/.test(k) ? 'release' : k] || META_ICON.other;
+    return META_ICON[k === 'issues' ? 'issue' : /^(spec|plan|intent|study)$/.test(k) ? 'doc' : /note$/.test(k) ? 'note' : /^(roadmap|target)$/.test(k) ? 'release' : /^(expected|reached|released)$/.test(k) ? 'date' : k] || META_ICON.other;
   }
   var META_ORDER = ['status', 'date', 'issue', 'issues', 'prs', 'release', 'roadmap', 'target', 'author', 'approver'];
   function metaHtml(d) {
     var rank = function (k) { var i = META_ORDER.indexOf(k); return i < 0 ? META_ORDER.length : i; };
     var keys = Object.keys(d.meta).filter(function (k) { return !META_SKIP.test(k); });
     keys = keys.map(function (k, i) { return { k: k, i: i }; }).sort(function (x, y) { return rank(x.k) - rank(y.k) || x.i - y.i; }).map(function (x) { return x.k; });
-    var short = '', wide = '';
+    var short = '', wide = '', people = '';
     keys.forEach(function (k) {
       var v = d.meta[k], list = Array.isArray(v) ? v : [v];
       list = list.filter(function (x) { return x !== '' && !/^(null|~|\[\]|false)$/i.test(String(x)); });
@@ -1028,15 +1028,16 @@
       var html = list.map(function (x) {
         var m = String(x).match(/^([\w.-]+\/[\w.-]+)#(\d+)$/);
         if (m) return '<a href="https://github.com/' + esc(m[1]) + '/issues/' + m[2] + '" target="_blank" rel="noopener noreferrer" title="' + esc(x) + '">#' + m[2] + '</a>';
-        if (k === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(x)) return '<time datetime="' + esc(x) + '">' + fmtDate(day(x)) + '</time>';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(x)) return '<time datetime="' + esc(x) + '">' + fmtDate(day(x)) + '</time>';
         if (k === 'status') return '<span class="pill ' + statusCls(x) + '">' + esc(x) + '</span>';
         return esc(x);
       }).join(', ');
-      var long = /_note$|^note$/.test(k) || text.length > 90;
+      var who = /^(author|approver|reviewer|owner)$/.test(k), long = !who && (/_note$|^note$/.test(k) || text.length > 90);
       var row = '<div class="' + (long ? 'wide' : 'fact') + ' m-' + esc(k.replace(/[^a-z0-9_-]/gi, '')) + '"><dt>' + metaIcon(k) + esc(k.replace(/_/g, ' ')) + '</dt><dd>' + html + (hint ? '<small>' + esc(hint) + '</small>' : '') + '</dd></div>';
-      if (long) wide += row; else short += row;
+      if (who) people += row; else if (long) wide += row; else short += row;
     });
-    return short || wide ? '<dl class="meta">' + (short ? '<div class="facts">' + short + '</div>' : '') + wide + '</dl>' : '';
+    // the people sit together in a row of their own: who wrote it, who approves it
+    return short || wide || people ? '<dl class="meta">' + (short ? '<div class="facts">' + short + '</div>' : '') + (people ? '<div class="facts people">' + people + '</div>' : '') + wide + '</dl>' : '';
   }
   function bar(title, sub, withBack) {
     var header = document.createElement('header'); header.className = 'bar';

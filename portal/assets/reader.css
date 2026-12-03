@@ -667,3 +667,8 @@ h1,h2,h3,.req,.raw{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--b
 @media print{.meta dt svg{display:none}.meta .fact dd{padding-left:0}}
 /* a long path in inline code wraps instead of widening the page on a phone */
 .doc :not(pre)>code{overflow-wrap:anywhere}
+.meta .people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px}
+.meta .facts+.people{border-top:1px solid var(--line)}
+.meta .people .fact{max-width:none}
+.meta .people .fact dd small{max-width:none}
+@media (max-width:760px){.meta .people{grid-template-columns:1fr}}

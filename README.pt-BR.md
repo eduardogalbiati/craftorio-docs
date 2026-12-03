@@ -11,7 +11,7 @@ Os documentos de SDLC do [Craftorio](https://github.com/eduardogalbiati/craftori
 - `intents/AAAA-MM-DD-<nome>/`: uma pasta por iniciativa, com seus documentos (`intent.md`, `spec.md`, `plan.md`, `test.md`, `deploy.md`, `maintain.md`, ou `study.md` / `milestone.md`) e a tradução `*.pt-BR.md` de cada um ao lado. Imagens em `images/`, mocks HTML em `mockups/`.
 - `CONVENTIONS.md`: como os documentos são escritos, e o estado da iniciativa abaixo.
 - `private/`: iniciativas marcadas `visibility: private`. **No gitignore**: nunca commitadas, nunca publicadas, até o dono decidir onde ficam os documentos privados.
-- `portal/`: a página pública, o leitor trazido do repositório do produto (`index.html`, `item.html`, `assets/`). O front matter do `README.md` dele guarda o título, o tema e o repositório do produto cujas issues a página mostra.
+- `portal/`: a página pública, o leitor trazido do repositório do produto (`index.html`, `item.html`, `assets/`). O front matter do `README.md` dele guarda o título, o tema e o repositório do produto cujas issues a página mostra, e onde estes documentos ficam (`docs_repo`, `docs_path`), que o rodapé e as páginas de item citam.
 - `scripts/site.js` e `scripts/site-data.js`: montam a página (Node puro, sem `npm install`). `.github/workflows/pages.yml`: publica no GitHub Pages, desligado até a variável do repositório `SITE_PAGES` ser `on`.
 - `build/`: o portal gerado (no gitignore).
 

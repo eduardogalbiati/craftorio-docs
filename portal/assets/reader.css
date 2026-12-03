@@ -596,3 +596,52 @@ h1,h2,h3,.req,.raw{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--b
 @media (max-width:900px){.stage:not(.here){flex:0 0 auto}.stage:not(.here) .st-text{display:none}.stage.here{flex:1 1 auto}}
 @media (max-width:560px){.flow{gap:1px;padding:0}.stage,.stage.here{flex:0 0 auto;padding:0;border:0;background:transparent;box-shadow:none}.stage .st-text,.stage.here .st-text{display:none}.st-num{width:20px;height:20px;font-size:10.5px}}
 @media (max-width:380px){.bar .actions .ibtn:last-child:not([data-appearance]){display:none}.bar-in{gap:6px}}
+
+/* craftorio-docs: one track everywhere (Intent, Spec, Plan, Building, Released; Study first for a study).
+   On the cards it is the row of dots; on the item page, the strip in the bar and the list in the side box. */
+.fdots.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fd.here.guess .d{background:var(--paper);border:2px dashed var(--accent)}
+.st-num svg{width:12px;height:12px}
+.stage.nodoc{cursor:default;border-style:dotted;background:transparent}
+.stage.nodoc:hover{border-color:var(--line)}
+.stage.nodoc.here{border-style:solid}
+.stage.is-released.here .st-num{background:var(--ok);color:var(--paper)}
+.stage.is-released.here{border-color:color-mix(in oklab,var(--ok) 55%,var(--line))}
+.strack{list-style:none;margin:6px 0 12px;padding:0;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.strack li{position:relative;display:grid;grid-template-columns:16px minmax(0,1fr) auto 64px;gap:8px;align-items:center;padding:5px 0;font-size:13px}
+.strack li:not(:last-child)::before{content:"";position:absolute;left:6px;top:calc(50% + 8px);bottom:calc(-50% + 8px);width:2px;border-radius:2px;background:var(--line)}
+.strack li.done:not(:last-child)::before{background:var(--ok)}
+.strack .d{position:relative;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--paper);box-sizing:border-box}
+.strack .done .d{background:var(--ok);border-color:var(--ok)}
+.strack .done .d::after{content:"";position:absolute;left:3.6px;top:1.4px;width:2.8px;height:5.4px;border:solid var(--paper);border-width:0 1.7px 1.7px 0;transform:rotate(45deg)}
+.strack .here .d{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in oklab,var(--accent) 22%,transparent)}
+.strack .n{color:var(--soft)}
+.strack .done .n{color:var(--ink)}
+.strack .here .n{color:var(--accent);font-weight:600}
+.strack .w{color:var(--soft);font-size:12px}
+.strack .t{text-align:right;color:var(--ink);font-size:12px}
+.guess-note,.rel-note{margin:-4px 0 12px;font-size:12px;line-height:1.45;color:var(--soft)}
+.guess-note{padding-left:9px;border-left:2px solid var(--warn)}
+.rel-note b{color:var(--ink)}
+.sidebox>b{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:0 0 4px}
+.meta dt{text-transform:uppercase}
+.meta a{font-family:var(--mono);font-size:13px}
+
+/* craftorio-docs, polish: a tighter spine (neighbours sit on opposite sides, so their rows may overlap),
+   labels no smaller than 10.5px, icons on the search and the sort, a calmer release summary */
+@media (min-width:761px){.srow.s-plan+.srow.s-plan,.srow.s-rel+.srow.s-rel{margin-top:-46px}}
+.fd .l{font-size:11.5px}.fd .t{font-size:10.5px}.pill{font-size:10.5px}.gtag,.istage{font-size:11px}.stat dt{font-size:11px}.smeta{font-size:12.5px}
+.search{position:relative}
+.search::before{content:"";position:absolute;left:12px;top:50%;width:15px;height:15px;transform:translateY(-50%);background:var(--soft);pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.search input{padding-left:36px}
+.c-sort::before{content:"";width:14px;height:14px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 16l4 4 4-4M13 6h8M13 12h6M13 18h3'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 16l4 4 4-4M13 6h8M13 12h6M13 18h3'/%3E%3C/svg%3E") center/contain no-repeat}
+.rsum{font:600 clamp(16px,1.35vw,18px)/1.45 var(--display)}
+.ver{overflow-wrap:anywhere}
+.ver.long{font-size:17px;line-height:1.25}
+@media (min-width:1500px){.title b{max-width:320px}}
+.sidebox .deps>span:first-child{display:none}
+@media (max-width:420px){.fdots.n5{padding-bottom:0}.fdots.n5 .fd .l,.fdots.n5 .fd.here .l{display:block;position:static;font-size:10.5px}}

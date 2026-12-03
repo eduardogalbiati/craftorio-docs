@@ -3,6 +3,8 @@ title: Craftorio
 kicker: "Building in the open"
 tagline: "Multi-agent workflows in YAML, run by headless coding agents, with humans at every gate."
 repo: eduardogalbiati/craftorio
+docs_repo: eduardogalbiati/craftorio-docs   # the repository that holds these documents
+docs_path: intents/                         # the folder of the initiatives in it
 theme: auto              # auto | light | dark
 accent: "#3b55d4"        # links, the current stage, the active index entry
 background: "#ffffff"    # the page (light theme)

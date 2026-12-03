@@ -30,13 +30,37 @@
     intent: { group: 'planned', en: 'Intent', pt: 'Intent' },
     spec: { group: 'planned', en: 'Spec', pt: 'Spec' },
     plan: { group: 'planned', en: 'Plan', pt: 'Plano' },
-    building: { group: 'progress', en: 'Building', pt: 'Em construção' },
+    building: { group: 'progress', en: 'Building', pt: 'Construção' },
     released: { group: 'shipped', en: 'Released', pt: 'Entregue' }
   };
   function initiativeStage(meta) {
     var st = String((meta && meta.stage) || '').toLowerCase();
     return ISTAGES[st] ? { stage: st, guess: String(meta.stage_guess).toLowerCase() === 'true' } : null;
   }
+  // The initiative's track, shown wherever an item's stages are drawn: Intent → Spec → Plan → Building →
+  // Released, with Study first when the item starts as a study (study.md in the intent's place). A stage
+  // reads one document: its own (intent.md, spec.md, plan.md, study.md), test.md while building and
+  // deploy.md once released; maintain.md, when it exists, is one more tab after the track.
+  var ITRACK = ['intent', 'spec', 'plan', 'building', 'released'];
+  var TRACK_DOC = { study: 'study', intent: 'intent', spec: 'spec', plan: 'plan', building: 'test', released: 'deploy' };
+  var DOC_NAME = { study: 'Study', intent: 'Intent', spec: 'Spec', plan: 'Plan', test: 'Test', deploy: 'Deploy', maintain: 'Maintain' };
+  function buildTrack(it) {
+    var keys = (it.stages[0].f === 'study' ? ['study'] : []).concat(ITRACK);
+    var here = Math.max(0, keys.indexOf(it.istage.stage)), all = it.istage.stage === 'released', now = Date.now(), DAY = 864e5;
+    var tr = keys.map(function (k, i) {
+      var doc = it.stages.find(function (s) { return s.f === TRACK_DOC[k]; });
+      return { k: k, doc: doc && !doc.missing ? doc : null, slot: doc || null, at: doc && !doc.missing ? doc.at : NaN, cls: all || i < here ? 'done' : i === here ? 'here' : 'todo', days: null, ongoing: false };
+    });
+    tr.forEach(function (t, i) {
+      if (isNaN(t.at) || i > here) return;
+      var next = tr.slice(i + 1).find(function (n) { return !isNaN(n.at); });
+      if (i === here && !all) { t.days = Math.max(0, (now - t.at) / DAY); t.ongoing = true; }
+      else if (next && next.at >= t.at) t.days = (next.at - t.at) / DAY;
+    });
+    tr.here = here;
+    return tr;
+  }
+  function trackName(k) { return ISTAGES[k][lang]; }
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem('sdlc-reader:' + k)); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem('sdlc-reader:' + k, JSON.stringify(v)); } catch (e) { /* private window */ } },
@@ -225,16 +249,19 @@
   async function loadConfig() {
     var r = await getText(ROOT + 'README.md').catch(function () { return null; });
     var fm = r ? frontMatter(r.text) : { meta: {}, body: '' };
-    ['theme', 'accent', 'background', 'accent_dark', 'background_dark'].forEach(function (k) { if (typeof fm.meta[k] === 'string') config[k] = fm.meta[k]; });
+    ['theme', 'accent', 'background', 'accent_dark', 'background_dark', 'docs_repo', 'docs_path'].forEach(function (k) { if (typeof fm.meta[k] === 'string') config[k] = fm.meta[k]; });
     applyTheme();
     return fm;
   }
 
+  // where an item's folder lives in the repository that holds the documents (README `docs_path:`)
+  function srcPath(name) { return (config.docs_path || 'docs/work/').replace(/\/?$/, '/') + (name ? name + '/' : ''); }
   var ICON = {
     palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="16" cy="10" r="1.2" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2.5 2.5 0 0 0 0-5"/></svg>',
     pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
   };
 
@@ -386,10 +413,21 @@
     var group = shipped ? 'shipped' : here < 2 || (here === 2 && statusCls(stages[2].meta.status) !== 'ok') ? 'planned' : 'progress';
     var istage = first.missing ? null : initiativeStage(first.meta);
     if (istage) group = ISTAGES[istage.stage].group;
+    var val = function (v) { return typeof v === 'string' && !/^(null|none|~)$/i.test(v) ? v : ''; };
+    var track = null, release = val(deploy.meta.release);
+    if (istage) {
+      // the documents take their own names (Intent, Spec, Plan), and "you are here" follows the track
+      stages.forEach(function (s) { s.name = DOC_NAME[s.f] || s.name; });
+      track = buildTrack({ stages: stages, istage: istage });
+      var cur = track[track.here].slot;
+      stages.forEach(function (s) { s.here = s === cur; s.past = false; });
+      track.forEach(function (t) { if (t.slot && t.cls === 'done') t.slot.past = true; });
+      release = release || val(first.meta.release);
+    }
     return {
-      istage: istage,
+      istage: istage, track: track,
       deps: first.missing ? [] : window.SdlcOrder.dependsOn(first.meta.depends_on), depHint: first.missing ? '' : (first.hints.depends_on || ''),
-      group: group, created: stages[0].at, released: released, release: deploy.meta.release || '', target: first.meta.target || '',
+      group: group, created: stages[0].at, released: released, release: release, target: first.meta.target || '',
       plan: stages[2].missing ? null : planProgress(stages[2].body),
       summary: { en: first.missing ? '' : firstParagraph(first.body), pt: first.tr ? firstParagraph(first.tr.body) : (first.missing ? '' : firstParagraph(first.body)) },
       issue: first.meta.issue || '', lead: !isNaN(released) && !isNaN(stages[0].at) ? (released - stages[0].at) / DAY : null,
@@ -488,11 +526,29 @@
   function days(d) { return d == null ? '' : d < 1 ? '<1d' : Math.round(d) + 'd'; }
   function shortDate(t) { return isNaN(t) || t == null ? '' : new Date(t).toLocaleDateString('en', { month: 'short', day: 'numeric' }); }
   function ago(t) { var d = Math.round((Date.now() - t) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; }
+  function gapText(gap, version) { return gap <= 0 ? 'same day as ' + esc(version) : gap + (gap === 1 ? ' day after ' : ' days after ') + esc(version); }
   function median(a) { a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length ? (a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2) : null; }
 
   // The six stages as dots on a line: done (green, checked), current (accent), to do (hollow); the time spent
   // in a stage sits on the line that leaves it.
+  function trackDots(it) {
+    var tr = it.track;
+    return '<ol class="fdots n' + tr.length + '" aria-label="Stages">' + tr.map(function (t, i) {
+      var tip = trackName(t.k) + (isNaN(t.at) ? '' : ' · ' + shortDate(t.at)) + (t.days != null ? ' · ' + days(t.days) + (t.ongoing ? ' so far' : '') : '');
+      return '<li class="fd ' + t.cls + (t.ongoing ? ' ongoing' : '') + (t.cls === 'here' && it.istage.guess ? ' guess' : '') + '" title="' + esc(tip) + '"><span class="d" aria-hidden="true"></span><span class="l">' + esc(trackName(t.k)) + '<span class="sr"> ' + (t.cls === 'done' ? 'done' : t.cls === 'here' ? 'current' : 'to do') + '</span></span>' +
+        (i < tr.length - 1 && t.days != null ? '<span class="t">' + days(t.days) + '</span>' : '') + '</li>';
+    }).join('') + '</ol>';
+  }
+  // The same track as a list, for the item page's side box: the stage, the day its document was written, how long it took.
+  function trackList(it) {
+    return '<ol class="strack">' + it.track.map(function (t) {
+      return '<li class="' + t.cls + '"><span class="d" aria-hidden="true"></span><span class="n">' + esc(trackName(t.k)) + '<span class="sr"> ' + (t.cls === 'done' ? 'done' : t.cls === 'here' ? 'current' : 'to do') + '</span></span>' +
+        '<span class="w">' + (isNaN(t.at) ? '' : shortDate(t.at)) + '</span><span class="t">' + (t.days != null ? days(t.days) + (t.ongoing ? ' so far' : '') : '') + '</span></li>';
+    }).join('') + '</ol>' + (it.istage.guess ? '<p class="guess-note">' + (lang === 'pt' ? 'Estágio inferido na migração, ainda não confirmado.' : 'Stage inferred at the migration, not confirmed yet.') + '</p>' : '') +
+      (it.release ? '<p class="rel-note">' + (lang === 'pt' ? 'Entregue na versão ' : 'Shipped in ') + '<b>' + esc(it.release) + '</b></p>' : '');
+  }
   function flowDots(it) {
+    if (it.track) return trackDots(it);
     return '<ol class="fdots" aria-label="Stages">' + it.stages.map(function (s, i) {
       var cls = s.here && it.group !== 'shipped' ? (s.missing ? 'next' : 'here') : i < it.here || (s.here && it.group === 'shipped') ? 'done' : 'todo';
       var tip = SHORT[i] + ' · ' + (s.missing ? 'not started' : (s.meta.status || '')) + (isNaN(s.at) ? '' : ' · ' + shortDate(s.at)) + (s.days != null ? ' · ' + days(s.days) + (s.ongoing ? ' so far' : '') : '');
@@ -527,9 +583,10 @@
   }
   function ghIssue(it) { var m = String(it.issue || '').match(/#(\d+)/); return GH && m ? GH.issues[m[1]] || null : null; }
   function refHtml(it) {
-    if (!it.issue) return '';
+    var num = (String(it.issue || '').match(/#\d+/) || [])[0];
+    if (!num) return '';
     var g = ghIssue(it);
-    return '<span class="ref">' + (g ? '<i class="st st-' + g.state + '" title="Issue ' + g.state + ' on GitHub"></i>' : '') + esc(it.issue.split(/\s/)[0]) + '</span>';
+    return '<span class="ref">' + (g ? '<i class="st st-' + g.state + '" title="Issue ' + g.state + ' on GitHub"></i>' : '') + esc(num) + '</span>';
   }
   function lastPr(it) {
     var g = ghIssue(it), pr = g && g.prs && g.prs[0];
@@ -588,7 +645,9 @@
     if (it.kind === 'milestone') return milestoneCard(it);
     var cur = it.stages[it.here];
     var foot = ['Created ' + (shortDate(it.created) || '—')];
-    if (it.group === 'shipped') { foot.push('shipped in <b>' + esc(it.release) + '</b>'); if (it.lead != null) foot.push(days(it.lead) + ' from intent to release'); }
+    var tcur = it.track && it.track[it.track.here];
+    if (it.group === 'shipped') { foot.push(it.release ? 'shipped in <b>' + esc(it.release) + '</b>' : 'released'); if (it.lead != null) foot.push(days(it.lead) + ' from intent to release'); }
+    else if (it.track) { if (tcur.days != null) foot.push(days(tcur.days) + ' in ' + esc(trackName(tcur.k))); if (it.target) foot.push('target <b>' + esc(it.target) + '</b>'); }
     else { if (cur.days != null) foot.push(days(cur.days) + ' in ' + SHORT[it.here]); if (it.target) foot.push('target <b>' + esc(it.target) + '</b>'); }
     if (lastPr(it)) foot.push(esc(lastPr(it)));
     return '<a class="wcard g-' + it.group + '" href="' + itemHref(it.name) + '" data-item="' + esc(it.name) + '">' +
@@ -599,7 +658,7 @@
   function historyHtml(it) {
     return '<ul class="hist">' + it.stages.map(function (s, i) {
       if (isNaN(s.at)) return '';
-      return '<li><span>' + SHORT[i] + '</span><span>' + shortDate(s.at) + '</span><span>' + (s.days != null ? days(s.days) + (s.ongoing ? ' so far' : '') : '') + '</span></li>';
+      return '<li><span>' + (it.istage ? s.name : SHORT[i]) + '</span><span>' + shortDate(s.at) + '</span><span>' + (s.days != null ? days(s.days) + (s.ongoing ? ' so far' : '') : '') + '</span></li>';
     }).join('') + '</ul>' + (it.lead != null ? '<p>' + days(it.lead) + ' from intent to release ' + esc(it.release) + '.</p>' : '');
   }
 
@@ -690,9 +749,9 @@
       var next = versions[i + 1], gap = next && !isNaN(v.date) && !isNaN(next.date) ? Math.round((v.date - next.date) / 864e5) : null;
       var sec = document.createElement('section'); sec.className = 'rel' + (v.version.toLowerCase() === 'unreleased' ? ' unrel' : '') + (v === versions.find(function (x) { return !isNaN(x.date); }) ? ' newest' : '');
       sec.id = 'v-' + slug(v.version);
-      sec.innerHTML = '<div class="rel-side"><span class="ver">' + esc(v.version.toLowerCase() === 'unreleased' ? 'Unreleased' : v.version) + '</span>' +
+      sec.innerHTML = '<div class="rel-side"><span class="ver' + (v.version.length > 9 ? ' long' : '') + '">' + esc(v.version.toLowerCase() === 'unreleased' ? 'Unreleased' : v.version) + '</span>' +
         (isNaN(v.date) ? '<span class="rdate">on main</span>' : '<span class="rdate">' + new Date(v.date).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' }) + '</span>') +
-        (gap != null ? '<span class="rgap">' + gap + ' days after ' + esc(next.version) + '</span>' : '') + '</div>' +
+        (gap != null ? '<span class="rgap">' + gapText(gap, next.version) + '</span>' : '') + '</div>' +
         '<div class="rel-body">' + (v.summary ? '<p class="rsum"></p>' : '') + '</div>';
       if (v.summary) sec.querySelector('.rsum').textContent = v.summary;
       var body = sec.querySelector('.rel-body');
@@ -768,7 +827,7 @@
     versions.forEach(function (v) {
       var bullets = []; v.sections.forEach(function (sec) { sec.html.querySelectorAll('li').forEach(function (li) { bullets.push(li.textContent.replace(/\s+/g, ' ').trim()); }); });
       var counts = v.sections.map(function (sec) { return '<span>' + sec.html.querySelectorAll('li').length + ' ' + esc(sec.name.toLowerCase()) + '</span>'; }).join('');
-      var carried = items.filter(function (it) { return it.release && it.release === v.version; }).map(function (it) { return '<a class="ichip" href="' + itemHref(it.name) + '">' + esc(it.title[lang]) + '</a>'; }).join('');
+      var carried = items.filter(function (it) { return it.release && it.release.replace(/^v/i, '') === String(v.version).replace(/^v/i, ''); }).map(function (it) { return '<a class="ichip" href="' + itemHref(it.name) + '">' + esc(it.title[lang]) + '</a>'; }).join('');
       var text = v.summary || bullets.slice(0, 2).join(' ');
       if (isNaN(v.date)) {
         // what is on main: its changes themselves, not the section's generic summary
@@ -778,7 +837,7 @@
       reached.filter(function (m) { return m.reached >= v.date && !m.placed; }).forEach(function (m) { m.placed = true; row('s-mile s-reached', '<span class="n-mile"></span>', milestoneCard(m), ago(m.reached)); });
       var prev = dated[dated.indexOf(v) + 1], gap = prev ? Math.round((v.date - prev.date) / DAY) : null;
       row('s-rel' + (v === dated[0] ? ' s-newest' : ''), '<span class="n-rel"></span>',
-        '<div class="rcard"><div class="rhead"><b>' + esc(v.version) + '</b><span>' + shortDate(v.date) + (gap != null ? ' · ' + gap + ' days after ' + esc(prev.version) : '') + '</span></div>' +
+        '<div class="rcard"><div class="rhead"><b>' + esc(v.version) + '</b><span>' + shortDate(v.date) + (gap != null ? ' · ' + gapText(gap, prev.version) : '') + '</span></div>' +
         (text ? '<p>' + esc(text) + '</p>' : '') + (carried ? '<div class="rcarried">' + carried + '</div>' : '') + '<div class="rcounts">' + counts + '</div></div>', ago(v.date));
     });
     reached.filter(function (m) { return !m.placed; }).forEach(function (m) { row('s-mile s-reached', '<span class="n-mile"></span>', milestoneCard(m), ago(m.reached)); });
@@ -818,7 +877,7 @@
     main.appendChild(tabs);
     var panes = { overview: document.createElement('section'), work: document.createElement('section'), changelog: document.createElement('section') };
     Object.keys(panes).forEach(function (k) { var p = panes[k]; p.className = 'pane'; p.id = 'pane-' + k; p.setAttribute('role', 'tabpanel'); p.hidden = true; main.appendChild(p); });
-    panes.overview.innerHTML = '<p class="status-msg">Reading docs/work/…</p>';
+    panes.overview.innerHTML = '<p class="status-msg">Reading the documents…</p>';
     var foot = document.createElement('p'); foot.className = 'foot noprint'; main.appendChild(foot);
 
     var names = await listItems();
@@ -908,7 +967,9 @@
       else panes.changelog.innerHTML = '<div class="empty-state"><span class="kicker">Changelog</span><h3>No release recorded yet</h3><p>The <code>release</code> workflow adds each version to <code>CHANGELOG.md</code> when someone ships it at the Ship gate, with the items that went in. A repository that already has tags can generate the history from them, in a run you approve.</p></div>';
 
       bindCards(main);
-      foot.innerHTML = 'Read from <code>docs/work/</code> and <code>CHANGELOG.md</code>' + (M.repo ? ' in <a href="https://github.com/' + esc(M.repo) + '" target="_blank" rel="noopener noreferrer">' + esc(M.repo) + '</a>' : '') + ', rendered in your browser.';
+      var gh = function (r) { return '<a href="https://github.com/' + esc(r) + '" target="_blank" rel="noopener noreferrer">' + esc(r) + '</a>'; };
+      foot.innerHTML = config.docs_repo ? 'Documents read from <code>' + esc(srcPath('')) + '</code> in ' + gh(config.docs_repo) + (M.repo ? '; changelog and issues from ' + gh(M.repo) : '') + '. Rendered in your browser.'
+        : 'Read from <code>docs/work/</code> and <code>CHANGELOG.md</code>' + (M.repo ? ' in ' + gh(M.repo) : '') + ', rendered in your browser.';
       select(tab, false);
     }
     function bindCards(host) { host.querySelectorAll('a.wcard,a.cl,a.ichip').forEach(function (a) { if (a.dataset.bound) return; a.dataset.bound = 1; a.addEventListener('click', function () { var m = a.getAttribute('href').match(/item=([^&]+)/); if (m) store.set('last-item', decodeURIComponent(m[1])); }); }); }
@@ -930,6 +991,22 @@
     window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (panes[h]) select(h, false); });
   }
 
+  // The front matter as a row of fields. What the page already shows elsewhere (the stage, the language
+  // switch) and what says nothing (null, an empty list) stays in the Markdown source at the foot.
+  var META_SKIP = /^(item|kind|stage|stage_guess|visibility|translation|source|doc_stage|title|summary)$/;
+  function metaHtml(d) {
+    var rows = Object.keys(d.meta).filter(function (k) { return !META_SKIP.test(k); }).map(function (k) {
+      var v = d.meta[k], list = Array.isArray(v) ? v : [v];
+      list = list.filter(function (x) { return x !== '' && !/^(null|~|\[\]|false)$/i.test(String(x)); });
+      if (!list.length) return '';
+      var html = list.map(function (x) {
+        var m = String(x).match(/^([\w.-]+\/[\w.-]+)#(\d+)$/);
+        return m ? '<a href="https://github.com/' + esc(m[1]) + '/issues/' + m[2] + '" target="_blank" rel="noopener noreferrer" title="' + esc(x) + '">#' + m[2] + '</a>' : esc(x);
+      }).join(', ');
+      return '<div><dt>' + esc(k.replace(/_/g, ' ')) + '</dt><dd>' + html + (d.hints[k] ? '<small>' + esc(d.hints[k]) + '</small>' : '') + '</dd></div>';
+    }).join('');
+    return rows ? '<dl class="meta">' + rows + '</dl>' : '';
+  }
   function bar(title, sub, withBack) {
     var header = document.createElement('header'); header.className = 'bar';
     header.innerHTML = '<div class="bar-in">' + (withBack ? '<a class="ibtn" href="' + HOME + '" aria-label="All items">' + ICON.back + '</a>' : '') +
@@ -942,17 +1019,16 @@
   // ---------- item ----------
   // A milestone's page: its one document, with the front matter, the source and the EN/PT switch.
   function milestonePage(root, it) {
-    var header = bar(it.title[lang], 'docs/work/' + it.name + '/', true);
+    var header = bar(it.title[lang], srcPath(it.name), true);
     var main = document.createElement('div'); main.className = 'home mpage';
     function draw() {
       header.querySelector('.title b').textContent = document.title = it.title[lang];
       var d = lang === 'pt' && it.doc.pt ? it.doc.pt : it.doc.en, isTr = d !== it.doc.en;
       var r = render(d.body, { prefix: 'milestone', base: it.base, takeTitle: true });
-      var keys = Object.keys(d.meta).filter(function (k) { return k !== 'kind'; });
       main.innerHTML = '<article class="panel" lang="' + (isTr ? 'pt-BR' : 'en') + '"><div class="eyebrow">Milestone · ' + esc(d.file) + ' · <span class="kind">' + (isTr ? 'translation' : 'source') + '</span></div><h1></h1>' +
         '<p class="mwhen big">' + milestoneWhen(it) + '</p>' +
         (lang === 'pt' && !it.doc.pt ? '<p class="notice" lang="en"><b>Translation missing.</b> No pt-BR translation for this file; showing the English source.</p>' : '') +
-        '<dl class="meta">' + keys.map(function (k) { var v = Array.isArray(d.meta[k]) ? d.meta[k].join(', ') : d.meta[k]; return '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + (d.hints[k] ? '<small>' + esc(d.hints[k]) + '</small>' : '') + '</dd></div>'; }).join('') + '</dl></article>';
+        metaHtml(d) + '</article>';
       main.querySelector('h1').textContent = r.title || it.title[lang];
       r.el.className = 'doc'; main.querySelector('article').appendChild(r.el);
       var raw = document.createElement('details'); raw.className = 'raw';
@@ -989,9 +1065,18 @@
     if (!it) { root.innerHTML = '<p class="status-msg">No markdown found in <code>docs/work/' + esc(name) + '/</code>. <a href="' + HOME + '">All items</a></p>'; return; }
     if (it.kind === 'milestone') { milestonePage(root, it); return; }
     document.title = it.title[lang];
-    var header = bar(it.title[lang], 'docs/work/' + it.name + '/', true);
+    var header = bar(it.title[lang], srcPath(it.name), true);
     var flow = document.createElement('nav'); flow.className = 'flow'; flow.setAttribute('aria-label', 'AI-native SDLC stages');
-    flow.innerHTML = it.stages.map(function (s, i) {
+    var maintain = it.stages.find(function (s) { return s.f === 'maintain' && !s.missing; });
+    if (it.track) flow.innerHTML = it.track.map(function (t, i) {
+      // a stage with a document (or one still to be written: intent, spec, plan) opens it; Building and
+      // Released without one are states, not tabs
+      var s = t.doc || (/^(intent|spec|plan|study)$/.test(t.k) ? t.slot : null);
+      var cls = 'stage is-' + t.k + (t.cls === 'done' ? ' past' : '') + (t.cls === 'here' ? ' here' : '') + (s && s.missing ? ' missing' : '') + (s ? '' : ' nodoc');
+      var inner = '<span class="st-num">' + (t.cls === 'done' ? ICON.check : i + 1) + '</span><span class="st-text"><span class="st-name" data-track="' + t.k + '">' + esc(trackName(t.k)) + '</span><span class="st-file">' + (s ? s.f + '.md' : (t.cls === 'todo' ? 'not yet' : 'no document')) + '</span></span>' + (s && !s.missing ? pill(s) : '');
+      return (i ? '<span class="flow-arrow" aria-hidden="true">→</span>' : '') + (s ? '<a class="' + cls + '" href="#' + s.f + '" data-tab="' + s.f + '">' + inner + '</a>' : '<span class="' + cls + '">' + inner + '</span>');
+    }).join('') + (maintain ? '<span class="flow-arrow" aria-hidden="true">→</span><a class="stage past" href="#maintain" data-tab="maintain"><span class="st-num">' + (it.track.length + 1) + '</span><span class="st-text"><span class="st-name">Maintain</span><span class="st-file">maintain.md</span></span>' + pill(maintain) + '</a>' : '');
+    else flow.innerHTML = it.stages.map(function (s, i) {
       return (i ? '<span class="flow-arrow" aria-hidden="true">→</span>' : '') + '<a class="stage' + (s.past ? ' past' : '') + (s.here ? ' here' : '') + (s.missing ? ' missing' : '') + '" href="#' + s.f + '" data-tab="' + s.f + '"><span class="st-num">' + (i + 1) + '</span><span class="st-text"><span class="st-name">' + s.name + '</span><span class="st-file">' + s.f + '.md</span></span>' + pill(s) + '</a>';
     }).join('');
     header.querySelector('.flow-slot').replaceWith(flow);
@@ -1000,8 +1085,8 @@
     header.querySelector('.actions').appendChild(pdf);
     var langEl = langSwitch(function () {
       header.querySelector('.title b').textContent = document.title = it.title[lang];
-      var b = side.querySelector('.istage'); if (b) b.outerHTML = stageBadge(it);
-      var bl = side.querySelector('.istage-label'); if (bl) bl.textContent = lang === 'pt' ? 'Estágio' : 'Stage';
+      drawSide();
+      flow.querySelectorAll('[data-track]').forEach(function (n) { n.textContent = trackName(n.dataset.track); });
       document.dispatchEvent(new CustomEvent('reader:lang'));
     });
     header.querySelector('.actions').before(langEl);
@@ -1031,17 +1116,13 @@
         panel.lang = isTr ? 'pt-BR' : 'en'; panel.dataset.lang = lg;
         panel.setAttribute('aria-labelledby', prefix + '-title');
         var h = s.missing ? s.name + ': not written yet' : r.title;
-        panel.innerHTML = '<div class="print-head">' + esc(it.title[lg]) + ' · docs/work/' + esc(it.name) + '/' + (d.file || s.f + '.md') + '</div>' +
-          '<div class="eyebrow">' + s.name + ' · ' + esc(d.file || s.f + '.md') + (s.missing ? '' : ' · <span class="kind">' + (isTr ? 'translation' : 'source') + '</span>') + (s.here ? ' · you are here' : '') + '</div><h1 id="' + prefix + '-title">' + esc(h) + '</h1>';
+        panel.innerHTML = '<div class="print-head">' + esc(it.title[lg]) + ' · ' + esc(srcPath(it.name)) + (d.file || s.f + '.md') + '</div>' +
+          '<div class="eyebrow">' + s.name + ' · ' + esc(d.file || s.f + '.md') + (s.missing ? '' : ' · <span class="kind">' + (isTr ? 'translation' : 'source') + '</span>') + (s.here ? (it.istage ? ' · current stage' : ' · you are here') : '') + '</div><h1 id="' + prefix + '-title">' + esc(h) + '</h1>';
         if (fallback) panel.insertAdjacentHTML('beforeend', '<p class="notice" lang="en"><b>Translation missing.</b> ' + (s.trMissing ? esc(s.trMissing) + ' is named in the front matter but does not exist; ' : 'No pt-BR translation for this file; ') + 'showing the English source.</p>');
         if (s.missing) {
           panel.insertAdjacentHTML('beforeend', '<div class="empty" lang="en"><b>' + s.f + '.md does not exist yet.</b><br>' + esc(s.fills) + '</div>');
         } else {
-          var keys = Object.keys(d.meta).filter(function (k) { return k !== 'item'; });
-          if (keys.length) panel.insertAdjacentHTML('beforeend', '<dl class="meta">' + keys.map(function (k) {
-            var v = Array.isArray(d.meta[k]) ? d.meta[k].join(', ') : d.meta[k];
-            return '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + (d.hints[k] ? '<small>' + esc(d.hints[k]) + '</small>' : '') + '</dd></div>';
-          }).join('') + '</dl>');
+          panel.insertAdjacentHTML('beforeend', metaHtml(d));
           r.el.className = 'doc'; panel.appendChild(r.el);
           var raw = document.createElement('details'); raw.className = 'raw'; raw.id = prefix + '-source';
           raw.innerHTML = '<summary>Markdown source: ' + esc(d.file) + ' (what is committed)</summary><pre></pre>';
@@ -1059,14 +1140,19 @@
       });
     });
     await loadDepTitles(it);
-    side.innerHTML = '<div class="sidebox loopnote">' + (it.istage ? '<b class="istage-label">' + (lang === 'pt' ? 'Estágio' : 'Stage') + '</b><p class="istage-row">' + stageBadge(it) + '</p>' : '') + (depsHtml(it) ? '<b>Builds on</b>' + depsHtml(it) : '') + '<b>History</b>' + historyHtml(it) + issueHtml(it) + '</div>';
+    function drawSide() {
+      side.innerHTML = '<div class="sidebox loopnote">' + (it.track ? '<b>' + (lang === 'pt' ? 'Estágio' : 'Stage') + '</b>' + trackList(it) : '<b>History</b>' + historyHtml(it)) + (depsHtml(it) ? '<b>' + (lang === 'pt' ? 'Depende de' : 'Builds on') + '</b>' + depsHtml(it) : '') + issueHtml(it) + '</div>';
+    }
+    drawSide();
 
     wire(it, pdf);
   }
 
   function wire(it, pdfBtn) {
     // the page opens on the current stage, or on the last written one when the current has no document yet
-    var opening = it.stages.slice(0, it.here + 1).reverse().find(function (st) { return !st.missing; }) || it.stages[it.here];
+    // (a document that was never filled in, status "not started", is not a page to open on)
+    var opening = it.track ? (it.track.slice(0, it.track.here + 1).reverse().find(function (t) { return t.doc && statusCls(t.doc.meta.status) !== 'none'; }) || { doc: it.stages[0] }).doc
+      : it.stages.slice(0, it.here + 1).reverse().find(function (st) { return !st.missing; }) || it.stages[it.here];
     var current = opening.f, links = [], targets = [], ticking = false, idxOn = 0;
     function key() { return current + (lang === 'pt' ? '@pt' : ''); }
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

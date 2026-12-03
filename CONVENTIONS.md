@@ -5,7 +5,7 @@ translation: CONVENTIONS.pt-BR.md
 
 # SDLC document conventions
 
-How the AI-native SDLC artifacts in `intents/<item>/` are written. Agents (the write doc writer, the documentation agent) and the portal generator (`tools/build-site.js`) follow this file. Each block is plain GitHub markdown, so the files also read well on GitHub; the reader turns the blocks into richer views.
+How the AI-native SDLC artifacts in `intents/<item>/` are written. Agents (the write doc writer, the documentation agent) and the portal (the reader in `portal/`, assembled by `scripts/site.js`) follow this file. Each block is plain GitHub markdown, so the files also read well on GitHub; the reader turns the blocks into richer views.
 
 An item's folder starts with the day it was created, in ISO form: `intents/YYYY-MM-DD-<name>/` (e.g. `intents/2026-11-29-modular-monolith/`). The whole folder name is the item's id (the front matter's `item:`, `depends_on:`, the reader's `item.html?item=`); the screens show the name without the date, and the date apart. The reader redirects an old undated id to its dated folder.
 

@@ -1,0 +1,73 @@
+# The public portal on GitHub Pages: the reader in portal/ with the public initiatives of intents/ and the
+# product's CHANGELOG.md, assembled by scripts/site.js (no npm install: it only copies files and writes
+# docs/work/index.json), plus docs/work/github.json (the public items' issues in eduardogalbiati/craftorio
+# and their pull requests, the backlog label's open issues) and docs/work/activity.json (commits per week
+# of this repository). Moved from eduardogalbiati/craftorio on 2026-12-03.
+# Only initiatives marked `visibility: public` are published; scripts/site.js stops the build when a
+# published file holds a private path or a token-shaped string.
+# Off until the owner turns it on, so a push never fails on a repository without Pages:
+#   1. Settings › Pages › Build and deployment › Source: GitHub Actions;
+#   2. Settings › Environments › github-pages › Deployment branches: main only;
+#   3. Settings › Secrets and variables › Actions › Variables: SITE_PAGES = on.
+# Then a push to main that changes what the page reads republishes it, and Run workflow publishes main
+# by hand. The product's releases do not trigger it (another repository); a scheduled run picks up a
+# new changelog and new issue states once a day.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'intents/**'
+      - 'portal/**'
+      - 'scripts/site.js'
+      - 'scripts/site-data.js'
+      - '.github/workflows/pages.yml'
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: vars.SITE_PAGES == 'on' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0   # activity.json counts commits per week
+          persist-credentials: false
+      - name: The product's changelog
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: eduardogalbiati/craftorio
+          path: product
+          sparse-checkout: |
+            CHANGELOG.md
+            CHANGELOG.pt-BR.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+      # The job token reads the public product repository's issues and pull requests (unverified until the first run).
+      - run: node scripts/site.js --out build/site --changelog-from product
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: build/site
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

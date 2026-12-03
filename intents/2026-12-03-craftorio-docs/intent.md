@@ -7,8 +7,7 @@ author: Claude (Code session), from the owner's request of 2026-12-03
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-03
 translation: intent.pt-BR.md
-# Initiative state (craftorio-docs). stage: intent | spec | plan | building | released
-stage: intent
+stage: intent          # initiative: intent | spec | plan | building | released
 stage_guess: false
 visibility: public
 kind: feature
@@ -28,7 +27,7 @@ The documents that drive Craftorio's work (intents, specs, plans, studies) are s
 - **Process material is in the product repository.** `eduardogalbiati/craftorio` is public and is meant to describe the product. The owner does not want intents, plans and studies there, only docs of the product as it is (`docs/features`, `ARCHITECTURE.md`).
 - **Some of it must never be public.** The run isolation spike measures how to exfiltrate credentials, a git hooks escape and the file modes of the server token. The fix rounds study quotes the owner's private workspace path. Material like this cannot go to a public repository or a public page, and today nothing marks it.
 - **Nothing says what stage an initiative is at.** The per-file `stage:` field (plan, design, build…) names the document, not the initiative. No field says "building" or "released". The plans' `## Progress` tables are mostly empty: write-doc's plan lists every step as pending, although its phase 1 screens shipped. Old items cite issue numbers of the previous repository (`multiagent-orchestrator`), and the newest have no issue at all.
-- **The portal was built and never switched on.** The product repository has a reader (`site/index.html`, `site/item.html`, `site/assets/reader.js`, assembled by `scripts/site.js`), and `.github/workflows/pages.yml` publishes it to GitHub Pages. That workflow runs only when the repository variable `SITE_PAGES` is `on`, and GitHub answers 404 for the repository's Pages site, so it was never published.
+- **The portal is not online any more.** The owner's reader (`site/index.html`, `site/item.html`, `site/assets/reader.js`, assembled by `scripts/site.js`) was published from the old repository at https://eduardogalbiati.github.io/multiagent-orchestrator/. It came along to `eduardogalbiati/craftorio`, where `.github/workflows/pages.yml` runs only when the repository variable `SITE_PAGES` is `on`; GitHub answers 404 for that repository's Pages site, so it is not published there.
 
 Why now: the roadmap runs several initiatives a day, more intents are being written in parallel sessions, and the owner wants a public page that shows what is planned and at which stage.
 
@@ -45,10 +44,13 @@ Why now: the roadmap runs several initiatives a day, more intents are being writ
   - `visibility: public | private`.
   
   Per-file document stages move to `doc_stage:`, so `stage` means one thing only.
-- **A public portal is generated from it:** a static site on GitHub Pages. It shows the roadmap by stage, the stage of each initiative, and links to its issues, PRs and release, in English and pt-BR. A small Node script with no dependencies (`tools/build-site.js`) builds `site/` from the front matter.
-- **Only `public` documents are published.** Private ones, such as security findings or internal decisions, never reach the site. Two guards enforce this:
-  - the generator skips any initiative that is not explicitly public;
-  - it refuses to build when a page it would publish contains a private path or something shaped like a token.
+- **A public portal is generated from it:** a static site on GitHub Pages. It shows each initiative's stages, the roadmap ahead and shipped, and links to its issues, PRs and release, in English and pt-BR.
+  - It is the owner's existing reader, moved out of the product repository: `site/` becomes `portal/`, and `scripts/site.js`, `scripts/site-data.js` and `.github/workflows/pages.yml` come along. It was published from the old repository at https://eduardogalbiati.github.io/multiagent-orchestrator/ (PR #601 there, `poc-docs-site`).
+  - The move changes only what it reads: `intents/` instead of `docs/work/`, the product's changelog from a checkout of `eduardogalbiati/craftorio`, and the issues of the product repository.
+  - Removing the portal from the product repository comes later, not in this step.
+- **Only `public` documents are published.** Private ones, such as security findings or internal decisions, never reach the site. Two guards in `scripts/site.js` enforce this:
+  - it skips any initiative that is not explicitly public, and asks GitHub only for the public ones' issues;
+  - it stops before writing anything when a file it would publish contains a private path or something shaped like a token.
 - **Migration by copy.** The documents above are copied (contents only, not their git history), and each initiative gets its state, marked as a guess where it was inferred. The originals stay where they are until the owner retires them.
 
 ### Step 2: where a project's SDLC documents live, kept current by the engine (later)
@@ -119,7 +121,7 @@ Sources:
 - **Readers of the public page:** the roadmap by stage, without access to the product repository's internals.
 - **The writing sessions and agents** (the write doc writer, the documentation agent): they write to `craftorio-docs` instead of `docs/work/`.
 - **The product repository:**
-  - `docs/work/`, `site/`, `scripts/site.js` and `.github/workflows/pages.yml` retire once the docs repository is live (step 1 does not touch them);
+  - `docs/work/`, `site/`, `scripts/site.js`, `scripts/site-data.js` and `.github/workflows/pages.yml` retire once the docs repository is live; the portal now lives in `craftorio-docs`, and step 1 does not touch the product repository;
   - `packages/shared/doc-model.js` and the Documents screen read from the new place in step 2.
 - **The engine (step 2):** the project model and wizard (`packages/shared/onboarding-model.js`, `fronts/build/views/projects/project-wizard*.js`), the project settings, and the events of issues, runs and releases.
 
@@ -128,7 +130,7 @@ Sources:
 - **The product repository is public, so private material never reaches GitHub through it, and never reaches the portal.** The generator publishes only what says `visibility: public`.
 - **A private document is not committed to a repository that may become public.** Until the owner decides this repository's visibility, private initiatives sit in `private/`, which is gitignored. They are not versioned.
 - **No remote is created by an agent.** Creating the GitHub repository, public or private, is the owner's call.
-- **No heavy toolchain.** The portal builds with plain Node and no `npm install`. The output has no script (its Content Security Policy is `script-src 'none'`), and raw HTML in markdown is escaped.
+- **No heavy toolchain.** The portal builds with plain Node and no `npm install`. The reader renders markdown in the browser with marked and sanitises it with DOMPurify, as it did in the product repository.
 - **English is the source, pt-BR the translation**, as in the product repository.
 
 ## Open questions
@@ -148,8 +150,8 @@ These were inferred and are marked `stage_guess: true`. Please confirm or correc
 **Q4. Old issue numbers.**
 The October items cite issues of `eduardogalbiati/multiagent-orchestrator`, and write doc's `#636` is not an issue there. Keep the links to the old repository, or map them to new issues in `craftorio`?
 
-**Q5. The old reader.**
-The product repository's reader draws decision cards, mermaid step strips and requirement indexes, which the simple generator does not. Port it here, or keep the simple generator and retire the reader with `docs/work/`?
+**Q5. The initiative stage on the page.**
+The reader infers an item's stage from which documents exist and their `status`; it does not read the new `stage`, `stage_guess`, `issues` (lists) or `visibility` fields yet. Should the page show the front-matter stage (a "Building" or "Released" badge, the guess marked), or keep inferring it?
 
 **Q6. When does `docs/work/` leave the product repository?**
 As soon as this repository is live, or with step 2, when the Documents screen and the agents write here?

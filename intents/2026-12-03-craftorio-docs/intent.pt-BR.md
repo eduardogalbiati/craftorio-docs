@@ -13,7 +13,7 @@ Os documentos que conduzem o trabalho do Craftorio (intents, specs, planos, estu
 - **Material de processo está no repositório do produto.** `eduardogalbiati/craftorio` é público e serve para descrever o produto. O dono não quer intents, planos e estudos lá, só a documentação do produto como ele é (`docs/features`, `ARCHITECTURE.md`).
 - **Parte disso nunca pode ser pública.** O spike de isolamento mede como vazar credenciais, uma fuga pelos git hooks e as permissões do arquivo do token do servidor. O estudo das voltas cita o caminho privado do workspace do dono. Material assim não pode ir para um repositório ou uma página públicos, e hoje nada o marca.
 - **Nada diz em que estágio uma iniciativa está.** O campo `stage:` de cada arquivo (plan, design, build…) nomeia o documento, não a iniciativa. Nenhum campo diz "em construção" ou "entregue". As tabelas `## Progress` dos planos estão quase todas vazias: o plano do write-doc lista todos os passos como pendentes, embora as telas da fase 1 tenham sido entregues. Itens antigos citam números de issue do repositório anterior (`multiagent-orchestrator`), e os mais novos não têm issue nenhuma.
-- **O portal foi construído e nunca ligado.** O repositório do produto tem um leitor (`site/index.html`, `site/item.html`, `site/assets/reader.js`, montado por `scripts/site.js`), e o `.github/workflows/pages.yml` o publica no GitHub Pages. Esse workflow só roda quando a variável do repositório `SITE_PAGES` está `on`, e o GitHub responde 404 para o site Pages do repositório, então ele nunca foi publicado.
+- **O portal não está mais no ar.** O leitor do dono (`site/index.html`, `site/item.html`, `site/assets/reader.js`, montado por `scripts/site.js`) era publicado a partir do repositório antigo em https://eduardogalbiati.github.io/multiagent-orchestrator/. Ele veio junto para `eduardogalbiati/craftorio`, onde o `.github/workflows/pages.yml` só roda quando a variável do repositório `SITE_PAGES` está `on`; o GitHub responde 404 para o site Pages desse repositório, então ele não é publicado lá.
 
 Por que agora: o roadmap roda várias iniciativas por dia, mais intents estão sendo escritos em sessões paralelas, e o dono quer uma página pública que mostre o que está planejado e em que estágio.
 
@@ -30,10 +30,13 @@ Por que agora: o roadmap roda várias iniciativas por dia, mais intents estão s
   - `visibility: public | private`.
   
   O estágio de cada documento passa para `doc_stage:`, para `stage` ter um único sentido.
-- **Um portal público é gerado a partir dele:** um site estático no GitHub Pages. Ele mostra o roadmap por estágio, o estágio de cada iniciativa e links para suas issues, PRs e release, em inglês e pt-BR. Um script Node pequeno e sem dependências (`tools/build-site.js`) gera o `site/` a partir do front matter.
-- **Só documentos `public` são publicados.** Os privados, como achados de segurança ou decisões internas, nunca chegam ao site. Duas proteções garantem isso:
-  - o gerador pula qualquer iniciativa que não seja explicitamente pública;
-  - ele se recusa a gerar quando uma página que publicaria contém um caminho privado ou algo com cara de token.
+- **Um portal público é gerado a partir dele:** um site estático no GitHub Pages. Ele mostra os estágios de cada iniciativa, o roadmap à frente e o que já saiu, e links para suas issues, PRs e release, em inglês e pt-BR.
+  - É o leitor que o dono já tinha, tirado do repositório do produto: o `site/` vira `portal/`, e o `scripts/site.js`, o `scripts/site-data.js` e o `.github/workflows/pages.yml` vêm junto. Ele era publicado a partir do repositório antigo em https://eduardogalbiati.github.io/multiagent-orchestrator/ (PR #601 de lá, `poc-docs-site`).
+  - A mudança troca só o que ele lê: `intents/` em vez de `docs/work/`, o changelog do produto a partir de um checkout de `eduardogalbiati/craftorio`, e as issues do repositório do produto.
+  - Tirar o portal do repositório do produto fica para depois, não neste passo.
+- **Só documentos `public` são publicados.** Os privados, como achados de segurança ou decisões internas, nunca chegam ao site. Duas proteções no `scripts/site.js` garantem isso:
+  - ele pula qualquer iniciativa que não seja explicitamente pública, e pede ao GitHub só as issues das públicas;
+  - ele para antes de escrever qualquer coisa quando um arquivo que publicaria contém um caminho privado ou algo com cara de token.
 - **Migração por cópia.** Os documentos acima são copiados (só o conteúdo, sem o histórico do git), e cada iniciativa ganha seu estado, marcado como palpite onde foi inferido. Os originais ficam onde estão até o dono aposentá-los.
 
 ### Passo 2: onde ficam os documentos de SDLC de um projeto, mantidos em dia pela engine (depois)
@@ -104,7 +107,7 @@ Fontes:
 - **Quem lê a página pública:** o roadmap por estágio, sem acesso aos detalhes internos do repositório do produto.
 - **As sessões e agentes que escrevem** (o escritor do write doc, o agente de documentação): escrevem no `craftorio-docs` em vez do `docs/work/`.
 - **O repositório do produto:**
-  - `docs/work/`, `site/`, `scripts/site.js` e `.github/workflows/pages.yml` se aposentam quando o repositório de documentos estiver no ar (o passo 1 não mexe neles);
+  - `docs/work/`, `site/`, `scripts/site.js`, `scripts/site-data.js` e `.github/workflows/pages.yml` se aposentam quando o repositório de documentos estiver no ar; o portal agora mora no `craftorio-docs`, e o passo 1 não mexe no repositório do produto;
   - `packages/shared/doc-model.js` e a tela Documentos passam a ler do novo lugar no passo 2.
 - **A engine (passo 2):** o modelo e o assistente de projeto (`packages/shared/onboarding-model.js`, `fronts/build/views/projects/project-wizard*.js`), as configurações do projeto e os eventos de issues, runs e releases.
 
@@ -113,7 +116,7 @@ Fontes:
 - **O repositório do produto é público, então material privado nunca chega ao GitHub por ele, e nunca chega ao portal.** O gerador publica só o que diz `visibility: public`.
 - **Um documento privado não é commitado num repositório que pode virar público.** Até o dono decidir a visibilidade deste repositório, as iniciativas privadas ficam em `private/`, que está no gitignore. Elas não são versionadas.
 - **Nenhum agente cria o remoto.** Criar o repositório no GitHub, público ou privado, é decisão do dono.
-- **Sem ferramentas pesadas.** O portal é gerado com Node puro e sem `npm install`. A saída não tem script (a Content Security Policy é `script-src 'none'`), e HTML cru no markdown é escapado.
+- **Sem ferramentas pesadas.** O portal é gerado com Node puro e sem `npm install`. O leitor renderiza o markdown no navegador com marked e o higieniza com DOMPurify, como fazia no repositório do produto.
 - **Inglês é a fonte, pt-BR a tradução**, como no repositório do produto.
 
 ## Perguntas em aberto
@@ -133,8 +136,8 @@ Estes foram inferidos e estão marcados com `stage_guess: true`. Confirme ou cor
 **Q4. Números de issue antigos.**
 Os itens de outubro citam issues de `eduardogalbiati/multiagent-orchestrator`, e o `#636` do write doc não é uma issue lá. Manter os links para o repositório antigo, ou mapear para issues novas no `craftorio`?
 
-**Q5. O leitor antigo.**
-O leitor do repositório do produto desenha cards de decisão, faixas de passos do mermaid e índices de requisitos, o que o gerador simples não faz. Portar para cá, ou manter o gerador simples e aposentar o leitor junto com o `docs/work/`?
+**Q5. O estágio da iniciativa na página.**
+O leitor deduz o estágio de um item pelos documentos que existem e pelo `status` deles; ele ainda não lê os campos novos `stage`, `stage_guess`, `issues` (listas) nem `visibility`. A página deve mostrar o estágio do front matter (um selo "Em construção" ou "Entregue", com o palpite marcado), ou continuar deduzindo?
 
 **Q6. Quando o `docs/work/` sai do repositório do produto?**
 Assim que este repositório estiver no ar, ou com o passo 2, quando a tela Documentos e os agentes escreverem aqui?

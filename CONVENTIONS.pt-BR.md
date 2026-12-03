@@ -5,7 +5,7 @@ source: CONVENTIONS.md (English)
 
 # Convenções dos documentos do SDLC
 
-Como os artefatos do AI-native SDLC em `intents/<item>/` são escritos. Os agentes (o writer do write doc, o agente de documentação) e a página de leitura (`site/`) seguem este arquivo. Cada bloco é markdown comum do GitHub, então os arquivos também ficam legíveis no GitHub; o leitor transforma os blocos em visões mais ricas.
+Como os artefatos do AI-native SDLC em `intents/<item>/` são escritos. Os agentes (o writer do write doc, o agente de documentação) e o portal (o leitor em `portal/`, montado por `scripts/site.js`) seguem este arquivo. Cada bloco é markdown comum do GitHub, então os arquivos também ficam legíveis no GitHub; o leitor transforma os blocos em visões mais ricas.
 
 A pasta de um item começa com o dia em que ele foi criado, em formato ISO: `intents/YYYY-MM-DD-<nome>/` (ex.: `intents/2026-11-29-modular-monolith/`). O nome inteiro da pasta é o id do item (o `item:` do front matter, o `depends_on:`, o `item.html?item=` do leitor); as telas mostram o nome sem a data, e a data à parte. O leitor redireciona um id antigo sem data para a pasta datada.
 

@@ -7,8 +7,7 @@ author: Claude (Code session), from the owner's request of 2026-12-03
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-03
 translation: intent.pt-BR.md
-# Initiative state (craftorio-docs). stage: intent | spec | plan | building | released
-stage: intent
+stage: intent          # initiative: intent | spec | plan | building | released
 stage_guess: false
 visibility: public
 kind: feature

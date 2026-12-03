@@ -10,8 +10,7 @@ depends_on:
   - 2026-10-31-first-project-onboarding   # phase 2 rebuilds feature / fix / release (#630), phase 5 adds the work model (#633)
   - 2026-10-31-write-doc                  # intent and spec stay with the write doc flow (#636)
 translation: intent.pt-BR.md
-# Initiative state (craftorio-docs). stage: intent | spec | plan | building | released
-stage: released
+stage: released        # initiative: intent | spec | plan | building | released
 stage_guess: true          # inferred during the migration of 2026-12-03
 visibility: public
 kind: feature

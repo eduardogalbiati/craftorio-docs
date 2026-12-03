@@ -645,3 +645,25 @@ h1,h2,h3,.req,.raw{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--b
 @media (min-width:1500px){.title b{max-width:320px}}
 .sidebox .deps>span:first-child{display:none}
 @media (max-width:420px){.fdots.n5{padding-bottom:0}.fdots.n5 .fd .l,.fdots.n5 .fd.here .l{display:block;position:static;font-size:10.5px}}
+
+/* the document's front matter: a row of short facts (state, day, issue, people), then one full row per
+   long value or note, its label on the left */
+.meta{display:block;padding:0;margin:0 0 28px;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.meta .facts{display:flex;flex-wrap:wrap;gap:14px 36px;padding:14px 18px}
+.meta .fact{min-width:0;max-width:32ch}
+.meta .fact dd{margin-top:3px}
+.meta .fact dd small{max-width:30ch}
+.meta .wide{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 16px;padding:11px 18px;border-top:1px solid var(--line);align-items:baseline}
+.meta .facts+.wide{border-top:1px solid var(--line)}
+.meta .wide:first-child{border-top:0}
+.meta .wide dd{color:var(--soft);font-size:13.5px;line-height:1.5;max-width:78ch}
+.meta .pill{font-size:11px;padding:2px 8px;display:inline-block}
+.meta .m-status dd small{margin-top:5px}
+@media (max-width:760px){.meta .facts{gap:12px 24px;padding:12px 14px}.meta .wide{grid-template-columns:1fr;padding:10px 14px}.meta .fact{max-width:100%}}
+@media print{.meta{background:transparent}}
+.meta dt{display:flex;align-items:center;gap:6px}
+.meta dt svg{width:14px;height:14px;flex:0 0 auto;color:var(--accent);opacity:.85}
+.meta .fact dd{padding-left:20px}
+@media print{.meta dt svg{display:none}.meta .fact dd{padding-left:0}}
+/* a long path in inline code wraps instead of widening the page on a phone */
+.doc :not(pre)>code{overflow-wrap:anywhere}

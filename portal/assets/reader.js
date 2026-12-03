@@ -993,19 +993,50 @@
 
   // The front matter as a row of fields. What the page already shows elsewhere (the stage, the language
   // switch) and what says nothing (null, an empty list) stays in the Markdown source at the foot.
-  var META_SKIP = /^(item|kind|stage|stage_guess|visibility|translation|source|doc_stage|title|summary)$/;
+  var META_SKIP = /^(item|kind|stage|stage_guess|visibility|translation|source|doc_stage|title|summary|depends_on)$/;
+  // short facts first, in one order on every page (state, day, issue, people); a long value or a note
+  // takes a full row below them, its label on the left
+  // one small icon per field, so the row reads at a glance (stroke icons, the bar's own style)
+  var MI = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  var META_ICON = {
+    status: MI('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'),
+    date: MI('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+    issue: MI('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>'),
+    prs: MI('<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V10a3 3 0 0 0-3-3h-3"/>'),
+    release: MI('<path d="M20 4l-8.5 8.5M20 4h-6M20 4v6"/><path d="M11 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>'),
+    author: MI('<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/>'),
+    approver: MI('<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3-5.5 6-5.5 1.6 0 3 .5 4.1 1.5"/><path d="M15 17.5l2.2 2.2L21.5 15"/>'),
+    doc: MI('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'),
+    scope: MI('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
+    note: MI('<path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M9 9h6M9 13h3"/>'),
+    other: MI('<path d="M4 7h16M4 12h16M4 17h10"/>')
+  };
+  function metaIcon(k) {
+    return META_ICON[k === 'issues' ? 'issue' : /^(spec|plan|intent|study)$/.test(k) ? 'doc' : /note$/.test(k) ? 'note' : /^(roadmap|target)$/.test(k) ? 'release' : k] || META_ICON.other;
+  }
+  var META_ORDER = ['status', 'date', 'issue', 'issues', 'prs', 'release', 'roadmap', 'target', 'author', 'approver'];
   function metaHtml(d) {
-    var rows = Object.keys(d.meta).filter(function (k) { return !META_SKIP.test(k); }).map(function (k) {
+    var rank = function (k) { var i = META_ORDER.indexOf(k); return i < 0 ? META_ORDER.length : i; };
+    var keys = Object.keys(d.meta).filter(function (k) { return !META_SKIP.test(k); });
+    keys = keys.map(function (k, i) { return { k: k, i: i }; }).sort(function (x, y) { return rank(x.k) - rank(y.k) || x.i - y.i; }).map(function (x) { return x.k; });
+    var short = '', wide = '';
+    keys.forEach(function (k) {
       var v = d.meta[k], list = Array.isArray(v) ? v : [v];
       list = list.filter(function (x) { return x !== '' && !/^(null|~|\[\]|false)$/i.test(String(x)); });
-      if (!list.length) return '';
+      if (!list.length) return;
+      var text = list.join(', '), hint = d.hints[k] || '';
       var html = list.map(function (x) {
         var m = String(x).match(/^([\w.-]+\/[\w.-]+)#(\d+)$/);
-        return m ? '<a href="https://github.com/' + esc(m[1]) + '/issues/' + m[2] + '" target="_blank" rel="noopener noreferrer" title="' + esc(x) + '">#' + m[2] + '</a>' : esc(x);
+        if (m) return '<a href="https://github.com/' + esc(m[1]) + '/issues/' + m[2] + '" target="_blank" rel="noopener noreferrer" title="' + esc(x) + '">#' + m[2] + '</a>';
+        if (k === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(x)) return '<time datetime="' + esc(x) + '">' + fmtDate(day(x)) + '</time>';
+        if (k === 'status') return '<span class="pill ' + statusCls(x) + '">' + esc(x) + '</span>';
+        return esc(x);
       }).join(', ');
-      return '<div><dt>' + esc(k.replace(/_/g, ' ')) + '</dt><dd>' + html + (d.hints[k] ? '<small>' + esc(d.hints[k]) + '</small>' : '') + '</dd></div>';
-    }).join('');
-    return rows ? '<dl class="meta">' + rows + '</dl>' : '';
+      var long = /_note$|^note$/.test(k) || text.length > 90;
+      var row = '<div class="' + (long ? 'wide' : 'fact') + ' m-' + esc(k.replace(/[^a-z0-9_-]/gi, '')) + '"><dt>' + metaIcon(k) + esc(k.replace(/_/g, ' ')) + '</dt><dd>' + html + (hint ? '<small>' + esc(hint) + '</small>' : '') + '</dd></div>';
+      if (long) wide += row; else short += row;
+    });
+    return short || wide ? '<dl class="meta">' + (short ? '<div class="facts">' + short + '</div>' : '') + wide + '</dl>' : '';
   }
   function bar(title, sub, withBack) {
     var header = document.createElement('header'); header.className = 'bar';

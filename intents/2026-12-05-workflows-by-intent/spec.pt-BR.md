@@ -2,7 +2,7 @@
 item: 2026-12-05-workflows-by-intent
 issue: "eduardogalbiati/craftorio#276"
 doc_stage: design
-status: draft             # escrita em 05/12/2026 a partir das decisões do dono; aguardando a aprovação do product owner
+status: signed off        # pelo product owner em 05/12/2026 ("li tudo e estou de acordo com as decisões")
 intent: intent.md (accepted)
 author: Claude (sessão do Code)
 approver: Eduardo Galbiati (product owner)
@@ -70,7 +70,10 @@ flowchart LR
 
 **R2. O tipo escolhe o workflow.** O mapa de tipos cobre todos, com a ordem de resolução do Model; as Configurações do projeto listam o workflow de cada tipo; um workflow ausente cai no substituto e avisa; projetos sem tipos funcionam como hoje (#278).
 
-**R3. Commits no padrão Conventional Commits.** Os commits e as mensagens de merge de uma run são `type(scope): assunto (#n)`, com o scope vindo do `area:*` da issue, e `!` com rodapé `BREAKING CHANGE:` quando quebra compatibilidade; a convenção do próprio projeto vence (#279).
+**R3. Commits no padrão Conventional Commits, e uma guarda que garante isso.** Os commits e as mensagens de merge de uma run são `type(scope): assunto (#n)`, com o scope vindo do `area:*` da issue, e `!` com rodapé `BREAKING CHANGE:` quando quebra compatibilidade; a convenção do próprio projeto vence. Hoje nenhuma run faz isso (0 dos últimos 200 commits da main deste repositório; os agentes escrevem `Área (#n): assunto`) e nenhuma skill diz como (#279):
+- uma skill `commit-message` (formato, tipo vindo do `type:*` ou do workflow, scope vindo do `area:*`, assunto no imperativo, corpo com o porquê, rodapés, nada secreto ou local), entregue a todo agente que faz commit;
+- os commits da própria engine no mesmo padrão (`chore(release): app 1.8.1`, `docs(release): …`, `test: … (#n)`, `chore: initial commit …`, o registro de docs e os commits do Oracle);
+- uma etapa de checagem ao lado da `rule_check` que lê os commits da run e devolve ao desenvolvedor um assunto fora do formato, com o formato esperado.
 
 **R4. A release lê a intenção.** A sugestão de versão segue os tipos (breaking → major, feat → minor, fix/perf → patch), com as issues que decidiram; os changesets continuam vencendo e uma diferença é apontada; as notas são agrupadas por tipo em en e pt-BR, então trabalho sem changeset também entra (#280, #268).
 
@@ -102,6 +105,7 @@ flowchart LR
 | R6 | D3 |
 | R9, R10 | D4 |
 | R12 | D7 |
+| R3 | D8 |
 
 ### D1 · Onde fica o tipo da issue
 - [ ] **A · Só os issue types nativos do GitHub**
@@ -164,6 +168,14 @@ flowchart LR
 - [x] **B · Um modificador (`!`) de qualquer tipo** · recommended
   - **+** Como o Conventional Commits define; roda o workflow da intenção real, com etapas extras.
   - **−** Um campo a mais na criação.
+
+### D8 · A convenção de commit deste repositório
+- [ ] **A · Manter `Área (#n): assunto` aqui; Conventional Commits só nos outros projetos**
+  - **+** Nada muda nos hábitos nem no histórico.
+  - **−** As releases do próprio Craftorio não leem os tipos; a guarda fica desligada no repositório principal.
+- [x] **B · Trocar para `type(área): assunto (#n)` antes de ligar a guarda aqui** · recommended
+  - **+** As versões e notas do próprio Craftorio saem dos tipos (#280); ele prova o workflow em si mesmo.
+  - **−** Uma linha no `CONTRIBUTING.md`; o histórico antigo fica no formato antigo.
 
 ## Phases
 

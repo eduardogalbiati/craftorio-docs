@@ -2,7 +2,7 @@
 item: 2026-12-05-workflows-by-intent
 issue: "eduardogalbiati/craftorio#276"
 doc_stage: design
-status: draft             # written on 2026-12-05 from the owner's decisions; waiting for the product owner's sign-off
+status: signed off        # by the product owner on 2026-12-05 ("I read it all and agree with the decisions")
 intent: intent.md (accepted)
 author: Claude (Code session)
 approver: Eduardo Galbiati (product owner)
@@ -70,7 +70,10 @@ flowchart LR
 
 **R2. The type picks the workflow.** The kinds map covers every type with the resolution order of the Model; Project Settings lists each type's workflow; a missing workflow falls back and says so; projects without types behave as today (#278).
 
-**R3. Conventional Commits messages.** A run's commits and merge messages are `type(scope): subject (#n)`, the scope from the issue's `area:*`, `!` and a `BREAKING CHANGE:` footer when breaking; a project's own convention wins (#279).
+**R3. Conventional Commits messages, and a guard that makes them hold.** A run's commits and merge messages are `type(scope): subject (#n)`, the scope from the issue's `area:*`, `!` and a `BREAKING CHANGE:` footer when breaking; a project's own convention wins. Today no run does it (0 of the last 200 commits on this repository's main; the agents write `Area (#n): subject`) and no skill says how (#279):
+- a `commit-message` skill (format, type from `type:*` or the workflow, scope from `area:*`, an imperative subject, a body that says why, footers, nothing secret or local), given to every agent that commits;
+- the engine's own commits in the same form (`chore(release): app 1.8.1`, `docs(release): …`, `test: … (#n)`, `chore: initial commit …`, the docs record and the Oracle's commits);
+- a check step beside `rule_check` that reads the run's commits and sends a subject that does not parse back to the developer, with the expected form.
 
 **R4. Releases read the intent.** The version suggestion follows the types (breaking → major, feat → minor, fix/perf → patch) with the issues that decided it; changesets still win and a mismatch is pointed out; the release notes are grouped by type in en and pt-BR, so work merged without a changeset still reaches them (#280, #268).
 
@@ -102,6 +105,7 @@ flowchart LR
 | R6 | D3 |
 | R9, R10 | D4 |
 | R12 | D7 |
+| R3 | D8 |
 
 ### D1 · Where the issue's type lives
 - [ ] **A · GitHub native issue types only**
@@ -164,6 +168,14 @@ flowchart LR
 - [x] **B · A modifier (`!`) of any type** · recommended
   - **+** As Conventional Commits defines it; the workflow of the real intent runs, with extra steps.
   - **−** One more field at creation.
+
+### D8 · This repository's own commit convention
+- [ ] **A · Keep `Area (#n): subject` here; Conventional Commits only for other projects**
+  - **+** No change to habits or history.
+  - **−** Craftorio's own releases cannot read the types; the guard stays off on its main repository.
+- [x] **B · Switch to `type(area): subject (#n)` before the guard is turned on here** · recommended
+  - **+** Craftorio's own versions and notes come from the types (#280); it proves the workflow on itself.
+  - **−** One line in `CONTRIBUTING.md`; old history keeps the old form.
 
 ## Phases
 

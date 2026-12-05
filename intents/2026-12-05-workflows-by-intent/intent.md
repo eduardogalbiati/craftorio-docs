@@ -7,7 +7,7 @@ author: Claude (Code session), from the owner's request of 2026-12-05
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-05
 translation: intent.pt-BR.md
-stage: spec            # initiative: study | intent | spec | plan | building | released
+stage: plan            # initiative: study | intent | spec | plan | building | released
 stage_guess: false
 visibility: public
 kind: feature
@@ -29,7 +29,7 @@ issues:
 prs: []
 release: null
 roadmap: null
-state_note: "intent accepted and spec written on 2026-12-05; epic #276 with 13 issues filed, not on the roadmap yet"
+state_note: "spec signed off by the owner on 2026-12-05; plan written (13 steps = issues #277-#289); not on the roadmap yet"
 ---
 
 # Intent: workflows by intent

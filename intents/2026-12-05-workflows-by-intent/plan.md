@@ -78,7 +78,7 @@ About 25–32 h of runs; 3–4 working days in stages of 2–3 items. Not on the
 | 2. The kinds map for every type | done | 20261205-153522-6c3f7172 | e719551 |
 | 3. Conventional Commits, skill and guard | done | 20261205-123122-5a62acd0 | 0c0123c0 |
 | 3b. The defaults per type, wizard and Settings | done | 20261205-153524-9cce0ebf | 24255e8 |
-| 4. Releases read the types | not started | — | — |
+| 4. Releases read the types | done | 20261205-183057-3e8d1b57 | 5d70943 |
 | 5. Workflows screen by category | not started | — | — |
 | 6. perf workflow | not started | — | — |
 | 7. chore and style workflows | not started | — | — |

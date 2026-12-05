@@ -78,7 +78,7 @@ Cerca de 25–32 h de runs; 3–4 dias de trabalho em stages de 2–3 itens. For
 | 2. O mapa de tipos para todos os tipos | feito | 20261205-153522-6c3f7172 | e719551 |
 | 3. Conventional Commits, skill e guarda | feito | 20261205-123122-5a62acd0 | 0c0123c0 |
 | 3b. Os padrões por tipo, wizard e Configurações | feito | 20261205-153524-9cce0ebf | 24255e8 |
-| 4. As releases leem os tipos | not started | — | — |
+| 4. As releases leem os tipos | feito | 20261205-183057-3e8d1b57 | 5d70943 |
 | 5. Tela de Workflows por categoria | not started | — | — |
 | 6. Workflow perf | not started | — | — |
 | 7. Workflows chore e style | not started | — | — |

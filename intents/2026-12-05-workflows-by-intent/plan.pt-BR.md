@@ -13,6 +13,17 @@ source: plan.md (English)
 
 A spec ([spec.md](spec.md)) foi aprovada em 05/12/2026. Cada passo abaixo é uma issue do épico [#276](https://github.com/eduardogalbiati/craftorio/issues/276), rodada no workflow feature em modo Local, com merge na main local e entregue numa release por fase. Os passos de uma fase podem rodar em paralelo (um stage do roadmap com 2–3 itens); uma fase começa quando a anterior estiver mergeada.
 
+## Files that change
+
+Dos arquivos esperados de cada issue (cada uma lista os seus):
+
+- `packages/shared/default-workflow.js`, `packages/engine/domains/project/project-manifest.js`, `packages/engine/domains/project/projects.js`: os tipos, o mapa de tipos e a resolução (#277, #278).
+- `packages/engine/domains/po/product-owner.js`, as telas de criação e triagem de issues, `skills/` (uma skill `commit-message`): o tipo na criação e na triagem, a convenção de commit (#277, #279).
+- `workflows/*.yaml`: o prefixo de commit e a guarda `commit_check` (#279); os workflows novos `perf`, `chore`, `style`, `test`, `deps`, `ci`, `revert` (#281–#285, #287).
+- `packages/shared/release-version.js`, `packages/engine/domains/releases/`: versão e notas por tipo, a análise da release (#280, #286).
+- `fronts/analyser/views/project/project-settings.js`, o passo 3 do wizard, `fronts/build/views/workflows/`: as configurações por tipo e a tela de Workflows (#291, #289).
+- `packages/shared/i18n/en.json`, `pt-BR.json`; testes em `packages/engine/test/`, `fronts/*/test/`.
+
 ## Order of work
 
 ```mermaid
@@ -52,13 +63,20 @@ Cerca de 25–32 h de runs; 3–4 dias de trabalho em stages de 2–3 itens. For
 > - **A guarda bloqueando runs**: um projeto com convenção própria não pode ser forçado ao Conventional Commits (R3: a convenção do projeto vence).
 > - **O workflow ci precisa de um remote**: projetos só Local recebem a análise (passo 11), mas nenhuma mudança de pipeline até terem um.
 
+## Proof
+
+- A run de cada passo: os testes de aceitação (escritos antes), a suíte unitária completa e os E2E afetados passam; a revisão aprova.
+- Os commits da run usam o padrão Conventional Commits depois do merge da #279 (os da própria #279 já usam).
+- Cada passo terminado marca a sua linha na tabela de Progress abaixo (sdlc-record, #290) e o portal mostra.
+- Da fase 2 em diante: uma release com versão e notas vindas dos tipos das issues (#280).
+
 ## Progress
 
 | Passo | Status | Run | Commit / PR |
 |---|---|---|---|
 | 1. O tipo da issue | not started | — | — |
 | 2. O mapa de tipos para todos os tipos | not started | — | — |
-| 3. Conventional Commits, skill e guarda | not started | — | — |
+| 3. Conventional Commits, skill e guarda | feito | 20261205-123122-5a62acd0 | 0c0123c0 |
 | 3b. Os padrões por tipo, wizard e Configurações | not started | — | — |
 | 4. As releases leem os tipos | not started | — | — |
 | 5. Tela de Workflows por categoria | not started | — | — |

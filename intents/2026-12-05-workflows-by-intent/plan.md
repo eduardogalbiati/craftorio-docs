@@ -13,6 +13,17 @@ translation: plan.pt-BR.md
 
 The spec ([spec.md](spec.md)) was signed off on 2026-12-05. Each step below is one issue of the epic [#276](https://github.com/eduardogalbiati/craftorio/issues/276), run on the feature workflow in Local mode, merged into the local main and shipped with a release per phase. The steps of a phase can run in parallel (a roadmap stage of 2–3 items); a phase starts when the one before it is merged.
 
+## Files that change
+
+From the issues' expected files (each issue lists its own):
+
+- `packages/shared/default-workflow.js`, `packages/engine/domains/project/project-manifest.js`, `packages/engine/domains/project/projects.js`: the types, the kinds map and its resolution (#277, #278).
+- `packages/engine/domains/po/product-owner.js`, the issue creation and triage screens, `skills/` (a `commit-message` skill): the type at creation and triage, the commit convention (#277, #279).
+- `workflows/*.yaml`: the commit prefix and the `commit_check` guard (#279); the new workflows `perf`, `chore`, `style`, `test`, `deps`, `ci`, `revert` (#281–#285, #287).
+- `packages/shared/release-version.js`, `packages/engine/domains/releases/`: version and notes by type, the release analysis (#280, #286).
+- `fronts/analyser/views/project/project-settings.js`, the project wizard's step 3, `fronts/build/views/workflows/`: the per-type settings and the Workflows screen (#291, #289).
+- `packages/shared/i18n/en.json`, `pt-BR.json`; tests under `packages/engine/test/`, `fronts/*/test/`.
+
 ## Order of work
 
 ```mermaid
@@ -52,13 +63,20 @@ About 25–32 h of runs; 3–4 working days in stages of 2–3 items. Not on the
 > - **The guard blocking runs**: a project with its own convention must not be forced into Conventional Commits (R3: the project's convention wins).
 > - **The ci workflow needs a remote**: Local-only projects get the analysis (step 11) but no pipeline change until they have one.
 
+## Proof
+
+- Each step's run: its acceptance tests (written first), the full unit suite and the affected E2E pass; the review approves.
+- The run's commits use the Conventional Commits form once #279 is merged (its own commits already do).
+- Each finished step marks its row of the Progress table below (sdlc-record, #290) and the portal shows it.
+- Phase 2 onwards: a release whose version and notes come from the issues' types (#280).
+
 ## Progress
 
 | Step | Status | Run | Commit / PR |
 |---|---|---|---|
 | 1. The issue's type | not started | — | — |
 | 2. The kinds map for every type | not started | — | — |
-| 3. Conventional Commits, skill and guard | not started | — | — |
+| 3. Conventional Commits, skill and guard | done | 20261205-123122-5a62acd0 | 0c0123c0 |
 | 3b. The defaults per type, wizard and Settings | not started | — | — |
 | 4. Releases read the types | not started | — | — |
 | 5. Workflows screen by category | not started | — | — |

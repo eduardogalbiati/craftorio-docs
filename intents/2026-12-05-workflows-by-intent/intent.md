@@ -30,7 +30,7 @@ issues:
 prs: []
 release: null
 roadmap: null
-state_note: "Steps done: 1. The issue's type; 2. The kinds map for every type; 3. Conventional Commits, skill and guard"
+state_note: "Steps done: 1. The issue's type; 2. The kinds map for every type; 3. Conventional Commits, skill and guard; 3b. The defaults per type, wizard and Settings"
 ---
 
 # Intent: workflows by intent

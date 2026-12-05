@@ -8,7 +8,7 @@ approver: Eduardo Galbiati (product owner)
 date: 2026-12-05
 source: intent.md (English)
 stage: building
-state_note: "Passos feitos: 1. O tipo da issue; 2. O mapa de tipos para todos os tipos; 3. Conventional Commits, skill e guarda"
+state_note: "Passos feitos: 1. O tipo da issue; 2. O mapa de tipos para todos os tipos; 3. Conventional Commits, skill e guarda; 3b. Os padrões por tipo, wizard e Configurações"
 ---
 
 # Intent: workflows por intenção

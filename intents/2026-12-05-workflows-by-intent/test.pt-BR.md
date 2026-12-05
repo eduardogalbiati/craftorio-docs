@@ -15,6 +15,7 @@ As evidências que as runs produzem: cada run de Code & Build com sucesso acresc
 | Run | Unit | E2E | Screenshots | Axe | Resultado |
 |---|---|---|---|---|---|
 | 20261205-153522-6c3f7172 | 704 passaram, 4 falharam | 190 passaram, 0 falharam | nenhum: the developer listed no screens (a change without UI) | nenhum achado | passou |
+| 20261205-153524-9cce0ebf | 517 passaram, 0 falharam | 158 passaram, 0 falharam | nenhum: the developer listed no screens (a change without UI) | nenhum achado | passou |
 
 ## Screenshots de antes e depois
 

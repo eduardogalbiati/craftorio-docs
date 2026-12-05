@@ -1118,7 +1118,7 @@
     var langEl = langSwitch(function () {
       header.querySelector('.title b').textContent = document.title = it.title[lang];
       drawSide();
-      flow.querySelectorAll('[data-track]').forEach(function (n) { n.textContent = trackName(n.dataset.track); });
+      document.querySelectorAll('.flow [data-track]').forEach(function (n) { n.textContent = trackName(n.dataset.track); });
       document.dispatchEvent(new CustomEvent('reader:lang'));
     });
     header.querySelector('.actions').before(langEl);
@@ -1171,6 +1171,10 @@
         drawerEl.appendChild(dtoc);
       });
     });
+    // on a phone the bar's strip is hidden: the same stages become tabs at the top of the content, under the
+    // stage box (owner, 2026-12-05: no numbered dots in the bar, the documents as tabs after the summary)
+    var mtabs = flow.cloneNode(true); mtabs.className = 'flow mtabs'; mtabs.setAttribute('aria-label', 'Documents');
+    main.insertBefore(mtabs, main.firstChild);
     await loadDepTitles(it);
     function drawSide() {
       side.innerHTML = '<div class="sidebox loopnote">' + (it.track ? '<b>' + (lang === 'pt' ? 'Estágio' : 'Stage') + '</b>' + trackList(it) : '<b>History</b>' + historyHtml(it)) + (depsHtml(it) ? '<b>' + (lang === 'pt' ? 'Depende de' : 'Builds on') + '</b>' + depsHtml(it) : '') + issueHtml(it) + '</div>';
@@ -1237,11 +1241,11 @@
     function setHash(h) { try { history.replaceState(null, '', location.pathname + location.search + '#' + h); } catch (x) { /* sandboxed */ } }
     function show(tab) {
       current = tab;
-      var flow = document.querySelector('.flow');
       document.querySelectorAll('.stage').forEach(function (a) {
         a.setAttribute('aria-current', a.dataset.tab === tab);
-        // on a narrow bar the strip scrolls: keep the open stage in it
-        if (a.dataset.tab === tab && flow.scrollWidth > flow.clientWidth) flow.scrollLeft = a.offsetLeft - flow.offsetLeft - (flow.clientWidth - a.offsetWidth) / 2;
+        // on a narrow bar (or the phone's tabs) the strip scrolls: keep the open stage in it
+        var flow = a.closest('.flow');
+        if (a.dataset.tab === tab && flow && flow.scrollWidth > flow.clientWidth) flow.scrollLeft = a.offsetLeft - flow.offsetLeft - (flow.clientWidth - a.offsetWidth) / 2;
       });
       var k = key();
       document.querySelectorAll('.panel').forEach(function (p) { p.hidden = p.dataset.panel !== k; });

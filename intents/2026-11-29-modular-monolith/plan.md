@@ -1,6 +1,6 @@
 ---
 item: 2026-11-29-modular-monolith
-issue: "#172 (sub-issues #173 to #180)"
+issue: "#172 (18 sub-issues: #173 to #180 and #239 to #248)"
 doc_stage: build
 status: accepted          # accepted by the owner (engineer / tech lead) on 2026-11-29
 spec: spec.md (signed off)

@@ -21,6 +21,16 @@ issues:
   - eduardogalbiati/craftorio#178
   - eduardogalbiati/craftorio#179
   - eduardogalbiati/craftorio#180
+  - eduardogalbiati/craftorio#239
+  - eduardogalbiati/craftorio#240
+  - eduardogalbiati/craftorio#241
+  - eduardogalbiati/craftorio#242
+  - eduardogalbiati/craftorio#243
+  - eduardogalbiati/craftorio#244
+  - eduardogalbiati/craftorio#245
+  - eduardogalbiati/craftorio#246
+  - eduardogalbiati/craftorio#247
+  - eduardogalbiati/craftorio#248
 prs: []
 release: null
 roadmap: null            # unknown at migration

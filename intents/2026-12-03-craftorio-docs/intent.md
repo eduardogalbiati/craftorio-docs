@@ -1,6 +1,6 @@
 ---
 item: 2026-12-03-craftorio-docs
-issue: "eduardogalbiati/craftorio#259"
+issue: "eduardogalbiati/craftorio#302"
 doc_stage: plan
 status: accepted          # the owner decided and built it on 2026-12-03 (public repository, portal, the documents moved)
 author: Claude (Code session), from the owner's request of 2026-12-03
@@ -12,14 +12,18 @@ stage_guess: false
 visibility: public
 kind: feature
 issues:
+  - eduardogalbiati/craftorio#302
   - eduardogalbiati/craftorio#259
   - eduardogalbiati/craftorio#290
   - eduardogalbiati/craftorio#299
   - eduardogalbiati/craftorio#301
+  - eduardogalbiati/craftorio#303
+  - eduardogalbiati/craftorio#304
+  - eduardogalbiati/craftorio#305
 prs: []
 release: null
 roadmap: null
-state_note: "building: the public, locked-down repository and the portal are live (2026-12-03), the documents moved here; #259 phase 1 (Documents screen and write-doc here), #290 and #299 (runs record and push here) merged on 2026-12-05. Left: sdlc-release and local mode (#259 phases 3-4), removing docs/work and the old portal from the product repository (phase 5), outside sessions writing documents (#301)."
+state_note: "building: the public, locked-down repository and the portal are live (2026-12-03), the documents moved here; #259 phase 1 (Documents screen and write-doc here), #290 and #299 (runs record and push here) merged on 2026-12-05. Left (epic #302): runs and sdlc-test reading there (#303), sdlc-release, local mode and the wizard choice (#304), removing docs/work and the old portal from the product repository (#305), outside sessions writing documents (#301)."
 ---
 
 # Intent: a documentation repository for the SDLC, with a public portal

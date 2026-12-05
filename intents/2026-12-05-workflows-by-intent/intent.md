@@ -7,7 +7,7 @@ author: Claude (Code session), from the owner's request of 2026-12-05
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-05
 translation: intent.pt-BR.md
-stage: building        # initiative: study | intent | spec | plan | building | released
+stage: building
 stage_guess: false
 visibility: public
 kind: feature
@@ -30,7 +30,7 @@ issues:
 prs: []
 release: null
 roadmap: null
-state_note: "building since 2026-12-05: steps 1 (#277) and 3 (#279) done; phase 1 on the roadmap"
+state_note: "Steps done: 1. The issue's type; 2. The kinds map for every type; 3. Conventional Commits, skill and guard"
 ---
 
 # Intent: workflows by intent

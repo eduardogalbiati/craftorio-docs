@@ -75,7 +75,7 @@ About 25–32 h of runs; 3–4 working days in stages of 2–3 items. Not on the
 | Step | Status | Run | Commit / PR |
 |---|---|---|---|
 | 1. The issue's type | done | 20261205-123121-ca991810 | c24fe1f4 |
-| 2. The kinds map for every type | not started | — | — |
+| 2. The kinds map for every type | done | 20261205-153522-6c3f7172 | e719551 |
 | 3. Conventional Commits, skill and guard | done | 20261205-123122-5a62acd0 | 0c0123c0 |
 | 3b. The defaults per type, wizard and Settings | not started | — | — |
 | 4. Releases read the types | not started | — | — |

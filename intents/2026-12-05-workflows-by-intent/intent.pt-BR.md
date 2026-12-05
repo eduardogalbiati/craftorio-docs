@@ -7,6 +7,8 @@ author: Claude (sessão do Code), a partir do pedido do dono de 05/12/2026
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-05
 source: intent.md (English)
+stage: building
+state_note: "Passos feitos: 1. O tipo da issue; 2. O mapa de tipos para todos os tipos; 3. Conventional Commits, skill e guarda"
 ---
 
 # Intent: workflows por intenção

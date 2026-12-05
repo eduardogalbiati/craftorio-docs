@@ -1,0 +1,25 @@
+---
+item: 2026-12-05-workflows-by-intent
+doc_stage: test
+status: collecting
+date: 2026-12-05
+source: test.md
+---
+
+# Teste: workflows by intent evidências
+
+As evidências que as runs produzem: cada run de Code & Build com sucesso acrescenta sua linha (sdlc-record); o workflow de Test acrescenta o resumo e termina no gate do code owner.
+
+## Suíte e testes
+
+| Run | Unit | E2E | Screenshots | Axe | Resultado |
+|---|---|---|---|---|---|
+| 20261205-153522-6c3f7172 | 704 passaram, 4 falharam | 190 passaram, 0 falharam | nenhum: the developer listed no screens (a change without UI) | nenhum achado | passou |
+
+## Screenshots de antes e depois
+
+Os pares original/modificado das runs, com as checagens de axe.
+
+## Evals
+
+Só no modelo de trabalho Full: o resultado dos evals.

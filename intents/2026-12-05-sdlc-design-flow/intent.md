@@ -1,0 +1,60 @@
+---
+item: 2026-12-05-sdlc-design-flow
+issue: "eduardogalbiati/craftorio#292"
+doc_stage: plan
+status: accepted          # by the product owner on 2026-12-05 (his decisions on the epic #292)
+author: Claude (Code session), from the owner's requests of 2026-12-05
+approver: Eduardo Galbiati (product owner)
+date: 2026-12-05
+translation: intent.pt-BR.md
+stage: spec            # initiative: study | intent | spec | plan | building | released
+stage_guess: false
+visibility: public
+kind: feature
+issues:
+  - eduardogalbiati/craftorio#292
+  - eduardogalbiati/craftorio#293
+  - eduardogalbiati/craftorio#294
+  - eduardogalbiati/craftorio#295
+  - eduardogalbiati/craftorio#296
+  - eduardogalbiati/craftorio#297
+  - eduardogalbiati/craftorio#298
+prs: []
+release: null
+roadmap: null
+state_note: "intent accepted and spec drafted on 2026-12-05; epic #292 with 6 issues; the prototypes' placement in imported projects is still open"
+---
+
+# Intent: the SDLC design flow
+
+## Problem
+
+Between an idea and the issues the runs build, three things leak:
+
+- **Specs miss requirements nobody asked about.** The workflows-by-intent spec (2026-12-05) was signed off without the per-project settings of the workflows; neither the owner nor the writing session thought of them until later (its R14). Nothing interviews the owner about the usual blind spots.
+- **Mockups are not connected.** The Mockups tool keeps its screens in `<workspace>/mockups/<project>/`, linked neither to the spec nor to the issue. The spec's mockups are read only from `docs/work/<item>/`, which is no longer where Craftorio's documents live (craftorio-docs `intents/`). A frozen mockup reaches a run only when the run is started from the editor.
+- **No navigable step before the real implementation.** On 2026-12-04 three ad hoc sessions built the new Runs, Releases and Settings screens as LAB views on mock data first, navigable in the real app, then backed them by the engine. It worked well, but nothing in Craftorio makes it a step, and an imported project usually has no developer mode or place for such views.
+
+## Proposed outcome
+
+- **The spec interviews the owner** (grill-me style, as Anthropic's best practices recommend: AskUserQuestion about implementation, UI/UX, edge cases and tradeoffs) over a checklist of blind spots, before sign-off.
+- **The spec proposes mockups** for the screens it adds or changes and makes them in the Mockups tool; the frozen versions are linked in the spec and reach the issue and its run by themselves.
+- **From the frozen mockup straight to a coded prototype** (decided by the owner on 2026-12-05): the screen built in the product's code on mock data, navigable in developer mode, approved before the backend. No separate clickable-prototype stage: code is cheap now.
+- **Imported projects are checked for readiness** (developer mode, a place for LAB entries, mock data, a dev server); Craftorio suggests the development they need, and the steps that need it are shown unavailable with the reason until then.
+
+## Affected users and systems
+
+- The owner and any Craftorio user writing specs and reviewing screens.
+- write-doc (the spec stage), the Mockups tool, the Product Owner (issues from a spec), feature runs (the `mockup` input), the project analysis on import.
+- Imported projects' code (the readiness development).
+
+## Constraints
+
+- The interview never blocks a spec the owner wants to sign off.
+- Prototypes are visible only in the project's developer mode.
+- Nothing is added to an imported project's code without an issue the owner accepts.
+
+## Open questions
+
+- **Q1.** Where the prototypes appear in an imported project's app: a "Labs" menu entry with sub-items, their own menu items marked LAB, or a "Labs" variant inside the screen itself (possibly chosen per repository).
+- **Q2.** Which kinds of work need a prototype by default (a new screen yes; a settings row no?).

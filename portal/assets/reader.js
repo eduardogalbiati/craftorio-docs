@@ -770,7 +770,13 @@
   function activityTile(a) {
     var max = Math.max.apply(null, a.weeks.map(function (w) { return w.commits; }).concat([1]));
     var fmt = function (n) { return Number(n).toLocaleString('en'); };
-    return '<div class="stat wide span3 act"><dt>Activity</dt><dd>' + fmt(a.commits30) + '<small>commits in the last 30 days · ' + fmt(a.merges30) + ' pull requests merged · last commit ' + esc(shortDate(day(a.last))) + '</small></dd>' +
+    // the product's numbers, big and side by side (owner, 2026-12-05): commits, issues closed, how long an issue lives
+    var num = function (v, l) { return '<div class="anum"><b>' + v + '</b><small>' + l + '</small></div>'; };
+    var nums = num(fmt(a.commits30), 'commits, 30 days') +
+      (a.closed30 != null ? num(fmt(a.closed30), 'issues closed, 30 days') : '') +
+      (a.avgDays30 != null ? num(Number(a.avgDays30).toLocaleString('en', { maximumFractionDigits: 1 }) + '<i> d</i>', 'average life of an issue') : '') +
+      (a.merges30 ? num(fmt(a.merges30), 'pull requests merged') : '');
+    return '<div class="stat wide span3 act"><dt>Activity <span class="alast">last commit ' + esc(shortDate(day(a.last))) + '</span></dt><dd class="anums">' + nums + '</dd>' +
       '<div class="spark" role="img" aria-label="Commits per week, last ' + a.weeks.length + ' weeks">' + a.weeks.map(function (w) {
         return '<span title="Week of ' + esc(shortDate(day(w.start))) + ': ' + fmt(w.commits) + ' commits"><i style="height:' + Math.max(w.commits ? 6 : 2, Math.round(w.commits / max * 100)) + '%"></i></span>';
       }).join('') + '</div></div>';

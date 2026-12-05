@@ -81,6 +81,25 @@ function linkPrs(numbers, prs) {
   return out;
 }
 
+// The product's closed issues of the last 30 days (owner, 2026-12-05): how many, and how long one lived on average
+// (closed − created, in days). Pull requests are left out. null without a token or when GitHub does not answer.
+async function issueStats({ repo, token, today = Date.now(), fetchImpl = globalThis.fetch }) {
+  if (!token || !/^[\w.-]+\/[\w.-]+$/.test(repo || '')) return null;
+  const month = new Date(today - 30 * DAY).toISOString();
+  const closed = [];
+  for (let page = 1; page <= 5; page += 1) {
+    const res = await fetchImpl(`https://api.github.com/repos/${repo}/issues?state=closed&since=${month}&per_page=100&page=${page}`, {
+      headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28' },
+    });
+    if (!res.ok) throw new Error(`GitHub issues: ${res.status}`);
+    const list = await res.json();
+    closed.push(...list.filter((i) => !i.pull_request && i.closed_at && i.closed_at >= month));
+    if (list.length < 100) break;
+  }
+  const lives = closed.map((i) => (Date.parse(i.closed_at) - Date.parse(i.created_at)) / DAY).filter((d) => d >= 0);
+  return { closed30: closed.length, avgDays30: lives.length ? Math.round((lives.reduce((a, b) => a + b, 0) / lives.length) * 10) / 10 : null };
+}
+
 async function fetchGithub({ repo, token, numbers, label = 'roadmap', fetchImpl = globalThis.fetch }) {
   if (!token || !/^[\w.-]+\/[\w.-]+$/.test(repo || '')) return null;
   const get = async (url) => {
@@ -117,6 +136,7 @@ async function fetchGithub({ repo, token, numbers, label = 'roadmap', fetchImpl 
 
 module.exports = {
   fetchGithub,
+  issueStats,
   frontMatterValue,
   gitActivity,
   issueRefs,

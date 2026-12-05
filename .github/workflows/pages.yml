@@ -53,6 +53,8 @@ jobs:
         with:
           repository: eduardogalbiati/craftorio
           path: product
+          fetch-depth: 0     # the Activity card counts the product's commits (blobs left out: history only)
+          filter: blob:none
           sparse-checkout: |
             CHANGELOG.md
             CHANGELOG.pt-BR.md
@@ -62,7 +64,7 @@ jobs:
         with:
           node-version: 24
       # The job token reads the public product repository's issues and pull requests (unverified until the first run).
-      - run: node scripts/site.js --out build/site --changelog-from product
+      - run: node scripts/site.js --out build/site --changelog-from product --activity-from product
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6

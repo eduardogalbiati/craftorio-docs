@@ -37,7 +37,7 @@ const {
   fetchGithub,
   frontMatterValue,
   gitActivity,
-  issueRefs,
+  issueRefs, issueStats,
 } = require('./site-data');
 
 // an item's documents (study.md stands in for intent.md when an initiative is a study), then a milestone
@@ -170,7 +170,13 @@ async function main() {
   const github = await fetchGithub({
     repo, token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN, numbers: issueRefs(root, items), label: frontMatterValue(readme, 'backlog_label') || 'roadmap',
   }).catch((e) => { console.warn(`site: no github.json (${e.message})`); return null; });
-  const built = buildSite(root, out, { github, activity: gitActivity(root) }, { changelogFrom });
+  // the activity is the product's (owner, 2026-12-05): its git history (--activity-from, a checkout of the product)
+  // and its closed issues; without --activity-from, this repository's history as before
+  const activityFrom = arg('--activity-from') ? path.resolve(arg('--activity-from')) : root;
+  const git = gitActivity(activityFrom);
+  const stats = await issueStats({ repo, token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN }).catch((e) => { console.warn(`site: no issue stats (${e.message})`); return null; });
+  const activity = git ? { ...git, ...(stats || {}) } : null;
+  const built = buildSite(root, out, { github, activity }, { changelogFrom });
   const kept = fs.existsSync(path.join(root, 'private', SOURCE)) ? fs.readdirSync(path.join(root, 'private', SOURCE)).length : 0;
   const all = fs.existsSync(path.join(root, SOURCE)) ? fs.readdirSync(path.join(root, SOURCE)).length : 0;
   console.log(`site: ${built.files.length} files, ${built.items.length} public item(s) [${built.items.join(', ')}], ${all - built.items.length} in ${SOURCE}/ not published, ${kept} in private/ never read${github ? `, ${Object.keys(github.issues).length} issue(s) and ${github.backlog.length} in the backlog from GitHub` : ''}${changelogFrom ? '' : ', no changelog (--changelog-from)'} in ${path.relative(root, out) || out}`);

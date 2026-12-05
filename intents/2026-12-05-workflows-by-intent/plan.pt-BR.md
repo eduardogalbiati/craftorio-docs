@@ -74,7 +74,7 @@ Cerca de 25–32 h de runs; 3–4 dias de trabalho em stages de 2–3 itens. For
 
 | Passo | Status | Run | Commit / PR |
 |---|---|---|---|
-| 1. O tipo da issue | not started | — | — |
+| 1. O tipo da issue | feito | 20261205-123121-ca991810 | c24fe1f4 |
 | 2. O mapa de tipos para todos os tipos | not started | — | — |
 | 3. Conventional Commits, skill e guarda | feito | 20261205-123122-5a62acd0 | 0c0123c0 |
 | 3b. Os padrões por tipo, wizard e Configurações | not started | — | — |

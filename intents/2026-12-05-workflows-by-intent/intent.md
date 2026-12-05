@@ -26,10 +26,11 @@ issues:
   - eduardogalbiati/craftorio#287
   - eduardogalbiati/craftorio#288
   - eduardogalbiati/craftorio#289
+  - eduardogalbiati/craftorio#291
 prs: []
 release: null
 roadmap: null
-state_note: "spec signed off by the owner on 2026-12-05; plan written (13 steps = issues #277-#289); not on the roadmap yet"
+state_note: "spec signed off by the owner on 2026-12-05; plan written (14 steps = issues #277-#289 and #291); not on the roadmap yet"
 ---
 
 # Intent: workflows by intent

@@ -95,12 +95,28 @@ flowchart LR
 
 **R13. Workflows screen.** Code & Build first (one card per intent with what it proves, its steps and the type it runs for), Planning & Design apart, the AI Arena as its own entry, Monitor & Improve apart; a mockup reviewed by the owner before code (#289).
 
+**R14. The defaults per type, editable at import and in Project Settings.** An imported project comes with the default workflow of each type; the person can change any of them (owner, 2026-12-05) (#291).
+- **Project Settings › Workflows** becomes "Workflow por tipo de issue": one row per type with its workflow (badged `padrão`, `ajustado`, `do repositório` or `em breve · usa feature`), its mode (Merge local / PR remoto, where the workflow has modes) and what it proves; filters (All, Adjusted, Not installed yet) and "Restaurar padrões". It replaces today's two selects (Feature, Fix); the Release and CI process stays below, with "Analisar o processo de release" (R10).
+- **The wizard's step 3** shows the 11 types pre-filled with the defaults, the analysis's adjustments badged `da análise` with their reason, each editable, and the release process found (R10).
+
+Today: only Feature and Fix have a workflow to pick.
+
+![Project Settings › Workflows today](images/settings-workflows-today.png)
+
+Proposed: one row per type.
+
+![Project Settings › Workflows per issue type (mockup)](images/settings-workflows-by-type.png)
+
+Proposed: the wizard's step 3, pre-filled.
+
+![The wizard's workflows per issue type (mockup)](images/wizard-workflows-by-type.png)
+
 ## Decisions
 
 | Requirement | Decisions |
 |---|---|
 | R1 | D1 |
-| R2, R13 | D2, D6 |
+| R2, R13, R14 | D2, D6 |
 | R4 | D5 |
 | R6 | D3 |
 | R9, R10 | D4 |
@@ -181,13 +197,13 @@ flowchart LR
 
 | Phase | Issues | Estimate (factory run time) |
 |---|---|---|
-| 1. The intent on the issue and the run | #277, #278, #279 | ≈ 4–5 h |
+| 1. The intent on the issue and the run | #277, #278, #279, #291 | ≈ 5.5–7 h |
 | 2. Releases and the Workflows screen | #280, #289 | ≈ 3–4 h |
 | 3. New workflows | #281, #282, #283, #284 | ≈ 7.5–10 h |
 | 4. CI and the release process | #285, #286 | ≈ 6–8 h |
 | 5. Revert and breaking changes | #287, #288 | ≈ 2.5–3 h |
 
-About 23–30 h of runs in total; in stages of 2–3 items in parallel, 3–4 working days. The owner's gates, the screen's mockup review and a release per phase are not counted.
+About 25–32 h of runs in total; in stages of 2–3 items in parallel, 3–4 working days. The owner's gates, the screen's mockup review and a release per phase are not counted.
 
 > [!NOTE]
 > Done when: every type has its workflow as the default, an issue's type picks it, runs write Conventional Commits messages, releases read the types, and a project can switch its release flow through the ci workflow.

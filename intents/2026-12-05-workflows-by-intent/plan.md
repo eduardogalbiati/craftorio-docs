@@ -28,6 +28,7 @@ flowchart LR
 | 1. The issue's type (`type:*`, creation and triage) | #277 | 1 | 3 | 1.5–2 h | — |
 | 2. The kinds map for every type | #278 | 1 | 3 | 1.5–2 h | 1 |
 | 3. Conventional Commits messages, the `commit-message` skill and the guard | #279 | 1 | 3 | 1.5–2 h | — (the type from step 1 when present) |
+| 3b. The defaults per type in the wizard and Project Settings (mockups in `images/`) | #291 | 1 | 3 | 1.5–2 h | 2 |
 | 4. Releases read the types (version, notes) | #280 | 2 | 3 | 1.5–2 h | 1, 3 |
 | 5. Workflows screen by category (mockup first) | #289 | 2 | 3 | 1.5–2 h | 2 |
 | 6. perf workflow | #281 | 3 | 4 | 3–4 h | 2 |
@@ -39,7 +40,7 @@ flowchart LR
 | 12. revert workflow | #287 | 5 | 2 | 45–60 min | 2 |
 | 13. Breaking change modifier | #288 | 5 | 3 | 1.5–2 h | 3, 4 |
 
-About 23–30 h of runs; 3–4 working days in stages of 2–3 items. Not on the roadmap until the owner schedules it.
+About 25–32 h of runs; 3–4 working days in stages of 2–3 items. Not on the roadmap until the owner schedules it.
 
 > [!NOTE]
 > Before step 3's guard is turned on in this repository, `CONTRIBUTING.md` records the switch to `type(area): subject (#n)` (spec D8).
@@ -58,6 +59,7 @@ About 23–30 h of runs; 3–4 working days in stages of 2–3 items. Not on the
 | 1. The issue's type | not started | — | — |
 | 2. The kinds map for every type | not started | — | — |
 | 3. Conventional Commits, skill and guard | not started | — | — |
+| 3b. The defaults per type, wizard and Settings | not started | — | — |
 | 4. Releases read the types | not started | — | — |
 | 5. Workflows screen by category | not started | — | — |
 | 6. perf workflow | not started | — | — |

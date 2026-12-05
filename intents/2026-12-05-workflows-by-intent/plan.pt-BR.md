@@ -28,6 +28,7 @@ flowchart LR
 | 1. O tipo da issue (`type:*`, criação e triagem) | #277 | 1 | 3 | 1,5–2 h | — |
 | 2. O mapa de tipos para todos os tipos | #278 | 1 | 3 | 1,5–2 h | 1 |
 | 3. Commits Conventional Commits, a skill `commit-message` e a guarda | #279 | 1 | 3 | 1,5–2 h | — (o tipo do passo 1 quando existir) |
+| 3b. Os padrões por tipo no wizard e nas Configurações (mockups em `images/`) | #291 | 1 | 3 | 1,5–2 h | 2 |
 | 4. As releases leem os tipos (versão, notas) | #280 | 2 | 3 | 1,5–2 h | 1, 3 |
 | 5. Tela de Workflows por categoria (mockup antes) | #289 | 2 | 3 | 1,5–2 h | 2 |
 | 6. Workflow perf | #281 | 3 | 4 | 3–4 h | 2 |
@@ -39,7 +40,7 @@ flowchart LR
 | 12. Workflow revert | #287 | 5 | 2 | 45–60 min | 2 |
 | 13. Modificador de breaking change | #288 | 5 | 3 | 1,5–2 h | 3, 4 |
 
-Cerca de 23–30 h de runs; 3–4 dias de trabalho em stages de 2–3 itens. Fora do roadmap até o dono agendar.
+Cerca de 25–32 h de runs; 3–4 dias de trabalho em stages de 2–3 itens. Fora do roadmap até o dono agendar.
 
 > [!NOTE]
 > Antes de ligar a guarda do passo 3 neste repositório, o `CONTRIBUTING.md` registra a troca para `type(área): assunto (#n)` (spec D8).
@@ -58,6 +59,7 @@ Cerca de 23–30 h de runs; 3–4 dias de trabalho em stages de 2–3 itens. For
 | 1. O tipo da issue | not started | — | — |
 | 2. O mapa de tipos para todos os tipos | not started | — | — |
 | 3. Conventional Commits, skill e guarda | not started | — | — |
+| 3b. Os padrões por tipo, wizard e Configurações | not started | — | — |
 | 4. As releases leem os tipos | not started | — | — |
 | 5. Tela de Workflows por categoria | not started | — | — |
 | 6. Workflow perf | not started | — | — |

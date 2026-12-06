@@ -17,10 +17,20 @@ issues:
   - eduardogalbiati/craftorio#320
   - eduardogalbiati/craftorio#321
   - eduardogalbiati/craftorio#322
+  - eduardogalbiati/craftorio#325
+  - eduardogalbiati/craftorio#326
+  - eduardogalbiati/craftorio#327
+  - eduardogalbiati/craftorio#328
+  - eduardogalbiati/craftorio#329
+  - eduardogalbiati/craftorio#330
+  - eduardogalbiati/craftorio#331
+  - eduardogalbiati/craftorio#332
+  - eduardogalbiati/craftorio#333
+  - eduardogalbiati/craftorio#334
 prs: []
 release: null
-roadmap: null
-state_note: "The Documents list redesign (#319) is being built (2026-12-06). The editor's redesign (model C, parts C1–C8) is being designed part by part with the owner; #320–#322 will be its acceptance criteria. The issues preview at a plan's sign-off is to be filed."
+roadmap: "craftorio stages J–R (2026-12-06)"
+state_note: "The Documents list (#319) shipped (2026-12-06). The editor's model C (C1–C8) was approved by the owner and split into #325–#334; #325 is being built (stage J) and #326–#334 follow in stages K–R, all but the history timeline (#330, later). Design frozen in assets/issues/editor-redesign/."
 ---
 
 # Intent: the Documents screens, from the list to the editor
@@ -128,6 +138,6 @@ The Documents screens are where a demo of Craftorio starts and where most of a p
 
 ## Open questions
 
-1. **Split into issues.** Which parts of the editor ship first: a core of the checklist, changes one at a time, decision cards, the writer drawer with the queue and the run's moments, before the history timeline, the whole-document comparison and mockups from the spec?
-2. **The interview's place.** Starting an intent with an interview (C7) answers the Inbox intent's open question 1. Does the Inbox's conversation hand over to the same interview?
-3. **The issues preview at a plan's sign-off.** The issue is written; its number joins this intent when filed.
+1. ~~**Split into issues.**~~ Answered by the owner (2026-12-06): #325 layout (closes #321, #322), #326 changes one at a time, #327 decision cards, #328 writer drawer and run moments (closes #320), #329 reviewer verdict, #331 plan sign-off, #333 interview, #332 language, #334 mockups from the spec, in that order on the roadmap; only the history timeline (#330) waits.
+2. **The interview's place.** Starting an intent with an interview (C7, #333) answers the Inbox intent's open question 1. Does the Inbox's conversation hand over to the same interview?
+3. ~~**The issues preview at a plan's sign-off.**~~ Filed as #331, with the owner's addition from the rehearsal: the sign-off also links the epic and puts the issues on the roadmap.

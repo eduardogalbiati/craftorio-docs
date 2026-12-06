@@ -2,7 +2,7 @@
 item: 2026-12-06-documents-screens
 source: intent.md (English)
 stage: building
-state_note: "O redesenho da lista de Documentos (#319) está em construção (06/12/2026). O redesenho do editor (modelo C, partes C1–C8) está sendo desenhado por partes com o dono; a #320 a #322 serão critérios de aceite dele. A prévia das issues no sign-off de um plano ainda vai ser aberta."
+state_note: "A lista de Documentos (#319) foi entregue (06/12/2026). O modelo C do editor (C1–C8) foi aprovado pelo dono e dividido nas issues #325 a #334; a #325 está em construção (etapa J) e a #326 a #334 seguem nas etapas K a R, todas menos a linha do tempo do histórico (#330, depois). Design congelado em assets/issues/editor-redesign/."
 ---
 
 # Intent: as telas de Documentos, da lista ao editor
@@ -110,6 +110,6 @@ As telas de Documentos são por onde começa uma demonstração do Craftorio e o
 
 ## Questões em aberto
 
-1. **Divisão em issues.** Que partes do editor saem primeiro: um núcleo com a lista de seções, as mudanças uma por vez, os cartões de decisão, a gaveta do writer com a fila e os momentos da run, antes da linha do tempo do histórico, da comparação do documento inteiro e dos mockups a partir da spec?
-2. **O lugar da entrevista.** Começar um intent com entrevista (C7) responde à questão 1 do intent do Inbox. A conversa do Inbox passa para a mesma entrevista?
-3. **A prévia das issues no sign-off de um plano.** A issue está escrita; o número dela entra neste intent quando for aberta.
+1. ~~**Divisão em issues.**~~ Respondida pelo dono (06/12/2026): #325 layout (fecha #321 e #322), #326 mudanças uma por vez, #327 cartões de decisão, #328 gaveta do writer e momentos da run (fecha #320), #329 veredito do revisor, #331 sign-off do plano, #333 entrevista, #332 idioma, #334 mockups a partir da spec, nessa ordem no roadmap; só a linha do tempo do histórico (#330) espera.
+2. **O lugar da entrevista.** Começar um intent com entrevista (C7, #333) responde à questão 1 do intent do Inbox. A conversa do Inbox passa para a mesma entrevista?
+3. ~~**A prévia das issues no sign-off de um plano.**~~ Aberta como #331, com o acréscimo do dono no ensaio: o sign-off também liga o épico e coloca as issues no roadmap.

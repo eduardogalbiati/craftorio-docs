@@ -21,6 +21,7 @@ The evidence the runs produce: each successful Code & Build run adds its row (sd
 | 20261205-183056-7d96f816 | 12678 passed, 4 failed | not run | none: the run gave no reason | no findings | pass |
 | 20261205-211300-f7c76237 | 319 passed, 4 failed | not run | none: the run gave no reason | no findings | pass |
 | 20261205-211256-22a32532 | 12670 passed, 4 failed | not run | none: the run gave no reason | no findings | pass |
+| 20261205-211258-cec34257 | 378 passed, 4 failed | 77 passed, 1 failed | none: the developer listed no screens (a change without UI) | no findings | pass |
 
 ## Before and after screenshots
 

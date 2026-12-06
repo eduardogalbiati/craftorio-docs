@@ -21,6 +21,7 @@ As evidências que as runs produzem: cada run de Code & Build com sucesso acresc
 | 20261205-183056-7d96f816 | 12678 passaram, 4 falharam | não rodou | nenhum: a run não deu o motivo | nenhum achado | passou |
 | 20261205-211300-f7c76237 | 319 passaram, 4 falharam | não rodou | nenhum: a run não deu o motivo | nenhum achado | passou |
 | 20261205-211256-22a32532 | 12670 passaram, 4 falharam | não rodou | nenhum: a run não deu o motivo | nenhum achado | passou |
+| 20261205-211258-cec34257 | 378 passaram, 4 falharam | 77 passaram, 1 falharam | nenhum: the developer listed no screens (a change without UI) | nenhum achado | passou |
 
 ## Screenshots de antes e depois
 

@@ -86,7 +86,7 @@ Roadmap de 05/12/2026: a fase 1 (passos 1–3b) rodou primeiro; o stage A rodou 
 | 7. Workflows chore e style | feito | 20261205-183054-cb104bf5 | 50ed211 | #282 |
 | 8. Workflow test | feito | 20261205-183056-7d96f816 | 0786989 | #283 |
 | 9. Workflow build/deps | feito | 20261205-183057-3e8d1b57 | 5d70943 | #284 |
-| 10. Workflow ci | not started | — | — | #285 |
+| 10. Workflow ci | feito | 20261205-211258-cec34257 | 1466a7a | #285 |
 | 11. Análise da release na importação | not started | — | — | #286 |
 | 12. Workflow revert | feito | 20261205-211300-f7c76237 | 580ea4c | #287 |
 | 13. Modificador de breaking change | not started | — | — | #288 |

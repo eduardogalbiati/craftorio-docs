@@ -2,7 +2,7 @@
 item: 2026-12-03-craftorio-docs
 issue: "eduardogalbiati/craftorio#302"
 doc_stage: build
-status: building
+status: built
 author: Claude (sessão do Code)
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-06

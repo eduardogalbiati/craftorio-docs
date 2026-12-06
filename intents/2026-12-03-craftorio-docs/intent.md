@@ -7,7 +7,7 @@ author: Claude (Code session), from the owner's request of 2026-12-03
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-03
 translation: intent.pt-BR.md
-stage: building        # initiative: study | intent | spec | plan | building | released
+stage: released        # initiative: study | intent | spec | plan | building | released
 stage_guess: false
 visibility: public
 kind: feature
@@ -21,7 +21,7 @@ issues:
   - eduardogalbiati/craftorio#305
   - eduardogalbiati/craftorio#308
 prs: []
-release: null
+release: v1.9.0
 roadmap: null
 state_note: "building: the public, locked-down repository and the portal are live (2026-12-03), the documents moved here; #259 phase 1 (Documents screen and write-doc here), #290 and #299 (runs record and push here) merged on 2026-12-05; #305 (docs/work and the old portal removed from the product repository, 8f61b65b) and #308 (the documents' location in .craftorio/project.yaml, the Documents screen offers to add a missing documents repository) merged on 2026-12-05. Epic #302 closed on 2026-12-06: #303 (runs and sdlc-test read there, 222a641a) and #304 (sdlc-release, local-only documents and the wizard choice, 92fa9791) shipped in v1.9.0. #301 (outside sessions writing documents) taken out of this initiative by the owner on 2026-12-06; follow-up #310 (Craftorio creates a new documents repository once its lockdown is defined). Progress in plan.md."
 ---

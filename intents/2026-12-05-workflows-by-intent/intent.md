@@ -7,7 +7,7 @@ author: Claude (Code session), from the owner's request of 2026-12-05
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-05
 translation: intent.pt-BR.md
-stage: building
+stage: released
 stage_guess: false
 visibility: public
 kind: feature
@@ -29,7 +29,7 @@ issues:
   - eduardogalbiati/craftorio#291
   - eduardogalbiati/craftorio#306
 prs: []
-release: null
+release: v1.9.0
 roadmap: null
 state_note: "Steps done: 1. The issue's type; 2. The kinds map for every type; 3. Conventional Commits, skill and guard; 3b. The defaults per type, wizard and Settings; 4. Releases read the types; 5. Workflows screen by category; 6. perf workflow; 7. chore and style workflows; 8. test workflow; 9. build/deps workflow; 10. ci workflow; 11. Release analysis on import; 12. revert workflow; 13. Breaking change modifier"
 ---

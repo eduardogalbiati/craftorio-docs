@@ -51,7 +51,9 @@ flowchart LR
 | 12. Workflow revert | #287 | 5 | 2 | 45–60 min | 2 |
 | 13. Modificador de breaking change | #288 | 5 | 3 | 1,5–2 h | 3, 4 |
 
-Cerca de 25–32 h de runs; 3–4 dias de trabalho em stages de 2–3 itens. Fora do roadmap até o dono agendar.
+Cerca de 25–32 h de runs; 3–4 dias de trabalho em stages de 2–3 itens. Agendado pelo dono em 05/12/2026 (abaixo).
+
+Roadmap de 05/12/2026: a fase 1 (passos 1–3b) rodou primeiro; o stage A rodou os passos 7–9 (#282–#284, com a #306: este repositório só com os workflows padrão); o stage B roda os passos 6, 10 e 12 (#281, #285, #287), e depois o stage C o passo 11 (#286). Os passos 4, 5 e 13 (#280, #289, #288) esperam a revisão dos mockups pelo dono.
 
 > [!NOTE]
 > Antes de ligar a guarda do passo 3 neste repositório, o `CONTRIBUTING.md` registra a troca para `type(área): assunto (#n)` (spec D8).
@@ -72,19 +74,19 @@ Cerca de 25–32 h de runs; 3–4 dias de trabalho em stages de 2–3 itens. For
 
 ## Progress
 
-| Passo | Status | Run | Commit / PR |
-|---|---|---|---|
-| 1. O tipo da issue | feito | 20261205-123121-ca991810 | c24fe1f4 |
-| 2. O mapa de tipos para todos os tipos | feito | 20261205-153522-6c3f7172 | e719551 |
-| 3. Conventional Commits, skill e guarda | feito | 20261205-123122-5a62acd0 | 0c0123c0 |
-| 3b. Os padrões por tipo, wizard e Configurações | feito | 20261205-153524-9cce0ebf | 24255e8 |
-| 4. As releases leem os tipos | feito | 20261205-183057-3e8d1b57 | 5d70943 |
-| 5. Tela de Workflows por categoria | feito | 20261205-183054-cb104bf5 | 50ed211 |
-| 6. Workflow perf | feito | 20261205-183056-7d96f816 | 0786989 |
-| 7. Workflows chore e style | not started | — | — |
-| 8. Workflow test | not started | — | — |
-| 9. Workflow build/deps | not started | — | — |
-| 10. Workflow ci | not started | — | — |
-| 11. Análise da release na importação | not started | — | — |
-| 12. Workflow revert | not started | — | — |
-| 13. Modificador de breaking change | not started | — | — |
+| Passo | Status | Run | Commit / PR | Issue |
+|---|---|---|---|---|
+| 1. O tipo da issue | feito | 20261205-123121-ca991810 | c24fe1f4 | #277 |
+| 2. O mapa de tipos para todos os tipos | feito | 20261205-153522-6c3f7172 | e719551 | #278 |
+| 3. Conventional Commits, skill e guarda | feito | 20261205-123122-5a62acd0 | 0c0123c0 | #279 |
+| 3b. Os padrões por tipo, wizard e Configurações | feito | 20261205-153524-9cce0ebf | 24255e8 | #291 |
+| 4. As releases leem os tipos | not started | — | — | #280 |
+| 5. Tela de Workflows por categoria | not started | — | — | #289 |
+| 6. Workflow perf | not started | — | — | #281 |
+| 7. Workflows chore e style | feito | 20261205-183054-cb104bf5 | 50ed211 | #282 |
+| 8. Workflow test | feito | 20261205-183056-7d96f816 | 0786989 | #283 |
+| 9. Workflow build/deps | feito | 20261205-183057-3e8d1b57 | 5d70943 | #284 |
+| 10. Workflow ci | not started | — | — | #285 |
+| 11. Análise da release na importação | not started | — | — | #286 |
+| 12. Workflow revert | not started | — | — | #287 |
+| 13. Modificador de breaking change | not started | — | — | #288 |

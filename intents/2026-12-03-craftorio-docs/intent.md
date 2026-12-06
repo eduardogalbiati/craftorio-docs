@@ -20,10 +20,11 @@ issues:
   - eduardogalbiati/craftorio#303
   - eduardogalbiati/craftorio#304
   - eduardogalbiati/craftorio#305
+  - eduardogalbiati/craftorio#308
 prs: []
 release: null
 roadmap: null
-state_note: "building: the public, locked-down repository and the portal are live (2026-12-03), the documents moved here; #259 phase 1 (Documents screen and write-doc here), #290 and #299 (runs record and push here) merged on 2026-12-05. Left (epic #302): runs and sdlc-test reading there (#303), sdlc-release, local mode and the wizard choice (#304), removing docs/work and the old portal from the product repository (#305), outside sessions writing documents (#301)."
+state_note: "building: the public, locked-down repository and the portal are live (2026-12-03), the documents moved here; #259 phase 1 (Documents screen and write-doc here), #290 and #299 (runs record and push here) merged on 2026-12-05; #305 (docs/work and the old portal removed from the product repository, 8f61b65b) and #308 (the documents' location in .craftorio/project.yaml, the Documents screen offers to add a missing documents repository) merged on 2026-12-05. Left (epic #302): runs and sdlc-test reading there (#303), sdlc-release, local mode and the wizard choice (#304), outside sessions writing documents (#301)."
 ---
 
 # Intent: a documentation repository for the SDLC, with a public portal

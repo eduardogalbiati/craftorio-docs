@@ -51,7 +51,9 @@ flowchart LR
 | 12. revert workflow | #287 | 5 | 2 | 45–60 min | 2 |
 | 13. Breaking change modifier | #288 | 5 | 3 | 1.5–2 h | 3, 4 |
 
-About 25–32 h of runs; 3–4 working days in stages of 2–3 items. Not on the roadmap until the owner schedules it.
+About 25–32 h of runs; 3–4 working days in stages of 2–3 items. Scheduled by the owner on 2026-12-05 (below).
+
+Roadmap of 2026-12-05: phase 1 (steps 1–3b) ran first; stage A ran steps 7–9 (#282–#284, with #306: this repository on the bundled workflows only); stage B runs steps 6, 10 and 12 (#281, #285, #287), then stage C step 11 (#286). Steps 4, 5 and 13 (#280, #289, #288) wait for the owner's review of the mockups.
 
 > [!NOTE]
 > Before step 3's guard is turned on in this repository, `CONTRIBUTING.md` records the switch to `type(area): subject (#n)` (spec D8).
@@ -72,19 +74,19 @@ About 25–32 h of runs; 3–4 working days in stages of 2–3 items. Not on the
 
 ## Progress
 
-| Step | Status | Run | Commit / PR |
-|---|---|---|---|
-| 1. The issue's type | done | 20261205-123121-ca991810 | c24fe1f4 |
-| 2. The kinds map for every type | done | 20261205-153522-6c3f7172 | e719551 |
-| 3. Conventional Commits, skill and guard | done | 20261205-123122-5a62acd0 | 0c0123c0 |
-| 3b. The defaults per type, wizard and Settings | done | 20261205-153524-9cce0ebf | 24255e8 |
-| 4. Releases read the types | done | 20261205-183057-3e8d1b57 | 5d70943 |
-| 5. Workflows screen by category | done | 20261205-183054-cb104bf5 | 50ed211 |
-| 6. perf workflow | done | 20261205-183056-7d96f816 | 0786989 |
-| 7. chore and style workflows | not started | — | — |
-| 8. test workflow | not started | — | — |
-| 9. build/deps workflow | not started | — | — |
-| 10. ci workflow | not started | — | — |
-| 11. Release analysis on import | not started | — | — |
-| 12. revert workflow | not started | — | — |
-| 13. Breaking change modifier | not started | — | — |
+| Step | Status | Run | Commit / PR | Issue |
+|---|---|---|---|---|
+| 1. The issue's type | done | 20261205-123121-ca991810 | c24fe1f4 | #277 |
+| 2. The kinds map for every type | done | 20261205-153522-6c3f7172 | e719551 | #278 |
+| 3. Conventional Commits, skill and guard | done | 20261205-123122-5a62acd0 | 0c0123c0 | #279 |
+| 3b. The defaults per type, wizard and Settings | done | 20261205-153524-9cce0ebf | 24255e8 | #291 |
+| 4. Releases read the types | not started | — | — | #280 |
+| 5. Workflows screen by category | not started | — | — | #289 |
+| 6. perf workflow | not started | — | — | #281 |
+| 7. chore and style workflows | done | 20261205-183054-cb104bf5 | 50ed211 | #282 |
+| 8. test workflow | done | 20261205-183056-7d96f816 | 0786989 | #283 |
+| 9. build/deps workflow | done | 20261205-183057-3e8d1b57 | 5d70943 | #284 |
+| 10. ci workflow | not started | — | — | #285 |
+| 11. Release analysis on import | not started | — | — | #286 |
+| 12. revert workflow | not started | — | — | #287 |
+| 13. Breaking change modifier | not started | — | — | #288 |

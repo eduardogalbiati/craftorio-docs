@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>C7c · Rascunho pronto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#0e1014}
+a{color:#151820}a:hover{color:#151820}
+textarea,button{font-family:inherit;cursor:pointer}
+textarea{cursor:text}
+button:disabled{opacity:.45;cursor:not-allowed}
+textarea:focus{outline:none;border-color:#7c9cff}
+button:focus-visible,a:focus-visible{outline:2px solid #7c9cff;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; overflow: hidden; position: relative; background: #0e1014; color: #e6e8ee; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; box-sizing: border-box; display: flex; flex-direction: column">
+
+<header style="flex: none; display: flex; align-items: center; gap: 18px; padding: 12px 28px; border-bottom: 1px solid #262b37">
+  <button type="button" aria-label="Voltar para Documentos" style="width: 34px; height: 34px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 18px">←</button>
+  <div style="flex: 1; min-width: 0">
+    <div style="display: flex; align-items: center; gap: 10px"><h1 style="margin: 0; font-size: 18px; font-weight: 600">Resumo do mês</h1><span style="{{ badgeStyle }}">{{ badge }}</span></div>
+    <div style="font-size: 13px; color: #8a91a3; margin-top: 3px">{{ sub }}</div>
+  </div>
+  <div style="flex: 0 1 360px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+    <div style="display: flex; flex-direction: column; gap: 5px"><div style="{{ intentBar }}"></div><span style="{{ intentLabel }}">Intent</span></div>
+    <div style="display: flex; flex-direction: column; gap: 5px"><div style="height: 5px; border-radius: 3px; background: #262b37"></div><span style="font-size: 12px; color: #8a91a3">Spec</span></div>
+    <div style="display: flex; flex-direction: column; gap: 5px"><div style="height: 5px; border-radius: 3px; background: #262b37"></div><span style="font-size: 12px; color: #8a91a3">Plano</span></div>
+    <div style="display: flex; flex-direction: column; gap: 5px"><div style="height: 5px; border-radius: 3px; background: #262b37"></div><span style="font-size: 12px; color: #8a91a3">Construção</span></div>
+    <div style="display: flex; flex-direction: column; gap: 5px"><div style="height: 5px; border-radius: 3px; background: #262b37"></div><span style="font-size: 12px; color: #8a91a3">Entregue</span></div>
+  </div>
+</header>
+
+<div style="flex: 1; min-height: 0; display: flex; gap: 28px; padding: 0 28px; max-width: 1240px; width: 100%; margin: 0 auto; box-sizing: border-box">
+
+  <main style="flex: 1; min-width: 0; overflow-y: auto; box-sizing: border-box; padding: 24px 8px 24px 0; display: flex; flex-direction: column; gap: 16px">
+    <div style="padding: 12px 16px; border-radius: 10px; background: #1b1f29; border: 1px solid #262b37; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8a91a3">A sua ideia</span><span style="font-size: 14px; line-height: 1.5; color: #b9bfce">Quero ver para onde foi o meu dinheiro no mês: quanto gastei em cada categoria, com um gráfico.</span></div>
+
+    <sc-if value="{{ isStart }}" hint-placeholder-val="{{ false }}">
+      <article style="background: #151820; border: 1px solid #262b37; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7c9cff">Novo item · intent</span>
+        <h2 style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em">Como você quer começar este intent?</h2>
+        <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #8a91a3">A entrevista é o padrão, mas nunca é obrigatória: você pode escrever direto, ou parar a entrevista a qualquer momento.</p>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{ hows }}" as="hw" hint-placeholder-count="2">
+            <button type="button" onClick="{{ hw.pick }}" aria-pressed="{{ hw.on }}" style="{{ hw.style }}"><span style="{{ hw.radio }}"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; line-height: 1.4">{{ hw.label }}</span><span style="font-size: 13px; line-height: 1.45; color: #8a91a3">{{ hw.desc }}</span></span><sc-if value="{{ hw.rec }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: rgba(74,222,128,.12); color: #4ade80">Recomendado</span></sc-if></button>
+          </sc-for>
+        </div>
+      </article>
+    </sc-if>
+
+    <sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ false }}">
+      <article style="background: #151820; border: 1px solid #262b37; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7c9cff">Antes das perguntas</span>
+        <h2 style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em">{{ undHead }}</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #e6e8ee">{{ undBody }}</p>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <sc-if value="{{ reread }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; gap: 8px; align-items: baseline; padding: 12px 14px; border-radius: 8px; background: rgba(124,156,255,.08); border: 1px solid rgba(124,156,255,.35); font-size: 13px; font-weight: 600; color: #c9d5ff"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #7c9cff"></span><span>O writer está relendo a sua correção · costuma levar ~10 s</span></div></sc-if>
+          <sc-if value="{{ notReread }}" hint-placeholder-val="{{ true }}">
+          <sc-for list="{{ unds }}" as="un" hint-placeholder-count="2">
+            <button type="button" onClick="{{ un.pick }}" aria-pressed="{{ un.on }}" style="{{ un.style }}"><span style="{{ un.radio }}"></span><span style="flex: 1; font-size: 16px; line-height: 1.4">{{ un.label }}</span></button>
+          </sc-for>
+          <sc-if value="{{ isFix }}" hint-placeholder-val="{{ false }}">
+            <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #8a91a3">O que eu entendi errado?</span>
+            <textarea rows="2" value="{{ undText }}" onChange="{{ onUnd }}" placeholder="Com as suas palavras" style="resize: none; padding: 12px 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-size: 14px; line-height: 1.5"></textarea></label>
+          </sc-if>
+          </sc-if>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #8a91a3">Depois disto vêm de 4 a 6 perguntas curtas, uma por vez.</p>
+      </article>
+    </sc-if>
+
+    <sc-if value="{{ isAsk }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 13px; color: #b9bfce"><strong style="color: #e6e8ee">Pergunta {{ num }} de ~6</strong> · {{ answered }} respondidas</span><span style="font-size: 13px; color: #8a91a3">O writer leu o código antes de perguntar.</span></div>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="6"><button type="button" onClick="{{ d.go }}" aria-label="{{ d.label }}" title="{{ d.label }}" style="{{ d.style }}"></button></sc-for></div>
+      </div>
+      <article style="background: #151820; border: 1px solid #262b37; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em">{{ q.q }}</h2>
+        <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #8a91a3">{{ q.why }}</p>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{ opts }}" as="o" hint-placeholder-count="3">
+            <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.selected }}" style="{{ o.style }}"><span style="{{ o.radio }}"></span><span style="flex: 1; font-size: 16px; line-height: 1.4">{{ o.label }}</span><sc-if value="{{ o.rec }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: rgba(74,222,128,.12); color: #4ade80">Recomendado</span></sc-if></button>
+          </sc-for>
+          <sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}">
+            <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #8a91a3">Escreva a sua resposta</span>
+            <textarea rows="2" value="{{ otherText }}" onChange="{{ onOther }}" placeholder="Com as suas palavras" style="resize: none; padding: 12px 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-size: 14px; line-height: 1.5"></textarea></label>
+          </sc-if>
+        </div>
+        <sc-if value="{{ hasWhy }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: #facc15">{{ whyText }}</p></sc-if>
+        <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid #262b37; padding-top: 16px">
+          <div style="display: flex; gap: 8px">
+            <button type="button" onClick="{{ prev }}" disabled="{{ prevOff }}" title="{{ prevWhy }}" style="height: 34px; padding: 0 14px; border-radius: 10px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 14px">← Voltar</button>
+            <button type="button" onClick="{{ skip }}" style="height: 34px; padding: 0 14px; border-radius: 10px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 14px">Pular esta</button>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button type="button" onClick="{{ stop }}" style="height: 34px; padding: 0 16px; border-radius: 10px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 14px">Pronto, pode escrever</button>
+          </div>
+        </div>
+      </article>
+      <p style="margin: 0; font-size: 13px; color: #8a91a3">O que você pular ou não responder vira uma decisão em aberto no intent, com a recomendação do writer.</p>
+    </sc-if>
+
+    <sc-if value="{{ isWriting }}" hint-placeholder-val="{{ false }}">
+      <article role="status" style="background: rgba(124,156,255,.08); border: 1px solid rgba(124,156,255,.35); border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 700">Escrevendo o rascunho · 20 s · costuma levar ~2 min</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #b9bfce">{{ writingText }}</p>
+        <button type="button" onClick="{{ back }}" style="align-self: flex-start; height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">Parar e voltar à entrevista</button>
+      </article>
+    </sc-if>
+
+    <sc-if value="{{ isReady }}" hint-placeholder-val="{{ false }}">
+      <article style="background: #151820; border: 1px solid rgba(74,222,128,.3); border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4ade80">Rascunho pronto · 1 min 48 s</span>
+        <h2 style="margin: 0; font-size: 20px; font-weight: 700">O intent está escrito e espera a sua leitura</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #b9bfce">{{ readyText }}</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; border-top: 1px solid #262b37; padding-top: 16px">
+          <button type="button" onClick="{{ back }}" style="height: 34px; padding: 0 16px; border-radius: 10px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 14px">Responder mais perguntas</button>
+        </div>
+      </article>
+    </sc-if>
+  </main>
+
+  <aside aria-label="Rascunho se formando" style="flex: 0 0 460px; overflow-y: auto; box-sizing: border-box; padding: 24px 0; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px">{{ draftTitle }}</strong><span style="font-size: 13px; color: #8a91a3">Cada resposta entra aqui na hora. Você revisa tudo depois, no fluxo normal.</span></div>
+    <sc-for list="{{ draft }}" as="s" hint-placeholder-count="5">
+      <section style="background: #151820; border: 1px solid #262b37; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+        <h3 style="margin: 0; font-size: 14px; font-weight: 600">{{ s.title }}</h3>
+        <sc-for list="{{ s.lines }}" as="ln" hint-placeholder-count="1">
+          <div style="display: flex; flex-direction: column; gap: 3px"><span style="{{ ln.style }}">{{ ln.text }}</span><span style="font-size: 12px; color: #8a91a3">{{ ln.tag }}</span></div>
+        </sc-for>
+      </section>
+    </sc-for>
+  </aside>
+</div>
+<div style="flex: none; height: 65px; box-sizing: border-box; border-top: 1px solid #262b37; background: #0e1014; position: relative; z-index: 4">
+  <div style="max-width: 1240px; height: 100%; margin: 0 auto; padding: 0 28px; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-end; gap: 14px">
+    <span role="status" style="{{ nx.hintStyle }}">{{ nx.hint }}</span>
+    <sc-if value="{{ nx.isLink }}" hint-placeholder-val="{{ false }}"><a href="C2.dc.html" style="flex: none; display: inline-flex; align-items: center; height: 34px; padding: 0 22px; border-radius: 8px; background: #7c9cff; color: #151820; font-size: 13px; font-weight: 600; text-decoration: none">Abrir o rascunho e revisar</a></sc-if>
+    <sc-if value="{{ nx.has }}" hint-placeholder-val="{{ true }}"><button type="button" data-focus="next" onClick="{{ nx.run }}" disabled="{{ nx.off }}" title="{{ nx.why }}" style="flex: none; height: 34px; padding: 0 22px; border-radius: 8px; border: 0; background: #7c9cff; color: #151820; font-size: 13px; font-weight: 600">{{ nx.label }}</button></sc-if>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ at: 0, ans: {}, other: {}, ph: 'ask', how: 'interview', und: 'ok', undText: '', undFix: '', reread: false, understood: false }, { ph: 'ready', understood: true, at: 4, ans: { 0: 0, 1: 0, 2: 0, 3: 0 } }); }
+  componentWillUnmount() { clearTimeout(this.tm); }
+  questions() {
+    const Q = (q, why, sec, a, b, la, lb) => ({ q, why, sec, opts: [a, b], lines: [la, lb] });
+    return [
+      Q('Qual é a dor hoje?', 'Pergunto porque Despesas mostra só o total do mês e Categorias mostra contagens, não valores.', 0, 'Só vejo o total; somar por categoria é à mão', 'Não sei quanto falta para cada meta', 'As pessoas veem só o total do mês; para saber quanto foi para cada categoria, somam as linhas à mão.', 'Não dá para ver quanto falta para cada meta sem abrir Metas.'),
+      Q('Onde o resumo deve ficar?', 'No app, uma tela é uma rota e um arquivo de view; um bloco mexeria em Despesas.', 1, 'Uma tela própria no menu', 'Um bloco dentro de Despesas', 'Uma nova entrada “Resumo do mês” no menu lateral.', 'Um bloco de resumo dentro de Despesas.'),
+      Q('Qual período o resumo mostra?', 'Despesas e Metas hoje mostram só o mês atual.', 4, 'Só o mês atual', 'A pessoa escolhe o mês', 'Período: só o mês atual, como Despesas e Metas.', 'Período: a pessoa escolhe o mês.'),
+      Q('O que cada categoria mostra?', 'Você falou em “quanto gastei em cada categoria, com um gráfico”.', 1, 'O valor e a participação no total', 'Só o valor', 'Cada categoria com seu valor e sua participação, mais um gráfico de barras.', 'Cada categoria só com o valor, mais um gráfico de barras.'),
+      Q('O resumo mostra a situação das metas?', 'Metas já calcula ok / perto / acima para cada categoria com meta.', 4, 'Sim, a mesma situação de Metas', 'Não', 'Metas: mostra a mesma situação que Metas calcula.', 'Metas: o resumo não mostra a situação das metas.'),
+      Q('Há alguma restrição que eu deva respeitar?', 'O app hoje não tem backend: os dados ficam no navegador.', 3, 'Sem backend, tudo no navegador', 'Pode usar um serviço externo', 'Sem backend (localStorage); valores em reais no formato do app.', 'Pode usar um serviço externo, a confirmar qual.'),
+    ];
+  }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o), QS = this.questions(), N = QS.length, at = Math.min(S.at, N - 1), q = QS[at], ch = S.ans[at];
+    const answeredIdx = QS.map((_, i) => i).filter((i) => S.ans[i] !== undefined), nA = answeredIdx.length, left = N - nA;
+    const noOther = ch === 2 && !(S.other[at] || '').trim();
+    const write = () => { clearTimeout(this.tm); set({ ph: 'writing' }); this.tm = setTimeout(() => this.state.ph === 'writing' && this.setState({ ph: 'ready' }), 4000); };
+    const opt = (label, n, rec) => { const on = ch === n; return { label, rec, selected: on, pick: () => set({ ans: { ...S.ans, [at]: n } }), style: 'display: flex; align-items: center; gap: 14px; text-align: left; min-height: 54px; padding: 10px 16px; border-radius: 10px; color: #e6e8ee; background: ' + (on ? 'rgba(124,156,255,.14)' : '#1b1f29') + '; border: 2px solid ' + (on ? '#7c9cff' : '#262b37'), radio: 'flex: none; width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: ' + (on ? '6px solid #7c9cff' : '2px solid #6f788c') }; };
+    const text = (i) => S.ans[i] === 2 ? (S.other[i] || '').trim() || '(a sua resposta)' : QS[i].lines[S.ans[i]];
+    const live = S.ph === 'ask' ? '#e6e8ee' : '#e6e8ee';
+    const sec = (title, n, fixed) => { const qs = QS.map((x, i) => ({ x, i })).filter((y) => y.x.sec === n), lines = fixed ? [{ text: fixed, tag: 'lido do código pelo writer', style: 'font-size: 13px; line-height: 1.5; color: #b9bfce' }] : [];
+      qs.forEach(({ x, i }) => lines.push(S.ans[i] !== undefined ? { text: text(i), tag: 'da sua resposta à pergunta ' + (i + 1), style: 'font-size: 13px; line-height: 1.5; color: ' + live } : { text: n === 4 ? x.q + ' Em aberto, com a recomendação: ' + x.opts[0].toLowerCase() + '.' : (S.ph === 'ask' ? 'A escrever: depende da pergunta ' + (i + 1) + '.' : x.lines[0]), tag: S.ph === 'ask' ? 'pergunta ' + (i + 1) + ' ainda sem resposta' : 'sem resposta: o writer usou a recomendação', style: 'font-size: 13px; line-height: 1.5; color: #8a91a3' }));
+      return { title, lines }; };
+    const run = S.ph !== 'ready';
+    const pick = (on) => 'display: flex; align-items: center; gap: 14px; text-align: left; min-height: 54px; padding: 10px 16px; border-radius: 10px; color: #e6e8ee; background: ' + (on ? 'rgba(124,156,255,.14)' : '#1b1f29') + '; border: 2px solid ' + (on ? '#7c9cff' : '#262b37');
+    const dot = (on) => 'flex: none; width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: ' + (on ? '6px solid #7c9cff' : '2px solid #6f788c');
+    const V = {
+      badge: S.ph === 'start' ? 'Novo item · espera você' : S.ph === 'ask' ? 'Entrevista · espera você' : S.ph === 'writing' ? 'Escrevendo o rascunho' : 'Rascunho · espera você',
+      badgeStyle: 'font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: ' + (S.ph === 'writing' ? 'rgba(124,156,255,.15)' : 'rgba(250,204,21,.12)') + '; color: ' + (S.ph === 'writing' ? '#7c9cff' : '#facc15'),
+      sub: S.ph === 'start' ? 'Intent · como começar' : S.ph === 'ask' ? 'Intent · entrevista antes do rascunho' : S.ph === 'writing' ? 'Intent · rascunho em escrita' : 'Intent · rascunho',
+      intentBar: 'height: 5px; border-radius: 3px; background: ' + (S.ph === 'writing' ? '#7c9cff' : '#facc15'), intentLabel: 'font-size: 12px; font-weight: 600; color: ' + (S.ph === 'writing' ? '#c9d5ff' : '#facc15'),
+      isStart: S.ph === 'start', isConfirm: S.ph === 'ask' && !S.understood, reread: !!S.reread, notReread: !S.reread, undHead: S.undFix ? 'Entendi assim, agora:' : 'Entendi assim:', undBody: 'Você quer uma tela nova que mostre, para o mês atual, quanto foi gasto em cada categoria: o valor, a participação no total e um gráfico.' + (S.undFix ? ' Com o seu ajuste: ' + S.undFix + '.' : '') + ' Despesas e Categorias continuam como estão.', isFix: S.und === 'fix', undText: S.undText, onUnd: (e) => set({ undText: e.target.value }),
+      hows: [['interview', 'Começar com entrevista', 'O writer faz de 4 a 6 perguntas curtas, uma por vez, e o rascunho se forma ao lado.', true], ['direct', 'Escrever direto', 'O writer lê o código e escreve o rascunho só com a sua ideia; o que faltar vira decisão em aberto.', false]].map(([id, label, desc, rec]) => ({ label, desc, rec, on: S.how === id, pick: () => set({ how: id }), style: pick(S.how === id), radio: dot(S.how === id) })),
+      unds: [['ok', 'Está certo'], ['fix', 'Ajustar']].map(([id, label]) => ({ label, on: S.und === id, pick: () => set({ und: id }), style: pick(S.und === id), radio: dot(S.und === id) })),
+      isAsk: S.ph === 'ask' && S.understood, isWriting: S.ph === 'writing', isReady: S.ph === 'ready', num: at + 1, answered: nA, q,
+      dots: QS.map((x, i) => ({ go: () => set({ at: i }), label: 'Pergunta ' + (i + 1) + (S.ans[i] !== undefined ? ' · respondida' : ''), style: 'height: 24px; padding: 9px 0; border: 0; border-radius: 10px; background-clip: content-box; background-color: ' + (S.ans[i] !== undefined ? '#4ade80' : '#2a3040') + (i === at ? '; outline: 2px solid #7c9cff; outline-offset: -4px' : '') })),
+      opts: [opt(q.opts[0], 0, true), opt(q.opts[1], 1, false), opt('Outro', 2, false)],
+      isOther: ch === 2, otherText: S.other[at] || '', onOther: (e) => set({ other: { ...S.other, [at]: e.target.value } }),
+      whyText: ch === undefined ? 'Escolha uma opção, ou use “Pular esta”.' : noOther ? 'Escreva a sua resposta em “Outro”.' : '', hasWhy: noOther,
+      answerOff: ch === undefined || noOther, answerLabel: at === N - 1 ? 'Responder e escrever o rascunho' : 'Responder e seguir',
+      answer: () => at === N - 1 ? write() : set({ at: at + 1 }),
+      skip: () => { const ans = { ...S.ans }; delete ans[at]; if (at === N - 1) { set({ ans }); write(); } else set({ ans, at: at + 1 }); },
+      prev: () => set({ at: at - 1 }), prevOff: at === 0, prevWhy: at === 0 ? 'Esta é a primeira pergunta' : 'Volta para a pergunta anterior',
+      stop: write, back: () => { clearTimeout(this.tm); set({ ph: 'ask' }); },
+      writingText: nA + (nA === 1 ? ' resposta entra' : ' respostas entram') + ' no texto' + (left ? '; ' + left + (left === 1 ? ' pergunta sem resposta vira decisão em aberto' : ' perguntas sem resposta viram decisões em aberto') + ', com recomendação.' : '.'),
+      readyText: nA + (nA === 1 ? ' resposta sua já está' : ' respostas suas já estão') + ' no texto' + (left ? ' e ' + left + (left === 1 ? ' pergunta sem resposta virou decisão em aberto' : ' perguntas sem resposta viraram decisões em aberto') + ', cada uma com a recomendação do writer.' : '.') + ' Daqui em diante é o fluxo normal: ler por seções, decidir, pedir mudanças e enviar para revisão.',
+      draftTitle: S.ph === 'ready' ? 'O rascunho do intent' : 'O rascunho se formando',
+      draft: [sec('Problema', 0), sec('Resultado esperado', 1), sec('Quem e o que é afetado', 2, 'Pessoas que usam o app; src/app.js (ROUTES), um novo src/views/summary.js, src/store.js só para leitura, tests/.'), sec('Restrições', 3), sec('Decisões', 4)],
+    };
+    const step = (label, run, hint, off, why) => ({ has: true, label, run, hint, off: !!off, why: why || '', hintStyle: 'min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #b9bfce' });
+    const wait = (hint) => ({ has: false, hint, hintStyle: 'min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; color: #c9d5ff' });
+    const noFix = S.und === 'fix' && !S.undText.trim();
+    V.nx = S.ph === 'start' ? step(S.how === 'direct' ? 'Escrever o rascunho' : 'Começar a entrevista', () => S.how === 'direct' ? V.stop() : set({ ph: 'ask', understood: false }), S.how === 'direct' ? 'Sem entrevista: o writer escreve só com a sua ideia' : 'Entrevista: de 4 a 6 perguntas, você pode parar quando quiser')
+      : S.ph === 'ask' && !S.understood && S.reread ? wait('O writer está relendo a sua correção · costuma levar ~10 s')
+      : S.ph === 'ask' && !S.understood ? step(S.und === 'fix' ? 'Enviar o ajuste' : 'Está certo, seguir', () => { if (S.und !== 'fix') return set({ understood: true }); set({ reread: true }); clearTimeout(this.tm); this.tm = setTimeout(() => this.state.reread && this.setState({ reread: false, undFix: this.state.undText.trim().replace(/\.$/, ''), undText: '', und: 'ok' }), 3000); }, S.und === 'fix' ? 'O writer repete o que entendeu antes das perguntas' : S.undFix ? 'Confirme o entendimento corrigido' : 'Confirme o que o writer entendiu da sua ideia', noFix, 'Escreva o que ajustar')
+      : S.ph === 'writing' ? wait('O writer está escrevendo o rascunho · costuma levar ~2 min')
+      : S.ph === 'ready' ? { has: false, isLink: true, hint: 'O rascunho espera a sua leitura', hintStyle: 'font-size: 13px; color: #b9bfce' }
+      : step(V.answerLabel, V.answer, 'Pergunta ' + (at + 1) + ' de ~6 · ' + (ch === undefined ? 'escolha uma opção, ou pule' : 'resposta escolhida'), V.answerOff, V.whyText);
+    return V;
+  }
+}
+</script>
+</body>
+</html>

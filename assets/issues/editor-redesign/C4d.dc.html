@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>C4d · Revisão pronta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#0e1014}
+a{color:#7c9cff}a:hover{color:#c9d5ff}
+textarea,button{font-family:inherit;cursor:pointer}
+textarea{cursor:text}
+button:disabled{opacity:.45;cursor:not-allowed}
+textarea:focus{outline:none;border-color:#7c9cff}
+button:focus-visible{outline:2px solid #7c9cff;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; overflow: hidden; position: relative; background: #0e1014; color: #e6e8ee; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; box-sizing: border-box; display: flex; flex-direction: column">
+<sc-if value="{{ strip }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 6px 28px; border-bottom: 1px dashed #3a4150; font-size: 12px; color: #8a91a3"><span>Prévia do momento (só no protótipo):</span><sc-for list="{{ fx.switches }}" as="sw" hint-placeholder-count="8"><button type="button" onClick="{{ sw.pick }}" aria-pressed="{{ sw.on }}" style="{{ sw.style }}">{{ sw.label }}</button></sc-for></div></sc-if>
+<div style="">
+<header style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 12px 28px; border-bottom: 1px solid #262b37">
+  <button type="button" aria-label="Voltar para Documentos" style="width: 34px; height: 34px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 18px">←</button>
+  <div style="flex: 1 1 220px; min-width: 0">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h1 style="margin: 0; font-size: 18px; font-weight: 600">Resumo do mês</h1><span style="{{ fx.badgeStyle }}">{{ fx.badge }}</span><sc-if value="{{ fx.band.hasScore }}" hint-placeholder-val="{{ false }}"><span style="{{ fx.score.mini }}">nota {{ fx.score.num }}</span></sc-if></div>
+    <div style="font-size: 13px; color: #8a91a3; margin-top: 3px">{{ fx.sub }}</div>
+  </div>
+  <div style="flex: 0 1 360px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+    <sc-for list="{{ fx.track }}" as="tr" hint-placeholder-count="5"><div style="display: flex; flex-direction: column; gap: 5px"><div style="{{ tr.bar }}"></div><span style="{{ tr.label }}">{{ tr.name }}</span></div></sc-for>
+  </div>
+
+</header>
+<sc-if value="{{ fx.band.show }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="{{ fx.band.style }}">
+  <div style="max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+      <sc-if value="{{ fx.band.hasScore }}" hint-placeholder-val="{{ false }}"><div style="flex: none; display: flex; align-items: center; gap: 12px"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#262b37" stroke-width="5"></circle><circle cx="22" cy="22" r="18" fill="none" stroke="{{ fx.score.color }}" stroke-width="5" stroke-linecap="round" stroke-dasharray="{{ fx.score.dash }}" transform="rotate(-90 22 22)"></circle></svg><div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 22px; font-weight: 700; line-height: 1">{{ fx.score.num }}<span style="font-size: 13px; font-weight: 400; color: #8a91a3"> / 10</span></span><span style="{{ fx.score.verdictStyle }}">{{ fx.score.verdict }}</span></div><span style="{{ fx.score.chipStyle }}">{{ fx.score.chip }}</span></div></sc-if>
+      <strong style="font-size: 16px">{{ fx.band.title }}</strong><span style="flex: 1 1 300px; font-size: 13px; line-height: 1.45; color: #b9bfce">{{ fx.band.detail }}</span>
+      <sc-for list="{{ fx.band.acts }}" as="ba" hint-placeholder-count="0"><button type="button" onClick="{{ ba.run }}" style="{{ ba.style }}">{{ ba.label }}</button></sc-for>
+    </div>
+    <sc-if value="{{ fx.band.hasSteps }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 18px; flex-wrap: wrap"><sc-for list="{{ fx.band.steps }}" as="st" hint-placeholder-count="4"><span style="display: flex; gap: 8px; align-items: center"><span style="{{ st.dot }}">{{ st.mark }}</span><span style="{{ st.text }}">{{ st.name }}</span></span></sc-for></div></sc-if>
+    <sc-for list="{{ fx.band.rows }}" as="br" hint-placeholder-count="0">
+      <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 12px; border-radius: 8px; background: #1b1f29; border: 1px solid #262b37">
+        <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 600; color: #c9d5ff">{{ br.sec }}</span><span style="font-size: 13px; line-height: 1.4; color: #8a91a3; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden">“{{ br.quote }}”</span><span style="font-size: 14px">{{ br.text }}</span></div>
+        <sc-for list="{{ br.acts }}" as="ra" hint-placeholder-count="0"><button type="button" onClick="{{ ra.run }}" style="{{ ra.style }}">{{ ra.label }}</button></sc-for>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{ fx.isDraft }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Rascunho em escrita" style="padding: 40px 24px">
+  <div style="max-width: 720px; margin: 0 auto; box-sizing: border-box; background: #151820; border: 1px dashed #3a4150; border-radius: 12px; padding: 36px 40px; display: flex; flex-direction: column; gap: 16px">
+    <h2 style="margin: 0; font-size: 20px; font-weight: 700">O rascunho ainda está sendo escrito</h2>
+    <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #b9bfce">O documento aparece aqui quando o writer terminar. Ainda não há nada para ler nem revisar.</p>
+    <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 10px; padding: 8px 0"><div style="height: 12px; width: 40%; border-radius: 6px; background: #262b37"></div><div style="height: 12px; border-radius: 6px; background: #1b1f29"></div><div style="height: 12px; width: 85%; border-radius: 6px; background: #1b1f29"></div><div style="height: 12px; width: 60%; border-radius: 6px; background: #1b1f29"></div></div>
+    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border-top: 1px solid #262b37; padding-top: 16px"><button type="button" disabled title="{{ fx.lock }}" style="height: 34px; padding: 0 16px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">Pedir mudança</button><button type="button" disabled title="{{ fx.lock }}" style="height: 34px; padding: 0 16px; border-radius: 8px; border: 0; background: #7c9cff; color: #151820; font-size: 13px; font-weight: 600">Enviar para revisão</button><span style="font-size: 13px; color: #8a91a3">{{ fx.lock }}</span></div>
+  </div>
+</section>
+</sc-if>
+<sc-if value="{{ mstrip }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 6px 28px; border-bottom: 1px dashed #3a4150; font-size: 12px; color: #8a91a3"><span>Estado do mockup (só no protótipo):</span><sc-for list="{{ mstates }}" as="ms" hint-placeholder-count="6"><button type="button" onClick="{{ ms.pick }}" aria-pressed="{{ ms.on }}" style="{{ ms.style }}">{{ ms.label }}</button></sc-for></div></sc-if>
+
+<div style="{{ bodyStyle }}">
+
+  <nav aria-label="Seções" style="flex: 0 0 320px; overflow-y: auto; padding: 24px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px 10px">
+      <span style="font-size: 13px; color: #b9bfce"><strong style="color: #e6e8ee">{{ doneCount }} de {{ total }}</strong> revisados</span>
+      <div style="height: 6px; border-radius: 3px; background: #2a3040; overflow: hidden"><div style="{{ progress }}"></div></div>
+    </div>
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="11">
+      <sc-if value="{{ r.hasGroup }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8a91a3; padding: 12px 4px 4px">{{ r.group }}</span></sc-if>
+      <button type="button" onClick="{{ r.go }}" aria-current="{{ r.on }}" style="{{ r.style }}"><span aria-hidden="true" style="{{ r.dot }}"></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px">{{ r.label }}</span><span style="{{ r.tag }}">{{ r.state }}</span></button>
+    </sc-for>
+  </nav>
+
+  <main style="{{ mainStyle }}">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+        <sc-if value="{{ hasDecBar }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ acceptAll }}" disabled="{{ acceptAllOff }}" title="{{ acceptAllWhy }}" style="height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">Aceitar todas as recomendações</button></sc-if>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center">
+        <sc-if value="{{ hasQueue }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ openQueue }}" style="height: 34px; padding: 0 14px; border-radius: 99px; border: 1px solid rgba(250,204,21,.3); background: rgba(250,204,21,.12); color: #facc15; font-size: 13px; font-weight: 600">{{ qCount }} na fila</button></sc-if>
+        <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ false }}">
+          <div style="position: relative">
+            <button type="button" onClick="{{ toggleMore }}" aria-expanded="{{ moreOpen }}" style="height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">Mais ▾</button>
+            <sc-if value="{{ moreOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; right: 0; top: 50px; z-index: 2; width: 300px; box-sizing: border-box; background: #151820; border: 1px solid #262b37; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 12px 32px rgba(0,0,0,.5)">
+                <span style="padding: 8px 10px; font-size: 13px; line-height: 1.45; color: #8a91a3">Você lê e edita em português, a língua do seu perfil. O original em inglês acompanha sozinho.</span>
+                <button type="button" onClick="{{ viewOrig }}" style="min-height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; text-align: left; color: #e6e8ee; font-size: 13px">Ver no original (inglês) · só leitura</button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+    <sc-if value="{{ isOrig }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 16px; border-radius: 10px; background: rgba(124,156,255,.08); border: 1px solid rgba(124,156,255,.35)"><span style="flex: 1 1 280px; font-size: 13px"><strong>Você está vendo o original em inglês</strong> · só leitura</span><button type="button" onClick="{{ backLang }}" style="height: 34px; padding: 0 16px; border-radius: 8px; border: 0; background: #7c9cff; color: #151820; font-size: 13px; font-weight: 600">Voltar ao português</button></div>
+    </sc-if>
+
+    <sc-if value="{{ isStep }}" hint-placeholder-val="{{ true }}">
+    <article style="background: #151820; border: 1px solid #262b37; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7c9cff">{{ kicker }}</span>
+      <h2 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">{{ cur.title }}</h2>
+      <button type="button" onClick="{{ selectPassage }}" aria-pressed="{{ selected }}" title="{{ passageTitle }}" style="{{ passage }}">{{ cur.body }}</button>
+      <sc-for list="{{ marks }}" as="m" hint-placeholder-count="0">
+        <div style="display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: {{ m.color }}"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: {{ m.dot }}"></span><span>{{ m.label }} “{{ m.text }}”</span></div>
+      </sc-for>
+      <sc-if value="{{ trFail }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 12px; border-radius: 8px; background: rgba(248,113,113,.12); border: 1px solid rgba(248,113,113,.3); font-size: 13px; line-height: 1.45"><span style="flex: 1 1 260px">{{ trText }}</span><button type="button" onClick="{{ retryTr }}" disabled="{{ trBusy }}" style="height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px; font-weight: 600">{{ trLabel }}</button></div></sc-if>
+      <sc-if value="{{ mockShow }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ mockNo }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 16px 20px; border-radius: 10px; background: #1b1f29; border: 1px solid #262b37"><span style="flex: 1 1 300px; font-size: 14px; line-height: 1.5; color: #b9bfce">Esta spec não tem tela nova: ela só muda o que já existe. Sem mockup, a run usa só os requisitos.</span><button type="button" onClick="{{ drawAnyway }}" disabled="{{ mockOff }}" title="{{ mockWhy }}" style="height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">Desenhar uma tela mesmo assim</button></div>
+        </sc-if>
+        <sc-for list="{{ screens }}" as="sn" hint-placeholder-count="2">
+          <div style="{{ sn.box }}">
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><strong style="font-size: 16px">Tela · {{ sn.name }}</strong><span style="{{ sn.pill }}">{{ sn.state }}</span><span style="flex: 1"></span><span style="font-size: 13px; color: #8a91a3">cobre</span><sc-for list="{{ sn.covers }}" as="rq" hint-placeholder-count="2"><button type="button" onClick="{{ rq.go }}" title="{{ rq.text }}" style="min-height: 32px; padding: 0 10px; border-radius: 99px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 12px; font-weight: 600; text-decoration: underline">{{ rq.id }}</button></sc-for></div>
+            <sc-if value="{{ sn.isNone }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 13px; line-height: 1.5; color: #8a91a3">Sugestão, opcional: o writer desenha esta tela com o pedido já montado a partir do intent e dos requisitos e decisões da spec.</span>
+              <div style="display: flex; gap: 10px; align-items: center"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #b9bfce">“{{ sn.prompt }}”</span><button type="button" onClick="{{ sn.toggle }}" aria-expanded="{{ sn.open }}" style="flex: none; height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">{{ sn.promptBtn }}</button></div>
+              <sc-if value="{{ sn.open }}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600">Pedido do mockup (pode editar)</span><textarea rows="2" value="{{ sn.prompt }}" onChange="{{ sn.onPrompt }}" style="resize: none; padding: 7px 9px; border-radius: 8px; border: 1px solid #262b37; background: #151820; color: #e6e8ee; font-size: 13px; line-height: 1.45"></textarea></label></sc-if>
+              <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px; color: #8a91a3"><span>Kit visual: <strong style="color: #b9bfce">Craftorio Demo</strong></span><span>~US$ 0,20 · costuma levar ~40 s</span><span style="flex: 1"></span><button type="button" onClick="{{ sn.skip }}" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 0; background: transparent; color: #8a91a3; font-size: 13px">Agora não</button><button type="button" onClick="{{ sn.gen }}" disabled="{{ sn.off }}" title="{{ sn.why }}" style="height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">Gerar mockup</button></div>
+            </sc-if>
+            <sc-if value="{{ sn.isGen }}" hint-placeholder-val="{{ false }}">
+              <div role="status" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><span style="flex: 1 1 300px; font-size: 13px; color: #c9d5ff; font-weight: 600">Gerando o mockup · 12 s · costuma levar ~40 s</span><button type="button" onClick="{{ sn.cancel }}" style="height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">Cancelar</button></div>
+            </sc-if>
+            <sc-if value="{{ sn.hasThumb }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; gap: 18px; flex-wrap: wrap">
+                <div role="img" aria-label="Miniatura do mockup" style="flex: none; width: 240px; height: 150px; box-sizing: border-box; border-radius: 8px; border: 1px solid #3a4150; background: #151820; display: flex; overflow: hidden">
+                  <div style="flex: none; width: 54px; background: #1b1f29; padding: 10px 7px; display: flex; flex-direction: column; gap: 7px"><div style="height: 5px; border-radius: 3px; background: #3a4150"></div><div style="height: 5px; border-radius: 3px; background: #3a4150"></div><div style="height: 5px; border-radius: 3px; background: #7c9cff"></div><div style="height: 5px; border-radius: 3px; background: #3a4150"></div></div>
+                  <div style="flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 8px"><div style="height: 8px; width: 55%; border-radius: 4px; background: #b9bfce"></div>
+                    <div style="display: flex; gap: 6px; align-items: center"><div style="width: 30px; height: 5px; border-radius: 3px; background: #6f788c"></div><div style="flex: 1; height: 9px; border-radius: 3px; background: #2a3040"><div style="width: 78%; height: 100%; border-radius: 3px; background: #7c9cff"></div></div></div>
+                    <div style="display: flex; gap: 6px; align-items: center"><div style="width: 30px; height: 5px; border-radius: 3px; background: #6f788c"></div><div style="flex: 1; height: 9px; border-radius: 3px; background: #2a3040"><div style="width: 52%; height: 100%; border-radius: 3px; background: #7c9cff"></div></div></div>
+                    <div style="display: flex; gap: 6px; align-items: center"><div style="width: 30px; height: 5px; border-radius: 3px; background: #6f788c"></div><div style="flex: 1; height: 9px; border-radius: 3px; background: #2a3040"><div style="width: 31%; height: 100%; border-radius: 3px; background: #7c9cff"></div></div></div>
+                    <div style="display: flex; gap: 6px; align-items: center"><div style="width: 30px; height: 5px; border-radius: 3px; background: #6f788c"></div><div style="flex: 1; height: 9px; border-radius: 3px; background: #2a3040"><div style="width: 12%; height: 100%; border-radius: 3px; background: #7c9cff"></div></div></div>
+                  </div>
+                </div>
+                <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+                  <sc-if value="{{ sn.isStale }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; gap: 8px; align-items: baseline; font-size: 13px; line-height: 1.45; color: #facc15"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #facc15"></span><span>A spec mudou depois deste mockup: <button type="button" onClick="{{ sn.goStale }}" style="min-height: 32px; padding: 0 2px; border: 0; background: transparent; color: #facc15; font-size: 13px; font-weight: 600; text-decoration: underline">R3</button>. O aceite não fica bloqueado; o aviso segue com a spec.</span></div></sc-if>
+                  <span style="font-size: 13px; line-height: 1.5; color: #b9bfce">{{ sn.line }}</span>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                    <button type="button" style="height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">Abrir no editor de Mockups</button>
+                    <button type="button" onClick="{{ sn.gen }}" disabled="{{ sn.off }}" title="{{ sn.why }}" style="height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">{{ sn.regenLabel }}</button>
+                    <button type="button" onClick="{{ sn.remove }}" disabled="{{ sn.off }}" title="{{ sn.why }}" style="height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">Remover</button>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ sn.isOff }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><span style="flex: 1 1 300px; font-size: 13px; color: #8a91a3">Sem mockup: a run usa só os requisitos da spec.</span><button type="button" onClick="{{ sn.back }}" disabled="{{ sn.off }}" title="{{ sn.why }}" style="height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">Gerar mesmo assim</button></div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <sc-if value="{{ hasUncov }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: #b9bfce"><span>{{ uncovText }}</span><sc-for list="{{ uncov }}" as="rq" hint-placeholder-count="2"><button type="button" onClick="{{ rq.go }}" title="{{ rq.text }}" style="min-height: 32px; padding: 0 10px; border-radius: 99px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 12px; font-weight: 600; text-decoration: underline">{{ rq.id }}</button></sc-for><span style="font-size: 13px; color: #8a91a3">Não bloqueia: só mostra o que nenhuma tela desenha ainda.</span></div>
+        </sc-if>
+      </sc-if>
+<sc-if value="{{ nc.show }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 10px; background: rgba(124,156,255,.14); border: 1px solid rgba(124,156,255,.35)">
+  <div style="display: flex; gap: 8px; align-items: center"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #7c9cff"></span><strong style="font-size: 13px; color: #c9d5ff">{{ nc.head }}</strong></div>
+  <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #e6e8ee">{{ nc.text }}</p>
+  <sc-if value="{{ nc.asking }}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #c9d5ff">Motivo do descarte (opcional)</span><textarea rows="1" value="{{ nc.reason }}" onChange="{{ nc.onReason }}" placeholder="Ex.: já está coberto em D4" style="resize: vertical; padding: 10px 12px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-size: 14px"></textarea></label></sc-if>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ nc.acts }}" as="na" hint-placeholder-count="3"><button type="button" onClick="{{ na.run }}" style="{{ na.style }}">{{ na.label }}</button></sc-for></div>
+</div>
+</sc-if>
+      <sc-if value="{{ isOpenDec }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{ opts }}" as="o" hint-placeholder-count="3">
+            <button type="button" data-focus="{{ o.fid }}" onClick="{{ o.pick }}" aria-pressed="{{ o.selected }}" disabled="{{ o.off }}" title="{{ o.why }}" style="{{ o.style }}"><span style="{{ o.radio }}"></span><span style="flex: 1; font-size: 16px; line-height: 1.4">{{ o.label }}</span><sc-if value="{{ o.rec }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: rgba(74,222,128,.12); color: #4ade80">Recomendado</span></sc-if></button>
+          </sc-for>
+          <sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}">
+            <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #8a91a3">Escreva a sua resposta para esta decisão</span>
+            <textarea rows="2" value="{{ otherText }}" onChange="{{ onOther }}" placeholder="A sua resposta" style="resize: vertical; padding: 12px 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-size: 14px; line-height: 1.5"></textarea></label>
+          </sc-if>
+          <p style="margin: 0; font-size: 13px; color: #8a91a3">Escolher uma opção guarda a resposta e leva você à próxima decisão. O writer grava todas de uma vez em “Gravar decisões”.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isDecided }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border-radius: 10px; background: #1b1f29; border: 1px solid rgba(74,222,128,.3)">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4ade80">{{ decHead }}</span>
+          <span style="font-size: 18px; font-weight: 600; line-height: 1.4">{{ answer }}</span>
+          <div style="display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: {{ decColor }}"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: {{ decDot }}"></span><span>{{ decStatus }}</span></div>
+          <button type="button" onClick="{{ reopen }}" disabled="{{ reopenOff }}" title="{{ reopenWhy }}" style="align-self: flex-start; height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">{{ reopenLabel }}</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ hasWhy }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: #facc15">{{ whyText }}</p></sc-if>
+      <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid #262b37; padding-top: 18px">
+        <button type="button" onClick="{{ ask }}" disabled="{{ askOff }}" title="{{ askWhy }}" style="height: 34px; padding: 0 16px; border-radius: 10px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 14px">Pedir mudança ao writer</button>
+      </div>
+    </article>
+    </sc-if>
+
+    <sc-if value="{{ isEnd }}" hint-placeholder-val="{{ false }}">
+    <article style="background: #151820; border: 1px solid #262b37; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7c9cff">Resumo e envio</span>
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700">{{ endTitle }}</h2>
+      <sc-for list="{{ recap }}" as="rc" hint-placeholder-count="6">
+        <button type="button" onClick="{{ rc.go }}" style="display: flex; gap: 12px; align-items: baseline; text-align: left; padding: 10px 12px; min-height: 34px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-size: 13px"><span style="flex: none; font-family: 'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace; font-size: 12px; color: #8a91a3">{{ rc.id }}</span><span style="flex: 1; color: #b9bfce">{{ rc.q }}</span><span style="{{ rc.ansStyle }}">{{ rc.ans }}</span></button>
+      </sc-for>
+      <p style="margin: 0; font-size: 13px; color: #8a91a3">{{ endNote }}</p>
+    </article>
+    </sc-if>
+    <sc-if value="{{ hasFlash }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 13px; color: #c9d5ff">{{ flash }}</p></sc-if>
+  </main>
+</div>
+
+<sc-if value="{{ drawer }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Writer" style="position: absolute; left: 0; right: 0; bottom: 65px; z-index: 3; max-height: 430px; overflow-y: auto; box-sizing: border-box; background: #151820; border-top: 1px solid #262b37; box-shadow: 0 -16px 40px rgba(0,0,0,.55)">
+  <div style="max-width: 1184px; margin: 0 auto">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 10px 18px; border-bottom: 1px solid #262b37">
+      <strong style="flex: none; font-size: 14px">Pedir ao writer</strong>
+      <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #8a91a3"><span style="color: #e6e8ee; font-weight: 600">{{ selSec }}</span> · “{{ selQuote }}”</span>
+      <button type="button" onClick="{{ toggleQ }}" aria-expanded="{{ qOpen }}" style="{{ qBtnStyle }}">{{ qBtnLabel }}</button>
+      <button type="button" onClick="{{ closeDrawer }}" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 0; background: transparent; color: #8a91a3; font-size: 13px">Fechar</button>
+    </div>
+    <sc-if value="{{ qOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 18px; border-bottom: 1px solid #262b37">
+      <sc-for list="{{ qList }}" as="qi" hint-placeholder-count="2">
+        <div style="display: flex; gap: 6px; align-items: stretch">
+          <button type="button" onClick="{{ qi.go }}" title="Ir para o trecho" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 10px 12px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee"><span style="font-size: 12px; font-weight: 600; color: #facc15">{{ qi.sec }}</span><span style="font-size: 13px; line-height: 1.4; color: #8a91a3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">“{{ qi.quote }}”</span><span style="font-size: 14px">{{ qi.text }}</span></button>
+          <button type="button" onClick="{{ qi.edit }}" style="min-width: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">Editar</button>
+          <button type="button" onClick="{{ qi.remove }}" aria-label="Remover pedido" style="width: 34px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 16px">×</button>
+        </div>
+      </sc-for>
+      <sc-if value="{{ qEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: #8a91a3">A fila está vazia. Pedidos em “Fila” ficam aqui até você aplicar todos de uma vez.</p></sc-if>
+      <div style="display: flex; justify-content: flex-end"><button type="button" onClick="{{ fx.applyQueue }}" disabled="{{ applyOff }}" title="{{ applyTitle }}" style="height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">Aplicar a fila</button></div>
+    </div>
+    </sc-if>
+    <div style="padding: 12px 18px">
+      <label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600">Pedido</span>
+      <textarea rows="2" value="{{ req }}" onChange="{{ onReq }}" placeholder="Diga o que mudar na seleção, ou anexe uma captura de tela" style="resize: none; padding: 7px 9px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-size: 13px; line-height: 1.45"></textarea></label>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center; padding: 10px 18px 12px; border-top: 1px solid #262b37">
+      <div style="flex: none; display: inline-flex; border: 1px solid #262b37; border-radius: 8px; padding: 2px; background: #1b1f29; gap: 2px"><button type="button" onClick="{{ modeNow }}" aria-pressed="{{ isNow }}" disabled="{{ nowOff }}" title="{{ nowWhy }}" style="{{ nowStyle }}">Aplicar agora</button><button type="button" onClick="{{ modeQueue }}" aria-pressed="{{ isQueue }}" style="{{ queueStyle }}">Fila</button></div>
+      <button type="button" onClick="{{ attach }}" style="flex: none; height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600; font-size: 13px">{{ attachLabel }}</button>
+      <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #8a91a3">{{ modeHelp }}</span>
+    </div>
+  </div>
+</section>
+</sc-if>
+<div style="flex: none; height: 65px; box-sizing: border-box; border-top: 1px solid #262b37; background: #0e1014; position: relative; z-index: 4">
+  <div style="max-width: 1240px; height: 100%; margin: 0 auto; padding: 0 28px; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-end; gap: 14px">
+    <span role="status" style="{{ nx.hintStyle }}">{{ nx.hint }}</span>
+    <sc-if value="{{ nx.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ nx.href }}" onClick="{{ nx.run }}" style="flex: none; display: inline-flex; align-items: center; height: 34px; padding: 0 22px; border-radius: 8px; background: #7c9cff; color: #151820; font-size: 13px; font-weight: 600; text-decoration: none">{{ nx.label }}</a></sc-if>
+    <sc-if value="{{ nx.has }}" hint-placeholder-val="{{ true }}"><button type="button" data-focus="next" onClick="{{ nx.run }}" disabled="{{ nx.off }}" title="{{ nx.why }}" style="flex: none; height: 34px; padding: 0 22px; border-radius: 8px; border: 0; background: #7c9cff; color: #151820; font-size: 13px; font-weight: 600">{{ nx.label }}</button></sc-if>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ cur: 0, lang: 'pt', more: true, strip: false, mock: 'none', mstrip: false, mock2: 'none', promptOpen: -1, prompt2: 'Menu lateral com o item novo “Resumo do mês” logo abaixo de Despesas, marcado como ativo.', prompt: 'Item novo no menu; uma linha por categoria com valor e porcentagem; gráfico de barras do mês atual; categorias sem gasto com R$ 0,00 (D5); linha Sem categoria (D6).', rev: { 6: true, 7: true }, pick: { 6: 0, 7: 0 }, other: {}, dec: { 6: 'done', 7: 'done' }, side: { 7: 'Resultado esperado' }, qOpen: false, moreOpen: false, orig: false, trFail: null, trBusy: false, kind: 'intent', ilang: 'pt', drawer: false, selq: false, req: '', mode: 'queue', img: false, edit: null, queue: [], flash: '', ph: 'edit', applying: [], sugg: [], rn: [{ k: 1, text: 'O resultado proposto não inclui a situação das metas, embora D4 recomende exibi-la. Acrescente um critério observável para o dono conferir esse ponto.' }, { k: 3, text: '“Não há prazo além da próxima release” está marcado como suposição, mas a próxima release não aparece como prazo confirmado no contexto consultado. Mantenha-o como pergunta com recomendação ou deixe claro que é uma hipótese.' }], dis: null, reason: '', ret: null, plan: 'no', made: 0, score: 9.7, fresh: 0, stage: 'k' }, { strip: true, ph: 'scored', cur: 1 }); }
+  openEdit(k, text, n) { return { cur: k, drawer: true, selq: true, req: text, edit: n, mode: 'queue' }; }
+  goTo(k) { return { cur: k, selq: false }; }
+  focusOn(id) { setTimeout(() => { const el = typeof document !== 'undefined' && document.querySelector('[data-focus="' + id + '"]'); if (el) el.focus(); }, 80); }
+  componentWillUnmount() { clearTimeout(this.tm); }
+  items() {
+    const kd = this.state.kind; if (kd === 'plan' || kd === 'spec') return this.docItems(kd);
+    const T = (pt, title, body, bpt) => ({ pt, short: title, title, body, tpt: pt, bpt });
+    const D = (n, title, body, a, b, tpt, bpt, apt, bpt2) => ({ short: 'D' + n, title, body, opts: [a, b], tpt, bpt, optsPt: [apt, bpt2] });
+    const list = [
+      T('Problema', 'Problem', 'People see only the month\'s total on Despesas. To know how much went to Alimentação they add the rows by hand; Categorias shows counts, not amounts.', 'As pessoas veem só o total do mês em Despesas. Para saber quanto foi para Alimentação, somam as linhas à mão; Categorias mostra contagens, não valores.'),
+      T('Resultado esperado', 'Proposed outcome', 'A new "Resumo do mês" entry in the side menu shows the current month by category, each with its amount and share, plus a bar chart; Despesas and Categorias stay as they are.', 'Uma nova entrada "Resumo do mês" no menu lateral mostra o mês atual por categoria, cada uma com seu valor e sua participação, mais um gráfico de barras; Despesas e Categorias ficam como estão.'),
+      T('Quem e o que é afetado', 'Affected users and systems', 'People using the app; src/app.js (ROUTES), a new src/views/summary.js, src/store.js read only, tests/.', 'Pessoas que usam o app; src/app.js (ROUTES), um novo src/views/summary.js, src/store.js só para leitura, tests/.'),
+      T('Restrições', 'Constraints', 'No backend (localStorage); amounts in reais with the app\'s money format; months follow Despesas\' rule; one pull request with npm test and the build green.', 'Sem backend (localStorage); valores em reais no formato de dinheiro do app; os meses seguem a regra de Despesas; um pull request com npm test e o build verdes.'),
+      D(1, 'Where does the summary live?', 'Recommended: its own screen. A screen is one route and one view file, and Despesas stays as it is.', 'Own screen in the menu', 'A block inside Despesas', 'Onde fica o resumo?', 'Recomendado: uma tela própria. Uma tela é uma rota e um arquivo de view, e Despesas fica como está.', 'Tela própria no menu', 'Um bloco dentro de Despesas'),
+      D(2, 'Does the summary compare the month with the previous one?', 'Recommended: no, not in this item. The pain is not seeing the breakdown at all; a comparison can be a later item.', 'No, a later item', 'Yes, show the difference per category', 'O resumo compara o mês com o anterior?', 'Recomendado: não, não neste item. A dor é não ver a divisão; a comparação pode ser um item futuro.', 'Não, fica para um item futuro', 'Sim, mostrar a diferença por categoria'),
+      D(3, 'Can the person choose another month?', 'Recommended: no, only the current month, like Despesas and Metas.', 'No, only the current month', 'Yes, a month picker', 'A pessoa pode escolher outro mês?', 'Recomendado: não, só o mês atual, como Despesas e Metas.', 'Não, só o mês atual', 'Sim, um seletor de mês'),
+      D(4, 'Does a category with a goal show its goal status (ok / near / over)?', 'Recommended: yes, the same status Metas computes, so one place answers both questions.', 'Yes, same status as Metas', 'No', 'Uma categoria com meta mostra a situação da meta (ok / perto / acima)?', 'Recomendado: sim, a mesma situação que Metas calcula, para um lugar só responder às duas perguntas.', 'Sim, a mesma situação de Metas', 'Não'),
+      D(5, 'Are categories with no expense this month listed (with R$ 0,00)?', 'Recommended: yes. Listing every category shows where nothing was spent.', 'Yes', 'No, hide them', 'Categorias sem despesa no mês aparecem (com R$ 0,00)?', 'Recomendado: sim. Listar todas mostra onde nada foi gasto.', 'Sim', 'Não, esconder'),
+      D(6, 'Where do expenses whose category no longer exists go?', 'Recommended: one "Sem categoria" line, so the summary still adds up to the month\'s total.', 'One "Sem categoria" line', 'Leave them out of the summary', 'Para onde vão as despesas cuja categoria não existe mais?', 'Recomendado: uma linha "Sem categoria", para o resumo continuar somando o total do mês.', 'Uma linha "Sem categoria"', 'Deixar fora do resumo'),
+    ];
+    return this.state.lang === 'pt' && !this.state.orig ? list.map((it) => ({ ...it, title: it.tpt, body: it.bpt, opts: it.opts && it.optsPt })) : list;
+  }
+  flow() {
+    const S = this.state, ph = S.ph, set = (o) => this.setState(o), IT = this.items();
+    const vis = ph === 'scored' || ph === 'back', human = (k) => IT[k].pt || 'Decisão ' + IT[k].short, after = ph === 'scored' ? 'back' : ph;
+    const isPlan = S.plan === 'yes';
+    const fem = S.kind === 'spec', DN = isPlan ? 'plano' : fem ? 'spec' : 'intent', okd = fem ? 'aceita' : 'aceito';
+    const plural = (n) => n + (n === 1 ? ' pedido' : ' pedidos');
+    const secOf = (k) => IT[k].opts ? (S.lang === 'pt' ? 'Decisões em aberto · ' : 'Open questions · ') + IT[k].short : IT[k].title, quoteOf = (k) => IT[k].opts ? IT[k].title : IT[k].body;
+    const auto = (p) => { clearTimeout(this.tm); this.tm = setTimeout(() => { const s = this.state; if (s.ph !== p) return; this.setState(p === 'apply' ? { ph: s.ret || 'edit', ret: null, applying: [], flash: 'A v2 chegou com as mudanças pedidas.' } : p === 'review' ? { ph: 'scored' } : { ph: 'merged' }); }, 4000); };
+    const go = (p, run) => { const o = { ph: p, flash: '' };
+      if (ph === 'apply' && p !== 'apply') { o.queue = S.applying.concat(S.queue); o.applying = []; }
+      if (p === 'apply' && ph !== 'apply') { o.applying = S.queue.length ? S.queue : [{ k: 1, text: 'um novo menu' }]; o.queue = []; }
+      clearTimeout(this.tm); set(o); if (run) auto(p); };
+    const nA = S.applying.length;
+    const lock = { draft: 'O writer ainda está escrevendo o rascunho.', apply: 'O writer está aplicando ' + plural(nA) + '; novos pedidos entram quando ele terminar.', review: 'Pausado enquanto o revisor lê; volta quando a nota chegar.', scored: 'Edição pausada: aceite, ou aplique uma nota do revisor para voltar à edição.', merge: (fem ? 'A ' : 'O ') + DN + ' foi ' + okd + ' e está indo para a main.', merged: (fem ? 'Esta ' : 'Este ') + DN + ' já foi ' + okd + '; uma mudança agora é um novo item.' }[ph] || (S.orig ? 'O original em inglês é só leitura. Volte ao português para pedir mudanças.' : '');
+    const B = { edit: ['Rascunho · espera você', 'you'], draft: ['Escrevendo o rascunho', 'run'], apply: ['Aplicando pedidos', 'run'], review: ['Em revisão', 'run'], scored: ['Aguarda seu aceite', 'you'], back: ['Devolvido para edição', 'you'], merge: ['Fazendo o merge', 'run'], merged: ['Intent aceito', 'done'] }[ph];
+    const TN = { run: ['rgba(124,156,255,.15)', '#7c9cff', 'rgba(124,156,255,.08)', 'rgba(124,156,255,.35)'], you: ['rgba(250,204,21,.12)', '#facc15', 'rgba(250,204,21,.07)', 'rgba(250,204,21,.3)'], done: ['rgba(74,222,128,.12)', '#4ade80', 'rgba(74,222,128,.07)', 'rgba(74,222,128,.3)'] }[B[1]];
+    let codes = isPlan ? 'dd' + (ph === 'merged' ? 'dw' : (B[1] === 'run' ? 'r' : 'w') + 't') + 't' : ph === 'merged' ? 'drttt' : B[1] === 'run' ? 'rtttt' : 'wtttt';
+    if (isPlan && ph === 'merged') B[0] = 'Plano aceito'; if (isPlan && ph === 'merge') B[0] = 'Criando as issues'; if (S.kind === 'spec') codes = ph === 'merged' ? 'ddrtt' : 'd' + codes[0] + 'ttt';
+    const C = { d: '#4ade80', r: '#7c9cff', w: '#facc15', t: '#262b37' }, L = { d: '#4ade80', r: '#c9d5ff', w: '#facc15', t: '#8a91a3' };
+    const track = ['Intent', 'Spec', 'Plano', 'Construção', 'Entregue'].map((name, i) => ({ name, bar: 'height: 5px; border-radius: 3px; background: ' + C[codes[i]], label: 'font-size: 12px; color: ' + L[codes[i]] + (codes[i] === 't' ? '' : '; font-weight: 600') }));
+    const steps = (names, at) => names.map((name, i) => ({ name, mark: i < at ? '✓' : String(i + 1), dot: 'flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; background: ' + (i < at ? 'rgba(74,222,128,.12)' : i === at ? '#7c9cff' : '#1b1f29') + '; color: ' + (i < at ? '#4ade80' : i === at ? '#0e1014' : '#8a91a3'), text: 'font-size: 13px; color: ' + (i <= at ? '#e6e8ee' : '#8a91a3') + (i === at ? '; font-weight: 600' : '') }));
+    const btn = (label, run, primary) => ({ label, run, style: 'height: 34px; padding: 0 16px; border-radius: 8px; font-size: 13px; ' + (primary === 2 ? 'border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600' : primary ? 'border: 0; background: #7c9cff; color: #151820; font-weight: 600' : 'border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600') });
+    const row = (x, acts) => ({ sec: secOf(x.k), quote: quoteOf(x.k), text: x.text, acts: acts || [] });
+    const band = { show: ph !== 'edit', style: 'padding: 14px 28px; border-bottom: 1px solid ' + TN[3] + '; max-height: 210px; overflow-y: auto; box-sizing: border-box; flex: none; background: ' + TN[2], title: '', detail: '', steps: [], rows: [], acts: [] };
+    if (ph === 'draft') Object.assign(band, { title: 'Escrevendo o primeiro rascunho · 1 min 12 s · costuma levar ~2 min', detail: 'O documento fica bloqueado até o rascunho chegar.', steps: steps(['Lendo o código', 'O problema', 'O resultado', 'Decisões em aberto'], 1) });
+    if (ph === 'apply') Object.assign(band, { title: 'O writer está aplicando ' + plural(nA) + ' · 20 s · costuma levar ~1 min', detail: 'Cada trecho fica marcado até a mudança chegar; o resto continua legível.', rows: S.applying.map((x) => row(x)) });
+    if (ph === 'review') Object.assign(band, { title: 'Revisor lendo as mudanças · 12 s · costuma levar ~30 s', detail: 'Você pode ler e pôr pedidos na fila; eles são aplicados depois da revisão. Só “Aplicar agora” e as decisões ficam pausados.' });
+    const nRows = () => S.rn.map((x) => ({ sec: 'Nota do revisor · ' + human(x.k), quote: x.text, text: '', acts: this.goTo ? [btn('Ver na seção', () => set(this.goTo(x.k)))] : [] }));
+    const nCount = S.rn.length + (S.rn.length === 1 ? ' nota aberta' : ' notas abertas');
+    if (ph === 'scored') Object.assign(band, { title: 'Revisão · 9,7 / 10', detail: nCount + ', cada uma presa à sua seção. Aceitar leva o intent para a main e abre a spec; aplicar uma nota devolve o intent para a edição.', rows: [], acts: [btn('Voltar para a edição', () => go('back'))] });
+    if (ph === 'back') Object.assign(band, { title: 'Devolvido para edição · revisão 9,7 / 10', detail: S.rn.length ? nCount + ' nas seções: aplique, edite ou descarte.' : 'Nenhuma nota aberta. Aplique a fila e envie de novo para revisão.', rows: [] });
+    if (ph === 'merge') Object.assign(band, { title: 'Fazendo o merge… · 5 s · costuma levar ~15 s', detail: 'O intent aceito vai para a main. Num plano, aqui aparece “Criando as issues…” com o link de cada uma.', steps: steps(['Intent aceito', 'Merge na main', 'Abrir a etapa da spec'], 1) });
+    if (ph === 'merged') Object.assign(band, { title: 'Intent aceito e na main', detail: 'A etapa avançou: a spec é a próxima, e o writer já começou.', acts: [] });
+    if (isPlan && ph === 'scored') band.detail = nCount + '. Aceitar cria as issues listadas abaixo; aplicar uma nota devolve o plano para a edição.';
+    if (isPlan && ph === 'merge') Object.assign(band, { title: 'Plano aceito · criando as issues… · costuma levar ~20 s', detail: 'Cada linha abaixo ganha o número e o link assim que a issue é criada.', steps: [] });
+    if (isPlan && ph === 'merged') Object.assign(band, { title: 'Plano aceito · 3 issues criadas', detail: S.stage === 'none' ? 'As issues estão no épico #9, fora do roadmap por enquanto.' : 'As issues estão no épico #9 e na etapa ' + (S.stage === 'k' ? 'K' : 'J') + ' do Roadmap. Nada começa sozinho.', acts: [] });
+    if (fem) { const mk = S.mock === 'ready' || S.mock === 'stale';
+      if (ph === 'scored') band.detail = nCount + '. Aceitar leva a spec para a main e abre o plano' + (mk ? '. O mockup da tela Resumo do mês será congelado com a spec' : '') + '; aplicar uma nota devolve a spec para a edição.';
+      if (ph === 'merge') Object.assign(band, { title: 'Fazendo o merge da spec… · 5 s · costuma levar ~15 s', detail: 'A spec aceita vai para a main.' + (mk ? ' Mockup congelado · versão de 15:42.' : ''), steps: steps(['Spec aceita', 'Merge na main', 'Abrir a etapa do plano'], 1) });
+      if (ph === 'merged') { B[0] = 'Spec aceita'; Object.assign(band, { title: 'Spec aceita e na main', detail: 'A etapa avançou: o plano é o próximo.' + (mk ? ' Mockup congelado · versão de 15:42: o plano e as issues o carregam, e a run vai receber este mockup.' : ''), acts: [] }); } }
+    const sc = S.score || 9.7, qv = sc >= 9 ? ['#4ade80', 'Pronto para aceitar', 'rgba(74,222,128,.12)', 'rgba(74,222,128,.3)'] : sc >= 7 ? ['#7c9cff', 'Bom · com ressalvas', 'rgba(124,156,255,.15)', 'rgba(124,156,255,.35)'] : ['#f87171', 'Precisa de ajustes', 'rgba(248,113,113,.12)', 'rgba(248,113,113,.3)'], ring = 2 * Math.PI * 18, no = !S.rn.length;
+    const score = { num: String(sc).replace('.', ','), color: qv[0], dash: (ring * sc / 10).toFixed(1) + ' ' + ring.toFixed(1), verdict: qv[1], verdictStyle: 'font-size: 13px; font-weight: 600; color: ' + qv[0],
+      chip: no ? 'Nenhuma nota em aberto' : S.rn.length + (S.rn.length === 1 ? ' nota em aberto' : ' notas em aberto'), chipStyle: 'font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 99px; margin-left: 8px; background: ' + (no ? 'rgba(74,222,128,.12)' : 'rgba(250,204,21,.12)') + '; color: ' + (no ? '#4ade80' : '#facc15'),
+      mini: 'font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: ' + qv[2] + '; color: ' + qv[0] };
+    band.hasScore = ph === 'scored' || ph === 'back';
+    if (band.hasScore) { band.style = 'padding: 14px 28px; border-bottom: 1px solid #262b37; max-height: 210px; overflow-y: auto; box-sizing: border-box; flex: none; background: #151820'; band.title = ph === 'back' ? 'Devolvido para edição' : '';
+      band.detail = ph === 'back' ? (no ? 'Nenhuma nota em aberto: aplique a fila e envie de novo para revisão.' : 'Aplique, edite ou descarte cada nota na sua seção.')
+        : 'Aceitar leva ' + (fem ? 'a ' : 'o ') + DN + ' para a main' + (isPlan ? ' e cria as issues listadas abaixo' : fem ? ' e abre o plano' + (S.mock === 'ready' ? '; o mockup da tela Resumo do mês será congelado com a spec' : S.mock === 'stale' ? '; o mockup da tela Resumo do mês está desatualizado (R3) e será congelado com esse aviso' : '; sem mockup, a run usa só os requisitos') : ' e abre a spec') + '. Aplicar uma nota devolve para a edição.'; }
+    band.hasSteps = band.steps.length > 0;
+    const SW = [['edit', 'Editando'], ['draft', 'Primeiro rascunho'], ['apply', 'Aplicando pedidos'], ['review', 'Em revisão'], ['scored', 'Revisão pronta'], ['back', 'Devolvido'], ['merge', 'Merge'], ['merged', 'Etapa avançou']];
+    const canGate = ph === 'edit' || ph === 'back';
+    const SUB = { edit: 'rascunho', draft: 'rascunho em escrita', apply: 'rascunho', review: 'em revisão', scored: 'revisado, espera o seu aceite', back: 'devolvido para edição', merge: 'aceito', merged: 'aceito' };
+    return { score, soft: ph === 'review', accept: () => isPlan ? this.startPlan(go) : go('merge', true), acceptLabel: isPlan ? this.planLabel() : fem ? 'Aceitar a spec' : 'Aceitar intenção', after: isPlan ? 'Colocar no roadmap' : fem ? 'Abrir o plano' : 'Abrir a spec', wait: { draft: 'O writer está escrevendo o rascunho · costuma levar ~2 min', apply: 'O writer está aplicando ' + plural(nA) + ' · costuma levar ~1 min', review: 'O revisor está lendo · costuma levar ~30 s', merge: isPlan ? 'Criando as issues · costuma levar ~20 s' : 'Fazendo o merge · costuma levar ~15 s' }[ph] || '', sub: (isPlan ? 'Plano · ' : S.kind === 'spec' ? 'Spec · ' : 'Intent · ') + SUB[ph], ph, lock, locked: !!lock, isDraft: ph === 'draft', notDraft: ph !== 'draft', badge: B[0], badgeStyle: 'font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: ' + TN[0] + '; color: ' + TN[1], track, band,
+      switches: SW.map(([id, label]) => ({ label, on: ph === id, pick: () => go(id), style: 'min-height: 32px; padding: 0 10px; border-radius: 99px; font-size: 12px; border: 1px solid ' + (ph === id ? '#7c9cff' : '#3a4150') + '; background: ' + (ph === id ? 'rgba(124,156,255,.14)' : 'transparent') + '; color: ' + (ph === id ? '#e6e8ee' : '#8a91a3') })),
+      go, auto, plural, secOf, quoteOf, ap: (k) => S.applying.filter((x) => x.k === k),
+      noteOf: (k) => { const f = vis && S.rn.find((x) => x.k === k); return f ? f.text : undefined; },
+      noteCard: (k) => { const x = vis && S.rn.find((y) => y.k === k); if (!x) return { show: false, acts: [] }; const rest = S.rn.filter((y) => y !== x), asking = S.dis === k;
+        return { show: true, head: 'Nota do revisor · ' + human(k), text: x.text, asking, reason: S.reason, onReason: (e) => set({ reason: e.target.value }),
+          acts: asking ? [btn('Confirmar descarte', () => set({ rn: rest, dis: null, reason: '', ph: after, flash: 'Nota descartada' + (S.reason.trim() ? ': ' + S.reason.trim() : '.') }), 2), btn('Cancelar', () => set({ dis: null, reason: '' }))]
+            : [btn('Aplicar', () => set({ rn: rest, queue: S.queue.concat([{ k, text: x.text }]), ph: after, flash: 'Nota do revisor na fila · ' + human(k) }), 2), btn('Editar', () => set({ rn: rest, queue: S.queue.concat([{ k, text: x.text }]), ph: after, ...this.openEdit(k, x.text, S.queue.length) })), btn('Descartar', () => set({ dis: k, reason: '' }))] }; },
+      applyQueue: () => { if (!S.queue.length || !canGate) return; set({ applying: S.queue, queue: [], qOpen: false, ph: 'apply', ret: ph, flash: '' }); auto('apply'); },
+      gateOff: !canGate, gateTitle: lock || 'Envia o intent ao revisor', sendReview: () => go('review', true) };
+  }
+  docItems(kind) {
+    const T = (pt, title, body, bpt) => this.state.orig ? { pt, short: title, title, body } : { pt, short: pt, title: pt, body: bpt };
+    return kind === 'plan' ? [
+      T('Arquivos que mudam', 'Files that change', 'src/app.js (ROUTES gains the summary route), a new src/views/summary.js, src/store.js read only, tests/summary.test.js, README.md and CHANGELOG.md.', 'src/app.js (ROUTES ganha a rota do resumo), um novo src/views/summary.js, src/store.js só para leitura, tests/summary.test.js, README.md e CHANGELOG.md.'),
+      T('Ordem do trabalho', 'Order of work', '1. Prepare the sample data. 2. Summary calculations. 3. Screen and menu entry. 4. Acceptance tests. 5. Docs and version. Each numbered step becomes one issue when the plan is accepted.', '1. Preparar os dados de exemplo. 2. Contas do resumo. 3. Tela e item do menu. 4. Testes de aceitação. 5. Documentação e versão. Cada passo numerado vira uma issue quando o plano é aceito.'),
+      T('Riscos', 'Risks', 'Rounding: the shares must add up to 100% and agree with Despesas to the cent. Expenses whose category no longer exists must still count in the total.', 'Arredondamento: as participações precisam somar 100% e bater com Despesas no centavo. Despesas cuja categoria não existe mais ainda precisam entrar no total.'),
+      T('Prova', 'Proof', 'npm test and the build green; the summary\'s total equals the month\'s total on Despesas; one pull request.', 'npm test e o build verdes; o total do resumo é igual ao total do mês em Despesas; um pull request.'),
+      T('Progresso', 'Progress', 'Step 1 is done. Step 4 is already issue #8. Steps 2, 3 and 5 are to do.', 'O passo 1 está feito. O passo 4 já é a issue #8. Os passos 2, 3 e 5 estão por fazer.'),
+    ] : [
+      T('Requisitos', 'Requirements', 'R1. The side menu has a "Resumo do mês" entry. R2. Each category shows its amount and its share of the month. R3. A bar chart shows the same amounts. R4. Categories with a goal show the goal status. R5. With no expenses in the month, the screen says so.', 'R1. O menu lateral tem a entrada "Resumo do mês". R2. Cada categoria mostra seu valor e sua participação no mês. R3. Um gráfico de barras mostra os mesmos valores. R4. Categorias com meta mostram a situação da meta. R5. Sem despesas no mês, a tela avisa.'),
+      T('Desenho', 'Design', 'One new route and one view file; the summary only reads the store and reuses the money format and the month rule of Despesas.', 'Uma rota nova e um arquivo de view; o resumo só lê o store e reaproveita o formato de dinheiro e a regra de mês de Despesas.'),
+      T('Telas e mockups', 'Screens and mockups', 'One new screen: Resumo do mês, the list of categories with amount, share and bar. The mockup lives in this section and is frozen together with the spec.', 'Uma tela nova: Resumo do mês, com a lista de categorias (valor, participação e barra). O mockup fica nesta seção e é congelado junto com a spec.'),
+      T('Decisões', 'Decisions', 'Own screen in the menu; only the current month; categories with no expense are listed with R$ 0,00 (D5); expenses with no category go on a "Sem categoria" line (D6).', 'Tela própria no menu; só o mês atual; categorias sem despesa aparecem com R$ 0,00 (D5); despesas sem categoria numa linha "Sem categoria" (D6).'),
+      T('Perguntas em aberto', 'Open questions', 'None blocking. A comparison with the previous month stays for a later item.', 'Nenhuma que bloqueie. A comparação com o mês anterior fica para um item futuro.'),
+    ];
+  }
+  notesFor(kind) {
+    return kind === 'plan' ? [{ k: 1, text: 'O passo 3 depende do passo 2, mas a ordem não diz isso. Deixe a dependência explícita.' }, { k: 3, text: 'A prova não diz como conferir a participação de cada categoria. Acrescente um exemplo com números.' }]
+      : kind === 'spec' ? [{ k: 0, text: 'O requisito R4 não diz como conferir a situação da meta. Acrescente um critério observável.' }]
+      : [{ k: 1, text: 'O resultado proposto não inclui a situação das metas, embora D4 recomende exibi-la. Acrescente um critério observável para o dono conferir esse ponto.' }, { k: 3, text: '“Não há prazo além da próxima release” está marcado como suposição, mas a próxima release não aparece como prazo confirmado no contexto consultado. Mantenha-o como pergunta com recomendação ou deixe claro que é uma hipótese.' }];
+  }
+
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o), IT = this.items(), N = IT.length, fx = this.flow(), q = S.queue.length, pt = S.lang === 'pt';
+    const inQ = (i) => S.queue.filter((x) => x.k === i), k = Math.min(S.cur, N - 1), cur = IT[k], isDec = !!cur.opts, ch = S.pick[k], decided = isDec && !!S.dec[k];
+    const go = (i) => set({ cur: i, selq: false, req: '', edit: null });
+    const stOf = (i) => fx.ap(i).length ? ['aplicando', '#7c9cff', '#c9d5ff'] : inQ(i).length ? ['na fila', '#facc15', '#facc15'] : fx.noteOf(i) ? ['com nota', '#7c9cff', '#c9d5ff'] : S.dec[i] === 'writing' ? ['gravando', '#7c9cff', '#c9d5ff'] : S.dec[i] === 'staged' ? ['a gravar', '#facc15', '#facc15'] : S.rev[i] ? [S.dec[i] ? 'decidida' : 'revisado', '#4ade80', '#4ade80'] : IT[i].opts ? ['a decidir', '#facc15', '#facc15'] : S.kind === 'spec' && i === 2 ? ['opcional', '#3a4150', '#8a91a3'] : ['a revisar', '#3a4150', '#8a91a3'];
+    const rowStyle = (on) => 'display: flex; align-items: center; gap: 10px; text-align: left; min-height: 34px; padding: 0 12px; border-radius: 8px; color: #e6e8ee; border: 0; font-weight: 600; background: ' + (on ? 'rgba(124,156,255,.12)' : 'transparent');
+    const row = (i, group) => { const it = IT[i], st = stOf(i); return { label: it.opts ? it.short + ' · ' + it.title : it.pt, state: st[0], on: S.cur === i, go: () => go(i), style: rowStyle(S.cur === i), hasGroup: !!group, group, dot: 'flex: none; width: 10px; height: 10px; border-radius: 50%; background: ' + st[1], tag: 'flex: none; font-size: 12px; color: ' + st[2] }; };
+    const idx = IT.map((_, i) => i), open = idx.filter((i) => IT[i].opts && !S.dec[i]), closed = idx.filter((i) => IT[i].opts && S.dec[i]);
+    const rows = idx.filter((i) => !IT[i].opts).map((i, n) => row(i, n === 0 ? (S.kind === 'plan' ? 'Plano' : S.kind === 'spec' ? 'Spec' : 'Texto') : '')).concat(open.map((i, n) => row(i, n === 0 ? 'Decisões em aberto · ' + open.length : '')), closed.map((i, n) => row(i, n === 0 ? 'Decididas · ' + closed.length : '')),
+      [{ label: 'Resumo e envio', state: '', on: S.cur === N, go: () => go(N), style: rowStyle(S.cur === N), hasGroup: true, group: 'Fim', dot: 'flex: none; width: 10px; height: 10px; border-radius: 3px; background: #3a4150', tag: '' }]);
+    const doneCount = idx.filter((i) => S.rev[i]).length, allDone = doneCount === N;
+    const decide = (n) => { const nxt = open.filter((i) => i !== k), to = nxt.find((i) => i > k) ?? nxt[0], last = to === undefined;
+      set({ pick: { ...S.pick, [k]: n }, rev: { ...S.rev, [k]: true }, dec: { ...S.dec, [k]: 'staged' }, cur: last ? k : to, selq: false, flash: last ? 'Todas decididas · grave para o writer atualizar o documento.' : '' }); this.focusOn(last ? 'next' : 'opt0'); };
+    const opt = (label, n, rec) => { const on = ch === n; return { label, rec, fid: 'opt' + n, off: fx.locked, why: fx.lock, selected: on, pick: () => n === 2 ? set({ pick: { ...S.pick, [k]: 2 } }) : decide(n), style: 'display: flex; align-items: center; gap: 14px; text-align: left; min-height: 54px; padding: 10px 16px; border-radius: 10px; color: #e6e8ee; background: ' + (on ? 'rgba(124,156,255,.14)' : '#1b1f29') + '; border: 2px solid ' + (on ? '#7c9cff' : '#262b37'), radio: 'flex: none; width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: ' + (on ? '6px solid #7c9cff' : '2px solid #6f788c') }; };
+    const seg = (on) => 'border: 0; padding: 5px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; background: ' + (on ? '#151820' : 'transparent') + '; color: ' + (on ? '#e6e8ee' : '#8a91a3') + (on ? '; box-shadow: 0 0 0 1px #262b37' : '');
+    const selected = S.drawer && S.selq, answer = (i) => { const p = S.pick[i]; return p === undefined ? 'pendente' : p === 2 ? 'Outro: ' + (S.other[i] || 'sem texto') : IT[i].opts[p]; };
+    const base = { req: '', img: false, edit: null }, noOther = isDec && !decided && ch === 2 && !(S.other[k] || '').trim(), isRev = !!S.rev[k];
+    const hard = fx.locked && !fx.soft, mode = fx.soft ? 'queue' : S.mode, staged = idx.filter((i) => S.dec[i] === 'staged'), writing = idx.filter((i) => S.dec[i] === 'writing'), dn = (n) => n + (n === 1 ? ' decisão' : ' decisões');
+    const whyText = hard ? fx.lock : fx.soft ? 'O revisor está lendo: você pode pôr pedidos na fila. Decisões e “Aplicar agora” voltam quando a nota chegar.' : noOther ? 'Escreva a sua resposta em “Outro” para confirmar.' : '';
+    const pending = q + S.applying.length;
+    const fill = 'border: 0; background: #7c9cff; color: #151820', line = 'border: 1px solid rgba(74,222,128,.3); background: rgba(74,222,128,.12); color: #4ade80';
+    const frozen = ['merge', 'merged'].includes(S.ph), SCR = [{ id: 0, name: 'Resumo do mês', covers: ['R2', 'R3'], key: 'mock', pk: 'prompt' }, { id: 1, name: 'Menu lateral · item novo', covers: ['R1'], key: 'mock2', pk: 'prompt2' }], UNC = ['R4', 'R5'];
+    const REQ = { R1: 'O menu lateral tem a entrada “Resumo do mês”', R2: 'Cada categoria mostra seu valor e sua participação no mês', R3: 'Um gráfico de barras mostra os mesmos valores', R4: 'Categorias com meta mostram a situação da meta', R5: 'Sem despesas no mês, a tela avisa' };
+    const req = (id) => ({ id, text: REQ[id], go: () => set({ cur: 0, selq: false, flash: id + ' · ' + REQ[id] }) });
+    const genMock = (sc) => { clearTimeout(this['mt' + sc.id]); set({ [sc.key]: 'gen', promptOpen: -1 }); this['mt' + sc.id] = setTimeout(() => this.state[sc.key] === 'gen' && this.setState({ [sc.key]: 'ready' }), 3500); };
+    const V = { fx, bodyStyle: 'flex: 1; min-height: 0; display: ' + (fx.notDraft ? 'flex' : 'none') + '; gap: 28px; padding: 0 28px; max-width: 1240px; width: 100%; margin: 0 auto; box-sizing: border-box', mainStyle: 'flex: 1; min-width: 0; overflow-y: auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 24px 8px ' + (S.drawer ? (S.qOpen ? 440 : 250) : 24) + 'px 0', strip: S.strip, rows, doneCount, progress: 'height: 100%; border-radius: 3px; background: #4ade80; width: ' + Math.round(doneCount / N * 100) + '%', total: N,
+      gateStyle: 'height: 34px; padding: 0 18px; border-radius: 8px; font-size: 13px; font-weight: 600; ' + (allDone && !fx.gateOff ? fill : 'border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600'),
+      hasDecBar: IT.some((it) => it.opts), acceptAllOff: fx.locked || !open.length, acceptAllWhy: fx.lock || (open.length ? 'Marca cada decisão em aberto com a opção recomendada; nada é gravado ainda' : 'Não há decisões em aberto'),
+      acceptAll: () => { const pick = { ...S.pick }, dec = { ...S.dec }, rev = { ...S.rev }; open.forEach((i) => { if (pick[i] === undefined || (pick[i] === 2 && !(S.other[i] || '').trim())) pick[i] = 0; dec[i] = 'staged'; rev[i] = true; }); set({ pick, dec, rev, flash: 'Todas decididas · grave para o writer atualizar o documento. Você ainda pode mudar cada resposta.' }); this.focusOn('next'); },
+      recordOff: fx.locked || !staged.length, recordWhy: fx.lock || (writing.length ? 'O writer está gravando' : staged.length ? 'O writer grava todas de uma vez' : 'Nenhuma decisão a gravar: confirme uma resposta primeiro'),
+      recordLabel: writing.length ? 'Gravando ' + dn(writing.length) + ' · costuma levar ~1 min' : staged.length ? 'Gravar ' + dn(staged.length) : 'Gravar decisões',
+      recordStyle: 'height: 34px; padding: 0 16px; border-radius: 8px; font-size: 13px; font-weight: 600; ' + (staged.length && !open.length ? fill : 'border: 1px solid #262b37; background: #1b1f29; color: #e6e8ee; font-weight: 600'),
+      record: () => { const dec = { ...S.dec }; staged.forEach((i) => { dec[i] = 'writing'; }); set({ dec, flash: '' });
+        setTimeout(() => { const d = { ...this.state.dec }; staged.forEach((i) => { if (d[i] === 'writing') d[i] = 'done'; }); this.setState({ dec: d, flash: dn(staged.length) + (staged.length === 1 ? ' gravada' : ' gravadas') + ' numa única passada do writer.' }); }, 3000); },
+      hasMore: !!S.more, moreOpen: S.moreOpen, toggleMore: () => set({ moreOpen: !S.moreOpen }), viewOrig: () => set({ orig: true, moreOpen: false, drawer: false, selq: false }), isOrig: !!S.orig, backLang: () => set({ orig: false }),
+      trFail: S.trFail === k && S.cur < N, trBusy: !!S.trBusy, trLabel: S.trBusy ? 'Traduzindo…' : 'Tentar de novo', trText: 'Não foi possível traduzir a última mudança deste trecho. O texto abaixo ainda é o anterior.',
+      retryTr: () => { set({ trBusy: true }); setTimeout(() => this.setState({ trFail: null, trBusy: false, flash: 'Tradução atualizada.' }), 2000); },
+      askOff: hard, askWhy: hard ? fx.lock : 'Abre o pedido ao writer com este trecho', nowOff: !!fx.soft, nowWhy: fx.soft ? 'Pausado enquanto o revisor lê; o pedido vai para a fila' : '',
+      openQueue: () => set({ drawer: true, qOpen: true }), qOpen: !!S.qOpen, toggleQ: () => set({ qOpen: !S.qOpen }), qBtnLabel: S.qOpen ? 'Ocultar a fila ▴' : q ? q + ' na fila ▾' : 'Fila vazia',
+      qBtnStyle: 'flex: none; height: 34px; padding: 0 14px; border-radius: 99px; font-size: 13px; font-weight: 600; border: 1px solid ' + (q ? 'rgba(250,204,21,.3)' : '#262b37') + '; background: ' + (q ? 'rgba(250,204,21,.12)' : 'transparent') + '; color: ' + (q ? '#facc15' : '#8a91a3'),
+      isStep: S.cur < N, isEnd: S.cur >= N, cur, kicker: isDec ? (decided ? (pt ? 'Decidida · ' : 'Decided · ') : (pt ? 'Decisões em aberto · ' : 'Open questions · ')) + cur.short : pt ? (S.kind === 'plan' ? 'Seção do plano' : S.kind === 'spec' ? 'Seção da spec' : 'Seção do intent') : cur.pt,
+      selected, selectPassage: () => set(hard ? { flash: fx.lock } : { drawer: true, selq: true }), passageTitle: (hard && fx.lock) || 'Clique para selecionar e pedir uma mudança',
+      passage: 'text-align: left; border: 0; padding: 8px 10px; margin: 0 -10px; border-radius: 8px; font-size: 18px; line-height: 1.65; color: #b9bfce; background: ' + (selected ? 'rgba(124,156,255,.3)' : fx.ap(k).length ? 'rgba(124,156,255,.14)' : inQ(k).length ? 'rgba(250,204,21,.1)' : 'transparent'),
+      marks: fx.ap(k).map((x) => ({ text: x.text, label: 'O writer está aplicando:', color: '#c9d5ff', dot: '#7c9cff' })).concat(inQ(k).map((x) => ({ text: x.text, label: 'Pedido na fila:', color: '#facc15', dot: '#facc15' }))),
+      nc: fx.noteCard(S.cur < N ? k : -1),
+      isOpenDec: isDec && !decided, isDecided: decided, opts: isDec ? [opt(cur.opts[0], 0, true), opt(cur.opts[1], 1, false), opt(pt ? 'Outro' : 'Outro', 2, false)] : [],
+      isOther: isDec && !decided && ch === 2, otherText: S.other[k] || '', onOther: (e) => set({ other: { ...S.other, [k]: e.target.value } }),
+      answer: decided ? answer(k) : '', decHead: S.dec[k] === 'staged' ? 'Decidida · a gravar' : S.dec[k] === 'writing' ? 'Decidida · gravando' : 'Decidida por você',
+      decStatus: S.dec[k] === 'staged' ? 'Ainda não está no documento. Entra quando você clicar em “Gravar ' + dn(staged.length) + '”.' : S.dec[k] === 'writing' ? 'O writer está gravando esta decisão junto com as outras…' : S.side[k] ? 'Gravada. Por causa dela o writer também mudou “' + S.side[k] + '”: essa mudança pede a sua revisão em Revisar as mudanças.' : 'Gravada só com a opção escolhida. Já entra como revisada em Revisar as mudanças.',
+      decColor: S.dec[k] === 'done' ? (S.side[k] ? '#facc15' : '#4ade80') : S.dec[k] === 'staged' ? '#facc15' : '#c9d5ff', decDot: S.dec[k] === 'done' ? (S.side[k] ? '#facc15' : '#4ade80') : S.dec[k] === 'staged' ? '#facc15' : '#7c9cff',
+      reopenLabel: S.dec[k] === 'staged' ? 'Mudar a resposta' : 'Reabrir a decisão',
+      reopen: () => { const dec = { ...S.dec }, rev = { ...S.rev }, was = S.dec[k]; delete dec[k]; delete rev[k]; set({ dec, rev, flash: was === 'staged' ? '' : cur.short + ' voltou para as decisões em aberto; o writer desfaz a resposta gravada.' }); },
+      reopenOff: fx.locked || S.dec[k] === 'writing', reopenWhy: fx.lock || (S.dec[k] === 'writing' ? 'Espere o writer terminar de gravar' : 'Volta a decisão para “em aberto”'),
+      hasWhy: !!whyText, whyText, ask: () => set({ drawer: true, selq: true, qOpen: false }), confirmOff: (fx.locked && isDec && !decided) || noOther,
+      primaryLabel: decided || (!isDec && isRev) ? '✓ ' + (decided ? 'Decidida' : 'Revisado') + ' · próxima' : !isDec ? 'Revisado, próxima' : ch === undefined ? 'Aceitar a recomendação' : 'Confirmar decisão',
+      primaryStyle: 'height: 34px; padding: 0 22px; border-radius: 10px; font-size: 14px; font-weight: 600; ' + (decided || isRev ? line : fill),
+      confirm: () => { if (decided || !isDec) return set({ rev: { ...S.rev, [k]: true }, cur: k + 1, selq: false });
+        decide(ch === undefined ? 0 : ch); },
+      endTitle: allDone ? 'Tudo revisado' : doneCount + ' de ' + N + ' revisados',
+      recap: idx.filter((i) => IT[i].opts).map((i) => ({ id: IT[i].short, q: IT[i].title, ans: S.dec[i] ? answer(i) : 'em aberto', go: () => go(i), ansStyle: 'flex: none; max-width: 45%; text-align: right; font-weight: 600; color: ' + (S.dec[i] ? '#e6e8ee' : '#facc15') })),
+      endNote: fx.locked ? fx.lock : q ? 'Há ' + fx.plural(q) + ' na fila: aplique antes de enviar, ou envie assim mesmo.' : open.length ? 'Ainda há ' + open.length + (open.length === 1 ? ' decisão em aberto' : ' decisões em aberto') + '. Você pode enviar assim mesmo; o revisor vê as recomendações.' : 'Nenhum pedido pendente. Use “Enviar para revisão” no topo.',
+      hasFlash: !!S.flash, flash: S.flash,
+      hasQueue: q > 0 && !S.drawer, drawer: S.drawer && fx.notDraft, openDrawer: () => set({ drawer: true }), closeDrawer: () => set({ drawer: false, selq: false, ...base }),
+      qCount: fx.plural(q), qEmpty: q === 0, applyOff: q === 0 || fx.gateOff, applyTitle: fx.lock || (q ? 'Aplica todos os pedidos de uma vez' : 'A fila está vazia'),
+      selSec: S.cur < N ? fx.secOf(k) : 'nada selecionado', selQuote: S.selq && S.cur < N ? fx.quoteOf(k) : 'Clique no texto de uma seção para selecionar o trecho.',
+      req: S.req, onReq: (e) => set({ req: e.target.value }),
+      isNow: mode === 'now', isQueue: mode === 'queue', nowStyle: seg(mode === 'now'), queueStyle: seg(mode === 'queue'), modeNow: () => set({ mode: 'now' }), modeQueue: () => set({ mode: 'queue' }),
+      modeHelp: hard ? fx.lock : fx.soft ? 'O revisor está lendo: o pedido vai para a fila e é aplicado depois da revisão.' : mode === 'now' ? 'Aplicar agora: o writer muda o trecho já, e a mudança aparece para você revisar.' : 'Fila: o pedido fica guardado com o trecho; junte vários e aplique todos de uma vez.',
+      attach: () => set({ img: !S.img }), attachLabel: S.img ? '1 imagem anexada · remover' : 'Anexar imagem',
+      sendOff: hard || !S.req.trim(), sendWhy: (hard && fx.lock) || (S.req.trim() ? '' : 'Escreva o pedido primeiro'),
+      sendLabel: S.edit !== null ? 'Salvar pedido' : mode === 'now' ? 'Enviar ao writer' : 'Pôr na fila',
+      send: () => { const t = S.req.trim(); if (!t) return;
+        if (S.edit !== null) return set({ ...base, queue: S.queue.map((x, n) => n === S.edit ? { ...x, text: t } : x), flash: 'Pedido atualizado na fila.' });
+        if (mode === 'queue') return set({ ...base, queue: S.queue.concat([{ k, text: t }]), flash: 'Na fila: ' + fx.secOf(k) });
+        set({ ...base, drawer: false, selq: false, applying: [{ k, text: t }], ph: 'apply', ret: fx.ph, flash: '' }); fx.auto('apply'); },
+      qList: S.queue.map((x, n) => ({ text: x.text, sec: fx.secOf(x.k), quote: fx.quoteOf(x.k), go: () => set({ cur: x.k, selq: true, ...base }), edit: () => set(this.openEdit(x.k, x.text, n)), remove: () => set({ queue: S.queue.filter((_, m) => m !== n) }) })),
+      mstrip: !!S.mstrip, mstates: [['none', 'Sugestão'], ['gen', 'Gerando'], ['ready', 'Proposto'], ['stale', 'Desatualizado'], ['off', 'Dispensado'], ['no', 'Sem tela nova']].map(([id, label]) => ({ label, on: S.mock === id, pick: () => { clearTimeout(this.mt0); set({ mock: id }); }, style: 'min-height: 32px; padding: 0 10px; border-radius: 99px; font-size: 12px; border: 1px solid ' + (S.mock === id ? '#7c9cff' : '#3a4150') + '; background: ' + (S.mock === id ? 'rgba(124,156,255,.14)' : 'transparent') + '; color: ' + (S.mock === id ? '#e6e8ee' : '#8a91a3') })),
+      mockShow: S.kind === 'spec' && S.cur === 2, mockNo: S.mock === 'no', drawAnyway: () => set({ mock: 'none' }), mockOff: fx.locked, mockWhy: frozen ? 'O mockup foi congelado com a spec' : fx.lock,
+      screens: S.mock === 'no' ? [] : SCR.map((sc) => { const st = S[sc.key], has = st === 'ready' || st === 'stale', open = S.promptOpen === sc.id;
+        const pill = st === 'gen' ? ['gerando', 'rgba(124,156,255,.15)', '#7c9cff'] : has && frozen ? ['congelado · versão de 15:42', 'rgba(74,222,128,.12)', '#4ade80'] : st === 'stale' ? ['desatualizado', 'rgba(250,204,21,.12)', '#facc15'] : st === 'ready' ? ['proposto', 'rgba(124,156,255,.15)', '#7c9cff'] : st === 'off' ? ['sem mockup', '#1b1f29', '#8a91a3'] : ['sugestão · opcional', '#1b1f29', '#b9bfce'];
+        return { name: sc.name, covers: sc.covers.map(req), state: pill[0], pill: 'font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: ' + pill[1] + '; color: ' + pill[2],
+          box: 'display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; border-radius: 10px; background: #1b1f29; border: 1px solid ' + (st === 'stale' && !frozen ? 'rgba(250,204,21,.3)' : '#262b37'),
+          isNone: st === 'none', isGen: st === 'gen', hasThumb: has, isStale: st === 'stale', isOff: st === 'off', open, prompt: S[sc.pk], onPrompt: (e) => set({ [sc.pk]: e.target.value }), toggle: () => set({ promptOpen: open ? -1 : sc.id }), promptBtn: open ? 'Recolher o pedido' : 'Ver e editar o pedido',
+          off: fx.locked, why: frozen ? 'O mockup foi congelado com a spec' : fx.lock, gen: () => genMock(sc), cancel: () => { clearTimeout(this['mt' + sc.id]); set({ [sc.key]: 'none' }); }, skip: () => set({ [sc.key]: 'off', promptOpen: -1 }), remove: () => set({ [sc.key]: 'none' }), back: () => set({ [sc.key]: 'none' }),
+          regenLabel: st === 'stale' ? 'Refazer o mockup' : 'Gerar outra variação', goStale: req('R3').go,
+          line: frozen ? 'Congelado com a spec. O plano e as issues carregam este mockup, e a run vai receber este mockup.' : S.ph === 'scored' ? 'Será congelado quando você aceitar a spec' + (st === 'stale' ? ', com o aviso de desatualizado.' : '.') : 'Ajuda a ver como a tela fica e a conferir os requisitos que ela cobre.' }; }),
+      hasUncov: S.mock !== 'no' && UNC.length > 0, uncov: UNC.map(req), uncovText: UNC.length + (UNC.length === 1 ? ' requisito sem tela:' : ' requisitos sem tela:'),
+
+    };
+    const step = (label, run, hint, off, why) => ({ has: true, label, run, hint, off: !!off, why: why || '', hintStyle: 'min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #b9bfce' });
+    const wait = (hint) => ({ has: false, hint, hintStyle: 'min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; color: #c9d5ff' });
+    const unrev = idx.filter((i) => !S.rev[i]), failed = (V.planRows || []).find((r) => r.failed), mockHere = S.kind === 'spec' && S.cur === 2, nN = S.rn.length + (S.rn.length === 1 ? ' nota aberta' : ' notas abertas');
+    V.nx = S.drawer && !hard ? step(V.sendLabel, V.send, S.req.trim() ? 'Pedido sobre ' + fx.secOf(k) : 'Escreva o pedido para ' + fx.secOf(k), !S.req.trim(), 'Escreva o pedido primeiro')
+      : S.orig ? step('Voltar ao português', V.backLang, 'Você está vendo o original em inglês, só leitura')
+      : failed ? step('Tentar de novo', failed.retry, 'Uma issue não foi criada')
+      : fx.wait ? wait(fx.wait)
+      : writing.length ? wait('O writer está gravando ' + dn(writing.length) + ' · costuma levar ~1 min')
+      : S.ph === 'scored' ? step(fx.acceptLabel, fx.accept, 'Nota ' + fx.score.num + ' / 10 · ' + fx.score.verdict.toLowerCase())
+      : S.ph === 'merged' && S.plan === 'yes' && S.stage !== 'none' ? { has: false, hint: 'Plano aceito · 3 issues na etapa ' + (S.stage === 'k' ? 'K' : 'J') + ' do Roadmap · nada começa sozinho', hintStyle: 'font-size: 13px; color: #b9bfce' }
+      : S.ph === 'merged' ? step(fx.after, () => set(S.plan === 'yes' ? { stage: 'k', flash: 'As 3 issues entraram na etapa K do Roadmap.' } : { flash: '' }), S.plan === 'yes' ? 'As issues estão fora do roadmap' : 'A etapa avançou')
+      : S.ph === 'back' && S.rn.length ? step('Aplicar ' + S.rn.length + (S.rn.length === 1 ? ' nota' : ' notas'), () => { set({ applying: S.rn.map((x) => ({ k: x.k, text: x.text })), rn: [], fresh: S.rn.length, ph: 'apply', ret: 'back', drawer: false, flash: '' }); fx.auto('apply'); }, nN + ' do revisor · viram pedidos ao writer')
+      : S.fresh ? { has: false, isLink: true, href: 'C1.dc.html', label: 'Revisar ' + S.fresh + (S.fresh === 1 ? ' mudança' : ' mudanças'), run: () => set({ fresh: 0 }), hint: 'O writer aplicou ' + S.fresh + (S.fresh === 1 ? ' nota' : ' notas') + ' · confira antes de enviar de novo', hintStyle: 'font-size: 13px; color: #b9bfce' }
+      : S.cur < N && isDec && !decided ? step(ch === 2 ? 'Confirmar decisão' : 'Aceitar a recomendação', V.confirm, cur.short + (ch === 2 ? ' · a sua resposta em “Outro”' : ' · ou escolha outra opção acima'), noOther, whyText)
+      : mockHere && SCR.some((sc) => S[sc.key] === 'gen') ? wait('Gerando o mockup · costuma levar ~40 s')
+      : mockHere && S.mock !== 'no' && SCR.some((sc) => S[sc.key] === 'stale') && !frozen ? step('Refazer o mockup', () => genMock(SCR.find((sc) => S[sc.key] === 'stale')), 'A spec mudou depois deste mockup: R3')
+      : mockHere && S.mock !== 'no' && S.promptOpen >= 0 && S[SCR[S.promptOpen].key] === 'none' ? step('Gerar mockup', () => genMock(SCR[S.promptOpen]), 'Opcional · você abriu o pedido da tela ' + SCR[S.promptOpen].name)
+      : S.cur < N && !isRev ? step('Revisado, próxima', V.confirm, 'Seção ' + (k + 1) + ' de ' + N + ' · ' + unrev.length + ' a revisar')
+      : staged.length ? step('Gravar ' + dn(staged.length), V.record, dn(staged.length) + ' a gravar')
+      : q ? step('Aplicar a fila', fx.applyQueue, fx.plural(q) + ' na fila')
+      : unrev.length ? step('Ir para a próxima a revisar', () => go(unrev[0]), unrev.length + ' de ' + N + ' ainda a revisar')
+      : step('Enviar para revisão', fx.sendReview, 'Tudo revisado');
+    return V;
+  }
+}
+</script>
+</body>
+</html>

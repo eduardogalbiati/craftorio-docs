@@ -81,7 +81,7 @@ Roadmap de 05/12/2026: a fase 1 (passos 1–3b) rodou primeiro; o stage A rodou 
 | 3. Conventional Commits, skill e guarda | feito | 20261205-123122-5a62acd0 | 0c0123c0 | #279 |
 | 3b. Os padrões por tipo, wizard e Configurações | feito | 20261205-153524-9cce0ebf | 24255e8 | #291 |
 | 4. As releases leem os tipos | feito | 20261206-013858-7fc4ad1a | 46d160c | #280 |
-| 5. Tela de Workflows por categoria | not started | — | — | #289 |
+| 5. Tela de Workflows por categoria | feito | 20261206-030340-a657201d | f6ab314 | #289 |
 | 6. Workflow perf | feito | 20261205-211256-22a32532 | 8e3e33e | #281 |
 | 7. Workflows chore e style | feito | 20261205-183054-cb104bf5 | 50ed211 | #282 |
 | 8. Workflow test | feito | 20261205-183056-7d96f816 | 0786989 | #283 |

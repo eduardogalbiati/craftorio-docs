@@ -80,7 +80,7 @@ Roadmap of 2026-12-05: phase 1 (steps 1–3b) ran first; stage A ran steps 7–9
 | 2. The kinds map for every type | done | 20261205-153522-6c3f7172 | e719551 | #278 |
 | 3. Conventional Commits, skill and guard | done | 20261205-123122-5a62acd0 | 0c0123c0 | #279 |
 | 3b. The defaults per type, wizard and Settings | done | 20261205-153524-9cce0ebf | 24255e8 | #291 |
-| 4. Releases read the types | not started | — | — | #280 |
+| 4. Releases read the types | done | 20261206-013858-7fc4ad1a | 46d160c | #280 |
 | 5. Workflows screen by category | not started | — | — | #289 |
 | 6. perf workflow | done | 20261205-211256-22a32532 | 8e3e33e | #281 |
 | 7. chore and style workflows | done | 20261205-183054-cb104bf5 | 50ed211 | #282 |

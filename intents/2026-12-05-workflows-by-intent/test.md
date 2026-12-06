@@ -23,6 +23,7 @@ The evidence the runs produce: each successful Code & Build run adds its row (sd
 | 20261205-211256-22a32532 | 12670 passed, 4 failed | not run | none: the run gave no reason | no findings | pass |
 | 20261205-211258-cec34257 | 378 passed, 4 failed | 77 passed, 1 failed | none: the developer listed no screens (a change without UI) | no findings | pass |
 | 20261205-231324-d4f695ba | 480 passed, 4 failed | 184 passed, 2 failed | none: the run gave no reason | native-control, native-control, native-control, native-control, native-control | fail |
+| 20261206-013858-7fc4ad1a | 7868 passed, 0 failed | 66 passed, 0 failed | none: the developer listed no screens (a change without UI) | no findings | pass |
 
 ## Before and after screenshots
 

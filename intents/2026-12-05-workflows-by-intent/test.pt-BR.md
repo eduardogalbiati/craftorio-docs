@@ -25,6 +25,7 @@ As evidências que as runs produzem: cada run de Code & Build com sucesso acresc
 | 20261205-231324-d4f695ba | 480 passaram, 4 falharam | 184 passaram, 2 falharam | nenhum: a run não deu o motivo | native-control, native-control, native-control, native-control, native-control | falhou |
 | 20261206-013858-7fc4ad1a | 7868 passaram, 0 falharam | 66 passaram, 0 falharam | nenhum: the developer listed no screens (a change without UI) | nenhum achado | passou |
 | 20261206-030340-a657201d | 19008 passaram, 0 falharam | 53 passaram, 0 falharam | nenhum: a run não deu o motivo | native-control, native-control, native-control, native-control, native-control, native-control, native-control, native-control, native-control, native-control | passou |
+| 20261206-030334-1c8ba9fa | 456 passaram, 0 falharam | 174 passaram, 0 falharam | nenhum: the developer listed no screens (a change without UI) | nenhum achado | passou |
 
 ## Screenshots de antes e depois
 

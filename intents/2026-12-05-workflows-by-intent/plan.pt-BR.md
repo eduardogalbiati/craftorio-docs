@@ -2,7 +2,7 @@
 item: 2026-12-05-workflows-by-intent
 issue: "eduardogalbiati/craftorio#276"
 doc_stage: build
-status: accepted          # a ordem de trabalho da spec aprovada, aceita pelo product owner em 05/12/2026
+status: built
 author: Claude (sessão do Code)
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-05
@@ -89,4 +89,4 @@ Roadmap de 05/12/2026: a fase 1 (passos 1–3b) rodou primeiro; o stage A rodou 
 | 10. Workflow ci | feito | 20261205-211258-cec34257 | 1466a7a | #285 |
 | 11. Análise da release na importação | feito | 20261205-231324-d4f695ba | 5c1eeb4 | #286 |
 | 12. Workflow revert | feito | 20261205-211300-f7c76237 | 580ea4c | #287 |
-| 13. Modificador de breaking change | not started | — | — | #288 |
+| 13. Modificador de breaking change | feito | 20261206-030334-1c8ba9fa | e0ca362 | #288 |

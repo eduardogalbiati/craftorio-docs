@@ -82,7 +82,7 @@ Roadmap of 2026-12-05: phase 1 (steps 1–3b) ran first; stage A ran steps 7–9
 | 3b. The defaults per type, wizard and Settings | done | 20261205-153524-9cce0ebf | 24255e8 | #291 |
 | 4. Releases read the types | not started | — | — | #280 |
 | 5. Workflows screen by category | not started | — | — | #289 |
-| 6. perf workflow | not started | — | — | #281 |
+| 6. perf workflow | done | 20261205-211256-22a32532 | 8e3e33e | #281 |
 | 7. chore and style workflows | done | 20261205-183054-cb104bf5 | 50ed211 | #282 |
 | 8. test workflow | done | 20261205-183056-7d96f816 | 0786989 | #283 |
 | 9. build/deps workflow | done | 20261205-183057-3e8d1b57 | 5d70943 | #284 |

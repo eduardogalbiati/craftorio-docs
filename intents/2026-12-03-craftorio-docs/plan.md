@@ -20,7 +20,8 @@ The intent ([intent.md](intent.md)) went straight to building on 2026-12-03, wit
 3. **Phase 4 and the documents' location** (#305, #308): `docs/work` and the old portal leave the product repository; the location lives in `.craftorio/project.yaml`.
 4. **Phase 2b, runs read there** (#303): feature, fix and issue runs and `sdlc-test` read and record in the documents repository.
 5. **Phase 3, releases, local-only documents and the wizard's choice** (#304). Its follow-up, a new documents repository created by Craftorio once its lockdown is defined, is #310.
-6. **Outside sessions write documents** (#301): through the control channel, with the workspace instructions saying so.
+
+#301 (outside sessions write documents through the control channel) was listed here until 2026-12-06, when the owner took it out of this initiative: it is not part of the epic #302 and goes on its own.
 
 ## Progress
 
@@ -33,6 +34,5 @@ The intent ([intent.md](intent.md)) went straight to building on 2026-12-03, wit
 | 5. The documents' location in project.yaml | done | 20261205-183122-90b0b607 | 8f61b65b | #308 |
 | 6. Runs and sdlc-test read here (phase 2b) | done | 20261206-013901-7703dde8 | 222a641a | #303 |
 | 7. sdlc-release, local-only documents, wizard choice (phase 3) | done | 20261206-030337-90c2b329 | 92fa9791 | #304 |
-| 8. Outside sessions write documents | pending | | | #301 |
 
 Steps 6 and 7 shipped in v1.9.0.

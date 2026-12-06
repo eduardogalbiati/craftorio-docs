@@ -88,5 +88,5 @@ Roadmap de 05/12/2026: a fase 1 (passos 1–3b) rodou primeiro; o stage A rodou 
 | 9. Workflow build/deps | feito | 20261205-183057-3e8d1b57 | 5d70943 | #284 |
 | 10. Workflow ci | not started | — | — | #285 |
 | 11. Análise da release na importação | not started | — | — | #286 |
-| 12. Workflow revert | not started | — | — | #287 |
+| 12. Workflow revert | feito | 20261205-211300-f7c76237 | 580ea4c | #287 |
 | 13. Modificador de breaking change | not started | — | — | #288 |

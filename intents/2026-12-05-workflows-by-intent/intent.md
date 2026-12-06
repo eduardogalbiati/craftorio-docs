@@ -31,7 +31,7 @@ issues:
 prs: []
 release: null
 roadmap: null
-state_note: "Steps done: 1. The issue's type; 2. The kinds map for every type; 3. Conventional Commits, skill and guard; 3b. The defaults per type, wizard and Settings; 7. chore and style workflows; 8. test workflow; 9. build/deps workflow"
+state_note: "Steps done: 1. The issue's type; 2. The kinds map for every type; 3. Conventional Commits, skill and guard; 3b. The defaults per type, wizard and Settings; 7. chore and style workflows; 8. test workflow; 9. build/deps workflow; 12. revert workflow"
 ---
 
 # Intent: workflows by intent

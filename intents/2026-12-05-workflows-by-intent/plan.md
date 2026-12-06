@@ -88,5 +88,5 @@ Roadmap of 2026-12-05: phase 1 (steps 1–3b) ran first; stage A ran steps 7–9
 | 9. build/deps workflow | done | 20261205-183057-3e8d1b57 | 5d70943 | #284 |
 | 10. ci workflow | not started | — | — | #285 |
 | 11. Release analysis on import | not started | — | — | #286 |
-| 12. revert workflow | not started | — | — | #287 |
+| 12. revert workflow | done | 20261205-211300-f7c76237 | 580ea4c | #287 |
 | 13. Breaking change modifier | not started | — | — | #288 |

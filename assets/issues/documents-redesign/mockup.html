@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentos · proposta aprovada (2026-12-06)</title>
+<!-- Frozen mockup of the Documents screen redesign approved by the owner on 2026-12-06 (craftorio issue:
+     the Documents screen redesign). Static and self-contained: open it in a browser. ?state=drafting|ready
+     shows the New item panel's other moments; ?filter=you|running|done|stopped filters the list.
+     design.dc.html beside it is the source of the interactive design (Claude Design canvas). -->
+<style>
+:root{--bg:#0d0f15;--panel:#151925;--field:#0f121b;--line:#262b38;--line2:#2a3040;--ink:#e7e9f0;--soft:#c3c8d8;--muted:#9aa1b5;--faint:#7d8499;--accent:#8ea2ff;--done:#4ade80;--run:#8ea2ff;--you:#f5b041;--fail:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:40px 24px 64px;display:flex;flex-direction:column;gap:28px}
+h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.01em}
+.lead{margin:6px 0 0;color:var(--muted)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:var(--faint)}
+.new{background:var(--panel);border:1px solid #2a3150;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+textarea,input{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line2);border-radius:12px}
+textarea{width:100%;min-height:92px;padding:14px 16px;font-size:16px;resize:vertical}
+input{height:44px;padding:0 14px;width:100%}
+.chip{font-size:13px;padding:7px 12px;border-radius:99px;border:1px dashed #343b52;background:none;color:#a9b1c7}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.start{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;min-height:44px;border-radius:10px;background:var(--field);border:1px solid var(--line2);color:var(--ink);text-align:left}
+.start.sel{background:#1d2342;border:2px solid var(--accent)}
+.start small{font-size:11px;color:var(--muted)}
+.btn{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:none;color:var(--soft);font-size:13px}
+.btn.p{border:0;background:var(--accent);color:var(--bg);font-weight:600;padding:0 14px}
+.btn.big{height:46px;font-size:15px;padding:0 22px;border-radius:12px}
+.label{font-size:13px;color:var(--soft)}
+.eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.bar{height:6px;border-radius:3px;background:#23283a;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.steps li{display:flex;gap:8px;align-items:flex-start;font-size:13px}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;background:#191d28;color:#6f768b}
+.dot.done{background:#1f3b2c;color:var(--done)}.dot.cur{background:#23294a;color:#b9c3ff}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filter{height:36px;padding:0 12px;border-radius:99px;font-size:13px;border:1px solid var(--line2);background:none;color:#a9b1c7}
+.filter.sel{border-color:var(--accent);background:#1d2342;color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.card.you{border-color:#5a4a22}.card.fail{border-color:#5a2a30}
+.card h3{margin:0;font-size:18px;font-weight:600}
+.card .sum{margin:6px 0 0;color:var(--muted);font-size:14px}
+.badge{font-size:12px;padding:3px 9px;border-radius:99px}
+.b-run{background:#23294a;color:#b9c3ff}.b-you{background:#3a2f17;color:#f8cd7f}.b-done{background:#1f3b2c;color:#9fe3b7}.b-fail{background:#3d1f24;color:#fca5a5}.b-idle{background:#1c2030;color:var(--muted)}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.track div{display:flex;flex-direction:column;gap:6px}
+.seg{display:block;height:6px;border-radius:3px;background:#262b3a}
+.seg.d{background:var(--done)}.seg.r{background:var(--run)}.seg.w{background:var(--you)}.seg.f{background:var(--fail)}.seg.s{background:none;border:1px dashed #5b6278}
+.tl{font-size:12px;color:#6f768b}.tl.d{color:#9fe3b7}.tl.r{color:#c9d1ff;font-weight:600}.tl.w{color:#f8cd7f;font-weight:600}.tl.f{color:#fca5a5;font-weight:600}
+.sub{font-size:11px;color:var(--faint)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #222736;padding-top:12px}
+.detail{font-size:13px;color:#b3b9cb}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Documentos</h1>
+    <p class="lead">Cada item vai da ideia à entrega: intent, spec, plano, construção e release. Você aprova cada etapa; os documentos ficam em <span class="mono" style="color:var(--soft);font-size:13px">docs/work/</span>.</p>
+  </header>
+  <section class="new" id="new" aria-label="Novo item"></section>
+  <section aria-label="Documentos" style="display:flex;flex-direction:column;gap:14px">
+    <div class="row">
+      <div class="filters" id="filters" role="tablist"></div>
+      <div class="legend">
+        <span><b style="background:var(--done)"></b>feito</span>
+        <span><b style="background:var(--run)"></b>agentes trabalhando</span>
+        <span><b style="background:var(--you)"></b>espera você</span>
+        <span><b style="background:var(--fail)"></b>falhou</span>
+        <span><b style="border:1px dashed #5b6278"></b>pulada</span>
+      </div>
+    </div>
+    <div id="list" style="display:flex;flex-direction:column;gap:14px"></div>
+  </section>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const state = q.get('state') || 'compose';
+let filter = q.get('filter') || 'all';
+const STAGES = ['Intent', 'Spec', 'Plano', 'Construção', 'Entregue'];
+// codes per stage: d done, r agents working, w waits for you, f failed, t to do, s skipped
+const D = (title, summary, date, codes, subs, badge, tone, group, detail, actions) => ({ title, summary, date, codes, subs, badge, tone, group, detail, actions });
+const docs = [
+  D('Busca nas despesas', 'Achar uma despesa pela descrição na lista do mês.', 'hoje 10:42', 'rtttt', ['escrevendo'], 'Escrevendo o intent · 1 min', 'run', 'running', 'O writer está lendo src/views/expenses.js e o README.', [['Ver progresso']]),
+  D('Exportar para CSV', 'Baixar as despesas do mês como planilha.', 'hoje 10:31', 'wtttt', ['rascunho pronto'], 'Rascunho pronto · edite e envie', 'you', 'you', 'Edite por seleção o que quiser mudar; depois envie para o revisor.', [['Abrir e editar', 1], ['Enviar para revisão']]),
+  D('Modo escuro', 'Um tema escuro que segue a preferência do sistema.', 'hoje 10:20', 'rtttt', ['em revisão'], 'Em revisão · revisor lendo', 'run', 'running', 'O revisor ancora as notas nas seções. Leva cerca de 30 s.', [['Ver o rascunho']]),
+  D('Importar extrato do banco', 'Trazer as despesas de um arquivo OFX do banco.', 'hoje 09:58', 'wtttt', ['aguarda aceite'], 'Aguarda seu aceite · nota 8,5', 'you', 'you', 'O revisor deixou 2 notas: a tradução diverge num exemplo; falta dizer o formato do arquivo.', [['Aceitar intenção', 1], ['Voltar para a edição']]),
+  D('Limite diário de gasto', 'Avisar quando o gasto do dia passa de um valor.', 'ontem', 'wtttt', ['devolvido'], 'Devolvido para edição · 3 notas', 'you', 'you', 'Você pediu mudanças na revisão. O writer espera suas instruções.', [['Abrir as notas', 1]]),
+  D('Despesas recorrentes', 'Aluguel e contas que se repetem todo mês, lançadas sozinhas.', 'ontem', 'dwttt', ['', 'aguarda sign-off'], 'Spec aguarda sign-off · nota 8', 'you', 'you', '11 requisitos · 1 tela com mockup congelado · o revisor pediu para alinhar 2 decisões.', [['Aprovar a spec', 1], ['Voltar para a edição'], ['Ver mockup']]),
+  D('Relatório anual', 'O ano inteiro por categoria e por mês.', 'ontem', 'srttt', ['pulado', 'escrevendo'], 'Escrevendo a spec · começou pela spec', 'run', 'running', 'O intent foi pulado: você começou direto pelos requisitos.', [['Ver progresso']]),
+  D('Etiquetas nas despesas', 'Marcar despesas com etiquetas livres, como "viagem".', '05/12', 'dddwt', ['', '', '3 issues', 'fora do Roadmap'], 'Pronto para o Roadmap · 3 issues', 'you', 'you', 'O plano foi aceito e virou as issues #14, #15 e #16. Falta decidir quando entra.', [['Pôr no Roadmap', 1], ['Ver issues']]),
+  D('Resumo do mês', 'Para onde foi o dinheiro do mês, por categoria, com gráfico.', '05/12', 'dddrt', ['', '', '', '2 de 4 passos'], 'Construindo · run há 9 min', 'run', 'running', 'Testes de aceitação escritos (12) · implementando o passo 3 · próximo: revisão.', [['Abrir a run', 1]]),
+  D('Anexar recibo', 'Foto do recibo junto da despesa.', '05/12', 'dddwt', ['', '', '', 'decisão'], 'A run espera você · decisão do developer', 'you', 'you', 'Pergunta: "guardar as fotos no navegador ou pedir um serviço externo?" Padrão: no navegador.', [['Responder', 1], ['Abrir a run']]),
+  D('Orçamento compartilhado', 'Duas pessoas acompanhando as mesmas despesas.', '04/12', 'dddwt', ['', '', '', 'PR #12'], 'PR #12 aguarda merge · CI verde', 'you', 'you', '5 issues num PR · 46 testes · o revisor aprovou · nada em conflito.', [['Fazer merge', 1], ['Ver o PR']]),
+  D('Gráfico por semana', 'As despesas do mês semana a semana.', '04/12', 'dddft', ['', '', '', 'testes vermelhos'], 'Falhou · 2 testes vermelhos', 'fail', 'you', 'A suíte falhou em goals-view.test.js depois de 2 rodadas de correção.', [['Tentar de novo', 1], ['Ver o erro']]),
+  D('Categorias por nome', 'A lista de categorias em ordem alfabética.', '06/12', 'ddddw', ['', '', '', 'na main', 'próxima release'], 'Aguarda release · já na main', 'you', 'you', 'Feito no PR #7. Entra na próxima release, v0.3.0.', [['Criar release', 1]]),
+  D('Metas por categoria', 'Uma meta mensal por categoria, com barra amarela perto do limite e vermelha acima.', '06/12', 'ddddd', ['', '', '', '', 'v0.2.0'], 'Entregue · v0.2.0', 'done', 'done', '5 issues · 1 PR · 58 testes · publicado no site e no portal.', [['Ver documentos'], ['Abrir no site']]),
+  D('Notificações por e-mail', 'Um resumo semanal por e-mail.', '02/12', 'wtttt', ['parado'], 'Parado sem aceite', 'idle', 'stopped', 'A run foi parada antes da revisão. O rascunho ficou no branch dela.', [['Retomar'], ['Arquivar']]),
+];
+if (state !== 'compose') docs.unshift(D('Resumo do mês', 'Quero ver para onde foi o meu dinheiro no mês: quanto gastei em cada categoria, com um gráfico.', 'agora', state === 'ready' ? 'wtttt' : 'rtttt', [state === 'ready' ? 'rascunho pronto' : 'escrevendo'], state === 'ready' ? 'Rascunho pronto · edite e envie' : 'Escrevendo o intent', state === 'ready' ? 'you' : 'run', state === 'ready' ? 'you' : 'running', state === 'ready' ? 'Acabou de chegar. 4 decisões em aberto.' : 'Acabou de começar.', [[state === 'ready' ? 'Abrir e editar' : 'Ver progresso', state === 'ready' ? 1 : 0]]));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+function renderNew() {
+  const el = document.getElementById('new');
+  if (state === 'drafting') {
+    el.innerHTML = `<div class="row"><div><p class="eyebrow">Escrevendo o intent</p><h2 style="margin:4px 0 0;font-size:20px">Resumo do mês</h2></div><button class="btn">Parar</button></div>
+      <div class="bar"><i style="width:50%"></i></div>
+      <ol class="steps"><li><span class="dot done">✓</span>Lendo o código</li><li><span class="dot done">✓</span>O problema</li><li><span class="dot cur">3</span><b>O resultado</b></li><li><span class="dot">4</span><span style="color:var(--faint)">Decisões em aberto</span></li></ol>
+      <p style="margin:0;font-size:13px;color:var(--faint)">Pode continuar usando a tela: o item já está na lista abaixo e avisa quando o rascunho chegar.</p>`;
+    return;
+  }
+  if (state === 'ready') {
+    el.innerHTML = `<div class="row"><div><p class="eyebrow" style="color:var(--done)">Rascunho pronto · 2 min 41 s</p><h2 style="margin:4px 0 0;font-size:20px">Resumo do mês</h2><p style="margin:4px 0 0;color:var(--muted);font-size:14px">4 decisões em aberto para produto, cada uma com recomendação.</p></div><div style="display:flex;gap:8px"><button class="btn p big">Abrir e revisar</button><button class="btn big" style="font-size:14px;padding:0 14px">Novo item</button></div></div>`;
+    return;
+  }
+  el.innerHTML = `<div class="row" style="align-items:baseline"><h2 style="margin:0;font-size:22px;font-weight:700">Qual é a ideia?</h2><span style="font-size:13px;color:var(--faint)">Escreva como a pessoa de produto falaria. O writer lê o código antes.</span></div>
+    <label><span style="position:absolute;left:-9999px">A ideia</span><textarea rows="3" placeholder="Ex.: quero ver para onde foi o meu dinheiro no mês, por categoria, com um gráfico."></textarea></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip">Resumo do mês por categoria</button><button class="chip">Exportar para CSV</button><button class="chip">Busca nas despesas</button></div>
+    <div class="grid2">
+      <label style="display:flex;flex-direction:column;gap:8px"><span class="label">Título <span style="color:var(--faint)">· sugerido</span></span><input value="Resumo do mês"><span class="mono">docs/work/2026-12-07-resumo-do-mes/</span></label>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="label">Por onde começar</span>
+        <div class="starts"><button class="start sel" aria-pressed="true">Intent<small>Recomendado</small></button><button class="start">Spec<small>Pula o intent</small></button><button class="start">Plano<small>Pula intent e spec</small></button></div>
+        <span style="font-size:12px;color:var(--faint)">O problema e o resultado, antes da solução.</span></div>
+    </div>
+    <div class="row" style="border-top:1px solid #222736;padding-top:16px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" style="min-height:40px">+ Tela de referência</button><button class="btn" style="min-height:40px" aria-pressed="false">Vários writers · desligado</button></div>
+      <div style="display:flex;align-items:center;gap:14px"><div style="text-align:right"><div style="font-size:13px;color:var(--soft)">≈ 2 a 3 min</div><div class="mono">est. US$ 0,30–1,00</div></div><button class="btn p big">Escrever o intent</button></div>
+    </div>`;
+}
+function renderList() {
+  const groups = [['all', 'Todos'], ['you', 'Precisa de você'], ['running', 'Em andamento'], ['done', 'Entregues'], ['stopped', 'Parados']];
+  document.getElementById('filters').innerHTML = groups.map(([id, label]) => `<button class="filter${filter === id ? ' sel' : ''}" role="tab" aria-selected="${filter === id}" data-f="${id}">${label} <span style="opacity:.7">${id === 'all' ? docs.length : docs.filter((d) => d.group === id).length}</span></button>`).join('');
+  document.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { filter = b.dataset.f; renderList(); });
+  const shown = filter === 'all' ? docs : docs.filter((d) => d.group === filter);
+  document.getElementById('list').innerHTML = shown.map((d) => `<article class="card ${d.tone === 'you' ? 'you' : d.tone === 'fail' ? 'fail' : ''}">
+    <div class="row" style="align-items:flex-start"><div style="min-width:0;flex:1 1 360px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3>${esc(d.title)}</h3><span class="badge b-${d.tone}">${esc(d.badge)}</span></div><p class="sum">${esc(d.summary)}</p></div><span class="mono">${esc(d.date)}</span></div>
+    <div class="track">${STAGES.map((s, i) => `<div><span class="seg ${d.codes[i]}"></span><span class="tl ${d.codes[i]}">${s}</span><span class="sub">${esc(d.subs[i] || '')}</span></div>`).join('')}</div>
+    <div class="foot"><span class="detail">${esc(d.detail)}</span><div style="display:flex;gap:8px;flex-wrap:wrap">${d.actions.map(([l, p]) => `<button class="btn${p ? ' p' : ''}">${esc(l)}</button>`).join('')}</div></div>
+  </article>`).join('');
+}
+renderNew(); renderList();
+</script>
+</body>
+</html>

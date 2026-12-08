@@ -23,7 +23,9 @@ state_note: "Parked by the owner on 2026-12-08: registered, not scheduled."
 
 ## Problem
 
-The app grew one screen at a time and each got its own menu entry or settings section: Home, Projects, Backlog, Roadmap, Runs, PRs, Releases, Workflows, Builder, Agents, Skills, Usage, Night watch, Oracle, Arena, Duo, Inbox, Documents, Mockups, Discovery, Analytics, Errors, Sessions, Artifacts, Settings and Project Settings. More are on the way (Connectors, Documentation settings, a Tests tab). Finding a screen takes scanning a long list, related things sit far apart, and configuration is split between app and project settings without a rule. The owner already finds it uncomfortable, and it gets worse with each feature.
+The app grew one screen at a time and each got its own menu entry or settings section: Home, Projects, Backlog, Roadmap, Runs, PRs, Releases, Workflows, Builder, Agents, Skills, Usage, Night watch, Oracle, Arena, Duo, Inbox, Documents, Mockups, Discovery, Analytics, Errors, Sessions, Artifacts, Settings and Project Settings. More are on the way (Connectors, Documentation settings, a Tests tab). Finding a screen takes scanning a long list, related things sit far apart, and configuration is split between app and project settings without a rule.
+
+**The current project is ambiguous (owner, 2026-12-08).** A project is selected at the top and screens like the Roadmap follow it, but opening another project from the Projects screen shows that other project's settings while the top still says the first one: you are "in" one project looking at another's configuration. The menu reorganisation must give one clear notion of the current project. The owner already finds it uncomfortable, and it gets worse with each feature.
 
 ## Proposed outcome
 

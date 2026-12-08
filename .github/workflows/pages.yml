@@ -71,5 +71,9 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: build/site
+      # GitHub sometimes lists a just-uploaded artifact a few seconds late (2026-12-08: deploy failed with
+      # 'No artifacts named github-pages' right after a successful upload); give it a moment.
+      - name: Wait for the artifact to be listed
+        run: sleep 20
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

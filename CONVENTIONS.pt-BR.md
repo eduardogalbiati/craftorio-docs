@@ -109,3 +109,10 @@ O `plan.md` termina com uma tabela `## Progress`, uma linha por passo da ordem d
 
 - Screenshots de antes e depois e imagens de mocks ficam em `images/` e são referenciados pelo caminho relativo (`![Step 1](images/mock-1.jpg)`).
 - Mocks interativos em HTML, quando o leitor suportar, ficam em `mockups/` e são embutidos num iframe com sandbox, com a imagem como alternativa.
+
+## Como o trabalho é organizado (dono, 08/12/2026)
+
+- **Pacote**: um grupo executivo de iniciativas com horizonte (próxima semana, próximas semanas, por vir). Não é issue; o site de documentação mostra os pacotes (e, depois, o produto: craftorio#487).
+- **Iniciativa**: os documentos do SDLC em `intents/<pasta>/` **mais exatamente um épico** — o porquê/o quê e a execução, sempre 1 para 1. O documento principal traz `type`, `area`, `package`, `value`, `effort`, `resolves`, `related`.
+- **Issue**: sempre sub-issue de um épico. Nenhuma issue fica sem épico: o PO ou o criador de issues a pendura ao cadastrar.
+- **Trilha**: um épico sem intent para trabalho contínuo numa área (correções, polimento, melhorias pequenas), com o título `Trail: …` (ex.: Trail: releases, Trail: app polish, Trail: security, Trail: E2E improvement). Uma mudança grande o bastante para precisar de design (ex.: um refactor de segurança) vira iniciativa com intent próprio.

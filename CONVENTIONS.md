@@ -109,3 +109,10 @@ flowchart LR
 
 - Before/after screenshots and mock images live in `images/` and are referenced relatively (`![Step 1](images/mock-1.jpg)`).
 - Interactive HTML mocks, once supported by the reader, live in `mockups/` and are embedded in a sandboxed iframe, with the image as a fallback.
+
+## How work is organised (owner, 2026-12-08)
+
+- **Package**: an executive group of initiatives with a horizon (next week, the following weeks, to come). Not an issue; the docs site shows packages (and, later, the product: craftorio#487).
+- **Initiative**: the SDLC documents in `intents/<folder>/` **plus exactly one epic issue** — the why/what and the execution, always 1:1. Its lead document carries `type`, `area`, `package`, `value`, `effort`, `resolves`, `related`.
+- **Issue**: always a sub-issue of an epic. No issue stays without an epic: the PO or the issue creator attaches it when it is filed.
+- **Trail**: an epic without an intent for continuous work in one area (fixes, polish, small improvements), titled `Trail: …` (e.g. Trail: releases, Trail: app polish, Trail: security, Trail: E2E improvement). A change big enough to need a design (e.g. a security refactor) becomes an initiative with its own intent.

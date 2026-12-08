@@ -710,7 +710,30 @@ h1 em.w{color:var(--warn)}
   .live{font-size:12.5px}
 }
 
-/* mobile: never wider than the screen (long live titles must not widen the grid) */
+/* ---------- a5: the release ---------- */
+.status.rls{--sc:#c084fc;border-color:#5b3f7a}
+.live.rls{--sc:#c084fc}
+h1 em.r{color:#c084fc}
+.note a.lk{color:var(--ink)}
+.rel.relnew::before{background:var(--ok)}
+.rel.relnew .v b{color:var(--ok)}
+.rel.relnew:not([hidden]){animation:relin .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:1.2s}
+@keyframes relin{from{opacity:0;transform:translateY(-14px);background:rgba(74,222,128,.10)}}
+[hidden]{display:none!important}
+
+/* ---------- a5 v2: language switch ---------- */
+.langsw{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--panel);flex:none}
+.langsw button{font:600 13px var(--sans);min-width:46px;height:34px;padding:0 12px;border:0;background:none;color:var(--soft);cursor:pointer;transition:background .15s,color .15s}
+.langsw button+button{border-left:1px solid var(--line2)}
+.langsw button:hover{color:var(--ink)}
+.langsw button.on{background:var(--ink);color:#0e1014}
+main,.nav,footer{transition:opacity .18s ease}
+.lx main,.lx .nav,.lx footer{opacity:0}
+@media(max-width:760px){
+  .bar .wrap{height:60px}
+  .langsw button{height:44px;min-width:50px;font-size:14px}
+}
+
 .now>*{min-width:0}
 @media (max-width:760px){.now{grid-template-columns:minmax(0,1fr)}}
 html,body{overflow-x:clip}
@@ -734,7 +757,7 @@ html,body{overflow-x:clip}
   </nav>
   <div class="right">
     <span class="lastrel">Última release <b>1.9.0</b> · 6 dez</span>
-    <span class="lang"><span>EN</span><span class="on">PT</span></span>
+    <div class="langsw" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button></div>
     <a class="gh" href="#">GitHub ↗</a>
   </div>
 </div></header>
@@ -785,6 +808,7 @@ html,body{overflow-x:clip}
   <section class="sec">
     <div class="sh"><h2>Histórico</h2><span class="r"><a href="#history">ver tudo</a></span></div>
     <div class="rels">
+      <div class="rel relnew" data-k="nov fix" hidden><div class="v"><b>1.10.0</b><span>hoje</span></div><div><p>Merge automático nativo, revisão de PRs de pessoas, novo cartão de human gate, idioma do repositório, slots devolvidos enquanto a run espera.</p></div><div class="cnt"><span><b>40</b> issues</span></div></div>
       <div class="rel main"><div class="v"><b>na main</b><span>próxima release</span></div><div><p>Merge automático nativo, revisão de PRs de pessoas, novo cartão de human gate, idioma do repositório, slots devolvidos enquanto a run espera.</p></div><div class="cnt"><span><b>40</b> issues</span></div></div>
       <div class="rel"><div class="v"><b>1.9.0</b><span>6 dez</span></div><div><p>Issues com tipo e flag de breaking change, um workflow por tipo, o Craftorio entende como o projeto faz release, e documentos em um repositório separado.</p><div class="chips"><a>Workflows por intenção</a><a>Repositório de documentação</a></div></div><div class="cnt"><span><b>8</b> novos</span><span><b>6</b> mudados</span><span><b>3</b> correções</span></div></div>
       <div class="rel"><div class="v"><b>1.8.1</b><span>4 dez</span></div><div><p>A tela de Releases avisa quando a main local está atrás da origin.</p></div><div class="cnt"><span><b>1</b> correção</span></div></div>
@@ -914,6 +938,7 @@ html,body{overflow-x:clip}
   <section class="sec">
     <div class="sh"><h2>Releases</h2><span class="r tog" id="rtog"><button class="on" data-k="all">todas</button><button data-k="nov">só novidades</button><button data-k="fix">só correções</button></span></div>
     <div class="rels" id="rels">
+      <div class="rel relnew" data-k="nov fix" hidden><div class="v"><b>1.10.0</b><span>hoje</span></div><div><p>Merge automático nativo, revisão de PRs de pessoas, novo cartão de human gate, idioma do repositório, slots devolvidos enquanto a run espera.</p></div><div class="cnt"><span><b>40</b> issues</span></div></div>
       <div class="rel main" data-k="nov fix"><div class="v"><b>na main</b><span>próxima release</span></div><div><p>Merge automático nativo, revisão de PRs de pessoas, novo cartão de human gate, idioma do repositório, slots devolvidos enquanto a run espera.</p><div class="chips"><a>#437</a><a>#438</a><a>#421</a><a>#420</a><a>#423</a><a>+35</a></div></div><div class="cnt"><span><b>40</b> issues</span></div></div>
       <div class="rel" data-k="nov fix"><div class="v"><b>1.9.0</b><span>6 dez</span></div><div><p>Issues com tipo e flag de breaking change, um workflow por tipo, o Craftorio entende como o projeto faz release, e documentos em um repositório separado.</p><div class="chips"><a>Workflows por intenção</a><a>Repositório de documentação</a></div></div><div class="cnt"><span><b>8</b> novos</span><span><b>6</b> mudados</span><span><b>3</b> correções</span></div></div>
       <div class="rel" data-k="fix"><div class="v"><b>1.8.1</b><span>4 dez</span></div><div><p>A tela de Releases avisa quando a main local está atrás da origin.</p></div><div class="cnt"><span><b>1</b> correção</span></div></div>
@@ -973,7 +998,8 @@ html,body{overflow-x:clip}
    ===================================================================== */
 var FACTORY={
   status:'running',
-  date:'terça, 8 de dezembro',
+  date:'terça, 8 de dezembro',   /* fallback text; dateISO (or updatedAt in the live JSON) gives the date in both languages */
+  dateISO:'2026-12-08',
   updated:'13:45',
   lastActivity:'13:45',
   stages:['Plano','Código','Revisão','Testes','Merge'],
@@ -995,6 +1021,10 @@ var FACTORY={
     {n:'#437',t:'Merge automático que faz merge'}
   ]},
   kpis:{closed30:287,life:1.1},
+  /* release: null, or the release run in progress. While it runs the slots are empty (the release owns main).
+     stage = index in the release stations [Versão, Notas, Testes, Segurança, Publicação];
+     phase: 'regression' | 'fix' | 'ship' ('fix' = the loop back to the suites); gate: stopped at the release gate; ok: published. */
+  release:null,
   /* "A seguir": packages of features, macro level, no issue numbers.
      stage: 'andamento' | 'proxima' | 'depois' | 'porvir' */
   /* items: the initiatives (intents) inside the package.
@@ -1037,7 +1067,7 @@ var FACTORY={
 };
 
 /* seed: the live snapshot at publish time (the page polls factory.json right after load) */
-Object.assign(FACTORY,{"status": "running", "slots": [{"n": "#424", "title": "Show the run queue on the Runs screen and in a sidebar…", "stage": 3, "label": "testes", "package": "code-build"}, {"n": "#309", "title": "The context limit is a guard rail around 200M tokens, not a…", "stage": 3, "label": "testes", "package": "code-build"}, {"n": "#432", "title": "AI-written text for people has no AI slop", "stage": 3, "label": "testes", "package": "code-build"}], "yard": {"ideas": 7, "design": ["#434", "#435", "#436"], "ready": {"chain": [], "unlocked": null, "free": ["#475", "#467"]}}, "delivered": {"today": 42, "byPackage": {"code-build": 42}, "list": [{"n": "#381", "t": "Issues are created with their dependency links, so…"}, {"n": "#252", "t": "resolve_merge"}, {"n": "#317", "t": "PRs screen: approving your own pull request shows GitHub's…"}, {"n": "#353", "t": "Windows: agents read UTF-8 documents as ANSI in PowerShell,…"}, {"n": "#370", "t": "When origin/main moved, the merge agent rebases and pushes…"}]}, "kpis": {"closed30": 292, "life": 1.1}});
+Object.assign(FACTORY,{"status": "running", "slots": [{"n": "#475", "title": "Importing a project keeps its documents local by default,…", "stage": 2, "label": "revisão", "package": "code-build"}, {"n": "#467", "title": "The engine guarantees Closes #n on a run's commits and…", "stage": 1, "label": "código", "package": "code-build"}, null], "yard": {"ideas": 7, "design": ["#434", "#435", "#436"], "ready": {"chain": [], "unlocked": null, "free": []}}, "delivered": {"today": 45, "byPackage": {"code-build": 45}, "list": [{"n": "#432", "t": "AI-written text for people has no AI slop"}, {"n": "#424", "t": "Show the run queue on the Runs screen and in a sidebar…"}, {"n": "#309", "t": "The context limit is a guard rail around 200M tokens, not a…"}, {"n": "#381", "t": "Issues are created with their dependency links, so…"}, {"n": "#252", "t": "resolve_merge: test conflicts go to the test writer by…"}]}, "kpis": {"closed30": 295, "life": 1.1}, "release": null});
 /* ---------- PREVIEW ONLY: scenarios for ?cenario=3|2|1|vazia|gate|desligada. Remove this block and the #preview element for production. ---------- */
 var BASE=JSON.stringify(FACTORY);
 var SCEN={
@@ -1046,7 +1076,11 @@ var SCEN={
   '1':function(f){f.slots[1]=null;f.slots[2]=null;},
   'vazia':function(f){f.status='idle';f.slots=[null,null,null];f.yard.ready={chain:[],unlocked:null,free:[]};},
   'gate':function(f){f.status='gate';f.slots[1].gate=true;},
-  'desligada':function(f){f.status='off';f.slots=[null,null,null];}
+  'desligada':function(f){f.status='off';f.slots=[null,null,null];},
+  'release':function(f){f.slots=[null,null,null];f.release={version:'1.10.0',from:'1.9.0',issues:40,stage:2,phase:'regression',label:'testes E2E',round:1,gate:false,ok:false};},
+  'release-fix':function(f){f.slots=[null,null,null];f.release={version:'1.10.0',from:'1.9.0',issues:40,stage:2,phase:'fix',label:'corrigindo testes, volta 2',round:2,gate:false,ok:false};},
+  'release-gate':function(f){f.slots=[null,null,null];f.release={version:'1.10.0',from:'1.9.0',issues:40,stage:3,phase:'ship',label:'gate da release',round:2,gate:true,ok:false};},
+  'release-ok':function(f){f.slots=[null,null,null];f.updated='14:12';f.release={version:'1.10.0',from:'1.9.0',issues:40,stage:4,phase:'ship',label:'publicada',round:2,gate:false,ok:true,publishedAt:'14:12'};}
 };
 var scen=(function(){var m=/[?&]cenario=([^&#]+)/.exec(location.search),k=m?decodeURIComponent(m[1]):'3';return SCEN[k]?k:'3';})();
 var PREVIEW=/[?&]cenario=/.test(location.search);   /* true = a preview scenario is pinned; false = live data */
@@ -1070,9 +1104,9 @@ function setHTML(el,h,inst){
   el.classList.add('xf');el.style.opacity=0;clearTimeout(el._x);el._x=setTimeout(function(){el.innerHTML=el._h;el.style.opacity='';},230);
 }
 /* numbers: count from the value on screen to the new one */
-function fmt(v,dec){return dec?v.toFixed(dec).replace('.',','):String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function fmt(v,dec){var en=LANG==='en';return dec?(en?v.toFixed(dec):v.toFixed(dec).replace('.',',')):String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,en?',':'.');}
 function countTo(el,n,dec,suf,inst,delay){
-  if(!el)return;dec=dec||0;suf=suf||'';
+  if(!el)return;dec=dec||0;suf=suf||'';el._dec=dec;el._suf=suf;
   if(el._v===n)return;var from=el._v==null?0:el._v,firstTime=el._v==null;el._v=n;clearTimeout(el._t);
   if(reduce||inst){el.textContent=fmt(n,dec)+suf;return;}
   var st=performance.now()+(delay!=null?delay:(firstTime?300:0)),du=firstTime?1300:900;
@@ -1081,91 +1115,336 @@ function countTo(el,n,dec,suf,inst,delay){
 
 /* ================= page text rendered from FACTORY ================= */
 var SLOTC=['#7c9cff','#c084fc','#7dd3fc','#f0abfc'];
+/* ================= language ================= */
+/* =====================================================================
+   String table: Portuguese (the source text) -> English. T_('texto') returns the text in the chosen language.
+   Text that arrives as data (issue titles from factory.json, release notes, documents) is shown as it comes
+   unless it happens to be listed here.
+   ===================================================================== */
+var TR={
+/* --- chrome --- */
+'Craftorio · construído em público':'Craftorio · built in public',
+'construído em público':'built in public',
+'Visão geral':'Overview','Visão':'Overview','Iniciativas':'Initiatives','Roadmap':'Roadmap','Histórico':'History','Como trabalhamos':'How we work','Como':'How',
+'Última release':'Latest release','· 6 dez':'· Dec 6','Última release 1.9.0 · 6 dez':'Latest release 1.9.0 · Dec 6',
+'Esta página lê os documentos direto do repositório craftorio-docs':'This page reads the documents straight from the craftorio-docs repository',
+'Iniciativa':'Initiative','Buscar…':'Search…','Buscar iniciativas':'Search initiatives',
+/* --- overview: static --- */
+'rodando agora':'running now','entregues hoje':'delivered today','fechadas em 30 dias':'closed in 30 days','vida média de uma issue':'average life of an issue',
+'Prévia de cenários':'Scenario preview','3 linhas':'3 lines','2 linhas':'2 lines','1 linha':'1 line','vazia':'empty','gate':'gate','desligada':'off',
+'release':'release','release: correções':'release: fixes','release: gate':'release: gate','release publicada':'release published',
+'▶ simular ao vivo':'▶ simulate live','■ parar simulação':'■ stop simulation','dados reais':'real data',
+'ideia':'idea','aguardando design':'waiting for design','fila pronta':'ready queue','linhas dos slots 1, 2 e 3':'lines of slots 1, 2 and 3','entregue hoje':'delivered today',
+'traço duplo: uma espera a outra':'double stroke: one waits for the other','slot livre':'free slot',
+'Cada issue é um trem na linha do seu slot: plano, código, revisão, testes, merge.':'Each issue is a train on its slot\'s line: plan, code, review, tests, merge.',
+'Agora':'Now','Hoje':'Today','ver o roadmap detalhado':'see the detailed roadmap','ver tudo':'see all','hoje':'today',
+/* --- releases --- */
+'Merge automático nativo, revisão de PRs de pessoas, novo cartão de human gate, idioma do repositório, slots devolvidos enquanto a run espera.':'Native auto-merge, review of people\'s PRs, a new human gate card, repository language, slots handed back while a run waits.',
+'issues':'issues','na main':'on main','próxima release':'next release','6 dez':'Dec 6','4 dez':'Dec 4','3 dez':'Dec 3',
+'Issues com tipo e flag de breaking change, um workflow por tipo, o Craftorio entende como o projeto faz release, e documentos em um repositório separado.':'Issues with a type and a breaking-change flag, one workflow per type, Craftorio understands how the project releases, and documents in a separate repository.',
+'Workflows por intenção':'Workflows by intent','Repositório de documentação':'Documentation repository',
+'novos':'new','mudados':'changed','correções':'fixes','correção':'fix','novo':'new',
+'A tela de Releases avisa quando a main local está atrás da origin.':'The Releases screen warns when local main is behind origin.',
+'Nova tela de Runs com um quadro ao vivo do que roda, do que precisa de você e do que terminou.':'New Runs screen with a live board of what is running, what needs you and what finished.',
+'Nova tela de Releases, configurações do projeto em seções e arquivos nas abas Qualidade e Segurança.':'New Releases screen, project settings in sections, and files in the Quality and Security tabs.',
+'Documentos do SDLC num repositório de documentação separado.':'SDLC documents in a separate documentation repository.',
+'Carregar releases anteriores':'Load earlier releases',
+/* --- initiatives --- */
+'· 24 no total':'· 24 in total','Da ideia à entrega,':'From idea to delivery,','em seis estações.':'in six stations.',
+'Cada funcionalidade nasce como intent, ganha spec e plano aprovados por uma pessoa, e só então vai para as runs.':'Every feature starts as an intent, gets a spec and a plan approved by a person, and only then goes to the runs.',
+'Todas':'All','Em construção':'Building','Planejadas':'Planned','Entregues':'Delivered','Pausadas':'Paused',
+'Estudo':'Study','Intent':'Intent','Spec':'Spec','Plano':'Plan','Construção':'Building','Entregue':'Delivered',
+'Craftorio e as fábricas agênticas':'Craftorio and the agentic factories','13 dias':'13 days','3 dias':'3 days','6 dias':'6 days','4 dias':'4 days','10 dias':'10 days','7 dias':'7 days',
+'Fluxo contínuo':'Continuous flow','Testes dos projetos importados':'Tests of imported projects','Relatório da manhã':'Morning report','Escala horizontal com workers':'Horizontal scaling with workers',
+'Agentes exploratórios de usuário':'Exploratory user agents','Inbox, onde o trabalho começa':'Inbox, where work starts','Rotinas agendadas de workflows':'Scheduled workflow routines',
+'Fluxo de design no SDLC':'Design flow in the SDLC','O engine como monólito modular':'The engine as a modular monolith','O frontend em módulos':'The frontend in modules',
+'Projetos novos a partir de modelos':'New projects from templates','As telas de Documentos':'The Documents screens','22 de 32':'22 of 32','A tela de Mockups':'The Mockups screen','pausado':'paused',
+'Menos cenários E2E, por tela':'Fewer E2E scenarios, per screen','Tela de PRs, proposta visual':'PRs screen, visual proposal','Primeiro projeto: onboarding':'First project: onboarding','+ 3 outras':'+ 3 more',
+/* --- roadmap --- */
+'· o que a fábrica vai executar, em ordem':'· what the factory will run, in order','Três runs por vez.':'Three runs at a time.','Nada fura a fila.':'Nothing jumps the queue.',
+'O que a fábrica vai executar, em ordem. Três runs por vez; uma issue só entra quando o que ela depende já foi entregue.':'What the factory will run, in order. Three runs at a time; an issue only enters once what it depends on has been delivered.',
+'3 de 3':'3 of 3','slots ocupados':'slots in use','issues prontas na fila':'issues ready in the queue','~1 dia':'~1 day','para esvaziar a fila no ritmo de hoje':'to empty the queue at today\'s pace',
+'Rodando':'Running','nos slots agora':'in the slots now','Issues com links de dependência':'Issues with dependency links','Slot 1 · código, rodada 3':'Slot 1 · code, round 3',
+'Windows lê UTF-8 certo':'Windows reads UTF-8 correctly','Slot 2 · testes':'Slot 2 · tests','Aprovar o próprio PR mostra 422':'Approving your own PR shows 422','Slot 3 · código':'Slot 3 · code',
+'Na fila':'In the queue','entram quando um slot abre':'enter when a slot opens','Conflito de teste vai ao test writer':'Test conflicts go to the test writer','depois da #370, entregue':'after #370, delivered',
+'Limite de contexto como proteção':'Context limit as a safeguard','depois da #252':'after #252','Fila de runs na tela Runs':'Run queue on the Runs screen','Textos sem cara de IA':'Text that does not read as AI','depois da #309':'after #309',
+'Aguardando design':'Waiting for design','entram quando os mockups forem aprovados':'enter once the mockups are approved','Autor responde revisões sozinho':'Author answers reviews by itself','Revisar PRs de colegas':'Review colleagues\' PRs',
+'depois da #435':'after #435','Seção Pull requests':'Pull requests section','depois da #434':'after #434','Pausado':'Paused','fora do roadmap por enquanto':'off the roadmap for now',
+'Congelar mockups na aprovação do plano':'Freeze mockups when the plan is approved','Validar telas contra os mockups':'Validate screens against the mockups','Mockups: ajustes de layout':'Mockups: layout adjustments','da etapa Mockups':'from the Mockups stage',
+'Cadeia de dependências da fila':'Dependency chain of the queue','cada uma espera a anterior':'each one waits for the previous','rebase quando a main anda':'rebase when main moves','conflito de teste':'test conflict',
+'próxima a entrar':'next to enter','limite de contexto':'context limit','textos sem cara de IA':'text that does not read as AI',
+/* --- history --- */
+'· últimos 30 dias':'· last 30 days','Tudo o que saiu,':'Everything that shipped,','release por release.':'release by release.','commits em 30 dias':'commits in 30 days','issues fechadas':'issues closed','releases':'releases',
+'Commits por semana':'Commits per week','semana de 2 dez é a mais intensa até agora':'the week of Dec 2 is the busiest so far',
+'14 out':'Oct 14','21 out':'Oct 21','28 out':'Oct 28','4 nov':'Nov 4','11 nov':'Nov 11','18 nov':'Nov 18','25 nov':'Nov 25','2 dez':'Dec 2',
+'Releases':'Releases','todas':'all','só novidades':'new only','só correções':'fixes only',
+/* --- how --- */
+'Agentes constroem.':'Agents build.','Pessoas decidem.':'People decide.',
+'Workflows multiagente em YAML, executados por agentes de código, com uma pessoa em cada decisão.':'Multi-agent workflows in YAML, run by coding agents, with a person at every decision.',
+'Ideia':'Idea','Uma conversa ou entrevista vira um intent: o problema, para quem, como saber que deu certo.':'A conversation or interview becomes an intent: the problem, who it is for, how to know it worked.','pessoa aceita':'a person accepts',
+'O que muda na tela e no comportamento, com mockups quando há interface.':'What changes on screen and in behaviour, with mockups when there is an interface.','pessoa aprova':'a person approves',
+'Issues com dependências e arquivos previstos, prontas para o roadmap.':'Issues with dependencies and expected files, ready for the roadmap.',
+'Agentes desenvolvem, revisam e testam; três runs por vez.':'Agents develop, review and test; three runs at a time.','agentes':'agents','Merge':'Merge',
+'PR com CI verde entra sozinho; dúvidas param num gate.':'A PR with green CI merges by itself; doubts stop at a gate.','agentes · gate se preciso':'agents · gate if needed','Release':'Release',
+'Regressão, correções e notas, publicadas com a versão.':'Regression, fixes and notes, published with the version.','pessoa publica':'a person publishes',
+'decisão de uma pessoa':'a person\'s decision','trabalho dos agentes':'the agents\' work',
+'O que fica com as pessoas':'What stays with people','Aceitar o problema e a solução':'Accept the problem and the solution','Aprovar design e plano':'Approve design and plan','Decidir nos gates que pedem julgamento':'Decide at the gates that need judgement','Publicar a release':'Publish the release',
+'O que fica com os agentes':'What stays with the agents','Escrever código e testes':'Write code and tests','Revisar código e tela':'Review code and screens','Corrigir testes quebrados e conflitos':'Fix broken tests and conflicts','Abrir, acompanhar e mesclar PRs':'Open, follow and merge PRs',
+'Documentos públicos':'Public documents','Intents, specs e planos ficam no repositório':'Intents, specs and plans live in the repository','Esta página lê esses arquivos direto do repositório':'This page reads those files straight from the repository',
+'Comece a usar':'Get started','Código e instruções:':'Code and instructions:','Funciona com GitHub e GitLab':'Works with GitHub and GitLab',
+/* --- overview: dynamic --- */
+'atualizado às {0}':'updated at {0}','Hoje, {0}':'Today, {0}',
+'Uma issue':'One issue','Duas issues':'Two issues','Três issues':'Three issues','Quatro issues':'Four issues',
+'um slot livre':'one free slot','dois slots livres':'two free slots','três slots livres':'three free slots',
+'<em>{0}</em> rodando<br>ao mesmo tempo.':'<em>{0}</em> running<br>at the same time.',
+'<em>Uma issue</em> rodando.':'<em>One issue</em> running.',
+'<em>{0}</em> rodando,<br>{1}.':'<em>{0}</em> running,<br>{1}.',
+'<em>{0}</em> rodando,<br><em class="w">uma espera</em> uma pessoa.':'<em>{0}</em> running,<br><em class="w">one waits</em> for a person.',
+'<em>{0}</em> rodando,<br><em class="w">{1} esperam</em> uma pessoa.':'<em>{0}</em> running,<br><em class="w">{1} wait</em> for a person.',
+'<em class="w">Uma run espera</em> uma pessoa.':'<em class="w">One run waits</em> for a person.',
+'<em class="w">{0} runs esperam</em> uma pessoa.':'<em class="w">{0} runs wait</em> for a person.',
+'A fábrica está<br>desligada.':'The factory is<br>off.','Fábrica ligada,<br>sem trabalho na fila.':'Factory on,<br>no work in the queue.',
+'Nada está rodando. No pátio esperam {0} issues prontas, {1} aguardando design e {2} ideias. Os números abaixo são da última atividade, às {3}.':'Nothing is running. In the yard: {0} issues ready, {1} waiting for design and {2} ideas. The numbers below are from the last activity, at {3}.',
+'Nenhuma issue pronta para rodar. A fábrica começa sozinha quando a próxima entrar na fila.':'No issue is ready to run. The factory starts by itself when the next one enters the queue.',
+'Uma run parou num gate e só continua quando alguém decidir. As outras seguem.':'A run stopped at a gate and only continues when someone decides. The others carry on.',
+'Fábrica em funcionamento':'Factory running','ao vivo':'live','Aguardando uma pessoa':'Waiting for a person','uma run parada num gate':'a run stopped at a gate',
+'Ligada, sem trabalho':'On, no work','esperando a próxima issue':'waiting for the next issue','Fábrica desligada':'Factory off','última atividade às {0}':'last activity at {0}',
+'fábrica desligada':'factory off','{0} de {1} slots ocupados':'{0} of {1} slots in use','release em andamento · slots em espera':'release in progress · slots on hold',
+'desligado':'off','livre':'free','em espera':'on hold','aguardando uma pessoa':'waiting for a person','rodando':'running',
+'Parado até a fábrica ligar de novo':'Stopped until the factory is on again','Em espera até a release {0} sair.':'On hold until release {0} ships.',
+'Slot livre. A próxima da fila é a {0}.':'Free slot. Next in the queue is {0}.','Slot livre. Sem trabalho na fila.':'Free slot. No work in the queue.',
+'Parada num gate em: ':'Stopped at a gate in: ','Etapa atual: ':'Current stage: ','Ver as outras {0}':'See the other {0}',
+/* release texts */
+'Release <em class="r">{0}</em><br>publicada.':'Release <em class="r">{0}</em><br>published.',
+'Publicada às {0}. As {1} entregas desde a {2} agora estão no <a class="lk" href="#history">Histórico</a>; a fila volta a rodar.':'Published at {0}. The {1} deliveries since {2} are now in <a class="lk" href="#history">History</a>; the queue runs again.',
+'A release <em class="r">{0}</em><br><em class="w">espera por você.</em>':'Release <em class="r">{0}</em><br><em class="w">is waiting for you.</em>',
+'A release parou no gate e só é publicada quando você aprovar. A fila continua esperando no pátio.':'The release stopped at the gate and is only published when you approve. The queue keeps waiting in the yard.',
+'Gerando a release <em class="r">{0}</em>:<br>corrigindo testes.':'Building release <em class="r">{0}</em>:<br>fixing tests.',
+'Uma suíte falhou. A release entrou no desvio de correções e volta aos testes em seguida (volta {0}).':'A suite failed. The release took the fixes loop and goes back to the tests next (round {0}).',
+'Gerando a release<br><em class="r">{0}</em>.':'Building release<br><em class="r">{0}</em>.',
+'A release leva as {0} entregas desde a {1}. Enquanto ela roda, nenhuma run nova começa: a fila espera no pátio.':'The release carries the {0} deliveries since {1}. While it runs no new run starts: the queue waits in the yard.',
+'Release {0} publicada':'Release {0} published','às {0}':'at {0}','agora':'just now','Release aguardando você':'Release waiting for you','gate da release {0}':'release {0} gate','Gerando a release {0}':'Building release {0}',
+'Nada novo desde a {0}.':'Nothing new since {0}.',
+/* stage names and labels that come in the demo data */
+'Código':'Code','Revisão':'Review','Testes':'Tests','Versão':'Version','Notas':'Notes','Segurança':'Security','Publicação':'Publish',
+'plano':'plan','código':'code','revisão':'review','testes':'tests','merge':'merge','código, rodada 3':'code, round 3',
+'testes E2E':'E2E tests','corrigindo testes, volta 2':'fixing tests, round 2','gate da release':'release gate','publicada':'published',
+'Windows lê documentos UTF-8 certo':'Windows reads UTF-8 documents correctly','Aprovar o próprio PR mostra 422 cru':'Approving your own PR shows a raw 422',
+'Merge refaz o rebase quando a main anda':'Merge redoes the rebase when main moves','Crash do app no Windows':'App crash on Windows','Idioma do repositório para issues e PRs':'Repository language for issues and PRs',
+'Novo cartão de human gate':'New human gate card','Merge automático que faz merge':'Auto-merge that actually merges','Limite de contexto como proteção ':'Context limit as a safeguard',
+/* packages */
+'Estamos aqui':'We are here','o trabalho de hoje pertence a':'today\'s work belongs to','fábrica desligada; o que saiu hoje pertence a':'factory off; what shipped today belongs to',
+'Nenhum pacote hoje':'No package today',' e ':' and ','entregas hoje':'deliveries today','em andamento agora':'in progress now','Iniciativas tocadas hoje':'Initiatives touched today',
+'Ao vivo':'Live','Desligada':'Off','Release publicada':'Release published','Gerando a release':'Building the release',
+'Planejamento da próxima semana':'Planning for next week','Planejamento das próximas semanas':'Planning for the coming weeks',
+'Próxima semana':'Next week','Próximas semanas':'Coming weeks','Por vir':'To come',
+'em andamento':'in progress','próxima':'next','depois':'later','por vir':'to come','terminando':'finishing','etapa mais avançada: ':'most advanced stage: ',
+'Abrir intent':'Open intent','Ver documentação':'See documentation',' · pausado':' · paused',
+'Code & Build redondo':'Code & Build, rounded off','Para quem já usa o Craftorio no dia a dia.':'For those who already use Craftorio every day.',
+'Runs que terminam sozinhas':'Runs that finish by themselves','Issues que fecham sozinhas no GitHub':'Issues that close by themselves on GitHub','Documentos fora do repositório da pessoa':'Documents kept out of the person\'s repository',
+'A fila de runs visível':'The run queue, visible','Revisão de PRs: dos colegas e respondendo às revisões':'PR review: colleagues\' PRs and answering reviews',
+'Integração com issue trackers':'Issue-tracker integration','fase 0: fechar issues':'phase 0: closing issues','Melhorias contínuas':'Continuous improvements','O resto é correção e polimento: não precisa de intent.':'The rest is fixes and polish: no intent needed.',
+'Planejamento':'Planning','Da ideia ao plano aprovado.':'From the idea to the approved plan.','Telas de Documentos':'Documents screens','Mockups':'Mockups','Entrevista e protótipo antes das issues':'Interview and prototype before the issues',
+'Trabalho distribuído':'Distributed work','Mais runs ao mesmo tempo, sem conflito, em várias máquinas.':'More runs at the same time, without conflicts, on several machines.','Workers em outras máquinas':'Workers on other machines','Testes mais rápidos':'Faster tests',
+'Execução rápida e escalável':'Fast, scalable execution','meta':'goal',
+'Conectores e Jira':'Connectors and Jira','O card anda junto com a run.':'The card moves with the run.','Tela de Conectores':'Connectors screen','rascunho de spec':'spec draft',
+'Novo projeto':'New project','Projetos novos já nascem prontos para agentes.':'New projects are born ready for agents.','Modelos de projeto com módulos e testes prontos':'Project templates with modules and tests ready',
+/* map */
+'Ideias':'Ideas','Fila pronta':'Ready queue','Correções':'Fixes','aguardando você':'waiting for you','Sem trabalho na fila':'No work in the queue',
+'a fábrica está ligada, esperando a próxima issue':'the factory is on, waiting for the next issue','última atividade às ':'last activity at ','publicada às ':'published at ','a publicar':'to be published',' entregas':' deliveries','desde a ':'since ',
+/* item page */
+'← Iniciativas':'← Initiatives','épico':'epic','aberta em':'opened on','Faz parte de:':'Part of:','Code & Build redondo (fase 0)':'Code & Build, rounded off (phase 0)',
+'rascunho, aguardando aceite':'draft, waiting for acceptance','primeiro rascunho':'first draft','não começou':'not started','rascunho':'draft',
+'Aberto em 08/12 · versão 1':'Opened on Dec 8 · version 1','Autor: Claude (sessão Code), a partir da ideia do dono':'Author: Claude (Code session), from the owner\'s idea','Aprovador: Eduardo Galbiati (dono do produto)':'Approver: Eduardo Galbiati (product owner)',
+'Escrita em 08/12 · versão 1':'Written on Dec 8 · version 1','Em 5 fases, para o dono moldar':'In 5 phases, for the owner to shape','Ainda não aprovada':'Not approved yet','Nasce quando a spec for aprovada':'Starts when the spec is approved','Só a fase 0 está no roadmap':'Only phase 0 is on the roadmap',
+'Definido':'Defined','{0} decisões':'{0} decisions','Todas: decisão ({0}).':'All: decision ({0}).','dono, 08/12':'owner, Dec 8','Em aberto':'Open','{0} pendências':'{0} pending',
+'Trabalho gerado':'Work generated','{0} de {1} sub-issues':'{0} of {1} sub-issues','{0} concluídas, {1} abertas. Nada foi construído ainda.':'{0} done, {1} open. Nothing has been built yet.','{0} concluídas, {1} abertas.':'{0} done, {1} open.',
+'Fase':'Phase','definida':'defined','definida · no roadmap':'defined · on the roadmap','rascunho · espera o dono':'draft · waiting for the owner',
+'Como evoluiu':'How it evolved','Relacionadas':'Related','Pacote: ':'Package: ','Teste':'Test','Deploy':'Deploy',
+'{0}: ainda não existe':'{0}: does not exist yet',
+'O plano nasce quando a spec for aprovada: issues com dependências e arquivos previstos.':'The plan starts when the spec is approved: issues with dependencies and expected files.',
+'O registro de testes aparece quando a construção começar.':'The test record appears when building starts.','O registro de deploy aparece quando a primeira fase for entregue numa release.':'The deploy record appears when the first phase ships in a release.',
+'origem':'origin','evidência':'evidence','decisão':'decision','documento':'document','trabalho':'work','07/12':'Dec 7','08/12':'Dec 8',
+'Na demo, o time que planeja no Jira copia os cards para o GitHub à mão. O card do Jira nunca é atualizado.':'At the demo, the team that plans in Jira copies the cards to GitHub by hand. The Jira card is never updated.',
+'A #252 e a #353 chegam à main e continuam abertas: fechar a issue dependia de um agente lembrar.':'#252 and #353 reach main and stay open: closing the issue depended on an agent remembering.',
+'O dono decide registrar o intent e uma spec por fases: primeiro destravar o básico, depois enriquecer.':'The owner decides to register the intent and a phased spec: first unblock the basics, then enrich.',
+'Intent, versão 1 (rascunho). Aguarda o aceite do dono, Eduardo Galbiati.':'Intent, version 1 (draft). Waiting for acceptance by the owner, Eduardo Galbiati.',
+'Spec, versão 1 (rascunho em 5 fases). Sem versão anterior para comparar.':'Spec, version 1 (draft in 5 phases). No earlier version to compare.',
+'Épico #474 aberto com 7 sub-issues (#467 a #473). Só a fase 0 entra no roadmap; o resto espera o dono.':'Epic #474 opened with 7 sub-issues (#467 to #473). Only phase 0 goes on the roadmap; the rest waits for the owner.',
+'Registrar o intent e uma spec por fases; primeiro destravar o básico, depois enriquecer.':'Register the intent and a phased spec; first unblock the basics, then enrich.',
+'Quem garante o fechamento da issue é o último passo determinístico do engine, não um agente (fase 0).':'The engine\'s last deterministic step guarantees the issue closes, not an agent (phase 0).',
+'Uma tela de Conectores com tudo o que o Setup instala e autentica, mais os issue trackers; GitHub e GitLab já vêm configurados.':'A Connectors screen with everything Setup installs and signs in, plus the issue trackers; GitHub and GitLab come configured.',
+'Um atualizador do tracker que reage aos eventos da run: passo determinístico, GitHub por padrão.':'A tracker updater that reacts to the run\'s events: a deterministic step, GitHub by default.',
+'Conector de Jira: board, URL, status por etapa, quais comentários deixar, "aguardando review" do modelo por PR e um botão Sincronizar.':'Jira connector: board, URL, status per step, which comments to leave, the PR model\'s "awaiting review" and a Sync button.',
+'Sempre que algo é configurado, uma opção em que a IA preenche a tela e tira dúvidas. Começa pela tela de Conectores.':'Whenever something is configured, an option where the AI pre-fills the screen and answers questions. Starts with the Connectors screen.',
+'Entrada':'Inbound','um card do Jira também vira issue no GitHub (para os links do host de código), ou fica só no Jira?':'should a Jira card become a GitHub issue too (for the code host\'s links), or stay only in Jira?',
+'Status no GitHub':'Status on GitHub','labels, colunas do Projects, ou os dois?':'labels, Projects columns, or both?','Comentários':'Comments','um modelo para todos os eventos, ou um por evento?':'one template for all events, or one per event?',
+'Assistente em todo lugar':'Assistant everywhere','quais telas de configuração adotam em seguida?':'which configuration screens adopt it next?',
+'a tela de Conectores e o resultado do Sincronizar ainda precisam de mockup antes de construir.':'the Connectors screen and the Sync result still need a mockup before building.',
+'O fechamento garantido':'The close is guaranteed','Conectores e o atualizador do tracker':'Connectors and the tracker updater','Linear e fallback por MCP':'Linear and an MCP fallback','O assistente de configuração':'The configuration assistant',
+'issues de fora chegam às runs como spec':'outside issues reach runs as a spec','limpeza do histórico no fim da run':'history cleanup at the end of the run','revisão de PRs de pessoas':'review of people\'s PRs','épico de melhorias de workflows':'workflow improvements epic'
+};
+
+/* ?lang=pt|en wins (handy for testing); then the saved choice; then the browser language */
+var LANG=(function(){var m=/[?&]lang=(pt|en)\b/.exec(location.search);if(m)return m[1];
+  try{var s=localStorage.getItem('craftorio-lang');if(s==='pt'||s==='en')return s;}catch(e){}
+  return /^pt/i.test(navigator.language||'')?'pt':'en';})();
+function T_(s){return LANG==='en'&&Object.prototype.hasOwnProperty.call(TR,s)?TR[s]:s;}
+function F_(s){var a=arguments;return T_(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1];});}
+/* static text: every text node outside the JS-rendered areas is looked up in the table */
+var I18N_SKIP='#f-eyebrow,#f-h1,#f-status,#f-note,#f-kpis b,#f-slots,#f-now,#f-packages,#f-today,#item-root,script,style,canvas,.langsw,[data-n]';
+function applyStatic(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+  while((n=w.nextNode())){
+    if(n._pt==null){if(!n.parentElement||n.parentElement.closest(I18N_SKIP))continue;n._pt=n.nodeValue;}
+    var key=n._pt.replace(/\s+/g,' ').trim();if(!key)continue;
+    var out=n._pt;
+    if(LANG==='en'&&Object.prototype.hasOwnProperty.call(TR,key))out=n._pt.match(/^\s*/)[0]+TR[key]+n._pt.match(/\s*$/)[0];
+    if(n.nodeValue!==out)n.nodeValue=out;
+  }
+}
+var langFirst=true;
+function setLang(l,save){
+  LANG=l;if(save){try{localStorage.setItem('craftorio-lang',l);}catch(e){}}
+  html.lang=l==='pt'?'pt-BR':'en';
+  function apply(){
+    renderRelease();applyStatic();document.title=T_('Craftorio · construído em público');
+    $('isearch').placeholder=T_('Buscar…');$('isearch').setAttribute('aria-label',T_('Buscar iniciativas'));
+    document.querySelectorAll('.langsw button').forEach(function(b){var on=b.dataset.lang===LANG;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+    document.querySelectorAll('[data-n]').forEach(function(el){clearTimeout(el._t);el.textContent=fmt(parseFloat(el.dataset.n),+el.dataset.dec||0)+(el.dataset.suf||'');});
+    if(typeof current==='undefined'||langFirst)return;
+    if(current==='overview'){renderPage(true);
+      document.querySelectorAll('#f-kpis b,#f-now [data-f="dn"],#hs-del,#hs-run').forEach(function(e){if(e._v!=null){clearTimeout(e._t);e.textContent=fmt(e._v,e._dec||0)+(e._suf||'');}});
+      if(D)draw();}
+    if(current==='item')renderItem();
+  }
+  if(langFirst||reduce){apply();langFirst=false;return;}
+  /* a short cross-fade, never a reload */
+  document.body.classList.add('lx');setTimeout(function(){apply();document.body.classList.remove('lx');},190);
+}
+document.querySelectorAll('.langsw button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.lang!==LANG)setLang(b.dataset.lang,true);});});
+
+/* ================= page text rendered from FACTORY ================= */
 var NUMW={1:'Uma issue',2:'Duas issues',3:'Três issues',4:'Quatro issues'}, FREEW={1:'um slot livre',2:'dois slots livres',3:'três slots livres'};
 var CHIP={andamento:'em andamento',proxima:'próxima',depois:'depois',porvir:'por vir'};
 var SDLC=['intent','spec','plan','building','delivered'],SDLCN=['Intent','Spec','Plano','Construção','Entregue'];
 function stats(F){var occ=0,run=0,gate=0;F.slots.forEach(function(s){if(s){occ++;if(s.gate)gate++;else run++;}});return {occ:occ,run:run,gate:gate,free:F.slots.length-occ,n:F.slots.length,ready:F.yard.ready.chain.length+F.yard.ready.free.length};}
+/* weekday and date in the chosen language, from dateISO (or from the ISO timestamp of the live JSON) */
+function dateParts(F){
+  if(F.dateISO){var d=new Date(F.dateISO+'T12:00:00');if(!isNaN(d)){var loc=LANG==='pt'?'pt-BR':'en-US';
+    try{return {wd:d.toLocaleDateString(loc,{weekday:'long'}),dm:d.toLocaleDateString(loc,{day:'numeric',month:'long'})};}catch(e){}}}
+  var p=String(F.date||'').split(/,\s*/),wd=p[0]||'';if(wd&&LANG==='pt'&&!/feira|sábado|domingo/i.test(wd))wd+='-feira';
+  return {wd:wd,dm:p.slice(1).join(', ')};
+}
+function todayTitle(F){var p=dateParts(F);return (p.wd?F_('Hoje, {0}',esc(p.wd)):T_('Hoje'))+(p.dm?' <small>'+esc(p.dm)+'</small>':'');}
 function itemRow(it){
-  if(!it.folder)return '<div class="pit plain"><b>'+esc(it.title)+'</b><p>'+esc(it.text||'')+'</p></div>';
+  if(!it.folder)return '<div class="pit plain"><b>'+esc(T_(it.title))+'</b><p>'+esc(T_(it.text||''))+'</p></div>';
   var k=SDLC.indexOf(it.stage),dots='';
   SDLC.forEach(function(x,j){dots+='<i'+(j<k?' class="d"':j===k?' class="c"':'')+'></i>';});
   /* on the real site the button goes to item.html?item=<folder>; in this mock-up every button opens the example page (#item) */
-  return '<div class="pit'+(it.paused?' hold':'')+'"><b>'+esc(it.title)+(it.note?' <span class="pnote">'+esc(it.note)+'</span>':'')+'</b>'+
-    '<div class="prow"><div class="ptrk"><span class="mini" title="Intent, Spec, Plano, Construção, Entregue">'+dots+'</span><em>'+SDLCN[k]+(it.paused?' · pausado':'')+'</em></div>'+
-    '<a class="doc" href="item.html?item='+encodeURIComponent(it.folder)+'">'+(it.stage==='intent'?'Abrir intent':'Ver documentação')+'</a></div></div>';
+  return '<div class="pit'+(it.paused?' hold':'')+'"><b>'+esc(T_(it.title))+(it.note?' <span class="pnote">'+esc(T_(it.note))+'</span>':'')+'</b>'+
+    '<div class="prow"><div class="ptrk"><span class="mini" title="'+SDLCN.map(T_).join(', ')+'">'+dots+'</span><em>'+T_(SDLCN[k])+(it.paused?T_(' · pausado'):'')+'</em></div>'+
+    '<a class="doc" href="item.html?item='+encodeURIComponent(it.folder)+'">'+T_(it.stage==='intent'?'Abrir intent':'Ver documentação')+'</a></div></div>';
 }
 function pkCard(p,showWhen,showItems,sub){var top=-1;(p.items||[]).forEach(function(it){var k=SDLC.indexOf(it.stage);if(it.folder&&k>top)top=k;});
   var items=showItems?(p.items||[]).map(itemRow).join(''):'';
-  return '<article class="pk s-'+p.stage+'"><div class="pkstop"><i></i><span'+(showWhen?'':' class="rep"')+'>'+esc(p.when)+'</span></div><div class="pkbody"><div class="pkh"><span class="chip">'+CHIP[p.stage]+'</span><span class="pstage">'+(sub||(top>=0?'etapa mais avançada: <b>'+SDLCN[top]+'</b>':''))+'</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.promise)+'</p><ul>'+(p.outcomes||[]).map(function(o){return '<li>'+esc(o)+'</li>';}).join('')+'</ul>'+
-    (items?'<div class="pits"><h4>Iniciativas</h4>'+items+'</div>':'')+'</div></article>';}
+  return '<article class="pk s-'+p.stage+'"><div class="pkstop"><i></i><span'+(showWhen?'':' class="rep"')+'>'+esc(T_(p.when))+'</span></div><div class="pkbody"><div class="pkh"><span class="chip">'+T_(CHIP[p.stage])+'</span><span class="pstage">'+(sub||(top>=0?T_('etapa mais avançada: ')+'<b>'+T_(SDLCN[top])+'</b>':''))+'</span></div><h3>'+esc(T_(p.name))+'</h3><p>'+esc(T_(p.promise))+'</p><ul>'+(p.outcomes||[]).map(function(o){return '<li>'+esc(T_(o))+'</li>';}).join('')+'</ul>'+
+    (items?'<div class="pits"><h4>'+T_('Iniciativas')+'</h4>'+items+'</div>':'')+'</div></article>';}
 function packagesHTML(F,tIds){
   var pk=F.packages||[],byId={};pk.forEach(function(p){byId[p.id]=p;});
   var tPk=tIds.map(function(k){return byId[k];}).filter(Boolean),tItems='';
   tPk.forEach(function(p){(p.items||[]).forEach(function(it){if(it.today)tItems+=itemRow(it);});});
-  var r1='<article class="pk s-hoje"><div class="pkstop"><i></i><span>Estamos aqui</span></div><div class="pkbody"><div class="pkh"><span class="pstage">'+(F.status==='off'?'fábrica desligada; o que saiu hoje pertence a':'o trabalho de hoje pertence a')+'</span><span class="live" id="hs-live"><i></i><span></span></span></div><div class="hcols"><div><h3>'+(tPk.length?tPk.map(function(p){return esc(p.name);}).join(' e '):'Nenhum pacote hoje')+'</h3>'+
-    '<div class="hstats"><div><b id="hs-del"></b><span>entregas hoje</span></div><div><b id="hs-run"></b><span>em andamento agora</span></div></div>'+
-    '<div class="trs" id="hs-trs"></div></div>'+(tItems?'<div class="pits"><h4>Iniciativas tocadas hoje</h4>'+tItems+'</div>':'')+'</div></div></article>',r2='',prevWhen='';var r0=r1;r1='';
-  pk.forEach(function(p){var isToday=tIds.indexOf(p.id)>=0,c=pkCard(p,p.when!==prevWhen,!isToday,p.stage==='andamento'?'terminando':'');prevWhen=p.when;if(p.stage==='andamento')r1+=c;else r2+=c;});
+  var r0='<article class="pk s-hoje"><div class="pkstop"><i></i><span>'+T_('Estamos aqui')+'</span></div><div class="pkbody"><div class="pkh"><span class="pstage">'+T_(F.status==='off'?'fábrica desligada; o que saiu hoje pertence a':'o trabalho de hoje pertence a')+'</span><span class="live" id="hs-live"><i></i><span></span></span></div><div class="hcols"><div><h3>'+(tPk.length?tPk.map(function(p){return esc(T_(p.name));}).join(T_(' e ')):T_('Nenhum pacote hoje'))+'</h3>'+
+    '<div class="hstats"><div><b id="hs-del"></b><span>'+T_('entregas hoje')+'</span></div><div><b id="hs-run"></b><span>'+T_('em andamento agora')+'</span></div></div>'+
+    '<div class="trs" id="hs-trs"></div></div>'+(tItems?'<div class="pits"><h4>'+T_('Iniciativas tocadas hoje')+'</h4>'+tItems+'</div>':'')+'</div></div></article>',r1='',r2='',prevWhen='';
+  pk.forEach(function(p){var isToday=tIds.indexOf(p.id)>=0,c=pkCard(p,p.when!==prevWhen,!isToday,p.stage==='andamento'?T_('terminando'):'');prevWhen=p.when;if(p.stage==='andamento')r1+=c;else r2+=c;});
   return '<div class="route r0">'+r0+'</div>'+
-    (r1?'<div class="pdiv"><span>Planejamento da próxima semana</span></div><div class="route r1">'+r1+'</div>':'')+
-    (r2?'<div class="pdiv"><span>Planejamento das próximas semanas</span></div><div class="route r2">'+r2+'</div>':'');
+    (r1?'<div class="pdiv"><span>'+T_('Planejamento da próxima semana')+'</span></div><div class="route r1">'+r1+'</div>':'')+
+    (r2?'<div class="pdiv"><span>'+T_('Planejamento das próximas semanas')+'</span></div><div class="route r2">'+r2+'</div>':'');
 }
-/* "Hoje, terça-feira  8 de dezembro": always derived from the date in the data */
-function todayTitle(F){var p=String(F.date||'').split(/,\s*/),wd=p[0]||'',rest=p.slice(1).join(', ');
-  if(wd&&!/feira|sábado|domingo/i.test(wd))wd+='-feira';
-  return 'Hoje'+(wd?', '+esc(wd):'')+(rest?' <small>'+esc(rest)+'</small>':'');}
+/* a published release hands off to the Histórico: its card appears at the top of both release lists */
+document.querySelectorAll('.rel.main').forEach(function(e){e._p=e.querySelector('p').innerHTML;e._c=e.querySelector('.cnt').innerHTML;});
+function renderRelease(){
+  var R=FACTORY.release,ok=!!(R&&R.ok),key=LANG+(ok?R.version+'|'+R.publishedAt+'|'+R.issues:''),changed=false;
+  document.querySelectorAll('.relnew').forEach(function(e){if(e._key===key)return;e._key=key;
+    if(ok){e.querySelector('.v b').textContent=R.version;e.querySelector('.v span').textContent=T_('hoje')+(R.publishedAt?' · '+R.publishedAt:'');e.querySelector('.cnt b').textContent=R.issues;}
+    e.hidden=!ok;});
+  document.querySelectorAll('.rel.main').forEach(function(e){if(e._key===key)return;e._key=key;changed=true;var p=e.querySelector('p'),c=e.querySelector('.cnt'),ch=e.querySelector('.chips');
+    if(ok){p.textContent=F_('Nada novo desde a {0}.',R.version);c.innerHTML='<span><b>0</b> issues</span>';}else{p.innerHTML=e._p;c.innerHTML=e._c;}
+    if(ch)ch.style.display=ok?'none':'';});
+  if(changed)applyStatic();
+}
 function renderPage(inst){
-  var F=FACTORY,s=stats(F),h,note='',cInst=!!inst&&F.status==='off';
-  setHTML($('f-eyebrow'),'<b>Visão geral</b> · '+esc(F.date)+' · atualizado às '+esc(F.updated),inst);
-  if(F.status==='off'){h='A fábrica está<br>desligada.';note='Nada está rodando. No pátio esperam '+s.ready+' issues prontas, '+F.yard.design.length+' aguardando design e '+F.yard.ideas+' ideias. Os números abaixo são da última atividade, às '+esc(F.lastActivity)+'.';}
-  else if(s.occ===0){h='Fábrica ligada,<br>sem trabalho na fila.';note='Nenhuma issue pronta para rodar. A fábrica começa sozinha quando a próxima entrar na fila.';}
-  else if(s.gate){h=(s.run?'<em>'+NUMW[s.run]+'</em> rodando,<br>':'')+'<em class="w">'+(s.gate===1?(s.run?'uma espera':'Uma run espera'):s.gate+' esperam')+'</em> uma pessoa.';note='Uma run parou num gate e só continua quando alguém decidir. As outras seguem.';}
-  else h='<em>'+NUMW[s.run]+'</em> rodando'+(s.free?',<br>'+FREEW[s.free]+'.':'<br>ao mesmo tempo.');
+  var F=FACTORY,s=stats(F),h,note='',cInst=!!inst&&F.status==='off',dp=dateParts(F);
+  setHTML($('f-eyebrow'),'<b>'+T_('Visão geral')+'</b> · '+esc(dp.wd+(dp.dm?', '+dp.dm:''))+' · '+F_('atualizado às {0}',esc(F.updated)),inst);
+  if(F.status==='off'){h=T_('A fábrica está<br>desligada.');note=F_('Nada está rodando. No pátio esperam {0} issues prontas, {1} aguardando design e {2} ideias. Os números abaixo são da última atividade, às {3}.',s.ready,F.yard.design.length,F.yard.ideas,esc(F.lastActivity));}
+  else if(s.occ===0){h=T_('Fábrica ligada,<br>sem trabalho na fila.');note=T_('Nenhuma issue pronta para rodar. A fábrica começa sozinha quando a próxima entrar na fila.');}
+  else if(s.gate){
+    h=s.run?(s.gate===1?F_('<em>{0}</em> rodando,<br><em class="w">uma espera</em> uma pessoa.',T_(NUMW[s.run])):F_('<em>{0}</em> rodando,<br><em class="w">{1} esperam</em> uma pessoa.',T_(NUMW[s.run]),s.gate))
+           :(s.gate===1?T_('<em class="w">Uma run espera</em> uma pessoa.'):F_('<em class="w">{0} runs esperam</em> uma pessoa.',s.gate));
+    note=T_('Uma run parou num gate e só continua quando alguém decidir. As outras seguem.');}
+  else h=s.free?F_('<em>{0}</em> rodando,<br>{1}.',T_(NUMW[s.run]),T_(FREEW[s.free])):(s.run===1?T_('<em>Uma issue</em> rodando.'):F_('<em>{0}</em> rodando<br>ao mesmo tempo.',T_(NUMW[s.run])));
+  var R=F.status!=='off'?F.release:null,rv=R?esc(R.version):'';
+  if(R){
+    if(R.ok){h=F_('Release <em class="r">{0}</em><br>publicada.',rv);note=F_('Publicada às {0}. As {1} entregas desde a {2} agora estão no <a class="lk" href="#history">Histórico</a>; a fila volta a rodar.',esc(R.publishedAt||F.updated),R.issues,esc(R.from));}
+    else if(R.gate){h=F_('A release <em class="r">{0}</em><br><em class="w">espera por você.</em>',rv);note=T_('A release parou no gate e só é publicada quando você aprovar. A fila continua esperando no pátio.');}
+    else if(R.phase==='fix'){h=F_('Gerando a release <em class="r">{0}</em>:<br>corrigindo testes.',rv);note=F_('Uma suíte falhou. A release entrou no desvio de correções e volta aos testes em seguida (volta {0}).',R.round||1);}
+    else{h=F_('Gerando a release<br><em class="r">{0}</em>.',rv);note=F_('A release leva as {0} entregas desde a {1}. Enquanto ela roda, nenhuma run nova começa: a fila espera no pátio.',R.issues,esc(R.from));}
+  }
   setHTML($('f-h1'),h,inst);
   setHTML($('f-today'),todayTitle(F),inst);
-  var st={running:['run pulse','Fábrica em funcionamento','ao vivo'],gate:['gate','Aguardando uma pessoa','uma run parada num gate'],idle:['idle','Ligada, sem trabalho','esperando a próxima issue'],off:['off','Fábrica desligada','última atividade às '+esc(F.lastActivity)]}[F.status]||['idle','',''];
+  var st={running:['run pulse',T_('Fábrica em funcionamento'),T_('ao vivo')],gate:['gate',T_('Aguardando uma pessoa'),T_('uma run parada num gate')],idle:['idle',T_('Ligada, sem trabalho'),T_('esperando a próxima issue')],off:['off',T_('Fábrica desligada'),F_('última atividade às {0}',esc(F.lastActivity))]}[F.status]||['idle','',''];
+  if(R)st=R.ok?['run',F_('Release {0} publicada',rv),R.publishedAt?F_('às {0}',esc(R.publishedAt)):T_('agora')]:R.gate?['gate',T_('Release aguardando você'),F_('gate da release {0}',rv)]:['rls pulse',F_('Gerando a release {0}',rv),esc(T_(R.label||''))];
   $('f-status').className='status '+st[0];setHTML($('f-stxt'),'<b>'+st[1]+'</b><span>· '+st[2]+'</span>',inst);
   setHTML($('f-note'),note,inst);
-  var k=$('f-kpis').querySelectorAll('b');
-  countTo(k[0],s.run,0,'',cInst);countTo(k[1],F.delivered.today,0,'',cInst);countTo(k[2],F.kpis.closed30,0,'',cInst);countTo(k[3],F.kpis.life,1,' d',cInst);
-  $('f-kpis').firstElementChild.className='kpi'+(s.run?' hot':'')+($('f-kpis').firstElementChild.classList.contains('rv')?' rv':'');
-  setHTML($('f-slots'),F.status==='off'?'fábrica desligada':s.occ+' de '+s.n+' slots ocupados',inst);
+  var k=$('f-kpis').querySelectorAll('b'),relRun=(R&&!R.ok&&!R.gate)?1:0;
+  countTo(k[0],s.run+relRun,0,'',cInst);countTo(k[1],F.delivered.today,0,'',cInst);countTo(k[2],F.kpis.closed30,0,'',cInst);countTo(k[3],F.kpis.life,1,' d',cInst);
+  $('f-kpis').firstElementChild.className='kpi'+((s.run||relRun)?' hot':'')+($('f-kpis').firstElementChild.classList.contains('rv')?' rv':'');
+  setHTML($('f-slots'),(R&&!R.ok)?T_('release em andamento · slots em espera'):F.status==='off'?T_('fábrica desligada'):F_('{0} de {1} slots ocupados',s.occ,s.n),inst);
   /* "Agora": one card per slot, built once; afterwards only the fields that changed are touched */
-  var box=$('f-now'),stg=F.stages.map(function(x){return x.toLowerCase();}),key=s.n+'|'+stg.join(),i;
+  var box=$('f-now'),stg=F.stages.map(function(x){return T_(String(x).toLowerCase());}),key=LANG+'|'+s.n+'|'+stg.join(),i;
   if(box._key!==key){box._key=key;var ch='';
     for(i=0;i<s.n;i++)ch+='<a class="card slotc" href="#roadmap" style="--c:'+SLOTC[i%SLOTC.length]+'"><div class="k"><span>Slot '+(i+1)+'</span><b data-f="st"></b></div><div class="n" data-f="n"></div><div class="t" data-f="t"></div><div class="trk">'+stg.map(function(){return '<i></i>';}).join('')+'</div><div class="trl">'+stg.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div><div class="where" data-f="w"></div></a>';
-    ch+='<div class="card done"><div class="big"><b data-f="dn"></b><span>entregues hoje</span></div><ul data-f="dl"></ul><a class="lk" href="#history" data-f="dm"></a></div>';
-    box.innerHTML=ch;}
+    ch+='<div class="card done"><div class="big"><b data-f="dn"></b><span>'+T_('entregues hoje')+'</span></div><ul data-f="dl"></ul><a class="lk" href="#history" data-f="dm"></a></div>';
+    var keepN=box.querySelector('[data-f="dn"]'),kv=keepN?keepN._v:null;
+    box.innerHTML=ch;if(kv!=null){var nn=box.querySelector('[data-f="dn"]');nn._v=kv;nn.textContent=fmt(kv,0);}}
   var next=F.yard.ready.chain.length?F.yard.ready.chain[F.yard.ready.chain.length-1]:F.yard.ready.free[0],cards=box.querySelectorAll('.slotc');
   F.slots.forEach(function(sl,i){var c=cards[i],q=function(f){return c.querySelector('[data-f="'+f+'"]');};
     c.classList.toggle('free',!sl);c.classList.toggle('gate',!!(sl&&sl.gate));
-    setHTML(q('st'),!sl?(F.status==='off'?'desligado':'livre'):sl.gate?'aguardando uma pessoa':'rodando',inst);
+    setHTML(q('st'),T_(!sl?(F.status==='off'?'desligado':(R&&!R.ok)?'em espera':'livre'):sl.gate?'aguardando uma pessoa':'rodando'),inst);
     setHTML(q('n'),sl?esc(sl.n):'—',inst);
-    setHTML(q('t'),sl?esc(sl.title||''):(F.status==='off'?'Parado até a fábrica ligar de novo':next?'Slot livre. A próxima da fila é a '+esc(next)+'.':'Slot livre. Sem trabalho na fila.'),inst);
-    setHTML(q('w'),sl?(sl.gate?'Parada num gate em: ':'Etapa atual: ')+'<b>'+esc(sl.label)+'</b>':'',inst);
+    setHTML(q('t'),sl?esc(T_(sl.title||'')):(F.status==='off'?T_('Parado até a fábrica ligar de novo'):(R&&!R.ok)?F_('Em espera até a release {0} sair.',rv):next?F_('Slot livre. A próxima da fila é a {0}.',esc(next)):T_('Slot livre. Sem trabalho na fila.')),inst);
+    setHTML(q('w'),sl?T_(sl.gate?'Parada num gate em: ':'Etapa atual: ')+'<b>'+esc(T_(sl.label))+'</b>':'',inst);
     var tk=c.querySelectorAll('.trk i'),tl=c.querySelectorAll('.trl span');
     for(var j=0;j<tk.length;j++){tk[j].className=sl?(j<sl.stage?'d':j===sl.stage?'c':''):'';tl[j].className=(sl&&j===sl.stage)?'c':'';}
   });
-  var dc=box.querySelector('.done'),ul=dc.querySelector('[data-f="dl"]'),ids=F.delivered.list.map(function(d){return d.n;}).join(),rest=F.delivered.today-F.delivered.list.length;
+  var dc=box.querySelector('.done'),ul=dc.querySelector('[data-f="dl"]'),ids=LANG+F.delivered.list.map(function(d){return d.n;}).join(),rest=F.delivered.today-F.delivered.list.length;
   countTo(dc.querySelector('[data-f="dn"]'),F.delivered.today,0,'',cInst);
-  if(ul._ids!==ids){var had=(ul._ids||'').split(',');ul.innerHTML=F.delivered.list.map(function(d){return '<li'+(ul._ids!=null&&had.indexOf(d.n)<0?' class="new"':'')+'><em>'+esc(d.n)+'</em>'+esc(d.t)+'</li>';}).join('');ul._ids=ids;}
-  setHTML(dc.querySelector('[data-f="dm"]'),rest>0?'Ver as outras '+rest:'',inst);
-  /* "A seguir": the structure is rebuilt only when the packages themselves change; numbers and train chips update in place */
+  if(ul._ids!==ids){var had=(ul._ids||'').slice(2).split(','),was=ul._ids;ul.innerHTML=F.delivered.list.map(function(d){return '<li'+(was!=null&&was.slice(0,2)===LANG&&had.indexOf(d.n)<0?' class="new"':'')+'><em>'+esc(d.n)+'</em>'+esc(T_(d.t))+'</li>';}).join('');ul._ids=ids;}
+  setHTML(dc.querySelector('[data-f="dm"]'),rest>0?F_('Ver as outras {0}',rest):'',inst);
+  /* "Hoje" and what comes next: the structure is rebuilt only when the packages themselves change; numbers and chips update in place */
   var tIds=[];F.slots.forEach(function(sl){if(sl&&sl.package&&tIds.indexOf(sl.package)<0)tIds.push(sl.package);});
   Object.keys(F.delivered.byPackage||{}).forEach(function(k2){if(tIds.indexOf(k2)<0)tIds.push(k2);});
-  var pbox=$('f-packages'),pkey=JSON.stringify([F.packages,tIds,F.status==='off']);
+  var pbox=$('f-packages'),pkey=LANG+JSON.stringify([F.packages,tIds,F.status==='off']);
   function fillPk(i2){var del=0;tIds.forEach(function(k2){del+=(F.delivered.byPackage||{})[k2]||0;});if(!del)del=F.delivered.today;
-    countTo($('hs-del'),del,0,'',i2);countTo($('hs-run'),s.occ,0,'',i2);
+    countTo($('hs-del'),del,0,'',i2);countTo($('hs-run'),s.occ+relRun,0,'',i2);
     /* the live indicator in the corner of today's card follows the factory status */
-    var lv=$('hs-live');if(lv){var L={running:['run pulse','Ao vivo'],gate:['gate','Aguardando uma pessoa'],idle:['idle','Ligada, sem trabalho'],off:['off','Desligada']}[F.status]||['idle',''];lv.className='live '+L[0];setHTML(lv.lastChild,L[1],i2);}
+    var lv=$('hs-live');if(lv){var L={running:['run pulse','Ao vivo'],gate:['gate','Aguardando uma pessoa'],idle:['idle','Ligada, sem trabalho'],off:['off','Desligada']}[F.status]||['idle',''];
+      if(F.release&&F.status!=='off')L=F.release.ok?['run','Release publicada']:F.release.gate?['gate','Release aguardando você']:['rls pulse','Gerando a release'];
+      lv.className='live '+L[0];setHTML(lv.lastChild,T_(L[1]),i2);}
     var tr=$('hs-trs');if(!tr)return;
     if(tr.children.length!==s.n){tr.innerHTML=F.slots.map(function(x,i3){return '<span class="tr" style="--c:'+SLOTC[i3%SLOTC.length]+'"><i></i><span></span></span>';}).join('');}
-    F.slots.forEach(function(sl,i3){var e=tr.children[i3];e.classList.toggle('gate',!!(sl&&sl.gate));e.classList.toggle('off',!sl);setHTML(e.lastChild,'Slot '+(i3+1)+' · '+(sl?esc(sl.gate?'aguardando uma pessoa':sl.label):(F.status==='off'?'desligado':'livre')),i2);});}
+    F.slots.forEach(function(sl,i3){var e=tr.children[i3];e.classList.toggle('gate',!!(sl&&sl.gate));e.classList.toggle('off',!sl);
+      setHTML(e.lastChild,'Slot '+(i3+1)+' · '+(sl?esc(T_(sl.gate?'aguardando uma pessoa':sl.label)):T_(F.status==='off'?'desligado':(R&&!R.ok)?'em espera':'livre')),i2);});}
   if(pbox._key!==pkey){var firstP=pbox._key==null;pbox._key=pkey;
-    if(firstP||inst||reduce){pbox.innerHTML=packagesHTML(F,tIds);fillPk(cInst);}
+    if(firstP||inst||reduce){var od=$('hs-del'),ov=od?od._v:null,orr=$('hs-run'),orv=orr?orr._v:null;
+      pbox.innerHTML=packagesHTML(F,tIds);
+      if(!firstP&&ov!=null){$('hs-del')._v=ov;$('hs-del').textContent=fmt(ov,0);$('hs-run')._v=orv;$('hs-run').textContent=fmt(orv,0);}
+      fillPk(cInst);}
     else{pbox.classList.add('xf');pbox.style.opacity=0;setTimeout(function(){pbox.innerHTML=packagesHTML(FACTORY,tIds);fillPk(true);pbox.style.opacity='';},240);}
   }else fillPk(cInst);
-  wrap.setAttribute('aria-label','Mapa de linhas. '+st[1]+'. '+(s.occ?F.slots.filter(Boolean).map(function(x){return x.n+' em '+x.label+(x.gate?', aguardando uma pessoa':'');}).join('; ')+'. ':'Nenhuma issue rodando. ')+'No pátio: '+s.ready+' prontas, '+F.yard.design.length+' aguardando design, '+F.yard.ideas+' ideias. '+F.delivered.today+' entregues hoje.');
+  renderRelease();
+  wrap.setAttribute('aria-label',st[1]+'. '+F.slots.filter(Boolean).map(function(x){return x.n+': '+T_(x.label);}).join('; ')+'. '+T_('Fila pronta')+': '+s.ready+'. '+T_('Aguardando design')+': '+F.yard.design.length+'. '+T_('Ideias')+': '+F.yard.ideas+'. '+F.delivered.today+' '+T_('entregues hoje')+'.');
   document.querySelectorAll('#preview a[data-c]').forEach(function(a){a.classList.toggle('on',PREVIEW&&!demoT&&a.dataset.c===scen||(!PREVIEW&&a.dataset.c==='live'));});
 }
 
@@ -1174,11 +1453,16 @@ var wrap=$('floor'), cv=wrap.querySelector('canvas'), ctx=cv.getContext('2d');
 var W=0,H=0,dpr=1,t0=0,raf=0,running=false,lastDraw=0,vert=false,M={},OFF=false,N=3,D=null;
 var SANS='"Segoe UI",system-ui,sans-serif', MONO='"Cascadia Code",Consolas,"SF Mono",monospace';
 var T={},LC=[];
+/* the model the map draws: normally FACTORY itself; during a release, one express line with the release stations */
+var MF=null,RSTN=['Versão','Notas','Testes','Segurança','Publicação'],RELC='#c084fc';
+function mapModel(F){var r=F.release;if(!r)return F;var o={},k;for(k in F)o[k]=F[k];
+  o.stages=RSTN;o.slots=[{n:r.version,label:r.label||'',stage:r.ok?RSTN.length-1:r.stage,gate:!!r.gate&&!r.ok}];o.rel=r;return o;}
 function palette(){
   OFF=FACTORY.status==='off';
   T={bg:'#0e1014',panel2:'#1b1f29',line2:'#323848',rail:OFF?'#3a4152':'#5a6276',text:OFF?'#9aa1b3':'#e6e8ee',muted:'#8a91a3',green:OFF?'#6b7388':'#4ade80',yellow:OFF?'#6b7388':'#e3bd3a',slate:OFF?'#4a5163':'#7f879b',amber:'#facc15'};
-  LC=SLOTC.map(function(c){return OFF?'#59607a':c;});
-  N=FACTORY.slots.length;
+  MF=mapModel(FACTORY);
+  LC=SLOTC.map(function(c){return OFF?'#59607a':c;});if(MF.rel&&!OFF)LC=[RELC];
+  N=MF.slots.length;
 }
 function still(){return reduce||OFF;}
 
@@ -1193,7 +1477,7 @@ function uS(){return (M.As-M.A0)/M.cw;}
 function uT(){return (M.Ae+(vert?30:42)-M.A0)/M.cw;}
 /* the display model: built once with the intro, then only retargeted by diffMap() */
 function buildD(){
-  var F=FACTORY,Y=F.yard,i,n=landN(F);
+  var F=MF,Y=F.yard,i,n=landN(F);
   D={line:mk(0,1,1300,450),yA:[mk(0,1,500,100),mk(0,1,500,220),mk(0,1,500,340)],caps:F.stages.map(function(s,i){return mk(0,1,450,500+i*120);}),
     term:mk(0,1,500,800),count:mk(0,F.delivered.today,1350,1000),dots:[],pulseAt:0,note:mk(0,(F.status==='idle'||OFF)?1:0,500,1400),
     ideas:[],design:[],chain:[],free:[],unl:{id:Y.ready.unlocked,a:mk(0,Y.ready.unlocked?1:0,450,700)},slots:[]};
@@ -1203,7 +1487,8 @@ function buildD(){
   Y.ready.chain.forEach(function(id,i){D.chain.push({id:id,a:mk(0,1,450,530+i*60),p:tw(Y.ready.chain.length-i)});});
   Y.ready.free.forEach(function(id,i){D.free.push({id:id,a:mk(0,1,450,710),p:tw(i)});});
   F.slots.forEach(function(s,l){D.slots.push({id:s?s.n:null,s:s?s.label:'',st:s?s.stage:0,u:mk(uS(),s?s.stage:uS(),1000+450*(s?s.stage:0),1000),a:mk(0,s?1:0,250,1000),
-    solid:tw(s?1:0),gate:mk(0,s&&s.gate?1:0,400,1000+(1000+450*(s?s.stage:0))),lab:mk(0,1,400,1000+l*80),ghosts:[]});});
+    solid:tw(s?1:0),gate:mk(0,s&&s.gate?1:0,400,1000+(1000+450*(s?s.stage:0))),lab:mk(0,1,400,1000+l*80),ghosts:[],fix:mk(0,(F.rel&&F.rel.phase==='fix'&&!F.rel.ok)?1:0,700,2300)});});
+  if(F.rel&&F.rel.ok){var d0=D.slots[0];d0.u=tw(uT());d0.a=tw(0);d0.st=F.stages.length;}
 }
 function syncList(list,ids,posOf,delay){
   ids.forEach(function(id,i){var e=null,k;for(k=0;k<list.length;k++)if(list[k].id===id&&!list[k].gone)e=list[k];
@@ -1212,6 +1497,7 @@ function syncList(list,ids,posOf,delay){
 }
 /* compare the state on screen with the new one and animate only the differences */
 function diffMap(old,nf){
+  old=mapModel(old);nf=mapModel(nf);
   var Y=nf.yard,i,now=performance.now();
   while(D.ideas.length<Math.min(Y.ideas,8))D.ideas.push(tw(0));
   D.ideas.forEach(function(t,i){var v=i<Math.min(Y.ideas,8)?1:0;if(t.b!==v)to(t,v,450);});
@@ -1230,7 +1516,10 @@ function diffMap(old,nf){
       to(d.gate,ns.gate?1:0,500,wait+1600);}
     else if(d.id&&nid){ /* same run: glide to the new station, turn the gate on or off */
       var moved=ns.stage!==d.st;if(moved){to(d.u,ns.stage,1700);d.st=ns.stage;}
-      d.s=ns.label;if(d.gate.b!==(ns.gate?1:0))to(d.gate,ns.gate?1:0,600,moved?1700:0);}
+      d.s=ns.label;if(d.gate.b!==(ns.gate?1:0))to(d.gate,ns.gate?1:0,600,moved?1700:0);
+      if(nf.rel){ /* release: into or out of the fix loop; published = the train runs to the terminal */
+        var fx=(nf.rel.phase==='fix'&&!nf.rel.ok)?1:0;if(d.fix.b!==fx)to(d.fix,fx,900,moved?1700:0);
+        if(nf.rel.ok&&d.st<nf.stages.length){to(d.u,uT(),1900);to(d.a,0,300,1700);d.st=nf.stages.length;D.pulseAt=performance.now()+1750;}}}
     else if(!nid&&d.solid.b!==0)to(d.solid,0,900,wait+600); /* the slot is free: its line fades to the dashed "slot livre" */
   });
   var n=landN(nf),delay=anyDelivery?1750:0;
@@ -1276,7 +1565,7 @@ function layout(){
     m.ys=46;m.yc=m.ys+40;m.As=m.yc+166;m.A0=m.As+m.fan+44;m.A4=m.A0+4*76;m.Ae=m.A4+44+m.fan;
     H=m.Ae+150;
   }
-  m.ns=FACTORY.stages.length;m.cw=(m.A4-m.A0)/Math.max(m.ns-1,1);
+  m.ns=MF.stages.length;m.cw=(m.A4-m.A0)/Math.max(m.ns-1,1);
   wrap.style.height=H+'px';
   dpr=Math.min(window.devicePixelRatio||1,2.5);
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
@@ -1298,11 +1587,11 @@ function yard(){
     var cy=m.cy,yo=m.yo;
     ctx.globalAlpha=val(D.yA[0]);
     poly([[16,cy-yo],[m.J-yo,cy-yo],[m.J,cy]],rgba(T.yellow,0.75),3.5,[0.1,8]);
-    cap('Ideias',Y.ideas+' intents',16,cy-yo-18);ctx.globalAlpha=1;
+    cap(T_('Ideias'),Y.ideas+' intents',16,cy-yo-18);ctx.globalAlpha=1;
     D.ideas.forEach(function(t,i){a=val(t);if(a>0.01){ctx.globalAlpha=a;circ(24+i*15,cy-yo,5*a,T.yellow,T.bg,1.5);}});ctx.globalAlpha=1;
     ctx.globalAlpha=val(D.yA[1]);
     poly([[16,cy+yo],[m.J-yo,cy+yo],[m.J,cy]],g,3.5,[7,6],'butt');
-    cap('Aguardando design',String(Y.design.length),16,cy+yo+46);ctx.globalAlpha=1;
+    cap(T_('Aguardando design'),String(Y.design.length),16,cy+yo+46);ctx.globalAlpha=1;
     D.design.forEach(function(e){var p=val(e.p),z=val(e.a)*clamp(3.4-p);dTok(32+p*44,cy+yo,z);num(e.id,32+p*44,cy+yo+24,T.text,'center',null,z);});
     ctx.globalAlpha=val(D.yA[2]);
     poly([[m.J,cy],[m.xs,cy]],g,7);
@@ -1310,7 +1599,7 @@ function yard(){
     step=len>1?Math.min(46,134/len):46;
     var qs=live(D.chain).map(function(e){return val(e.p);}),qmax=Math.max.apply(null,qs.concat([0])),ua=val(D.unl.a);
     if(len>(ua>0.5?0:1))poly([[388-qmax*step,cy],[ua>0.5?388:388-step,cy]],T.bg,2,null,'butt');
-    cap('Fila pronta',nready?String(nready):'vazia',242,cy-46);ctx.globalAlpha=1;
+    cap(T_('Fila pronta'),nready?String(nready):T_('vazia'),242,cy-46);ctx.globalAlpha=1;
     D.chain.forEach(function(e){var x=388-val(e.p)*step,z=val(e.a);qTok(x,cy,z);num(e.id,x,cy-17,T.text,'center',null,z);});
     D.free.forEach(function(e,i){if(i>0&&!e.gone)return;a=val(e.a);qTok(343,cy+44,a);num(e.id+(fr.length>1?' +'+(fr.length-1):''),343,cy+44+24,T.text,'center',null,a);});
     if(ua>0.01&&D.unl.id){ctx.globalAlpha=ua;check(388,cy);num(D.unl.id,388,cy-17,T.green);ctx.globalAlpha=1;}
@@ -1318,11 +1607,11 @@ function yard(){
     var cx=m.cx,ox=m.ox,r=ox+m.Wm,ys=m.ys,yc=m.yc,d=yc-ys,dn=Math.min(live(D.design).length,3);
     ctx.globalAlpha=val(D.yA[0]);
     poly([[ox+10,ys],[cx-d,ys],[cx,yc]],rgba(T.yellow,0.75),3.5,[0.1,8]);
-    cap('Ideias',String(Y.ideas),ox+8,ys-22);ctx.globalAlpha=1;
+    cap(T_('Ideias'),String(Y.ideas),ox+8,ys-22);ctx.globalAlpha=1;
     D.ideas.forEach(function(t,i){if(i>6)return;a=val(t);if(a>0.01){ctx.globalAlpha=a;circ(ox+18+i*15,ys,5*a,T.yellow,T.bg,1.5);}});ctx.globalAlpha=1;
     ctx.globalAlpha=val(D.yA[1]);
     poly([[r-10,ys],[cx+d,ys],[cx,yc]],g,3.5,[7,6],'butt');
-    cap('Aguardando design',String(Y.design.length),r-8,ys-22,'right');ctx.globalAlpha=1;
+    cap(T_('Aguardando design'),String(Y.design.length),r-8,ys-22,'right');ctx.globalAlpha=1;
     D.design.forEach(function(e){var p=val(e.p),z=val(e.a)*clamp(3.4-p),xx=r-24-(Math.max(dn,1)-1-p)*42;dTok(xx,ys,z);num(e.id,xx,ys+24,T.text,'center',null,z);});
     ctx.globalAlpha=val(D.yA[2]);
     poly([[cx,yc],[cx,m.As]],g,7);
@@ -1330,13 +1619,17 @@ function yard(){
     step=len>1?Math.min(34,100/len):34;
     var qs2=live(D.chain).map(function(e){return val(e.p);}),qm2=Math.max.apply(null,qs2.concat([0])),ua2=val(D.unl.a),yb=yc+128-(34-step);
     if(len>(ua2>0.5?0:1))poly([[cx,yb-qm2*step],[cx,ua2>0.5?yc+128:yb-step]],T.bg,2,null,'butt');
-    cap('Fila pronta',nready?String(nready):'vazia',cx-22,yc+38,'right');ctx.globalAlpha=1;
+    cap(T_('Fila pronta'),nready?String(nready):T_('vazia'),cx-22,yc+38,'right');ctx.globalAlpha=1;
     D.chain.forEach(function(e){var y=yb-val(e.p)*step,z=val(e.a);qTok(cx,y,z);num(e.id,cx+17,y,T.text,'left','middle',z);});
     D.free.forEach(function(e,i){if(i>0&&!e.gone)return;a=val(e.a);qTok(cx-46,yc+78,a);num(e.id+(fr.length>1?' +'+(fr.length-1):''),cx-63,yc+78,T.text,'right','middle',a);});
     if(ua2>0.01&&D.unl.id){ctx.globalAlpha=ua2;check(cx,yc+128);num(D.unl.id,cx+17,yc+128,T.green,'left','middle');ctx.globalAlpha=1;}
   }
 }
 function terminus(){
+  if(MF.rel){relTerminus();return;}
+  terminusToday();
+}
+function terminusToday(){
   var m=M,i,a,gx,gy,Dl=FACTORY.delivered,ids=Dl.list.map(function(d){return d.n;}),rest=Dl.today-ids.length,more=rest>0?' +'+rest:'',cnt=String(Math.round(val(D.count)));
   var p=clamp(1-Math.abs(performance.now()-D.pulseAt-250)/450);if(!D.pulseAt||still())p=0;
   ctx.globalAlpha=val(D.term);
@@ -1345,7 +1638,7 @@ function terminus(){
     poly([[x,cy],[x+34,cy]],T.green,8);
     circ(x+48,cy,14+p*5,T.bg,T.green,4);circ(x+48,cy,5.5,T.green);
     tx(cnt,x+76,cy+15,'700 44px '+SANS,T.green);
-    tx('entregues hoje',x+78,cy+36,'12.5px '+SANS,T.muted);
+    tx(T_('entregues hoje'),x+78,cy+36,'12.5px '+SANS,T.muted);
     num(ids.slice(0,3).join(' '),x+78,cy-44,T.muted,'left');num(ids.slice(3,5).join(' ')+more,x+78,cy-30,T.muted,'left');
     gx=x+83;gy=cy+56;ctx.globalAlpha=1;
     D.dots.forEach(function(t,i){a=val(t);if(a<=0.01)return;ctx.globalAlpha=a;circ(gx+(i%6)*15,gy+Math.floor(i/6)*15,4.5*(0.5+0.5*a),T.green);});
@@ -1353,14 +1646,45 @@ function terminus(){
     var cx=m.cx,y=m.Ae;
     poly([[cx,y],[cx,y+22]],T.green,8);
     circ(cx,y+36,14+p*5,T.bg,T.green,4);circ(cx,y+36,5.5,T.green);
-    var w18=tW(cnt,'700 40px '+SANS),wl=tW('entregues hoje','12.5px '+SANS),sx=cx-(w18+10+wl)/2;
-    tx(cnt,sx+w18,y+92,'700 40px '+SANS,T.green,'right');tx('entregues hoje',sx+w18+10,y+88,'12.5px '+SANS,T.muted);
+    var w18=tW(cnt,'700 40px '+SANS),wl=tW(T_('entregues hoje'),'12.5px '+SANS),sx=cx-(w18+10+wl)/2;
+    tx(cnt,sx+w18,y+92,'700 40px '+SANS,T.green,'right');tx(T_('entregues hoje'),sx+w18+10,y+88,'12.5px '+SANS,T.muted);
     gx=cx-(Math.min(D.dots.length,9)-1)*7.5;gy=y+108;ctx.globalAlpha=1;
     D.dots.forEach(function(t,i){if(i>26)return;a=val(t);if(a<=0.01)return;ctx.globalAlpha=a;circ(gx+(i%9)*15,gy+Math.floor(i/9)*15,4.5*(0.5+0.5*a),T.green);});
     ctx.globalAlpha=val(D.term);num(ids.join(' ')+more,cx,y+146+(D.dots.length>18?15:0),T.muted,'center');
   }
   ctx.globalAlpha=1;
 }
+/* release geometry: the loop under (desktop) or beside (phone) the Testes station */
+function loopGeo(){var T0=pos(0,2);
+  if(!vert)return {T:T0,S:[T0[0],T0[1]+34],box:[T0[0]-100,T0[1]+34,124,46],L:[T0[0]-38,T0[1]+80],lab:[T0[0]-110,T0[1]+57,'right']};
+  return {T:T0,S:[T0[0]+34,T0[1]],box:[T0[0]+34,T0[1]-48,46,96],L:[T0[0]+80,T0[1]],lab:[T0[0]+104,T0[1]-58,'left']};}
+/* the release train pulls the delivered issues as green cars */
+function cars(d,fxv){var k,q,a=d.al*(1-fxv),st=vert?26:27;
+  if(a>0.01){ctx.globalAlpha=a;for(k=4;k>=1;k--){var ak=d.av-k*st;if(ak<M.As+8)continue;q=at(0,ak);
+    if(!vert)rr(q[0]-10,q[1]-7,20,14,7,T.green,T.text,1.4);else rr(q[0]-7,q[1]-10,14,20,7,T.green,T.text,1.4);}}
+  if(fxv>0.01){var G=loopGeo();ctx.globalAlpha=d.al*fxv;for(k=2;k>=1;k--){
+    if(!vert)rr(G.L[0]-27-(k-1)*23-10,G.L[1]-7,20,14,7,T.green,T.text,1.4);else rr(G.L[0]-7,G.L[1]-27-(k-1)*23-10,14,20,7,T.green,T.text,1.4);}}
+  ctx.globalAlpha=1;}
+function relTerminus(){
+  var m=M,R=MF.rel,ok=R.ok&&settled(D.slots[0].a),col=ok?T.green:(OFF?'#6b7388':RELC),p=clamp(1-Math.abs(performance.now()-D.pulseAt-250)/450);if(!D.pulseAt||still())p=0;
+  var l2=ok?(R.publishedAt?T_('publicada às ')+R.publishedAt:T_('publicada')):T_('a publicar'),l3=R.issues+T_(' entregas'),l4=T_('desde a ')+R.from;
+  ctx.globalAlpha=val(D.term);
+  if(!vert){var cy=m.cy,x=m.xe;
+    poly([[x,cy],[x+34,cy]],col,8);
+    if(ok){circ(x+48,cy,14+p*5,col,col,4);ctx.beginPath();ctx.moveTo(x+42,cy+0.5);ctx.lineTo(x+46.5,cy+5);ctx.lineTo(x+54.5,cy-4.5);ctx.strokeStyle='#0e1014';ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();ctx.lineWidth=1;ctx.lineCap='butt';}
+    else{circ(x+48,cy,14,T.bg,col,4);circ(x+48,cy,5.5,col);}
+    tx(R.version,x+76,cy+12,'700 34px '+SANS,col);
+    tx(l2,x+78,cy+33,'12.5px '+SANS,T.muted);
+    tx(l3,x+78,cy-30,'12.5px '+SANS,T.muted);tx(l4,x+78,cy+50,'12.5px '+SANS,T.muted);
+  }else{var cx=m.cx,y=m.Ae;
+    poly([[cx,y],[cx,y+22]],col,8);
+    if(ok){circ(cx,y+36,14+p*5,col,col,4);ctx.beginPath();ctx.moveTo(cx-6,y+36.5);ctx.lineTo(cx-1.5,y+41);ctx.lineTo(cx+6.5,y+31.5);ctx.strokeStyle='#0e1014';ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();ctx.lineWidth=1;ctx.lineCap='butt';}
+    else{circ(cx,y+36,14,T.bg,col,4);circ(cx,y+36,5.5,col);}
+    tx(R.version,cx,y+92,'700 36px '+SANS,col,'center');
+    tx(l2,cx,y+114,'12.5px '+SANS,T.muted,'center');
+    tx(l3+' · '+l4,cx,y+134,'12px '+SANS,T.muted,'center');
+  }
+  ctx.globalAlpha=1;}
 function train(l,p,col,a,diag){
   if(a<=0.01)return;ctx.globalAlpha=a;
   if(diag)circ(p[0],p[1],12,col,T.text,1.8);
@@ -1372,10 +1696,10 @@ function draw(){
   lastDraw=performance.now();
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.globalAlpha=1;ctx.setLineDash([]);
   if(!D)return;
-  var m=M,mm=still()?0:(lastDraw-t0)/1000,i,l,p,F=FACTORY,STN=F.stages,idle=(F.status==='idle'),anyRun=D.slots.some(function(d){return d.id;});
+  var m=M,mm=still()?0:(lastDraw-t0)/1000,i,l,p,F=MF,STN=F.stages.map(T_),idle=(F.status==='idle'),anyRun=D.slots.some(function(d){return d.id;});
   yard();
   var amax=m.As+(m.Ae-m.As)*val(D.line);
-  D.slots.forEach(function(d){d.uv=val(d.u);d.av=m.A0+d.uv*m.cw;d.al=val(d.a);d.arr=!!d.id&&settled(d.u)&&d.al>0.9;});
+  D.slots.forEach(function(d){d.uv=val(d.u);d.av=m.A0+d.uv*m.cw;d.al=val(d.a);d.arr=!!d.id&&settled(d.u)&&settled(d.fix)&&d.al>0.9;});
   var here=STN.map(function(s,si){var a=[];D.slots.forEach(function(d,l){if(d.arr&&d.st===si)a.push(l);});return a;});
   var ext=vert?Math.max(m.half+24,N===1?96:0):m.half+28;
   STN.forEach(function(n,si){var a=val(D.caps[si]||{b:1});if(a<=0)return;ctx.globalAlpha=a;
@@ -1390,21 +1714,31 @@ function draw(){
     if(amax>m.As+1){ctx.lineJoin='round';
       if(so<0.99){ctx.globalAlpha=1-so;path(l,m.As,amax);ctx.lineCap='butt';if(!OFF)ctx.setLineDash([9,8]);ctx.strokeStyle=rgba(col,OFF?0.55:0.5);ctx.lineWidth=OFF?5:3.5;ctx.stroke();ctx.setLineDash([]);}
       if(so>0.01){ctx.globalAlpha=so;path(l,m.As,amax);ctx.lineCap='round';ctx.strokeStyle=rgba(col,0.28);ctx.lineWidth=8;ctx.stroke();
-        if(d.id&&d.al>0){path(l,m.As,Math.min(d.av,amax));ctx.globalAlpha=so*d.al;ctx.strokeStyle=col;ctx.stroke();ctx.globalAlpha=so;}
+        var okr=!!(F.rel&&F.rel.ok);if((d.id&&d.al>0)||okr){path(l,m.As,okr?amax:Math.min(d.av,amax));ctx.globalAlpha=okr?so:so*d.al;ctx.strokeStyle=col;ctx.stroke();ctx.globalAlpha=so;}
         var from=d.id?Math.max(d.av,m.As):m.As;
         if(amax>from+8&&!reduce){path(l,from,amax);ctx.lineCap='butt';ctx.setLineDash([2,13]);ctx.lineDashOffset=-mm*22*(1-gt);ctx.strokeStyle='rgba(230,232,238,'+(0.55-0.25*gt)+')';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;}}
       ctx.globalAlpha=1;ctx.lineWidth=1;ctx.lineCap='butt';}
     STN.forEach(function(s,si){if(m.A0+si*m.cw>amax)return;p=pos(l,si);var done=(d.id&&si<d.st&&d.uv>si)||(d.id&&d.uv>si+0.02&&si<d.uv);circ(p[0],p[1],6,done?col:T.bg,done?T.text:(so>0.5?'#6b7388':'#4a5163'),1.8);});
     ctx.globalAlpha=val(d.lab);
     var lc=so>0.5?col:T.muted;
-    if(!vert){p=at(l,m.As+m.half+8);tx('Slot '+(l+1),p[0]+(N===1?10:0),p[1]+((l===N-1&&N>1)?19:-11),'600 11.5px '+SANS,lc);}
-    else{p=at(l,m.As+m.fan+13);if(l===N-1&&N>1)tx('Slot '+(l+1),p[0]+10,p[1],'600 11.5px '+SANS,lc,'left','middle');else tx('Slot '+(l+1),p[0]-10,p[1],'600 11.5px '+SANS,lc,'right','middle');}
-    if(so<0.5&&!idle&&!OFF&&anyRun&&val(D.line)>0.95){ctx.globalAlpha=(1-so*2)*val(d.lab);p=pos(l,(m.ns-1)/2+0.5);var fw=tW('slot livre','11.5px '+SANS);rr(p[0]-fw/2-7,p[1]-10,fw+14,20,5,T.bg);tx('slot livre',p[0],p[1]+0.5,'11.5px '+SANS,T.muted,'center','middle');}
+    if(!vert){p=at(l,m.As+m.half+8);tx((F.rel?'Release '+F.rel.version:'Slot '+(l+1)),p[0]+(N===1?10:0),p[1]+((l===N-1&&N>1)?19:-11),'600 11.5px '+SANS,lc);}
+    else{p=at(l,m.As+m.fan+13);if(l===N-1&&N>1)tx((F.rel?'Release '+F.rel.version:'Slot '+(l+1)),p[0]+10,p[1],'600 11.5px '+SANS,lc,'left','middle');else tx((F.rel?'Release '+F.rel.version:'Slot '+(l+1)),p[0]-10,p[1],'600 11.5px '+SANS,lc,'right','middle');}
+    if(so<0.5&&!idle&&!OFF&&anyRun&&val(D.line)>0.95){ctx.globalAlpha=(1-so*2)*val(d.lab);p=pos(l,(m.ns-1)/2+0.5);var fw=tW(T_('slot livre'),'11.5px '+SANS);rr(p[0]-fw/2-7,p[1]-10,fw+14,20,5,T.bg);tx(T_('slot livre'),p[0],p[1]+0.5,'11.5px '+SANS,T.muted,'center','middle');}
     ctx.globalAlpha=1;
   }
   if(vert)STN.forEach(function(n,si){var a=val(D.caps[si]||{b:1});if(a<=0)return;ctx.globalAlpha=a;var y=m.A0+si*m.cw,on=here[si].length>0;
     var nx=N===3?m.cx-m.LS/2:N===2?m.cx:m.cx-ext/2-4;
     tx(n,nx,y+0.5,(on?'600 ':'')+'13px '+SANS,on?T.text:T.muted,'center','middle');ctx.globalAlpha=1;});
+  /* release: the fix loop hangs from Testes; the yard is held behind a closed bar */
+  if(F.rel&&!OFF){var LG=loopGeo(),fxl=val(D.slots[0].fix),la=val(D.caps[2]||{b:1});ctx.globalAlpha=la;
+    ctx.lineJoin='round';ctx.lineCap='round';
+    poly([LG.T,LG.S],rgba(RELC,0.3+0.7*fxl),6);
+    rr(LG.box[0],LG.box[1],LG.box[2],LG.box[3],23,null,rgba(RELC,0.3+0.7*fxl),6);
+    if(fxl>0.05&&!reduce){ctx.globalAlpha=la*fxl;ctx.setLineDash([2,13]);ctx.lineDashOffset=-mm*22;rr(LG.box[0],LG.box[1],LG.box[2],LG.box[3],23,null,'rgba(230,232,238,.7)',2);ctx.setLineDash([]);ctx.lineDashOffset=0;ctx.globalAlpha=la;}
+    circ(LG.L[0],LG.L[1],6,fxl>0.5?RELC:T.bg,fxl>0.5?T.text:'#6b7388',1.8);
+    tx(T_('Correções'),LG.lab[0],LG.lab[1],(fxl>0.5?'600 ':'')+'13px '+SANS,fxl>0.5?T.text:T.muted,LG.lab[2],'middle');
+    if(!F.rel.ok){if(vert)poly([[m.cx-11,m.As-14],[m.cx+11,m.As-14]],T.muted,4);else poly([[m.xs-14,m.cy-11],[m.xs-14,m.cy+11]],T.muted,4);}
+    ctx.globalAlpha=1;}
   /* trains */
   for(l=0;l<N;l++){var d2=D.slots[l],c2=LC[l],g2=val(d2.gate);
     /* trains that left this line: delivered ones run on to the terminus, the others just fade */
@@ -1414,6 +1748,8 @@ function draw(){
       train(l,p,gh.ok&&gav>m.A4+4?T.green:c2,ga,gav>m.Ae-Math.abs(offs(l)));
       pill(p[0],p[1]-(vert?35:36),[[gh.n,'600 12.5px '+MONO,gh.ok?T.green:c2]],gh.ok?rgba(T.green,0.6):c2,ga);}
     if(!d2.id||d2.al<=0.01)continue;p=at(l,d2.av);
+    var fxv=F.rel?val(d2.fix):0;
+    if(F.rel){cars(d2,fxv);if(fxv>0.001){var LG2=loopGeo();p=[p[0]+(LG2.L[0]-p[0])*fxv,p[1]+(LG2.L[1]-p[1])*fxv];}}
     var onDiag=(d2.av<m.As+Math.abs(offs(l))-1);
     if(d2.arr){
       if(g2<0.99){ctx.globalAlpha=1-g2;if(!reduce){ctx.setLineDash([5,5]);ctx.lineDashOffset=-mm*16;}circ(p[0],p[1],23,null,c2,1.6);ctx.setLineDash([]);ctx.lineDashOffset=0;
@@ -1422,15 +1758,15 @@ function draw(){
         var gq=at(l,d2.av+31);if(vert)poly([[gq[0]-11*g2,gq[1]],[gq[0]+11*g2,gq[1]]],T.amber,4);else poly([[gq[0],gq[1]-11*g2],[gq[0],gq[1]+11*g2]],T.amber,4);}
       ctx.globalAlpha=1;}
     train(l,p,c2,d2.al,onDiag);
-    var parts=[[d2.id,'600 12.5px '+MONO,c2]];if(!vert&&d2.arr)parts.push(['  '+d2.s,'12.5px '+SANS,T.text]);
-    pill(p[0],p[1]-(vert?35:36),parts,g2>0.5?T.amber:c2,d2.al);
-    if(d2.arr&&g2>0.01)pill(p[0],p[1]+37,[['aguardando uma pessoa','600 11.5px '+SANS,'#0e1014']],T.amber,d2.al*g2,T.amber);
-    if(vert&&d2.arr&&g2<0.99){ctx.globalAlpha=1-g2;var sw=tW(d2.s,'11px '+SANS),sx=Math.max(m.ox+6+sw/2,Math.min(m.ox+m.Wm-6-sw/2,p[0]));rr(sx-sw/2-5,p[1]+25,sw+10,17,4,T.bg);tx(d2.s,sx,p[1]+37.5,'11px '+SANS,c2,'center');ctx.globalAlpha=1;}
+    var parts=[[d2.id,'600 12.5px '+MONO,c2]];if(F.rel)parts.push([' · '+F.rel.issues+T_(' entregas'),'12.5px '+SANS,T.text]);if(!vert&&d2.arr)parts.push(['  '+T_(d2.s),'12.5px '+SANS,F.rel?T.muted:T.text]);
+    pill(p[0],p[1]+((F.rel&&!vert&&fxv>0.5)?35:-(vert?35:36)),parts,g2>0.5?T.amber:c2,d2.al);
+    if(d2.arr&&g2>0.01)pill(p[0],p[1]+37,[[T_(F.rel?'aguardando você':'aguardando uma pessoa'),'600 11.5px '+SANS,'#0e1014']],T.amber,d2.al*g2,T.amber);
+    if(vert&&d2.arr&&g2<0.99){ctx.globalAlpha=1-g2;var sw=tW(T_(d2.s),'11px '+SANS),sx=Math.max(m.ox+6+sw/2,Math.min(m.ox+m.Wm-6-sw/2,p[0]));rr(sx-sw/2-5,p[1]+25,sw+10,17,4,T.bg);tx(T_(d2.s),sx,p[1]+37.5,'11px '+SANS,c2,'center');ctx.globalAlpha=1;}
   }
   terminus();
   var mid=vert?[m.cx,m.A0+(m.ns-1)/2*m.cw]:[(m.A0+m.A4)/2,m.cy],na=val(D.note);
-  if(OFF)notice(mid[0],mid[1],'Fábrica desligada','última atividade às '+F.lastActivity,'#5a6276');
-  else if(na>0.01){ctx.globalAlpha=na;notice(mid[0],mid[1],'Sem trabalho na fila','a fábrica está ligada, esperando a próxima issue');ctx.globalAlpha=1;}
+  if(OFF)notice(mid[0],mid[1],T_('Fábrica desligada'),T_('última atividade às ')+F.lastActivity,'#5a6276');
+  else if(na>0.01){ctx.globalAlpha=na;notice(mid[0],mid[1],T_('Sem trabalho na fila'),T_('a fábrica está ligada, esperando a próxima issue'));ctx.globalAlpha=1;}
 }
 function tick(){if(!running)return;draw();raf=requestAnimationFrame(tick);}
 /* watchdog: keeps the map advancing where rAF is throttled (background tab, headless capture) */
@@ -1450,14 +1786,14 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){runn
 /* ================= live state: apply a new FACTORY without re-rendering ================= */
 function applyState(nf){
   var old=FACTORY,wasOff=old.status==='off',isOff=nf.status==='off';
-  FACTORY=nf;
+  FACTORY=nf;var mo=mapModel(old),mn=mapModel(nf);
   if(current!=='overview')return;            /* another view is open: the overview picks the new state up when it is shown */
   renderPage(false);
-  if(wasOff!==isOff||old.slots.length!==nf.slots.length||old.stages.join()!==nf.stages.join()||!D){
+  if(wasOff!==isOff||mo.slots.length!==mn.slots.length||mo.stages.join()!==mn.stages.join()||!D){
     /* the factory switched on or off (or changed shape): cross-fade the whole map, never a hard cut */
     cv.style.opacity=0;setTimeout(function(){start();cv.style.opacity='';},reduce?0:320);return;
   }
-  diffMap(old,nf);
+  MF=mn;diffMap(old,nf);
   if(still())draw();
 }
 /* polling: the real site publishes factory.json; ?t= avoids the CDN cache. A failed fetch keeps the last state. */
@@ -1468,7 +1804,7 @@ function normalize(j){
   var f=JSON.parse(JSON.stringify(j)),ts=Date.parse(f.updatedAt||f.updated);
   f.yard.design=f.yard.design||[];f.yard.ready.chain=f.yard.ready.chain||[];f.yard.ready.free=f.yard.ready.free||[];f.delivered.list=f.delivered.list||[];f.kpis=f.kpis||FACTORY.kpis;f.packages=f.packages||FACTORY.packages;f.date=f.date||FACTORY.date;
   if(!isNaN(ts)){f.updated=hhmm(ts);
-    try{f.date=new Date(ts).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});}catch(e){}
+    var dd=new Date(ts);f.dateISO=dd.getFullYear()+'-'+('0'+(dd.getMonth()+1)).slice(-2)+'-'+('0'+dd.getDate()).slice(-2);
     if(Date.now()-ts>STALE_MS){ /* no heartbeat for 10 minutes: show the factory as off, with when it was last seen */
       f.status='off';f.lastActivity=f.lastActivity&&isNaN(Date.parse(f.lastActivity))?f.lastActivity:hhmm(ts);f.slots=f.slots.map(function(){return null;});}}
   if(f.lastActivity&&!isNaN(Date.parse(f.lastActivity))&&/T/.test(f.lastActivity))f.lastActivity=hhmm(Date.parse(f.lastActivity));
@@ -1507,8 +1843,8 @@ function demoStep(){
   var f=clone(FACTORY);DEMO[demoI++](f);var mi=45+demoI;f.updated='13:'+mi;f.lastActivity=f.updated;applyState(f);
 }
 function toScenario(k){var prev=FACTORY;loadScenario(k);var nf=FACTORY;FACTORY=prev;applyState(nf);}
-function demoStop(){clearInterval(demoT);demoT=0;demoI=0;var b=$('demo');if(b){b.textContent='▶ simular ao vivo';b.classList.remove('on');}}
-function demoStart(){PREVIEW=true;toScenario('3');demoI=0;clearInterval(demoT);demoT=setInterval(demoStep,4200);var b=$('demo');b.textContent='■ parar simulação';b.classList.add('on');
+function demoStop(){clearInterval(demoT);demoT=0;demoI=0;var b=$('demo');if(b){b.textContent=T_('▶ simular ao vivo');b.classList.remove('on');}}
+function demoStart(){PREVIEW=true;toScenario('3');demoI=0;clearInterval(demoT);demoT=setInterval(demoStep,4200);var b=$('demo');b.textContent=T_('■ parar simulação');b.classList.add('on');
   document.querySelectorAll('#preview a[data-c]').forEach(function(a){a.classList.remove('on');});}
 document.querySelectorAll('#preview a[data-c]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();demoStop();
   if(a.dataset.c==='live'){PREVIEW=false;try{history.replaceState(null,'',location.pathname+(location.hash||'#overview'));}catch(err){}
@@ -1574,14 +1910,14 @@ var ITEM={
   tabs:[['intent','Intent','rascunho'],['spec','Spec','rascunho'],['plan','Plano',''],['test','Teste',''],['deploy','Deploy','']],
   docs:ITEM_DOCS
 };
-var itemTab='intent',itemLang='pt';
+var itemTab='intent';
 function inl(s){s=esc(s).replace(/>/g,'&gt;');return s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');}
 function md(src){
   var L=src.split(/\r?\n/),o='',i=0,m;
   while(i<L.length){var l=L[i];
     if(!l.trim()){i++;continue;}
     if((m=/^# (.*)/.exec(l))){o+='<h2>'+inl(m[1])+'</h2>';i++;continue;}
-    if((m=/^## (.*)/.exec(l))){var ph=/^(?:Fase|Phase) (\d)/.exec(m[1]),b='';if(ph&&ITEM.phases[+ph[1]]){var P=ITEM.phases[+ph[1]];b=' <span class="pb '+P.state+'">'+(P.state==='def'?'definida':'rascunho')+'</span>';}
+    if((m=/^## (.*)/.exec(l))){var ph=/^(?:Fase|Phase) (\d)/.exec(m[1]),b='';if(ph&&ITEM.phases[+ph[1]]){var P=ITEM.phases[+ph[1]];b=' <span class="pb '+P.state+'">'+T_(P.state==='def'?'definida':'rascunho')+'</span>';}
       o+='<h3>'+inl(m[1])+b+'</h3>';i++;continue;}
     if(/^\|/.test(l)){var rows=[];while(i<L.length&&/^\|/.test(L[i])){rows.push(L[i]);i++;}
       o+='<div class="tw"><table>';rows.forEach(function(r,ri){if(/^\|\s*-/.test(r))return;var cells=r.replace(/^\||\|\s*$/g,'').split('|');o+='<tr>'+cells.map(function(c){return (ri===0?'<th>':'<td>')+inl(c.trim())+(ri===0?'</th>':'</td>');}).join('')+'</tr>';});
@@ -1593,34 +1929,32 @@ function md(src){
   }
   return o;
 }
+/* the documents follow the page language: the EN markdown when English is chosen */
 function renderDocs(){
-  var I=ITEM,d=I.docs[itemTab],h='<div class="itabs">'+I.tabs.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(t[0]===itemTab?'on':'')+(I.docs[t[0]]?'':' none')+'">'+t[1]+(t[2]?'<em>'+t[2]+'</em>':'')+'</button>';}).join('')+
-    '<span class="ilang"><button data-lang="pt" class="'+(itemLang==='pt'?'on':'')+'">PT</button><button data-lang="en" class="'+(itemLang==='en'?'on':'')+'">EN</button></span></div>';
-  if(d)h+='<div class="docb">'+md(d[itemLang]||d.pt)+'</div>';
-  else{var nm=I.tabs.filter(function(t){return t[0]===itemTab;})[0][1],why={plan:'O plano nasce quando a spec for aprovada: issues com dependências e arquivos previstos.',test:'O registro de testes aparece quando a construção começar.',deploy:'O registro de deploy aparece quando a primeira fase for entregue numa release.'}[itemTab];
-    h+='<div class="docb empty"><b>'+nm+': ainda não existe</b><p>'+why+'</p></div>';}
-  document.getElementById('item-docs').innerHTML=h;
+  var I=ITEM,d=I.docs[itemTab],h='<div class="itabs">'+I.tabs.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(t[0]===itemTab?'on':'')+(I.docs[t[0]]?'':' none')+'">'+T_(t[1])+(t[2]?'<em>'+T_(t[2])+'</em>':'')+'</button>';}).join('')+'</div>';
+  if(d)h+='<div class="docb">'+md(d[LANG]||d.pt)+'</div>';
+  else{var nm=T_(I.tabs.filter(function(t){return t[0]===itemTab;})[0][1]),why={plan:'O plano nasce quando a spec for aprovada: issues com dependências e arquivos previstos.',test:'O registro de testes aparece quando a construção começar.',deploy:'O registro de deploy aparece quando a primeira fase for entregue numa release.'}[itemTab];
+    h+='<div class="docb empty"><b>'+F_('{0}: ainda não existe',nm)+'</b><p>'+T_(why)+'</p></div>';}
+  $('item-docs').innerHTML=h;
 }
 function renderItem(){
   var I=ITEM,done=0,total=0;I.phases.forEach(function(p){done+=p.done;total+=p.issues.length;});
-  var h='<a class="iback lk" href="#initiatives">← Iniciativas</a>'+
-    '<div class="ihead"><div><p class="eyebrow"><b>Iniciativa</b> · <code>'+esc(I.folder)+'</code> · épico '+esc(I.epic)+' · aberta em '+esc(I.opened)+'</p><h1>'+esc(I.title)+'</h1><p class="lede">'+esc(I.promise)+' Faz parte de: '+I.packages.map(esc).join(' e ')+'.</p></div></div>'+
-    '<div class="sdlc">'+I.stages.map(function(s){return '<div class="sst '+s.state+'"><i></i><b>'+s.name+'</b><span class="stt">'+esc(s.status)+'</span>'+s.lines.map(function(l){return '<small>'+esc(l)+'</small>';}).join('')+'</div>';}).join('')+'</div>'+
+  var h='<a class="iback lk" href="#initiatives">'+T_('← Iniciativas')+'</a>'+
+    '<div class="ihead"><div><p class="eyebrow"><b>'+T_('Iniciativa')+'</b> · <code>'+esc(I.folder)+'</code> · '+T_('épico')+' '+esc(I.epic)+' · '+T_('aberta em')+' '+esc(T_(I.opened))+'</p><h1>'+esc(T_(I.title))+'</h1><p class="lede">'+esc(T_(I.promise))+' '+T_('Faz parte de:')+' '+I.packages.map(function(p){return esc(T_(p));}).join(T_(' e '))+'.</p></div></div>'+
+    '<div class="sdlc">'+I.stages.map(function(s){return '<div class="sst '+s.state+'"><i></i><b>'+T_(s.name)+'</b><span class="stt">'+esc(T_(s.status))+'</span>'+s.lines.map(function(l){return '<small>'+esc(T_(l))+'</small>';}).join('')+'</div>';}).join('')+'</div>'+
     '<div class="iglance">'+
-      '<div class="card icard"><h3>Definido <em>'+I.decisions.length+' decisões</em></h3><ul class="dec">'+I.decisions.map(function(d){return '<li>'+esc(d)+'</li>';}).join('')+'</ul><p class="by">Todas: decisão ('+esc(I.decidedBy)+').</p></div>'+
-      '<div class="card icard"><h3>Em aberto <em>'+I.open.length+' pendências</em></h3><ul class="opn">'+I.open.map(function(q){return '<li><b>'+esc(q.k)+':</b> '+esc(q.t)+'</li>';}).join('')+'</ul></div>'+
-      '<div class="card icard"><h3>Trabalho gerado <em>'+done+' de '+total+' sub-issues</em></h3><div class="wbar"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><p class="by">'+done+' concluídas, '+(total-done)+' abertas. Nada foi construído ainda.</p>'+
-        '<ul class="phs">'+I.phases.map(function(p){return '<li><span class="pn">Fase '+p.n+'</span><span class="pt">'+esc(p.t)+'<small>'+p.issues.join(' ')+'</small></span><span class="pb '+p.state+'">'+esc(p.note)+'</span></li>';}).join('')+'</ul></div>'+
+      '<div class="card icard"><h3>'+T_('Definido')+' <em>'+F_('{0} decisões',I.decisions.length)+'</em></h3><ul class="dec">'+I.decisions.map(function(d){return '<li>'+esc(T_(d))+'</li>';}).join('')+'</ul><p class="by">'+F_('Todas: decisão ({0}).',esc(T_(I.decidedBy)))+'</p></div>'+
+      '<div class="card icard"><h3>'+T_('Em aberto')+' <em>'+F_('{0} pendências',I.open.length)+'</em></h3><ul class="opn">'+I.open.map(function(q){return '<li><b>'+esc(T_(q.k))+':</b> '+esc(T_(q.t))+'</li>';}).join('')+'</ul></div>'+
+      '<div class="card icard"><h3>'+T_('Trabalho gerado')+' <em>'+F_('{0} de {1} sub-issues',done,total)+'</em></h3><div class="wbar"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><p class="by">'+F_(done?'{0} concluídas, {1} abertas.':'{0} concluídas, {1} abertas. Nada foi construído ainda.',done,total-done)+'</p>'+
+        '<ul class="phs">'+I.phases.map(function(p){return '<li><span class="pn">'+T_('Fase')+' '+p.n+'</span><span class="pt">'+esc(T_(p.t))+'<small>'+p.issues.join(' ')+'</small></span><span class="pb '+p.state+'">'+esc(T_(p.note))+'</span></li>';}).join('')+'</ul></div>'+
     '</div>'+
     '<div class="igrid"><div class="idocs" id="item-docs"></div>'+
-      '<aside class="iaside"><div class="card icard"><h3>Como evoluiu</h3><ol class="tl">'+I.timeline.map(function(e){return '<li><span class="td">'+e.d+' · '+e.kind+'</span>'+esc(e.t)+'</li>';}).join('')+'</ol></div>'+
-      '<div class="card icard"><h3>Relacionadas</h3><ul class="rel2">'+I.packages.map(function(p){return '<li><a href="#overview">Pacote: '+esc(p)+'</a></li>';}).join('')+I.related.map(function(r){return '<li><em>'+r.n+'</em>'+esc(r.t)+'</li>';}).join('')+'</ul></div></aside></div>';
-  document.getElementById('item-root').innerHTML=h;renderDocs();
+      '<aside class="iaside"><div class="card icard"><h3>'+T_('Como evoluiu')+'</h3><ol class="tl">'+I.timeline.map(function(e){return '<li><span class="td">'+T_(e.d)+' · '+T_(e.kind)+'</span>'+esc(T_(e.t))+'</li>';}).join('')+'</ol></div>'+
+      '<div class="card icard"><h3>'+T_('Relacionadas')+'</h3><ul class="rel2">'+I.packages.map(function(p){return '<li><a href="#overview">'+T_('Pacote: ')+esc(T_(p))+'</a></li>';}).join('')+I.related.map(function(r){return '<li><em>'+r.n+'</em>'+esc(T_(r.t))+'</li>';}).join('')+'</ul></div></aside></div>';
+  $('item-root').innerHTML=h;renderDocs();
 }
-document.getElementById('item-root').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  if(b.dataset.tab){itemTab=b.dataset.tab;renderDocs();}else if(b.dataset.lang){itemLang=b.dataset.lang;renderDocs();}});
-
-
+$('item-root').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab){itemTab=b.dataset.tab;renderDocs();}});
 
 /* ================= numbers that count up (static views) ================= */
 function counts(v){
@@ -1653,6 +1987,7 @@ function activate(v){
     document.querySelectorAll('#f-kpis b,#f-now [data-f="dn"],#hs-del,#hs-run').forEach(function(e){e._v=null;});
     renderPage(true);}
   if(v==='item')renderItem();
+  renderRelease();
   stagger(v);counts(v);
   if(v==='overview')start();else stop();
   /* after the intro, freeze every entrance animation in its final state */
@@ -1661,14 +1996,15 @@ function activate(v){
 function route(){
   var v=(location.hash||'#overview').slice(1);if(VIEWS.indexOf(v)<0)v='overview';
   var name='';
-  document.querySelectorAll('.nav a[data-v]').forEach(function(a){var on=a.dataset.v===v;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');name=a.dataset.name;}else a.removeAttribute('aria-current');});
-  if(v==='item')name='Iniciativa';
+  document.querySelectorAll('.nav a[data-v]').forEach(function(a){var on=a.dataset.v===v;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');name=T_(a.dataset.name);}else a.removeAttribute('aria-current');});
+  if(v==='item')name=T_('Iniciativa');
   clearTimeout(swapT);clearTimeout(endT);
   if(first||reduce){first=false;shut.className='shut';activate(v);return;}
   if(v===current&&shut.className==='shut')return;
   shutB.textContent=name;shut.className='shut in';
   swapT=setTimeout(function(){activate(v);shut.className='shut out';endT=setTimeout(function(){shut.className='shut';},700);},560);
 }
+setLang(LANG,false);
 window.addEventListener('hashchange',route);route();
 
 /* ================= initiatives filters ================= */

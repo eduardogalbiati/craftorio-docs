@@ -39,8 +39,9 @@ Rodar testes é a parte mais lenta e mais cara de uma run, e piora conforme o pr
 
 - **Uma aba Testes em todo projeto importado**, ao lado de Segurança e Qualidade: a cobertura (geral e por área), o mapa de como os testes estão organizados (por pasta ou módulo, por tipo: unitário, integração, E2E), o tempo da suíte e os arquivos mais lentos, os testes instáveis, e se a suíte pode rodar em paralelo e como.
 - **Determinístico primeiro.** Cobertura, tempos, o mapa teste → código e a instabilidade vêm de rodar a suíte e ler os resultados, sem modelo.
-- **Um agente de testes na aba.** Ele lê esses dados e o código e propõe melhorias, cada uma com o **ganho esperado** (minutos, custo por run, risco): dividir um arquivo lento, isolar estado compartilhado para os testes rodarem em paralelo, remover testes duplicados, cobrir código arriscado, escolher testes pela cobertura (#455). Cada proposta vira issue ou item do roadmap com um clique.
-- **Runs mais rápidas em qualquer repositório.** A run escolhe os testes pelo mapa de cobertura quando ele está atualizado e volta para o grafo de imports e depois para a suíte inteira quando não está (#455). A suíte inteira continua rodando na release e à noite.
+- **Um agente de testes na aba.** Ele lê esses dados e o código e propõe melhorias, cada uma com o **ganho esperado** (minutos, custo por run, risco): dividir um arquivo lento, isolar estado compartilhado para os testes rodarem em paralelo, remover testes duplicados, cobrir código arriscado. Cada proposta vira issue ou item do roadmap com um clique.
+- **Um passo a passo para melhorar os testes**, na própria aba, cada passo com o ganho previsto: (1) **ver a cobertura**; (2) **refatorar os testes mantendo a cobertura**, que é a rede de segurança quando se mexe em teste (teste não tem teste); (3) **organizar**: testes unitários isolados com as dependências mockadas, E2E separados por módulo, para a run testar só o módulo mexido sem adivinhar; (4) **rodar em paralelo**, e num worker se houver um conectado. Com os testes organizados, não é preciso um mapa de "o que afeta o quê".
+- **Os testes novos já saem certos** (#455): o test writer escreve testes unitários isolados e E2E separados por módulo, e o revisor barra os que não estão assim, para o problema não voltar.
 - **Passos determinísticos em outras máquinas.** Com o intent de escala horizontal, os passos que o orquestrador roda sem modelo (suítes, checagens, builds) podem rodar em workers configurados, enquanto os agentes ficam locais: "rode este workflow aqui e as suítes dele lá".
 - **Projetos novos já nascem certos.** Um projeto criado pelo Craftorio (modelos de projeto) já vem com cobertura, testes prontos para rodar em paralelo e esta aba funcionando.
 
@@ -49,7 +50,7 @@ Rodar testes é a parte mais lenta e mais cara de uma run, e piora conforme o pr
 - **Quem tem um projeto importado:** vê o estado dos testes e age a partir das propostas.
 - **O repositório do próprio Craftorio:** o primeiro projeto a usar (a refatoração em módulos e a #175 são a versão interna).
 - **App:** uma aba Testes na tela do projeto (como Segurança e Qualidade), propostas como issues.
-- **Engine:** coleta e armazenamento da cobertura, o seletor de testes (#455), registro de tempos e instabilidade, workers para passos determinísticos (escala horizontal), o agente de testes.
+- **Engine:** coleta e armazenamento da cobertura, registro de tempos e instabilidade, as regras do test writer e do revisor (#455), workers para passos determinísticos (escala horizontal), o agente de testes.
 
 ## Restrições
 
@@ -61,11 +62,11 @@ Rodar testes é a parte mais lenta e mais cara de uma run, e piora conforme o pr
 
 ## Questões em aberto
 
-1. **Por onde começar:** pela aba Testes (visibilidade) ou pela seleção de testes por cobertura (#455), que já acelera todas as runs?
+1. **Por onde começar:** pelas regras dos testes novos (#455), para nada piorar, e depois a aba com a cobertura e o passo a passo de refatoração?
 2. **Frequência da cobertura:** coletar à noite, a cada release ou sob demanda pela aba?
 3. **Propostas do agente:** issues no backlog do projeto ou uma etapa própria de "melhorias de testes" no roadmap?
 4. **Workers:** reaproveitar o POC do GitHub Actions (#380) como primeiro tipo de worker para suítes, ou uma máquina da própria pessoa?
 5. **Instabilidade:** colocar em quarentena automaticamente (com um gate) ou só reportar?
 6. **Testes do próprio Craftorio:** rodar os passos da refatoração em módulos (#173, #174, #175) como primeira aplicação deste intent, ou manter separado?
 
-Relacionados: #454 (épico), #455 (seleção por cobertura), #373 (épico de escala horizontal), #380 (POC de workers no GitHub Actions), #172 (monólito modular), #175 (seleção por módulo do Craftorio, em espera), #153 (aba Segurança).
+Relacionados: #454 (épico), #455 (testes novos isolados, garantidos pelo test writer e pelo revisor), #373 (épico de escala horizontal), #380 (POC de workers no GitHub Actions), #172 (monólito modular), #175 (seleção por módulo do Craftorio, em espera), #153 (aba Segurança).

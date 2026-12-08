@@ -958,13 +958,13 @@ button.lk:hover{border-color:var(--acc)}
 .lcol .lane>p{margin:0 0 12px}
 @media(max-width:1180px){.lhd{padding-top:14px}}
 
-.now>*{min-width:0}
-@media (max-width:760px){.now{grid-template-columns:minmax(0,1fr)}}
-html,body{overflow-x:clip}
-
 /* the factory map sits on a slightly lighter panel (owner 2026-12-08) */
 .floor{background:#141821;border-radius:18px;box-shadow:0 0 0 18px #141821,0 0 0 19px #222734;margin-top:28px;margin-bottom:28px}
 @media (max-width:760px){.floor{box-shadow:0 0 0 8px #141821,0 0 0 9px #222734;border-radius:12px}}
+
+.now>*{min-width:0}
+@media (max-width:760px){.now{grid-template-columns:minmax(0,1fr)}}
+html,body{overflow-x:clip}
 </style>
 
 </head>
@@ -1232,7 +1232,10 @@ var FACTORY={
     '#349':'Congelar mockups na aprovação do plano','#350':'Validar telas contra os mockups','#375':'Mockups: ajustes de layout','#370':'Merge refaz o rebase quando a main anda'},
   /* what is on main since the last release; without it the "na main" card shows no number */
   main:{issues:40},
-  delivered:{today:18,byPackage:{'code-build':18},list:[
+  delivered:{today:18,
+    /* every issue number closed today: this is what ties the day's work to an initiative (through its epic's sub-issues) */
+    numbers:['#370','#355','#420','#438','#437','#421','#423','#261','#439','#440','#441','#442','#443','#444','#445','#446','#447','#448'],
+    list:[
     {n:'#370',t:'Merge refaz o rebase quando a main anda'},
     {n:'#355',t:'Crash do app no Windows'},
     {n:'#420',t:'Idioma do repositório para issues e PRs'},
@@ -1266,10 +1269,7 @@ var FACTORY={
   packages:[
     {id:'code-build',when:'Próxima semana',stage:'andamento',name:'Code & Build redondo',promise:'Para quem já usa o Craftorio no dia a dia.',
      outcomes:['Runs que terminam sozinhas','Issues que fecham sozinhas no GitHub','Documentos fora do repositório da pessoa','A fila de runs visível','Revisão de PRs: dos colegas e respondendo às revisões'],
-     items:[
-       {folder:'2026-12-08-issue-trackers',title:'Integração com issue trackers',note:'fase 0: fechar issues',stage:'intent',today:true},
-       {today:true,title:'Melhorias contínuas',text:'O resto é correção e polimento: não precisa de intent.'}
-     ]},
+     items:[]},
     {id:'planning',when:'Próximas semanas',stage:'proxima',name:'Planejamento',promise:'Da ideia ao plano aprovado.',
      outcomes:['Telas de Documentos','Mockups','Entrevista e protótipo antes das issues'],
      items:[
@@ -1300,7 +1300,7 @@ var FACTORY={
 };
 
 /* seed: the live snapshot at publish time (the page polls factory.json right after load) */
-Object.assign(FACTORY,{"status": "running", "slots": [null, null, null], "yard": {"ideas": 7, "design": ["#434", "#435", "#436"], "ready": {"chain": [], "unlocked": null, "free": []}, "paused": ["#349", "#350", "#334", "#375"]}, "delivered": {"today": 49, "byPackage": {"code-build": 49}, "list": [{"n": "#11", "t": "Work item documents catch up with what was delivered"}, {"n": "#481", "t": "Nightly E2E failed on main"}, {"n": "#475", "t": "Importing a project keeps its documents local by default,…"}, {"n": "#467", "t": "The engine guarantees Closes #n on a run's commits and…"}, {"n": "#432", "t": "AI-written text for people has no AI slop"}]}, "kpis": {"closed30": 299, "life": 1.1}, "release": {"version": "1.10.0", "from": "1.9.0", "issues": 92, "stage": 2, "phase": "fix", "label": "corrigindo testes", "round": 1, "gate": false, "ok": false}, "uptime": {"days": [{"date": "2026-12-02", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-03", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-04", "hours": [1, 0.19, 0, 0, 0, 0, 0, 0, 0, 0.78, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.61, 0, 0]}, {"date": "2026-12-05", "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0.07, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-06", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-07", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.88, 1, 1, 1, 1, 1]}, {"date": "2026-12-08", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 1, 0.65, null, null, null, null, null]}], "streakHours": 83, "weekPct": 88}, "titles": {"#434": "Review colleagues' PRs with Craftorio", "#435": "PR author side answers reviews by itself", "#436": "Project settings: a Pull requests section (auto-merge,…", "#349": "Freeze a mockup at the plan's sign-off", "#350": "Plan sign-off: validate the mockups before freezing, then…", "#334": "Spec: propose one mockup per screen from the requirements,…", "#375": "Mockups designer drawer follows frames Cd/Ce/Cf"}, "main": {"issues": 92, "since": "v1.9.0"}});
+Object.assign(FACTORY,{"status": "running", "slots": [null, null, null], "yard": {"ideas": 7, "design": ["#434", "#435", "#436"], "ready": {"chain": [], "unlocked": null, "free": []}, "paused": ["#349", "#350", "#334", "#375"]}, "delivered": {"today": 51, "byPackage": {"code-build": 51}, "list": [{"n": "#295", "t": "Mockups follow the documents' location, and an issue carries…"}, {"n": "#294", "t": "The spec proposes mockups for its screens and makes them in…"}, {"n": "#11", "t": "Work item documents catch up with what was delivered"}, {"n": "#481", "t": "Nightly E2E failed on main"}, {"n": "#475", "t": "Importing a project keeps its documents local by default,…"}], "numbers": [295, 294, 11, 481, 475, 467, 432, 424, 309, 381, 252, 317, 353, 370, 355, 420, 390, 403, 451, 393, 392, 391, 354, 416, 412, 411, 410, 437, 446, 445, 405, 408, 404, 409, 417, 407, 427, 438, 444, 447, 443, 442, 425, 441, 440, 439, 421, 428, 413, 423, 433]}, "kpis": {"closed30": 301, "life": 1.1}, "release": {"version": "1.10.0", "from": "1.9.0", "issues": 94, "stage": 2, "phase": "regression", "label": "testes", "round": 1, "gate": false, "ok": false}, "uptime": {"days": [{"date": "2026-12-02", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-03", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-04", "hours": [1, 0.19, 0, 0, 0, 0, 0, 0, 0, 0.78, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.61, 0, 0]}, {"date": "2026-12-05", "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0.07, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-06", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-07", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.88, 1, 1, 1, 1, 1]}, {"date": "2026-12-08", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 1, 1, null, null, null, null, null]}], "streakHours": 83, "weekPct": 88}, "titles": {"#434": "Review colleagues' PRs with Craftorio", "#435": "PR author side answers reviews by itself", "#436": "Project settings: a Pull requests section (auto-merge,…", "#349": "Freeze a mockup at the plan's sign-off", "#350": "Plan sign-off: validate the mockups before freezing, then…", "#334": "Spec: propose one mockup per screen from the requirements,…", "#375": "Mockups designer drawer follows frames Cd/Ce/Cf"}, "main": {"issues": 94, "since": "v1.9.0"}});
 /* ---------- PREVIEW ONLY: scenarios for ?cenario=3|2|1|vazia|gate|desligada. Remove this block and the #preview element for production. ---------- */
 var BASE=JSON.stringify(FACTORY);
 var SCEN={
@@ -1539,6 +1539,11 @@ var TR={'Fábrica sem supervisão':'Unattended factory',
 'Disponível quando o site publica os dados das iniciativas.':'Available when the site publishes the initiatives data.','Nenhuma iniciativa com esses filtros.':'No initiative matches these filters.',
 'Valor, esforço e rótulos são valores de exemplo enquanto os documentos não trazem esses campos.':'Value, effort and labels are sample values until the documents carry these fields.',
 'Resolve também':'Also resolves','Code & Build':'Code & Build','Conectores':'Connectors','issue no GitHub':'issue on GitHub','(valores de exemplo)':'(sample values)',
+/* today's card, derived */
+'1 entrega hoje':'1 delivery today','{0} entregas hoje':'{0} deliveries today','o trabalho de hoje se divide entre':'today\'s work is split between','Vários pacotes':'Several packages',
+'entregas na release':'deliveries in the release','O que saiu hoje':'What shipped today','1 entrega sem iniciativa: correções e polimento.':'1 delivery with no initiative: fixes and polish.',
+'{0} entregas sem iniciativa: correções e polimento.':'{0} deliveries with no initiative: fixes and polish.','Nenhuma entrega de hoje pertence a uma iniciativa: são correções e polimento.':'None of today\'s deliveries belongs to an initiative: they are fixes and polish.',
+'Correções e polimento, sem iniciativa ligada.':'Fixes and polish, with no initiative linked.','Nada entregue hoje ainda.':'Nothing delivered yet today.',
 /* working hours */
 'Horário de funcionamento':'Working hours','últimos 7 dias':'last 7 days','madrugada':'night','manhã':'morning','tarde':'afternoon','noite':'evening',
 'Ligada há {0} horas':'On for {0} hours','Ligada há 1 hora':'On for 1 hour','Ligada há {0} dias':'On for {0} days','Desligada agora':'Off now','{0}% da semana':'{0}% of the week',
@@ -1610,14 +1615,38 @@ function pkCard(p,showWhen,showItems,sub){var top=-1;(p.items||[]).forEach(funct
   var items=showItems?(p.items||[]).map(itemRow).join(''):'';
   return '<article class="pk s-'+p.stage+'"><div class="pkstop"><i></i><span'+(showWhen?'':' class="rep"')+'>'+esc(T_(p.when))+'</span></div><div class="pkbody"><div class="pkh"><span class="chip">'+T_(CHIP[p.stage])+'</span><span class="pstage">'+(sub||(top>=0?T_('etapa mais avançada: ')+'<b>'+T_(SDLCN[top])+'</b>':''))+'</span></div><h3>'+esc(T_(p.name))+'</h3><p>'+esc(T_(p.promise))+'</p><ul>'+(p.outcomes||[]).map(function(o){return '<li>'+esc(T_(o))+'</li>';}).join('')+'</ul>'+
     (items?'<div class="pits"><h4>'+T_('Iniciativas')+'</h4>'+items+'</div>':'')+'</div></article>';}
-function packagesHTML(F,tIds){
-  var pk=F.packages||[],byId={};pk.forEach(function(p){byId[p.id]=p;});
-  var tPk=tIds.map(function(k){return byId[k];}).filter(Boolean),tItems='';
-  tPk.forEach(function(p){(p.items||[]).forEach(function(it){if(it.today)tItems+=itemRow(it);});});
-  var r0='<article class="pk s-hoje"><div class="pkstop"><i></i><span>'+T_('Estamos aqui')+'</span></div><div class="pkbody"><div class="pkh"><span class="pstage">'+T_(F.status==='off'?'fábrica desligada; o que saiu hoje pertence a':'o trabalho de hoje pertence a')+'</span><span class="live" id="hs-live"><i></i><span></span></span></div><div class="hcols"><div><h3>'+(tPk.length?tPk.map(function(p){return esc(T_(p.name));}).join(T_(' e ')):T_('Nenhum pacote hoje'))+'</h3>'+
-    '<div class="hstats"><div><b id="hs-del"></b><span>'+T_('entregas hoje')+'</span></div><div><b id="hs-run"></b><span>'+T_('em andamento agora')+'</span></div></div>'+
-    '<div class="trs" id="hs-trs"></div></div>'+(tItems?'<div class="pits"><h4>'+T_('Iniciativas tocadas hoje')+'</h4>'+tItems+'</div>':'')+'</div></div></article>',r1='',r2='',prevWhen='';
-  pk.forEach(function(p){var isToday=tIds.indexOf(p.id)>=0,c=pkCard(p,p.when!==prevWhen,!isToday,p.stage==='andamento'?T_('terminando'):'');prevWhen=p.when;if(p.stage==='andamento')r1+=c;else r2+=c;});
+/* What today's work belongs to. An initiative was touched today when one of its epic's sub-issues (github.json) was
+   closed today (delivered.numbers) or is in a slot right now. Deliveries that belong to no initiative are counted apart. */
+function todayInfo(F){
+  var del={},run={},n=function(v){return String(v==null?'':v).replace(/\D/g,'');},touched=[],counted={},tally={},k;
+  (F.delivered.numbers||F.delivered.list.map(function(d){return d.n;})).forEach(function(v){if(n(v))del[n(v)]=1;});
+  F.slots.forEach(function(sl){if(sl&&n(sl.n))run[n(sl.n)]=1;});
+  (SITE.items||[]).forEach(function(o){if(!o.issue)return;var pr=ghProgress(SITE.gh,o.issue),kids=pr?pr.list.map(function(c){return String(c.number);}):[];kids.push(String(o.issue));
+    var d=kids.filter(function(x){return del[x];}),r=kids.filter(function(x){return run[x];});
+    if(d.length||r.length){touched.push({o:o,del:d.length,run:r.length});d.forEach(function(x){counted[x]=1;});var p=metaOf(o).package;if(p)tally[p]=(tally[p]||0)+d.length+r.length*0.5;}});
+  touched.sort(function(a,b){return (b.del-a.del)||(b.run-a.run);});
+  var pk=Object.keys(tally).sort(function(a,b){return tally[b]-tally[a];}),pkg=pk.length===0?'':(pk.length===1||tally[pk[0]]>tally[pk[1]])?pk[0]:'*';
+  var loose=Math.max(0,F.delivered.today-Object.keys(counted).length);
+  return {touched:touched,pkg:pkg,loose:loose,key:touched.map(function(t){return t.o.name+':'+t.del+':'+t.run;}).join()+'|'+pkg+'|'+loose};
+}
+function todayRow(t){var o=t.o,bits=[];
+  if(t.del)bits.push(t.del===1?T_('1 entrega hoje'):F_('{0} entregas hoje',t.del));if(t.run)bits.push(T_('rodando agora'));
+  return '<div class="pit'+(o.onHold?' hold':'')+'"><b>'+esc(itemTitle(o))+' <span class="pnote">'+bits.join(' · ')+'</span></b>'+
+    '<div class="prow"><div class="ptrk">'+trailHTML(o,'s')+'<em>'+stageName(o)+(o.onHold?T_(' · pausado'):'')+'</em></div>'+
+    '<a class="doc" href="item.html?item='+encodeURIComponent(o.name)+'">'+T_(o.stage==='intent'||o.stage==='study'?'Abrir intent':'Ver documentação')+'</a></div></div>';}
+function packagesHTML(F,TD){
+  var pk=F.packages||[],R=F.status!=='off'?F.release:null,rel=R&&!R.ok,lead,name;
+  if(rel){lead=T_('hoje');name=F_('Gerando a release {0}',esc(R.version));}
+  else if(TD.pkg==='*'){lead=T_('o trabalho de hoje se divide entre');name=T_('Vários pacotes');}
+  else if(TD.pkg){lead=T_(F.status==='off'?'fábrica desligada; o que saiu hoje pertence a':'o trabalho de hoje pertence a');name=esc(pkgName(TD.pkg));}
+  else{lead=T_('hoje');name=T_('Melhorias contínuas');}
+  var items=TD.touched.map(todayRow).join('')+
+    ((TD.loose&&(TD.touched.length||rel))?'<div class="pit plain"><b>'+T_('Melhorias contínuas')+'</b><p>'+(TD.loose===1?T_('1 entrega sem iniciativa: correções e polimento.'):F_('{0} entregas sem iniciativa: correções e polimento.',TD.loose))+'</p></div>':'')+
+    ((!TD.touched.length&&!rel)?'<div class="pit plain"><p>'+(F.delivered.today?(SITE.items?T_('Nenhuma entrega de hoje pertence a uma iniciativa: são correções e polimento.'):T_('Correções e polimento, sem iniciativa ligada.')):T_('Nada entregue hoje ainda.'))+'</p></div>':'');
+  var r0='<article class="pk s-hoje"><div class="pkstop"><i></i><span>'+T_('Estamos aqui')+'</span></div><div class="pkbody"><div class="pkh"><span class="pstage">'+lead+'</span><span class="live" id="hs-live"><i></i><span></span></span></div><div class="hcols"><div><h3>'+name+'</h3>'+
+    '<div class="hstats"><div><b id="hs-del"></b><span>'+T_(rel?'entregas na release':'entregas hoje')+'</span></div><div><b id="hs-run"></b><span>'+T_('em andamento agora')+'</span></div></div>'+
+    '<div class="trs" id="hs-trs"></div></div><div class="pits"><h4>'+T_(TD.touched.length?'Iniciativas tocadas hoje':'O que saiu hoje')+'</h4>'+items+'</div></div></div></article>',r1='',r2='',prevWhen='';
+  pk.forEach(function(p){var c=pkCard(p,p.when!==prevWhen,true,p.stage==='andamento'?T_('terminando'):'');prevWhen=p.when;if(p.stage==='andamento')r1+=c;else r2+=c;});
   return '<div class="route r0">'+r0+'</div>'+
     (r1?'<div class="pdiv"><span>'+T_('Planejamento da próxima semana')+'</span></div><div class="route r1">'+r1+'</div>':'')+
     (r2?'<div class="pdiv"><span>'+T_('Planejamento das próximas semanas')+'</span></div><div class="route r2">'+r2+'</div>':'');
@@ -1770,11 +1799,9 @@ function renderPage(inst){
   if(ul._ids!==ids){var had=(ul._ids||'').slice(2).split(','),was=ul._ids;ul.innerHTML=F.delivered.list.map(function(d){return '<li'+(was!=null&&was.slice(0,2)===LANG&&had.indexOf(d.n)<0?' class="new"':'')+'><em>'+esc(d.n)+'</em>'+esc(T_(d.t))+'</li>';}).join('');ul._ids=ids;}
   setHTML(dc.querySelector('[data-f="dm"]'),rest>0?F_('Ver as outras {0}',rest):'',inst);
   /* "Hoje" and what comes next: the structure is rebuilt only when the packages themselves change; numbers and chips update in place */
-  var tIds=[];F.slots.forEach(function(sl){if(sl&&sl.package&&tIds.indexOf(sl.package)<0)tIds.push(sl.package);});
-  Object.keys(F.delivered.byPackage||{}).forEach(function(k2){if(tIds.indexOf(k2)<0)tIds.push(k2);});
-  var pbox=$('f-packages'),pkey=LANG+JSON.stringify([F.packages,tIds,F.status==='off']);
-  function fillPk(i2){var del=0;tIds.forEach(function(k2){del+=(F.delivered.byPackage||{})[k2]||0;});if(!del)del=F.delivered.today;
-    countTo($('hs-del'),del,0,'',i2);countTo($('hs-run'),s.occ+relRun,0,'',i2);
+  var TD=todayInfo(F),pbox=$('f-packages'),pkey=LANG+JSON.stringify([F.packages,TD.key,F.status==='off',R?[R.version,!!R.ok,R.issues]:0,!!SITE.items]);
+  function fillPk(i2){
+    countTo($('hs-del'),(R&&!R.ok)?R.issues:F.delivered.today,0,'',i2);countTo($('hs-run'),s.occ+relRun,0,'',i2);
     /* the live indicator in the corner of today's card follows the factory status */
     var lv=$('hs-live');if(lv){var L={running:['run pulse','Ao vivo'],gate:['gate','Aguardando uma pessoa'],idle:['idle','Ligada, sem trabalho'],off:['off','Desligada']}[F.status]||['idle',''];
       if(F.release&&F.status!=='off')L=F.release.ok?['run','Release publicada']:F.release.gate?['gate','Release aguardando você']:['rls pulse','Gerando a release'];
@@ -1785,10 +1812,10 @@ function renderPage(inst){
       setHTML(e.lastChild,'Slot '+(i3+1)+' · '+(sl?esc(T_(sl.gate?'aguardando uma pessoa':sl.label)):T_(F.status==='off'?'desligado':(R&&!R.ok)?'em espera':'livre')),i2);});}
   if(pbox._key!==pkey){var firstP=pbox._key==null;pbox._key=pkey;
     if(firstP||inst||reduce){var od=$('hs-del'),ov=od?od._v:null,orr=$('hs-run'),orv=orr?orr._v:null;
-      pbox.innerHTML=packagesHTML(F,tIds);
+      pbox.innerHTML=packagesHTML(F,TD);
       if(!firstP&&ov!=null){$('hs-del')._v=ov;$('hs-del').textContent=fmt(ov,0);$('hs-run')._v=orv;$('hs-run').textContent=fmt(orv,0);}
       fillPk(cInst);}
-    else{pbox.classList.add('xf');pbox.style.opacity=0;setTimeout(function(){pbox.innerHTML=packagesHTML(FACTORY,tIds);fillPk(true);pbox.style.opacity='';},240);}
+    else{pbox.classList.add('xf');pbox.style.opacity=0;setTimeout(function(){pbox.innerHTML=packagesHTML(FACTORY,todayInfo(FACTORY));fillPk(true);pbox.style.opacity='';},240);}
   }else fillPk(cInst);
   renderUptime(inst);
   renderRelease();
@@ -2092,6 +2119,7 @@ if($('rel-more'))$('rel-more').addEventListener('click',function(){$('rels').cla
 /* ---- loading ---- */
 function siteRefresh(){
   renderInitiatives();renderHistory();
+  if(current==='overview')renderPage(false);
   var nf=overlay(JSON.parse(JSON.stringify(FACTORY)));if(JSON.stringify(nf)!==JSON.stringify(FACTORY))applyState(nf);
 }
 function loadChangelog(){
@@ -2494,19 +2522,19 @@ var demoT=0,demoI=0;
 function clone(o){return JSON.parse(JSON.stringify(o));}
 var DEMO=[
   function(f){f.slots[2].stage=2;f.slots[2].label='revisão';},
-  function(f){f.delivered.today++;f.delivered.byPackage['code-build']++;f.delivered.list.unshift({n:'#353',t:'Windows lê documentos UTF-8 certo'});f.delivered.list.pop();
+  function(f){f.delivered.today++;f.delivered.list.unshift({n:'#353',t:'Windows lê documentos UTF-8 certo'});f.delivered.list.pop();
     f.slots[1]={n:'#252',title:'Conflito de teste vai ao test writer',stage:0,label:'plano',package:'code-build'};f.yard.ready.chain=['#432','#309'];f.yard.ready.unlocked=null;},
   function(f){f.slots[0].stage=2;f.slots[0].label='revisão';},
   function(f){f.slots[2].stage=3;f.slots[2].label='testes';f.slots[2].gate=true;f.status='gate';},
   function(f){f.slots[2].gate=false;f.status='running';f.slots[2].stage=4;f.slots[2].label='merge';f.slots[1].stage=1;f.slots[1].label='código';},
-  function(f){f.delivered.today++;f.delivered.byPackage['code-build']++;f.delivered.list.unshift({n:'#317',t:'Aprovar o próprio PR mostra 422 cru'});f.delivered.list.pop();
+  function(f){f.delivered.today++;f.delivered.list.unshift({n:'#317',t:'Aprovar o próprio PR mostra 422 cru'});f.delivered.list.pop();
     f.slots[2]={n:'#309',title:'Limite de contexto como proteção',stage:0,label:'plano',package:'code-build'};f.yard.ready.chain=['#432'];f.yard.ready.unlocked='#252';},
   function(f){f.slots[0].stage=3;f.slots[0].label='testes';f.slots[2].stage=1;f.slots[2].label='código';},
-  function(f){f.delivered.today++;f.delivered.byPackage['code-build']++;f.delivered.list.unshift({n:'#381',t:'Issues com links de dependência'});f.delivered.list.pop();f.slots[0]=null;}
+  function(f){f.delivered.today++;f.delivered.list.unshift({n:'#381',t:'Issues com links de dependência'});f.delivered.list.pop();f.slots[0]=null;}
 ];
 function demoStep(){
   if(demoI>=DEMO.length){demoStop();toScenario('3');return;}
-  var f=clone(FACTORY);DEMO[demoI++](f);var mi=45+demoI;f.updated='13:'+mi;f.lastActivity=f.updated;applyState(f);
+  var f=clone(FACTORY);DEMO[demoI++](f);f.delivered.numbers=(f.delivered.numbers||[]).concat(f.delivered.list.map(function(d){return d.n;})).filter(function(x,i,a){return a.indexOf(x)===i;});var mi=45+demoI;f.updated='13:'+mi;f.lastActivity=f.updated;applyState(f);
 }
 function toScenario(k){var prev=FACTORY;loadScenario(k);var nf=overlay(FACTORY);FACTORY=prev;applyState(nf);}
 function demoStop(){clearInterval(demoT);demoT=0;demoI=0;var b=$('demo');if(b){b.textContent=T_('▶ simular ao vivo');b.classList.remove('on');}}

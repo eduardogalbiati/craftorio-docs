@@ -11,7 +11,9 @@ date: 2026-12-08
 
 ## Problema
 
-O app cresceu uma tela por vez e cada uma ganhou sua entrada no menu ou sua seção de configuração: Início, Projetos, Backlog, Roadmap, Runs, PRs, Releases, Workflows, Builder, Agentes, Skills, Uso, Vigília noturna, Oráculo, Arena, Duo, Inbox, Documentos, Mockups, Discovery, Analytics, Erros, Sessões, Artefatos, Configurações e Configurações do projeto. Vêm mais por aí (Conectores, configuração da Documentação, uma aba Testes). Achar uma tela exige varrer uma lista longa, coisas relacionadas ficam longe umas das outras, e a configuração se divide entre app e projeto sem uma regra. O dono já se incomoda, e piora a cada funcionalidade.
+O app cresceu uma tela por vez e cada uma ganhou sua entrada no menu ou sua seção de configuração: Início, Projetos, Backlog, Roadmap, Runs, PRs, Releases, Workflows, Builder, Agentes, Skills, Uso, Vigília noturna, Oráculo, Arena, Duo, Inbox, Documentos, Mockups, Discovery, Analytics, Erros, Sessões, Artefatos, Configurações e Configurações do projeto. Vêm mais por aí (Conectores, configuração da Documentação, uma aba Testes). Achar uma tela exige varrer uma lista longa, coisas relacionadas ficam longe umas das outras, e a configuração se divide entre app e projeto sem uma regra.
+
+**O projeto atual é ambíguo (dono, 08/12).** Um projeto é escolhido lá em cima e telas como o Roadmap seguem ele, mas abrir outro projeto pela tela Projetos mostra as configurações desse outro enquanto o topo continua dizendo o primeiro: você está "em" um projeto olhando a configuração de outro. A reorganização do menu precisa dar uma noção única e clara de projeto atual. O dono já se incomoda, e piora a cada funcionalidade.
 
 ## Resultado proposto
 

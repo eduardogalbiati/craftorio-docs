@@ -1987,7 +1987,7 @@ function applyState(nf){
   if(still())draw();
 }
 /* polling: the real site publishes factory.json; ?t= avoids the CDN cache. A failed fetch keeps the last state. */
-var LIVE_URL='https://raw.githubusercontent.com/eduardogalbiati/craftorio-docs/live/factory.json',LIVE_EVERY=25000,STALE_MS=10*60*1000,lastRaw=null;
+var LIVE_URL='https://raw.githubusercontent.com/eduardogalbiati/craftorio-docs/live/factory.json',LIVE_EVERY=25000,STALE_MS=20*60*1000,lastRaw=null;
 function hhmm(ts){var d=new Date(ts);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
 function normalize(j){
   if(!j||!Array.isArray(j.slots)||!j.yard||!j.yard.ready||!j.delivered||!Array.isArray(j.stages))return null;

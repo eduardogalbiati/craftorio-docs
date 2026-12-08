@@ -1,0 +1,75 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Gates: faixa nos detalhes da run (#438)</title><style>
+body{margin:0;background:#0e1014}
+a{color:#7c9cff}a:hover{color:#a9bcff}
+.gate{background:rgba(250,204,21,.06);border:0;border-top:1px solid rgba(250,204,21,.35);border-bottom:1px solid rgba(250,204,21,.35);border-radius:0;margin:0 -40px;padding:18px 40px;display:flex;flex-direction:column;gap:14px}
+.btn{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:8px;text-align:left;cursor:pointer;border:1px solid #3a4150;background:#1b1f29;color:#e6e8ee}
+.btn.primary{background:#7c9cff;border-color:#7c9cff;color:#0e1014}
+.tag{font:600 11px/1 "Cascadia Code",Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:5px}
+.det{font:inherit;font-size:13px;color:#8a91a3;background:none;border:0;padding:6px 0;cursor:pointer;display:flex;gap:6px;align-items:center;min-height:32px}
+.mono{font-family:"Cascadia Code",Consolas,monospace;font-size:12px}
+</style></head><body>
+<div style="box-sizing:border-box;width:1000px;padding:40px;display:flex;flex-direction:column;gap:28px;font-family:system-ui,'Segoe UI',sans-serif;color:#e6e8ee">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-size:24px;font-weight:700">Faixa de human gate</h1>
+<p style="margin:0;font-size:14px;color:#8a91a3;max-width:760px">Faixa amarela de hoje, de ponta a ponta da tela. Linha 1: o que aconteceu. Depois as opções numa lista de escolha, em ordem fixa (seguir primeiro, parar por último), cada uma com a consequência; a recomendada já vem marcada, com o porquê. Um botão confirma. Detalhes recolhidos.</p>
+</div>
+
+<section class="gate" aria-label="Merge bloqueado por conflito">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<span style="color:#facc15;font-weight:700;font-size:13px">Aprovação necessária</span>
+<span class="tag" style="background:rgba(248,113,113,.14);color:#fca5a5">Falhou</span>
+<span class="mono" style="color:#8a91a3">feature › merge_blocked</span>
+<span style="margin-left:auto;font-size:12px;color:#8a91a3">esperando há 14 min</span>
+</div>
+<p style="margin:0;font-size:17px;font-weight:600;line-height:1.4">O merge de write-doc-review-after-draft no main local falhou de novo: conflito em docs.feature e docs.steps.js.</p>
+<div role="radiogroup" aria-label="Resposta" style="display:flex;flex-direction:column;border:1px solid #262b37;border-radius:10px;background:#151820">
+<label style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-top:0"><input type="radio" name="g1"  style="margin:3px 0 0;accent-color:#7c9cff;width:18px;height:18px"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600">Tentar o merge de novo </span><span style="font-size:13px;color:#8a91a3;line-height:1.4">Repete o mesmo conflito (o resolve_merge já passou 4 vezes).</span></span></label><label style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-top:1px solid #262b37"><input type="radio" name="g1" checked style="margin:3px 0 0;accent-color:#7c9cff;width:18px;height:18px"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600">Encerrar a run como falha <span class="tag" style="margin-left:6px;background:rgba(124,156,255,.16);color:#a9bcff">Recomendado</span></span><span style="font-size:13px;color:#8a91a3;line-height:1.4">Nada é integrado; a branch fica guardada para você resolver o rebase à mão.</span><span style="font-size:13px;line-height:1.4;color:#a9bcff;margin-top:2px"><b>Por que recomendo:</b> resolver exige reescrever os cenários do #328; tentar de novo repete o conflito.</span></span></label>
+</div>
+<div><button class="btn primary" type="button">Confirmar: Encerrar a run como falha</button></div>
+<button class="det" type="button"><span>▸</span> Detalhes · 6 itens</button>
+
+</section>
+
+<section class="gate" aria-label="Escalada do supervisor: testes E2E falhando">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<span style="color:#facc15;font-weight:700;font-size:13px">Aprovação necessária</span>
+<span class="tag" style="background:rgba(248,113,113,.14);color:#fca5a5">Falhou</span>
+<span class="mono" style="color:#8a91a3">feature › test_failed</span>
+<span class="tag" style="background:#1b1f29;color:#8a91a3">Supervisor</span>
+<span style="margin-left:auto;font-size:12px;color:#8a91a3">esperando há 3 min</span>
+</div>
+<p style="margin:0;font-size:17px;font-weight:600;line-height:1.4">1 cenário E2E falha após 2 rodadas de reparo: docs.feature:412 (#328) estoura o timeout de 180 s. 41 passam.</p>
+<div role="radiogroup" aria-label="Resposta" style="display:flex;flex-direction:column;border:1px solid #262b37;border-radius:10px;background:#151820">
+<label style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-top:0"><input type="radio" name="g2"  style="margin:3px 0 0;accent-color:#7c9cff;width:18px;height:18px"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600">Ir para o build mesmo assim </span><span style="font-size:13px;color:#8a91a3;line-height:1.4">Build e verificação rodam; a mudança é relatada como testada sem ficar verde.</span></span></label><label style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-top:1px solid #262b37"><input type="radio" name="g2" checked style="margin:3px 0 0;accent-color:#7c9cff;width:18px;height:18px"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600">Parar a run <span class="tag" style="margin-left:6px;background:rgba(124,156,255,.16);color:#a9bcff">Recomendado</span></span><span style="font-size:13px;color:#8a91a3;line-height:1.4">Termina como falha; a branch guarda o trabalho.</span><span style="font-size:13px;line-height:1.4;color:#a9bcff;margin-top:2px"><b>Por que recomendo:</b> a causa provável é a branch 11 commits atrás do main; outro reparo falharia igual.</span></span></label>
+</div>
+<div><button class="btn primary" type="button">Confirmar: Parar a run</button></div>
+<p style="margin:0;font-size:13px;color:#e6e8ee;background:#151820;border:1px solid #262b37;border-radius:8px;padding:8px 12px"><b style="color:#facc15">Antes de responder:</b> se quiser corrigir à mão, traga o main e resolva docs.steps.js.</p>
+<button class="det" type="button"><span>▾</span> Detalhes · 5 itens</button>
+
+<ul style="margin:0;padding-left:18px;font-size:13px;color:#c5cad6;display:flex;flex-direction:column;gap:4px;line-height:1.45">
+<li><b>Cenário:</b> "And I send the document to review" em <span class="mono">fronts/plan/features/documents/docs.feature</span>, timeout de 180000 ms.</li>
+<li><b>Reparador:</b> diz ser bug do produto (botão preso em "Accept plan"); não abriu o trace. Não confirmado.</li>
+<li>Na base o cenário passa só porque tem <span class="mono">@timeout:300000</span>; a branch não tem essa tag.</li>
+<li><b>Já verde:</b> revisão aprovada, suíte unitária (rodada 4), segredos, commits, cenário #374.</li>
+<li><b>Trace:</b> <span class="mono">.test-output/e2e/artifacts/…/trace.zip</span></li>
+</ul>
+
+</section>
+
+<section class="gate" aria-label="Publicar release">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<span style="color:#facc15;font-weight:700;font-size:13px">Aprovação necessária</span>
+<span class="tag" style="background:rgba(74,222,128,.14);color:#86efac">Pronto</span>
+<span class="mono" style="color:#8a91a3">release › ship</span>
+<span style="margin-left:auto;font-size:12px;color:#8a91a3">esperando há 1 min</span>
+</div>
+<p style="margin:0;font-size:17px;font-weight:600;line-height:1.4">Release v0.2.0 pronta: suíte unitária verde no main local. Nenhum segredo nos commits.</p>
+<div role="radiogroup" aria-label="Resposta" style="display:flex;flex-direction:column;border:1px solid #262b37;border-radius:10px;background:#151820">
+<label style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-top:0"><input type="radio" name="g3" checked style="margin:3px 0 0;accent-color:#7c9cff;width:18px;height:18px"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600">Publicar <span class="tag" style="margin-left:6px;background:rgba(124,156,255,.16);color:#a9bcff">Recomendado</span></span><span style="font-size:13px;color:#8a91a3;line-height:1.4">Envia o main para a origin e cria a tag v0.2.0; as issues passam a Released.</span><span style="font-size:13px;line-height:1.4;color:#a9bcff;margin-top:2px"><b>Por que recomendo:</b> os testes passaram e o package.json já diz 0.2.0.</span></span></label><label style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-top:1px solid #262b37"><input type="radio" name="g3"  style="margin:3px 0 0;accent-color:#7c9cff;width:18px;height:18px"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600">Segurar </span><span style="font-size:13px;color:#8a91a3;line-height:1.4">Encerra a run; nada é enviado nem recebe tag.</span></span></label>
+</div>
+<div><button class="btn primary" type="button">Confirmar: Publicar</button></div>
+<button class="det" type="button"><span>▸</span> Detalhes · 3 itens</button>
+
+</section>
+</div>
+</body></html>

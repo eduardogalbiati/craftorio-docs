@@ -8,6 +8,7 @@ approver: Eduardo Galbiati (product owner)
 date: 2026-12-06
 translation: intent.pt-BR.md
 stage: building          # initiative: study | intent | spec | plan | building | released
+on_hold: true            # owner 2026-12-08: off the roadmap for now
 stage_guess: false
 visibility: public
 kind: feature

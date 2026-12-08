@@ -697,3 +697,20 @@ h1,h2,h3,.req,.raw{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--b
 .anum small{display:block;font:400 12px var(--body);color:var(--soft);margin-top:6px}
 .alast{margin-left:auto;text-transform:none;letter-spacing:0;font:400 11.5px var(--body)}
 .stat.act .spark{margin-top:10px}
+
+/* the plan board (now.md): Today first, then Next week / Next weeks */
+.nowboard{margin:6px 0 34px;display:grid;gap:16px}
+.nb-today{border:1px solid color-mix(in oklab,var(--accent) 45%,var(--line));background:var(--wash);border-radius:16px;padding:18px 22px}
+.nb-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nb-h h2,.nb-col h2{margin:0;font:700 20px/1.3 var(--head,inherit)}
+.nb-dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 color-mix(in oklab,var(--ok) 60%,transparent);animation:nbpulse 2s infinite}
+@keyframes nbpulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.nb-dot{animation:none}}
+.nb-upd{margin-left:auto;font:12px var(--mono);color:var(--soft)}
+.nb-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.nb-col{border:1px solid var(--line);border-radius:16px;padding:18px 22px;background:var(--bg)}
+.nowboard h3{margin:14px 0 4px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.nowboard ul{margin:6px 0 0;padding-left:18px}
+.nowboard li{margin:3px 0}
+.nowboard p{margin:8px 0 0}
+.istage.is-hold{background:var(--warnw);color:var(--warn);margin-right:6px}

@@ -413,6 +413,9 @@
     var group = shipped ? 'shipped' : here < 2 || (here === 2 && statusCls(stages[2].meta.status) !== 'ok') ? 'planned' : 'progress';
     var istage = first.missing ? null : initiativeStage(first.meta);
     if (istage) group = ISTAGES[istage.stage].group;
+    // `on_hold: true` (owner, 2026-12-08): taken off the roadmap for now; it waits with the planned work
+    var onHold = !first.missing && String(first.meta.on_hold).toLowerCase() === 'true';
+    if (onHold) group = 'planned';
     var val = function (v) { return typeof v === 'string' && !/^(null|none|~)$/i.test(v) ? v : ''; };
     var track = null, release = val(deploy.meta.release);
     if (istage) {
@@ -425,7 +428,7 @@
       release = release || val(first.meta.release);
     }
     return {
-      istage: istage, track: track,
+      istage: istage, track: track, onHold: onHold,
       deps: first.missing ? [] : window.SdlcOrder.dependsOn(first.meta.depends_on), depHint: first.missing ? '' : (first.hints.depends_on || ''),
       group: group, created: stages[0].at, released: released, release: release, target: first.meta.target || '',
       plan: stages[2].missing ? null : planProgress(stages[2].body),
@@ -514,7 +517,8 @@
     if (!it.istage) return '';
     var lbl = ISTAGES[it.istage.stage][lang];
     var tip = it.istage.guess ? (lang === 'pt' ? 'estágio ainda não confirmado' : 'stage not confirmed yet') : (lang === 'pt' ? 'estágio da iniciativa' : 'initiative stage');
-    return '<span class="istage is-' + it.istage.stage + (it.istage.guess ? ' guess' : '') + '" title="' + esc(tip) + '">' + esc(lbl) + (it.istage.guess ? '<i aria-hidden="true">?</i><span class="sr"> (' + esc(tip) + ')</span>' : '') + '</span>';
+    var hold = it.onHold ? '<span class="istage is-hold" title="' + esc(lang === 'pt' ? 'fora do roadmap por enquanto' : 'off the roadmap for now') + '">' + (lang === 'pt' ? 'Pausado' : 'On hold') + '</span>' : '';
+    return hold + '<span class="istage is-' + it.istage.stage + (it.istage.guess ? ' guess' : '') + '" title="' + esc(tip) + '">' + esc(lbl) + (it.istage.guess ? '<i aria-hidden="true">?</i><span class="sr"> (' + esc(tip) + ')</span>' : '') + '</span>';
   }
   function pill(s) { var st = s.meta.status || ''; return '<span class="pill ' + statusCls(st) + '"' + (s.hints.status ? ' title="' + esc(s.hints.status) + '"' : '') + '>' + esc(st) + '</span>'; }
 
@@ -861,6 +865,32 @@
       '<ol class="esteps">' + steps.map(function (s) { return '<li><span class="d" aria-hidden="true"></span><b>' + s[0] + '</b><code>' + s[1] + '</code><span>' + s[2] + '</span></li>'; }).join('') + '</ol></div>';
   }
 
+  // The plan board (owner, 2026-12-08): now.md at the site's root (portal/now.md, kept current by the
+  // owner's factory sessions): `## Today`, `## Next week`, `## Next weeks` sections in plain markdown,
+  // shown first on the Overview so a reader sees at once what is happening and what comes next.
+  var NOW = null;
+  async function loadNow() {
+    var j = function (f) { return getText(BASE + f).then(function (r) { return r ? r.text : null; }).catch(function () { return null; }); };
+    var r = await Promise.all([j('now.md'), j('now.pt-BR.md')]);
+    NOW = r[0] ? { en: frontMatter(r[0]), pt: r[1] ? frontMatter(r[1]) : null } : null;
+  }
+  function nowBoard() {
+    if (!NOW) return '';
+    var doc = lang === 'pt' && NOW.pt ? NOW.pt : NOW.en;
+    var parts = doc.body.split(/^## +/m).slice(1).map(function (chunk) {
+      var nl = chunk.indexOf(String.fromCharCode(10)), head = (nl < 0 ? chunk : chunk.slice(0, nl)).trim(), body = nl < 0 ? '' : chunk.slice(nl + 1);
+      var tmp = document.createElement('div'); tmp.appendChild(render(body, { prefix: 'now' }).el);
+      return { head: head, html: tmp.innerHTML };
+    });
+    if (!parts.length) return '';
+    var upd = doc.meta.updated ? '<span class="nb-upd">' + esc((lang === 'pt' ? 'atualizado ' : 'updated ') + doc.meta.updated) + '</span>' : '';
+    var first = parts[0], rest = parts.slice(1);
+    return '<section class="nowboard" aria-label="' + esc(lang === 'pt' ? 'O que está acontecendo' : 'What is happening') + '">' +
+      '<div class="nb-today"><div class="nb-h"><span class="nb-dot" aria-hidden="true"></span><h2>' + esc(first.head) + '</h2>' + upd + '</div>' + first.html + '</div>' +
+      (rest.length ? '<div class="nb-next">' + rest.map(function (p) { return '<div class="nb-col"><h2>' + esc(p.head) + '</h2>' + p.html + '</div>'; }).join('') + '</div>' : '') +
+      '</section>';
+  }
+
   async function home() {
     var root = document.getElementById('app');
     var fm = await loadConfig();
@@ -887,8 +917,8 @@
     var foot = document.createElement('p'); foot.className = 'foot noprint'; main.appendChild(foot);
 
     var names = await listItems();
-    var results = await Promise.all([loadExtras(), Promise.all(names.map(function (n) { return loadItem(n).catch(function () { return null; }); })), pair(BASE + 'CHANGELOG.md')]);
-    var items = results[1].filter(Boolean), clog = results[2];
+    var results = await Promise.all([loadNow(), loadExtras(), Promise.all(names.map(function (n) { return loadItem(n).catch(function () { return null; }); })), pair(BASE + 'CHANGELOG.md')]);
+    var items = results[2].filter(Boolean), clog = results[3];
     var order = { progress: 0, planned: 1, shipped: 2 };
     items.sort(function (a, b) { return order[a.group] - order[b.group] || (b.here - a.here) || ((b.released || b.created || 0) - (a.released || a.created || 0)); });
     // then each item after the items it depends on, in its group (site/assets/order.js)
@@ -934,7 +964,7 @@
 
       // Overview
       if (!items.length && !versions.length) panes.overview.innerHTML = emptyWork();
-      else panes.overview.innerHTML = spine(items, versions) + (stageChart(items) ? '<div class="shipped-row solo">' + stageChart(items) + '</div>' : '');
+      else panes.overview.innerHTML = nowBoard() + spine(items, versions) + (stageChart(items) ? '<div class="shipped-row solo">' + stageChart(items) + '</div>' : '');
       panes.overview.querySelectorAll('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { select(b.dataset.goto, true); window.scrollTo({ top: tabs.offsetTop - 70, behavior: 'smooth' }); }); });
       var tip = document.createElement('div'); tip.className = 'ctip'; tip.hidden = true; panes.overview.appendChild(tip);
       panes.overview.querySelectorAll('.seg').forEach(function (seg) {

@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Gate: cartão no chat da run, celular (#438)</title><style>
+body{margin:0;background:#0e1014}
+a{color:#7c9cff}a:hover{color:#a9bcff}
+.btn{font:inherit;font-size:15px;font-weight:600;min-height:48px;width:100%;padding:10px 14px;border-radius:10px;text-align:left;cursor:pointer;border:1px solid #3a4150;background:#1b1f29;color:#e6e8ee}
+.btn.primary{background:#7c9cff;border-color:#7c9cff;color:#0e1014}
+.tag{font:600 11px/1 "Cascadia Code",Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:5px}
+.mono{font-family:"Cascadia Code",Consolas,monospace;font-size:12px}
+</style></head><body>
+<div style="box-sizing:border-box;width:390px;height:844px;padding:20px 16px;display:flex;flex-direction:column;gap:14px;font-family:system-ui,'Segoe UI',sans-serif;color:#e6e8ee;overflow-y:auto">
+<div style="display:flex;align-items:center;gap:8px">
+<span style="font-size:15px;font-weight:700">Craftorio</span>
+<span class="mono" style="color:#8a91a3;margin-left:auto">chat da run · #423</span>
+</div>
+<section style="background:rgba(250,204,21,.06);border:1px solid rgba(250,204,21,.35);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px" aria-label="Revisão de código não convergiu">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<span style="color:#facc15;font-weight:700;font-size:13px">Aprovação necessária</span>
+<span class="tag" style="background:rgba(251,146,60,.16);color:#fdba74">Atenção</span>
+</div>
+<span class="mono" style="color:#8a91a3">feature › code_review</span>
+<p style="margin:0;font-size:17px;font-weight:600;line-height:1.4">Revisão travada após 3 rodadas: falta trocar "Health" por "Quality" em 4 linhas de um arquivo de aceitação que o desenvolvedor não pode editar.</p>
+<div role="radiogroup" aria-label="Resposta" style="display:flex;flex-direction:column;border:1px solid #262b37;border-radius:10px;background:#151820">
+<label style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:12px;border-top:0"><input type="radio" name="m1"  style="margin:3px 0 0;accent-color:#7c9cff;width:18px;height:18px"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:15px;font-weight:600">Ir para os testes mesmo assim </span><span style="font-size:13px;color:#8a91a3;line-height:1.4">Testes, build e verificação rodam; o E2E dos 3 cenários @issue-137 deve falhar.</span></span></label><label style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:12px;border-top:1px solid #262b37"><input type="radio" name="m1" checked style="margin:3px 0 0;accent-color:#7c9cff;width:18px;height:18px"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:15px;font-weight:600">Parar a run <span class="tag" style="margin-left:6px;background:rgba(124,156,255,.16);color:#a9bcff">Recomendado</span></span><span style="font-size:13px;color:#8a91a3;line-height:1.4">Run cancelada; a branch (207301da) guarda o trabalho.</span><span style="font-size:13px;line-height:1.4;color:#a9bcff;margin-top:2px"><b>Por que recomendo:</b> comece outra run a partir do main, onde os cenários já usam &quot;Quality&quot;.</span></span></label>
+</div>
+<button class="btn primary" type="button">Confirmar: Parar a run</button>
+<p style="margin:0;font-size:13px;line-height:1.45;background:#151820;border:1px solid #262b37;border-radius:8px;padding:8px 12px"><b style="color:#facc15">Ou corrija à mão:</b> troque as linhas 821, 837, 854 e 861 de architecture.feature na branch e siga para os testes.</p>
+<button type="button" style="font:inherit;font-size:13px;color:#8a91a3;background:none;border:0;padding:6px 0;cursor:pointer;text-align:left;min-height:44px">▸ Detalhes · 5 itens</button>
+
+</section>
+</div>
+</body></html>

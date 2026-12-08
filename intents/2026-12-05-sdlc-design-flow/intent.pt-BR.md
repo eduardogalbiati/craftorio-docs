@@ -42,3 +42,15 @@ Entre uma ideia e as issues que as runs constroem, três coisas escapam:
 
 - **Q1.** Onde os protótipos aparecem no app de um projeto importado: um menu "Labs" com subitens, itens próprios no menu marcados como LAB, ou uma variante "Labs" dentro da própria tela (talvez escolhido por repositório).
 - **Q2.** Que tipos de trabalho precisam de protótipo por padrão (uma tela nova sim; uma linha de configuração não?).
+
+## Entregue por
+
+Em 08/12/2026 (no main, ainda fora de uma release; a última tag é a v1.9.0). Nenhuma issue deste épico está fechada: as partes abaixo foram construídas por outras issues.
+
+| Parte do resultado | Entregue por | O que falta |
+|---|---|---|
+| A entrevista (R1) | #333, uma entrevista opcional no início de um intent, uma pergunta por cartão | A entrevista da etapa de spec e a lista de pontos esquecidos (R2), #293 |
+| Mockups feitos e ligados (R3, R4) | #343–#345, #360 (a tela de Mockups); #346 (congelar sem issues, vincular um mockup a uma tela da spec) | A spec propor os seus mockups e a exportação congelada na pasta do item, #294, #334 |
+| Os mockups chegam à run (R5) | #302–#305, #308 (mockups lidos no local dos documentos); #361 (os frames congelados da issue revisados lado a lado) | O Roadmap preencher o input `mockup` da feature e a versão registrada, #295, #349 |
+| Aceite do plano | #331, #376 | — |
+| Protótipo em código (R6), prontidão (R7), o fluxo por escrito (R8) | — | #296, #298, #297 |

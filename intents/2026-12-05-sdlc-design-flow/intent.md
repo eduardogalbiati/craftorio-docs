@@ -7,7 +7,7 @@ author: Claude (Code session), from the owner's requests of 2026-12-05
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-05
 translation: intent.pt-BR.md
-stage: spec            # initiative: study | intent | spec | plan | building | released
+stage: building        # initiative: study | intent | spec | plan | building | released
 stage_guess: false
 visibility: public
 kind: feature
@@ -22,7 +22,7 @@ issues:
 prs: []
 release: null
 roadmap: null
-state_note: "intent accepted and spec drafted on 2026-12-05; epic #292 with 6 issues; the prototypes' placement in imported projects is still open"
+state_note: "2026-12-08: built in part through other issues, on main and in no release yet: the intent interview (#333), freezing and linking a mockup to a spec screen (#346), mockups read from the documents' location (#303, #308) and frozen frames reviewed side by side (#361), plan sign-off (#331, #376). Not built: the spec interview and its checklist (R1–R2), the spec proposing mockups (#334), the run's mockup input (#349), the coded prototype (#296), readiness (#298), the written flow (#297). The spec stays a draft; Q1/D5 still open. See Delivered through."
 type: feature
 area: [workflows, app]
 package: planning
@@ -65,3 +65,15 @@ Between an idea and the issues the runs build, three things leak:
 
 - **Q1.** Where the prototypes appear in an imported project's app: a "Labs" menu entry with sub-items, their own menu items marked LAB, or a "Labs" variant inside the screen itself (possibly chosen per repository).
 - **Q2.** Which kinds of work need a prototype by default (a new screen yes; a settings row no?).
+
+## Delivered through
+
+As of 2026-12-08 (merged to main, not in a release yet; the latest tag is v1.9.0). None of this epic's issues is closed: the parts below were built through other issues.
+
+| Part of the outcome | Delivered by | Still missing |
+|---|---|---|
+| The interview (R1) | #333, an optional interview when an intent starts, one question per card | The spec stage's interview and the blind-spot checklist (R2), #293 |
+| Mockups made and linked (R3, R4) | #343–#345, #360 (the Mockups screen); #346 (freeze without issues, link a mockup to a spec screen) | The spec proposing its mockups and the frozen export in the item's folder, #294, #334 |
+| Mockups reach the run (R5) | #302–#305, #308 (mockups read from the documents' location); #361 (an issue's frozen frames reviewed side by side) | The roadmap filling feature's `mockup` input and the version recorded, #295, #349 |
+| Plan sign-off | #331, #376 | — |
+| Coded prototype (R6), readiness (R7), the written flow (R8) | — | #296, #298, #297 |

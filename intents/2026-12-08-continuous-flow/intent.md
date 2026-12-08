@@ -27,6 +27,13 @@ prs: []
 release: null
 roadmap: null
 state_note: "Opened by the owner on 2026-12-08. Only #381 is on the roadmap; the rest waits until the proposal is well built."
+type: feature
+area: [engine, app, workflows]
+package: distributed
+value: 5
+effort: 5
+resolves: []
+related: []
 ---
 
 # Intent: continuous flow — chained issues fill run slots, deliveries are explored

@@ -19,6 +19,11 @@ prs: []
 release: v1.5.0
 roadmap: null
 state_note: "issues #225-#231 closed and listed in the 1.5.0 changelog. Written at the migration from the design session's notes; the proposal itself had no document in a repository"
+type: screen
+area: [app, engine]
+package: none
+resolves: []
+related: []
 ---
 
 # Study: the PRs screen, a visual proposal

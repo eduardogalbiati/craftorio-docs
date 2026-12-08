@@ -1,6 +1,6 @@
 ---
 item: 2026-12-02-frontend-modules
-issue: "#172 (phase 2: frontend)"
+issue: "eduardogalbiati/craftorio#482"
 doc_stage: plan
 status: approved          # approved by the owner on 2026-12-02, open questions D1 to D4 as recommended
 author: Claude (Code session), from the owner's request and the study of 2026-12-02
@@ -27,6 +27,13 @@ prs: []
 release: null
 roadmap: null            # unknown at migration
 state_note: "plan approved; every sub-issue open, no step started"
+type: refactor
+area: [app]
+package: distributed
+value: 3
+effort: 5
+resolves: []
+related: []
 ---
 
 # Intent: the frontend as modules

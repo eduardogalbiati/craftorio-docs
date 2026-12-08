@@ -12,6 +12,13 @@ prs: []
 release: null
 roadmap: null
 state_note: "study only, no issue filed. Five of its seven gaps are candidate issues for craftorio#48 (Better agents) and craftorio#13 (AI-SDLC fixes). The published report is the owner's private artifact (pt-BR); this summary and the research notes (notes.md) were written from it at the migration"
+type: study
+area: [workflows, engine]
+package: none
+value: 3
+effort: 4
+resolves: []
+related: []
 ---
 
 # Study: Craftorio and the agentic software factories

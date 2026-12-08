@@ -850,6 +850,97 @@ button.lk:hover{border-color:var(--acc)}
 .docb hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 .iload{padding:60px 0;color:var(--dim)}
 @media(max-width:760px){.sdlc.n6{grid-template-columns:1fr}}
+
+/* ---------- a5 v7: Iniciativas in three modes; labels on the item page ---------- */
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--panel);margin-top:28px}
+.seg button{font:500 14px var(--sans);height:38px;padding:0 16px;border:0;background:none;color:var(--soft);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:#0e1014;font-weight:600}
+.isample{font-size:12.5px;color:var(--dim);margin:10px 0 0}
+#ifilters,#ifilters2{margin-top:18px}
+.filters select{font:13px var(--sans);height:32px;padding:0 10px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.filters label{font-size:13px;color:var(--soft);display:inline-flex;align-items:center;gap:7px;margin-left:10px;cursor:pointer}
+.filters label input{margin:0;width:16px;height:16px;padding:0;accent-color:#7c9cff}
+.mini{--c:var(--acc)}
+.mini.s{margin:10px 0 2px}
+.mini.s i{width:9px;height:9px;margin-right:13px}
+.mini.s i::after{left:7px;top:1.5px;width:13px;height:2px}
+.mini.s i.c{outline-width:1.5px}
+.mini.hold{--c:var(--warn)}
+.mini i.dr,.mini.s i.c.dr{background:var(--bg);border-style:dashed;border-color:var(--c);outline:0}
+.chs{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.ch{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.55;padding:0 8px;border-radius:999px;border:1px solid var(--line2);color:var(--soft);white-space:nowrap}
+.ch i{width:7px;height:7px;border-radius:50%;flex:none}
+.ch.pkg{color:var(--ink)}.ch.ar{border-style:dashed}.ch.ve{color:var(--ink)}
+.ve2{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:9px;font-size:11.5px;color:var(--dim)}
+.ve2 span{display:inline-flex;align-items:center;gap:6px}
+.mt{display:inline-flex;gap:3px}.mt i{width:6px;height:6px;border-radius:50%;background:#323848}
+.mt.v i.on{background:var(--ok)}.mt.e i.on{background:var(--ink)}
+.rsv{margin-top:7px;font-size:12px;color:var(--ok)}
+.ic .m{margin-top:9px}
+.ptab{margin-top:22px}
+.phead,.prw{display:grid;grid-template-columns:36px minmax(0,2.3fr) minmax(0,1.3fr) 64px 96px 62px minmax(0,1fr);gap:16px;align-items:center}
+.phead{font-size:12px;color:var(--dim);padding:0 16px 8px}
+.prw{padding:13px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);margin-bottom:6px;transition:border-color .15s,transform .15s}
+.prw:hover{border-color:var(--line2);transform:translateX(2px)}
+.rk{font:600 18px var(--mono);color:var(--soft)}
+.pti b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}
+.ptr{display:flex;align-items:center;gap:10px;margin-top:5px}.ptr em{font-style:normal;font-size:12px;color:var(--soft)}.ptr .mini.s{margin:0}
+.prw.hold .ptr em{color:var(--warn)}
+.pch{display:flex;flex-wrap:wrap;gap:4px}
+.pe small{display:block;font-size:11px;color:var(--dim);margin-top:3px}
+.prs{font:500 13px var(--mono);color:var(--ok)}
+.ppk{font-size:12.5px;color:var(--soft);display:flex;align-items:center;gap:7px;min-width:0}.ppk i{width:8px;height:8px;border-radius:50%;flex:none}
+.prw.none{opacity:.6}
+.mx{display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;margin-top:22px}
+.mxy{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12px;color:var(--dim)}
+.mxx{grid-column:2;text-align:center;font-size:12px;color:var(--dim)}
+.mxp{position:relative;height:520px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;grid-template-columns:59.5% 40.5%;grid-template-rows:59.5% 40.5%}
+.mq{padding:14px 16px;border:0 dashed var(--line2);display:flex;flex-direction:column;min-width:0}
+.mq b{font:600 15px var(--disp);color:var(--soft)}.mq span{font-size:12px;color:var(--dim)}
+.mq.q-win{border-right-width:1px;border-bottom-width:1px;background:rgba(74,222,128,.045);border-radius:10px 0 0 0}.mq.q-win b{color:var(--ok)}
+.mq.q-bet{border-bottom-width:1px;text-align:right}
+.mq.q-fill{border-right-width:1px;justify-content:flex-end}
+.mq.q-sink{text-align:right;justify-content:flex-end}
+.bb{position:absolute;border-radius:50%;background:var(--c);border:2px solid #0e1014;transform:translate(-50%,-50%);transition:transform .15s,box-shadow .15s;z-index:1}
+.bb:hover,.bb:focus{transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 0 3px rgba(230,232,238,.35);z-index:3;outline:0}
+.bb.hold{background:var(--panel);border:2px dashed var(--c)}
+.utip.btip{white-space:normal;max-width:270px;padding:9px 12px}
+.btip.on{pointer-events:auto}
+.btip b{display:block;font-size:13px}.btip span{display:block;font-size:12px;color:var(--soft);margin-top:2px}.btip a{display:inline-block;margin-top:6px;color:var(--acc);font-size:12.5px}
+.mxl{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 0 26px;font-size:12.5px;color:var(--soft)}
+.mxl span{display:inline-flex;align-items:center;gap:7px}.mxl i{width:10px;height:10px;border-radius:50%}
+.mxl .sz i{background:none;border:1.5px solid var(--dim)}.mxl .sz i+i{width:16px;height:16px;margin-left:-3px}
+.mql{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.mqc h4{margin:0 0 6px;font:600 15px var(--disp);display:flex;justify-content:space-between;align-items:baseline}.mqc h4 em{font:12px var(--mono);font-style:normal;color:var(--dim)}
+.mqc.q-win h4{color:var(--ok)}
+.mqc a{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.3}
+.mqc a i{width:8px;height:8px;border-radius:50%;flex:none;position:relative;top:-1px}.mqc a span{flex:1;min-width:0}.mqc a em{font:12px var(--mono);font-style:normal;color:var(--dim);white-space:nowrap}
+.mqc a:hover span{color:#fff}.mqc p{margin:0;padding:8px 0;border-top:1px solid var(--line);color:var(--dim)}
+.mrest{margin:22px 0 0;font-size:13.5px;color:var(--soft)}
+.imeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px;align-items:center}
+.imeta .ch{font-size:12.5px;padding:1px 10px}.imeta small{font-size:12px;color:var(--dim);margin-left:4px}
+@media(max-width:1180px){
+  .phead{display:none}
+  .prw{grid-template-columns:30px minmax(0,1fr);gap:6px 10px;align-items:start}
+  .prw .rk{grid-row:1/span 4}
+  .prw>span:not(.rk){grid-column:2}
+  .prw .pv,.prw .pe,.prw .prs{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+  .prw .pv::before,.prw .pe::before,.prw .prs::before{content:attr(data-l);min-width:52px}
+  .pe small{display:inline;margin:0 0 0 6px}
+  .mql{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .seg{display:flex;margin-top:20px}
+  .seg button{flex:1 1 auto;padding:0 8px;font-size:12.5px;height:44px}
+  .filters select{flex:1 1 30%;min-width:0;height:40px;padding:0 6px;font-size:12.5px}
+  .filters label{margin:4px 0 0;flex-basis:100%}
+  .mxp{height:360px}
+  .mq{padding:9px 10px}.mq b{font-size:13px}.mq span{display:none}
+  .mxl{margin-left:0}
+  .mql{grid-template-columns:1fr}
+}
 </style>
 
 </head>
@@ -884,7 +975,7 @@ button.lk:hover{border-color:var(--acc)}
 var html=document.documentElement;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function $(id){return document.getElementById(id);}
-var TR={
+var TR={'Fábrica sem supervisão':'Unattended factory',
 /* --- chrome --- */
 'Craftorio · construído em público':'Craftorio · built in public',
 'construído em público':'built in public',
@@ -1058,6 +1149,17 @@ var TR={
 '{0} de {1} issues':'{0} of {1} issues','{0} issues':'{0} issues','concluída':'done','aberta':'open','Nenhuma issue ligada a esta iniciativa ainda.':'No issue linked to this initiative yet.',
 '{0} de {1} sub-issues concluídas':'{0} of {1} sub-issues done','Marco':'Milestone','Depende de: ':'Depends on: ','issue da iniciativa':'the initiative\'s issue',
 'Nenhuma decisão registrada nos documentos.':'No decision recorded in the documents.','Nenhuma pergunta em aberto nos documentos.':'No open question in the documents.','+ {0} nos documentos':'+ {0} more in the documents','Carregando…':'Loading…',
+/* Iniciativas: modes, labels, matrix */
+'Por etapa':'By stage','Por prioridade':'By priority','Matriz valor × esforço':'Value × effort matrix',
+'funcionalidade':'feature','tela':'screen','melhoria':'improvement','refatoração':'refactor','infra':'infra','estudo':'study','documentação':'docs',
+'valor':'value','esforço':'effort','medido':'measured','+{0} issues resolvidas':'+{0} issues resolved','+1 issue resolvida':'+1 issue resolved',
+'Todos os tipos':'All types','Todas as áreas':'All areas','Todos os pacotes':'All packages','incluir entregues':'include delivered',
+'Ganhos rápidos':'Quick wins','Grandes apostas':'Big bets','Preenchimento':'Fill-ins','Ralos':'Money pits',
+'alto valor, pouco esforço':'high value, low effort','alto valor, muito esforço':'high value, high effort','pouco valor, pouco esforço':'low value, low effort','pouco valor, muito esforço':'low value, high effort',
+'esforço →':'effort →','valor →':'value →','tamanho = issues que resolve':'size = issues it resolves','Sem estimativa':'No estimate','Pacote':'Package','Resolve':'Resolves','Tipo':'Type','Área':'Area','abrir →':'open →',
+'Disponível quando o site publica os dados das iniciativas.':'Available when the site publishes the initiatives data.','Nenhuma iniciativa com esses filtros.':'No initiative matches these filters.',
+'Valor, esforço e rótulos são valores de exemplo enquanto os documentos não trazem esses campos.':'Value, effort and labels are sample values until the documents carry these fields.',
+'Resolve também':'Also resolves','Code & Build':'Code & Build','Conectores':'Connectors','issue no GitHub':'issue on GitHub','(valores de exemplo)':'(sample values)',
 /* working hours */
 'Horário de funcionamento':'Working hours','últimos 7 dias':'last 7 days','madrugada':'night','manhã':'morning','tarde':'afternoon','noite':'evening',
 'Ligada há {0} horas':'On for {0} hours','Ligada há 1 hora':'On for 1 hour','Ligada há {0} dias':'On for {0} days','Desligada agora':'Off now','{0}% da semana':'{0}% of the week',
@@ -1144,6 +1246,69 @@ function parseChangelog(t){
 }
 
 
+/* ---- initiative labels: type, area, package, value, effort, resolves, related (front matter of the lead document) ---- */
+var PKG={'code-build':['Code & Build','#7c9cff'],'planning':['Planejamento','#c084fc'],'distributed':['Trabalho distribuído','#7dd3fc'],'connectors':['Conectores','#4ade80'],'new-project':['Novo projeto','#facc15'],'autonomy':['Fábrica sem supervisão','#fb923c']};
+var TYPEN={feature:'funcionalidade',screen:'tela',improvement:'melhoria',fix:'correção',refactor:'refatoração',infra:'infra',study:'estudo',docs:'documentação'};
+/* SAMPLE VALUES — used only for an item whose front matter does not carry these fields yet. Delete an entry (or the
+   whole table) once the documents have them; an item with neither shows no label and stays out of the matrix. */
+var SAMPLE_META={
+  '2026-10-31-documentation-agent':{type:'feature',area:['workflows','docs'],package:'planning',value:3,effort:3},
+  '2026-10-31-first-project-onboarding':{type:'feature',area:['app'],package:'new-project',value:5,effort:5},
+  '2026-10-31-open-source-release':{type:'infra',area:['site','docs'],package:'code-build',value:4,effort:3},
+  '2026-10-31-project-mockups':{type:'screen',area:['app'],package:'planning',value:3,effort:3},
+  '2026-10-31-write-doc':{type:'feature',area:['workflows','docs'],package:'planning',value:4,effort:3},
+  '2026-11-26-agentic-factories':{type:'study',area:['engine'],package:'distributed',value:3,effort:1},
+  '2026-11-29-modular-monolith':{type:'refactor',area:['engine'],package:'distributed',value:4,effort:5},
+  '2026-12-01-e2e-scenarios':{type:'improvement',area:['engine'],package:'code-build',value:3,effort:2},
+  '2026-12-01-prs-screen-design':{type:'screen',area:['app'],package:'code-build',value:4,effort:2},
+  '2026-12-02-frontend-modules':{type:'refactor',area:['app'],package:'distributed',value:3,effort:4},
+  '2026-12-02-project-templates':{type:'feature',area:['engine','app'],package:'new-project',value:4,effort:4},
+  '2026-12-03-craftorio-docs':{type:'infra',area:['docs','site'],package:'planning',value:3,effort:2},
+  '2026-12-03-workflow-schedules':{type:'feature',area:['workflows','engine'],package:'code-build',value:3,effort:3},
+  '2026-12-05-sdlc-design-flow':{type:'feature',area:['workflows'],package:'planning',value:4,effort:3},
+  '2026-12-05-workflows-by-intent':{type:'feature',area:['workflows'],package:'code-build',value:5,effort:3},
+  '2026-12-06-documents-screens':{type:'screen',area:['app'],package:'planning',value:5,effort:4,resolves:['262','265']},
+  '2026-12-06-exploratory-user-agents':{type:'feature',area:['workflows'],package:'code-build',value:3,effort:3},
+  '2026-12-06-horizontal-scaling':{type:'infra',area:['engine'],package:'distributed',value:4,effort:5},
+  '2026-12-06-inbox':{type:'screen',area:['app'],package:'planning',value:4,effort:3},
+  '2026-12-06-mockups-screen':{type:'screen',area:['app'],package:'planning',value:3,effort:4},
+  '2026-12-08-continuous-flow':{type:'feature',area:['engine'],package:'distributed',value:5,effort:3,resolves:['424','370']},
+  '2026-12-08-fast-execution':{type:'improvement',area:['engine'],package:'distributed',value:5,effort:4,resolves:['309']},
+  '2026-12-08-issue-trackers':{type:'feature',area:['engine','app'],package:'connectors',value:5,effort:4,resolves:['252','353']},
+  '2026-12-08-menu-reorganisation':{type:'improvement',area:['app'],package:'code-build',value:2,effort:1},
+  '2026-12-08-night-report':{type:'feature',area:['workflows','site'],package:'code-build',value:2,effort:2},
+  '2026-12-08-tests-tab':{type:'screen',area:['app'],package:'distributed',value:3,effort:2}
+};
+function fmList(v){return Array.isArray(v)?v.map(String):(v==null||v===''||v===true||v===false?[]:String(v).replace(/[\[\]]/g,'').split(/\s*,\s*/).filter(Boolean));}
+function metaOf(o){
+  if(o.meta)return o.meta;
+  var f=o.fm||{},s=SAMPLE_META[o.name]||{},has=function(k){return f[k]!=null&&f[k]!==''&&!(Array.isArray(f[k])&&!f[k].length);};
+  var real=has('value')||has('effort')||has('type')||has('package')||has('area');
+  if(real)s={};   /* as soon as the document carries any of the fields, no sample value is mixed in */
+  var num=function(k){var n=parseInt(f[k],10);return n>=1&&n<=5?n:(s[k]||0);};
+  o.meta={type:has('type')?String(f.type).toLowerCase():(s.type||''),area:has('area')?fmList(f.area):(s.area||[]),package:has('package')?String(f.package):(s.package||''),
+    value:num('value'),effort:num('effort'),
+    resolves:(has('resolves')?fmList(f.resolves):(s.resolves||[])).map(function(x){return String(x).replace(/\D/g,'');}).filter(Boolean),
+    related:has('related')?fmList(f.related):(s.related||[]),sample:!real&&!!SAMPLE_META[o.name]};
+  return o.meta;
+}
+/* effort measured from GitHub: the sum of the sub-issues' complexity:n labels, when github.json carries labels */
+function measuredEffort(gh,o){
+  var pr=o.issue?ghProgress(gh,o.issue):null,sum=0,n=0;if(!pr)return null;
+  pr.list.forEach(function(c){var labs=c.labels||(gh.issues[c.number]&&gh.issues[c.number].labels)||[];labs.forEach(function(l){var m=/^complexity:(\d+)/.exec(String(l.name||l));if(m){sum+=+m[1];n++;}});});
+  return n?sum:null;
+}
+function pkgName(k){return PKG[k]?T_(PKG[k][0]):k;}
+function pkgColor(k){return PKG[k]?PKG[k][1]:'#8a91a3';}
+function meter(n,cls){var o='<span class="mt '+(cls||'')+'">';for(var i=1;i<=5;i++)o+='<i'+(i<=n?' class="on"':'')+'></i>';return o+'</span>';}
+function metaChips(o,opt){var m=metaOf(o),h='';opt=opt||{};
+  if(m.package)h+='<span class="ch pkg"><i style="background:'+pkgColor(m.package)+'"></i>'+esc(pkgName(m.package))+'</span>';
+  if(m.type)h+='<span class="ch">'+esc(T_(TYPEN[m.type]||m.type))+'</span>';
+  m.area.forEach(function(a){h+='<span class="ch ar">'+esc(a)+'</span>';});
+  if(opt.ve&&m.value)h+='<span class="ch ve" title="'+T_('valor')+'">'+T_('valor')+' '+m.value+'</span>';
+  if(opt.ve&&m.effort)h+='<span class="ch ve" title="'+T_('esforço')+'">'+T_('esforço')+' '+m.effort+'</span>';
+  return h;}
+
 /* ================= the initiative page: item.html?item=<name> ================= */
 var NAME=(function(){var m=/[?&]item=([^&#]+)/.exec(location.search);try{return m?decodeURIComponent(m[1]):'';}catch(e){return '';}})();
 var IT=null,GH=null,DOCS={},tab='lead',failed=false;
@@ -1219,7 +1384,7 @@ function render(){
   if(failed||!IT){root.innerHTML='<a class="iback lk" href="index.html#initiatives">'+T_('← Iniciativas')+'</a><div class="ihead"><div><h1>'+T_('Iniciativa não encontrada')+'</h1><p class="lede">'+(NAME?esc(NAME)+'. ':'')+T_('Não foi possível carregar os documentos desta iniciativa.')+'</p></div></div>';return;}
   var o=IT,fm=o.fm,pt=LANG==='pt',title=(pt&&o.title.pt)||o.title.en,promise=(pt&&o.promise.pt)||o.promise.en,note=(pt&&o.note.pt)||o.note.en;
   document.title=title+' · Craftorio';
-  var pr=o.issue?ghProgress(GH,o.issue):null,c=collect();
+  var pr=o.issue?ghProgress(GH,o.issue):null,c=collect(),MT=metaOf(o),ME=measuredEffort(GH,o);
   /* stations */
   var list=(o.stage==='study'||o.lead==='study.md')?['study','intent','spec','plan','building','released']:['intent','spec','plan','building','released'];
   var NM={study:'Estudo',intent:'Intent',spec:'Spec',plan:'Plano',building:'Construção',released:'Entregue'},DK={study:'lead',intent:'lead',spec:'spec',plan:'plan',released:'deploy'};
@@ -1252,7 +1417,8 @@ function render(){
   var prs=Array.isArray(fm.prs)?fm.prs.map(issueNum).filter(Boolean):[];
   root.innerHTML='<a class="iback lk" href="index.html#initiatives">'+T_('← Iniciativas')+'</a>'+
     '<div class="ihead"><div><p class="eyebrow"><b>'+T_(o.kind==='milestone'?'Marco':'Iniciativa')+'</b> · <code>'+esc(o.name)+'</code>'+(o.issue?' · <a class="lk" href="'+GHREPO+'/issues/'+o.issue+'" target="_blank" rel="noopener noreferrer">#'+o.issue+'</a>':'')+' · '+T_('aberta em')+' '+esc(dateShort(o.date))+'</p><h1>'+esc(title)+'</h1>'+
-      (promise?'<p class="lede">'+esc(promise)+'</p>':'')+(note?'<p class="inote">'+inl(note)+'</p>':'')+'</div></div>'+
+      (promise?'<p class="lede">'+esc(promise)+'</p>':'')+(note?'<p class="inote">'+inl(note)+'</p>':'')+
+      ((MT.package||MT.type||MT.value)?'<div class="imeta">'+metaChips(o,{ve:true})+(ME!=null?'<span class="ch ve">'+T_('medido')+' '+ME+'</span>':'')+(MT.sample?'<small>'+T_('(valores de exemplo)')+'</small>':'')+'</div>':'')+'</div></div>'+
     '<div class="sdlc n'+list.length+'">'+st+'</div>'+
     '<div class="iglance">'+
       '<div class="card icard"><h3>'+T_('Definido')+' <em>'+F_('{0} decisões',c.dec.length)+'</em></h3>'+(c.dec.length?'<ul class="dec">'+capList(c.dec,8,function(d){return '<li>'+inl(d.t)+(d.by?' <small>'+esc(d.by)+'</small>':'')+'</li>';})+'</ul>':'<p class="by">'+T_('Nenhuma decisão registrada nos documentos.')+'</p>')+'</div>'+
@@ -1261,7 +1427,9 @@ function render(){
     '</div>'+
     '<div class="igrid"><div class="idocs" id="item-docs"></div>'+
       '<aside class="iaside"><div class="card icard"><h3>'+T_('Como evoluiu')+'</h3><ol class="tl">'+tl.map(function(e){return '<li><span class="td">'+(e.d==='9999'?'':esc(dateShort(e.d))+' · ')+T_(e.k)+'</span>'+esc(e.t)+'</li>';}).join('')+'</ol></div>'+
-      ((deps.length||prs.length||o.issue)?'<div class="card icard"><h3>'+T_('Relacionadas')+'</h3><ul class="rel2">'+
+      (MT.resolves.length?'<div class="card icard"><h3>'+T_('Resolve também')+' <em>'+MT.resolves.length+'</em></h3><ul class="rel2">'+MT.resolves.map(function(n){var g=GH&&GH.issues&&GH.issues[n];return '<li><a href="'+GHREPO+'/issues/'+n+'" target="_blank" rel="noopener noreferrer"><em>#'+n+'</em></a>'+esc(g?g.title:T_('issue no GitHub'))+'</li>';}).join('')+'</ul></div>':'')+
+      ((deps.length||prs.length||o.issue||MT.related.length)?'<div class="card icard"><h3>'+T_('Relacionadas')+'</h3><ul class="rel2">'+
+        MT.related.map(function(n){return /^\d+$/.test(String(n).replace('#',''))?'<li><a href="'+GHREPO+'/issues/'+String(n).replace('#','')+'" target="_blank" rel="noopener noreferrer"><em>#'+String(n).replace('#','')+'</em></a></li>':'<li><a href="item.html?item='+encodeURIComponent(n)+'">'+esc(String(n).replace(/^\d{4}-\d\d-\d\d-/,'').replace(/-/g,' '))+'</a></li>';}).join('')+
         deps.map(function(n){return '<li><a href="item.html?item='+encodeURIComponent(n)+'">'+T_('Depende de: ')+esc(n.replace(/^\d{4}-\d\d-\d\d-/,'').replace(/-/g,' '))+'</a></li>';}).join('')+
         (o.issue?'<li><a href="'+GHREPO+'/issues/'+o.issue+'" target="_blank" rel="noopener noreferrer"><em>#'+o.issue+'</em></a>'+esc(GH&&GH.issues&&GH.issues[o.issue]?GH.issues[o.issue].title:T_('issue da iniciativa'))+'</li>':'')+
         prs.map(function(n){return '<li><a href="'+GHREPO+'/pull/'+n+'" target="_blank" rel="noopener noreferrer"><em>#'+n+'</em></a>pull request</li>';}).join('')+'</ul></div>':'')+

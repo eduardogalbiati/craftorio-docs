@@ -19,6 +19,13 @@ prs: []
 release: null
 roadmap: null
 state_note: "Opened by the owner on 2026-12-06 while the factory built two screens on one roadmap; problem first, the solution (and build vs adopt) is for the spec."
+type: feature
+area: [engine, app]
+package: distributed
+value: 4
+effort: 5
+resolves: []
+related: []
 ---
 
 # Intent: horizontal scaling of roadmaps and workers

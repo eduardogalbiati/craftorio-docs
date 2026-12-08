@@ -1,6 +1,6 @@
 ---
 item: 2026-12-06-inbox
-issue: "eduardogalbiati/craftorio#292"
+issue: "eduardogalbiati/craftorio#483"
 doc_stage: intent
 status: accepted          # by the product owner on 2026-12-06 (the direction and the mockups A, B and C)
 author: Claude (Code session), from the owner's requests of 2026-12-06
@@ -17,6 +17,13 @@ prs: []
 release: null
 roadmap: null
 state_note: "intent and mockups accepted on 2026-12-06; next: the spec (with the interview of 2026-12-05-sdlc-design-flow), then the issues. #311 reshaped to follow this intent; #312 stays as filed."
+type: screen
+area: [app, engine, workflows]
+package: planning
+value: 4
+effort: 4
+resolves: []
+related: []
 ---
 
 # Intent: the Inbox, where work starts

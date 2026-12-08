@@ -23,6 +23,13 @@ prs: []
 release: null
 roadmap: "craftorio stages K–N, beside the editor (2026-12-06)"
 state_note: "Proposal C approved by the owner (2026-12-06) and split into #343–#347; #343–#346 ride beside the editor's stages K–N; interaction flows (#347) wait. Design frozen in assets/issues/mockups-redesign/."
+type: screen
+area: [app]
+package: planning
+value: 3
+effort: 3
+resolves: []
+related: []
 ---
 
 # Intent: the Mockups screen, canvas first

@@ -1,6 +1,6 @@
 ---
 item: 2026-12-03-workflow-schedules
-issue: "to be filed"
+issue: "eduardogalbiati/craftorio#484"
 doc_stage: plan
 status: accepted          # accepted by the product owner on 2026-12-03, open questions Q1 to Q10 decided
 author: Claude (Code session), from the owner's request of 2026-12-03
@@ -16,6 +16,13 @@ prs: []
 release: null
 roadmap: null            # unknown at migration
 state_note: "intent accepted, no spec yet, no issue filed. Migrated from the unpushed branch docs/workflow-schedules, re-synced at its tip 0383ebe2 (Q5: a failed run is never retried)"
+type: feature
+area: [engine, workflows, app]
+package: autonomy
+value: 4
+effort: 3
+resolves: []
+related: []
 ---
 
 # Intent: scheduled workflow routines

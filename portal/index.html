@@ -851,6 +851,113 @@ button.lk:hover{border-color:var(--acc)}
 .iload{padding:60px 0;color:var(--dim)}
 @media(max-width:760px){.sdlc.n6{grid-template-columns:1fr}}
 
+/* ---------- a5 v7: Iniciativas in three modes; labels on the item page ---------- */
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--panel);margin-top:28px}
+.seg button{font:500 14px var(--sans);height:38px;padding:0 16px;border:0;background:none;color:var(--soft);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:#0e1014;font-weight:600}
+.isample{font-size:12.5px;color:var(--dim);margin:10px 0 0}
+#ifilters,#ifilters2{margin-top:18px}
+.filters select{font:13px var(--sans);height:32px;padding:0 10px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.filters label{font-size:13px;color:var(--soft);display:inline-flex;align-items:center;gap:7px;margin-left:10px;cursor:pointer}
+.filters label input{margin:0;width:16px;height:16px;padding:0;accent-color:#7c9cff}
+.mini{--c:var(--acc)}
+.mini.s{margin:10px 0 2px}
+.mini.s i{width:9px;height:9px;margin-right:13px}
+.mini.s i::after{left:7px;top:1.5px;width:13px;height:2px}
+.mini.s i.c{outline-width:1.5px}
+.mini.hold{--c:var(--warn)}
+.mini i.dr,.mini.s i.c.dr{background:var(--bg);border-style:dashed;border-color:var(--c);outline:0}
+.chs{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.ch{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.55;padding:0 8px;border-radius:999px;border:1px solid var(--line2);color:var(--soft);white-space:nowrap}
+.ch i{width:7px;height:7px;border-radius:50%;flex:none}
+.ch.pkg{color:var(--ink)}.ch.ar{border-style:dashed}.ch.ve{color:var(--ink)}
+.ve2{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:9px;font-size:11.5px;color:var(--dim)}
+.ve2 span{display:inline-flex;align-items:center;gap:6px}
+.mt{display:inline-flex;gap:3px}.mt i{width:6px;height:6px;border-radius:50%;background:#323848}
+.mt.v i.on{background:var(--ok)}.mt.e i.on{background:var(--ink)}
+.rsv{margin-top:7px;font-size:12px;color:var(--ok)}
+.ic .m{margin-top:9px}
+.ptab{margin-top:22px}
+.phead,.prw{display:grid;grid-template-columns:36px minmax(0,2.3fr) minmax(0,1.3fr) 64px 96px 62px minmax(0,1fr);gap:16px;align-items:center}
+.phead{font-size:12px;color:var(--dim);padding:0 16px 8px}
+.prw{padding:13px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);margin-bottom:6px;transition:border-color .15s,transform .15s}
+.prw:hover{border-color:var(--line2);transform:translateX(2px)}
+.rk{font:600 18px var(--mono);color:var(--soft)}
+.pti b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}
+.ptr{display:flex;align-items:center;gap:10px;margin-top:5px}.ptr em{font-style:normal;font-size:12px;color:var(--soft)}.ptr .mini.s{margin:0}
+.prw.hold .ptr em{color:var(--warn)}
+.pch{display:flex;flex-wrap:wrap;gap:4px}
+.pe small{display:block;font-size:11px;color:var(--dim);margin-top:3px}
+.prs{font:500 13px var(--mono);color:var(--ok)}
+.ppk{font-size:12.5px;color:var(--soft);display:flex;align-items:center;gap:7px;min-width:0}.ppk i{width:8px;height:8px;border-radius:50%;flex:none}
+.prw.none{opacity:.6}
+.mx{display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;margin-top:22px}
+.mxy{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12px;color:var(--dim)}
+.mxx{grid-column:2;text-align:center;font-size:12px;color:var(--dim)}
+.mxp{position:relative;height:520px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;grid-template-columns:59.5% 40.5%;grid-template-rows:59.5% 40.5%}
+.mq{padding:14px 16px;border:0 dashed var(--line2);display:flex;flex-direction:column;min-width:0}
+.mq b{font:600 15px var(--disp);color:var(--soft)}.mq span{font-size:12px;color:var(--dim)}
+.mq.q-win{border-right-width:1px;border-bottom-width:1px;background:rgba(74,222,128,.045);border-radius:10px 0 0 0}.mq.q-win b{color:var(--ok)}
+.mq.q-bet{border-bottom-width:1px;text-align:right}
+.mq.q-fill{border-right-width:1px;justify-content:flex-end}
+.mq.q-sink{text-align:right;justify-content:flex-end}
+.bb{position:absolute;border-radius:50%;background:var(--c);border:2px solid #0e1014;transform:translate(-50%,-50%);transition:transform .15s,box-shadow .15s;z-index:1}
+.bb:hover,.bb:focus{transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 0 3px rgba(230,232,238,.35);z-index:3;outline:0}
+.bb.hold{background:var(--panel);border:2px dashed var(--c)}
+.utip.btip{white-space:normal;max-width:270px;padding:9px 12px}
+.btip.on{pointer-events:auto}
+.btip b{display:block;font-size:13px}.btip span{display:block;font-size:12px;color:var(--soft);margin-top:2px}.btip a{display:inline-block;margin-top:6px;color:var(--acc);font-size:12.5px}
+.mxl{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 0 26px;font-size:12.5px;color:var(--soft)}
+.mxl span{display:inline-flex;align-items:center;gap:7px}.mxl i{width:10px;height:10px;border-radius:50%}
+.mxl .sz i{background:none;border:1.5px solid var(--dim)}.mxl .sz i+i{width:16px;height:16px;margin-left:-3px}
+.mql{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.mqc h4{margin:0 0 6px;font:600 15px var(--disp);display:flex;justify-content:space-between;align-items:baseline}.mqc h4 em{font:12px var(--mono);font-style:normal;color:var(--dim)}
+.mqc.q-win h4{color:var(--ok)}
+.mqc a{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.3}
+.mqc a i{width:8px;height:8px;border-radius:50%;flex:none;position:relative;top:-1px}.mqc a span{flex:1;min-width:0}.mqc a em{font:12px var(--mono);font-style:normal;color:var(--dim);white-space:nowrap}
+.mqc a:hover span{color:#fff}.mqc p{margin:0;padding:8px 0;border-top:1px solid var(--line);color:var(--dim)}
+.mrest{margin:22px 0 0;font-size:13.5px;color:var(--soft)}
+.imeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px;align-items:center}
+.imeta .ch{font-size:12.5px;padding:1px 10px}.imeta small{font-size:12px;color:var(--dim);margin-left:4px}
+@media(max-width:1180px){
+  .phead{display:none}
+  .prw{grid-template-columns:30px minmax(0,1fr);gap:6px 10px;align-items:start}
+  .prw .rk{grid-row:1/span 4}
+  .prw>span:not(.rk){grid-column:2}
+  .prw .pv,.prw .pe,.prw .prs{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+  .prw .pv::before,.prw .pe::before,.prw .prs::before{content:attr(data-l);min-width:52px}
+  .pe small{display:inline;margin:0 0 0 6px}
+  .mql{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .seg{display:flex;margin-top:20px}
+  .seg button{flex:1 1 auto;padding:0 8px;font-size:12.5px;height:44px}
+  .filters select{flex:1 1 30%;min-width:0;height:40px;padding:0 6px;font-size:12.5px}
+  .filters label{margin:4px 0 0;flex-basis:100%}
+  .mxp{height:360px}
+  .mq{padding:9px 10px}.mq b{font-size:13px}.mq span{display:none}
+  .mxl{margin-left:0}
+  .mql{grid-template-columns:1fr}
+}
+
+/* ---------- a5 v8: Roadmap reads toward the work; one header per column ---------- */
+#v-roadmap .lanes{margin-top:38px;gap:12px}
+.lcol{min-width:0;display:flex;flex-direction:column}
+.lcol .lane{flex:0 0 auto}
+.lhd{display:flex;align-items:baseline;gap:10px;padding:0 4px 12px;min-height:46px}
+.lhd>i{width:11px;height:11px;border-radius:50%;flex:none;box-sizing:border-box;align-self:center}
+.lhd>b{font:600 34px/1 var(--disp);letter-spacing:-.03em;white-space:nowrap}
+.lhd>span{font-size:14px;color:var(--soft);white-space:nowrap}
+.lhd small{font-size:12px;color:var(--dim);margin-left:auto;white-space:nowrap}.lhd small b{font-weight:600;color:var(--soft)}
+.lhd .sq{margin-left:auto;display:flex;gap:5px;align-self:center}
+.lhd .sq i{width:14px;height:14px;border-radius:50%;background:var(--acc);box-sizing:border-box;transition:background .5s,border-color .5s}
+.lhd .sq i.f{background:none;border:2px dashed var(--line2)}
+.lhd .sq i.g{background:var(--warn)}
+.lcol .lane>p{margin:0 0 12px}
+@media(max-width:1180px){.lhd{padding-top:14px}}
+
 .now>*{min-width:0}
 @media (max-width:760px){.now{grid-template-columns:minmax(0,1fr)}}
 html,body{overflow-x:clip}
@@ -942,6 +1049,8 @@ html,body{overflow-x:clip}
     <h1>Da ideia à entrega,<br>em seis estações.</h1>
     <p class="lede">Cada funcionalidade nasce como intent, ganha spec e plano aprovados por uma pessoa, e só então vai para as runs.</p>
   </div></div>
+  <div class="seg" id="imode" role="group" aria-label="Modo"><button type="button" data-m="etapa">Por etapa</button><button type="button" data-m="prioridade">Por prioridade</button><button type="button" data-m="matriz">Matriz valor × esforço</button></div>
+  <p class="isample" id="isample" hidden></p>
   <div class="filters" id="ifilters">
     <button class="on" data-f="all">Todas<em>24</em></button>
     <button data-f="build">Em construção<em>1</em></button>
@@ -950,6 +1059,7 @@ html,body{overflow-x:clip}
     <button data-f="hold">Pausadas<em>1</em></button>
     <input type="search" id="isearch" placeholder="Buscar…" aria-label="Buscar iniciativas">
   </div>
+  <div class="filters" id="ifilters2" hidden><select id="if-type" aria-label="Tipo"></select><select id="if-area" aria-label="Área"></select><select id="if-pkg" aria-label="Pacote"></select><label><input type="checkbox" id="if-done"> incluir entregues</label></div>
   <div class="rail">
     <div class="rh"><b data-n="1">1</b><span>Estudo</span></div>
     <div class="rh"><b data-n="7">7</b><span>Intent</span></div>
@@ -986,6 +1096,8 @@ html,body{overflow-x:clip}
       <a class="card ic" data-s="done" href="#history"><b>Primeiro projeto: onboarding</b><div class="m"><span>1.0.0</span></div></a>
       <a class="card ic more" data-s="done" href="#history"><b>+ 3 outras</b></a></div>
   </div>
+  <div id="iprio" hidden></div>
+  <div id="imatrix" hidden></div>
 </div></div>
 
 <!-- ============ ROADMAP ============ -->
@@ -995,16 +1107,15 @@ html,body{overflow-x:clip}
     <h1>Três runs por vez.<br>Nada fura a fila.</h1>
     <p class="lede">O que a fábrica vai executar, em ordem. Três runs por vez; uma issue só entra quando o que ela depende já foi entregue.</p>
   </div></div>
-  <div class="cap">
-    <div class="card"><div><b id="r-slots"></b><span>slots ocupados</span></div><div class="sq" id="r-sq"></div></div>
-    <div class="card"><div><b id="r-ready"></b><span>issues prontas na fila</span></div><div class="sq q" id="r-sqq"></div></div>
-    <div class="card" id="r-eta-card"><div><b id="r-eta"></b><span>para esvaziar a fila no ritmo de hoje</span></div></div>
-  </div>
   <div class="lanes">
-    <div class="card lane run"><h3><i style="background:var(--acc)"></i>Rodando</h3><p>nos slots agora</p><div id="r-run"></div></div>
-    <div class="card lane"><h3><i style="background:#7f879b"></i>Na fila</h3><p>entram quando um slot abre</p><div id="r-queue"></div></div>
-    <div class="card lane"><h3><i style="border:1px dashed #8a91a3"></i>Aguardando design</h3><p>entram quando os mockups forem aprovados</p><div id="r-design"></div></div>
-    <div class="card lane"><h3><i style="background:repeating-linear-gradient(135deg,var(--warn) 0 3px,#6b5a12 3px 6px)"></i>Pausado</h3><p>fora do roadmap por enquanto</p><div id="r-paused"></div></div>
+    <div class="lcol"><div class="lhd"><i style="border:1.5px dashed #8a91a3"></i><b id="r-ndesign"></b><span>aguardando design</span></div>
+      <div class="card lane"><p>entram quando os mockups forem aprovados</p><div id="r-design"></div></div></div>
+    <div class="lcol"><div class="lhd"><i style="background:repeating-linear-gradient(135deg,var(--warn) 0 3px,#6b5a12 3px 6px)"></i><b id="r-npaused"></b><span>pausadas</span></div>
+      <div class="card lane"><p>fora do roadmap por enquanto</p><div id="r-paused"></div></div></div>
+    <div class="lcol"><div class="lhd"><i style="background:#7f879b"></i><b id="r-ready"></b><span>na fila</span><small id="r-eta-card" hidden><b id="r-eta"></b> para esvaziar</small></div>
+      <div class="card lane"><p>entram quando um slot abre</p><div id="r-queue"></div></div></div>
+    <div class="lcol"><div class="lhd"><i style="background:var(--acc)"></i><b id="r-slots"></b><span>rodando</span><div class="sq" id="r-sq"></div></div>
+      <div class="card lane run"><p>nos slots agora</p><div id="r-run"></div></div></div>
   </div>
   <section class="sec" id="r-chain-sec">
     <div class="sh"><h2>Cadeia de dependências da fila</h2><span class="r">cada uma espera a anterior</span></div>
@@ -1185,7 +1296,7 @@ var FACTORY={
 };
 
 /* seed: the live snapshot at publish time (the page polls factory.json right after load) */
-Object.assign(FACTORY,{"status": "running", "slots": [null, null, null], "yard": {"ideas": 7, "design": ["#434", "#435", "#436"], "ready": {"chain": [], "unlocked": null, "free": []}, "paused": ["#349", "#350", "#334", "#375"]}, "delivered": {"today": 48, "byPackage": {"code-build": 48}, "list": [{"n": "#481", "t": "Nightly E2E failed on main"}, {"n": "#475", "t": "Importing a project keeps its documents local by default,…"}, {"n": "#467", "t": "The engine guarantees Closes #n on a run's commits and…"}, {"n": "#432", "t": "AI-written text for people has no AI slop"}, {"n": "#424", "t": "Show the run queue on the Runs screen and in a sidebar…"}]}, "kpis": {"closed30": 298, "life": 1.1}, "release": {"version": "1.10.0", "from": "1.9.0", "issues": 91, "stage": 2, "phase": "regression", "label": "testes", "round": 1, "gate": false, "ok": false}, "uptime": {"days": [{"date": "2026-12-02", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-03", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-04", "hours": [1, 0.19, 0, 0, 0, 0, 0, 0, 0, 0.78, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.61, 0, 0]}, {"date": "2026-12-05", "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0.07, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-06", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-07", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.88, 1, 1, 1, 1, 1]}, {"date": "2026-12-08", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 1, 0.15, null, null, null, null, null]}], "streakHours": 83, "weekPct": 87}, "titles": {"#434": "Review colleagues' PRs with Craftorio", "#435": "PR author side answers reviews by itself", "#436": "Project settings: a Pull requests section (auto-merge,…", "#349": "Freeze a mockup at the plan's sign-off", "#350": "Plan sign-off: validate the mockups before freezing, then…", "#334": "Spec: propose one mockup per screen from the requirements,…", "#375": "Mockups designer drawer follows frames Cd/Ce/Cf"}, "main": {"issues": 91, "since": "v1.9.0"}});
+Object.assign(FACTORY,{"status": "running", "slots": [null, null, null], "yard": {"ideas": 7, "design": ["#434", "#435", "#436"], "ready": {"chain": [], "unlocked": null, "free": []}, "paused": ["#349", "#350", "#334", "#375"]}, "delivered": {"today": 49, "byPackage": {"code-build": 49}, "list": [{"n": "#11", "t": "Work item documents catch up with what was delivered"}, {"n": "#481", "t": "Nightly E2E failed on main"}, {"n": "#475", "t": "Importing a project keeps its documents local by default,…"}, {"n": "#467", "t": "The engine guarantees Closes #n on a run's commits and…"}, {"n": "#432", "t": "AI-written text for people has no AI slop"}]}, "kpis": {"closed30": 299, "life": 1.1}, "release": {"version": "1.10.0", "from": "1.9.0", "issues": 92, "stage": 2, "phase": "fix", "label": "corrigindo testes", "round": 1, "gate": false, "ok": false}, "uptime": {"days": [{"date": "2026-12-02", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-03", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-04", "hours": [1, 0.19, 0, 0, 0, 0, 0, 0, 0, 0.78, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.61, 0, 0]}, {"date": "2026-12-05", "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0.07, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-06", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-07", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.88, 1, 1, 1, 1, 1]}, {"date": "2026-12-08", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 1, 0.65, null, null, null, null, null]}], "streakHours": 83, "weekPct": 88}, "titles": {"#434": "Review colleagues' PRs with Craftorio", "#435": "PR author side answers reviews by itself", "#436": "Project settings: a Pull requests section (auto-merge,…", "#349": "Freeze a mockup at the plan's sign-off", "#350": "Plan sign-off: validate the mockups before freezing, then…", "#334": "Spec: propose one mockup per screen from the requirements,…", "#375": "Mockups designer drawer follows frames Cd/Ce/Cf"}, "main": {"issues": 92, "since": "v1.9.0"}});
 /* ---------- PREVIEW ONLY: scenarios for ?cenario=3|2|1|vazia|gate|desligada. Remove this block and the #preview element for production. ---------- */
 var BASE=JSON.stringify(FACTORY);
 var SCEN={
@@ -1239,7 +1350,7 @@ var SLOTC=['#7c9cff','#c084fc','#7dd3fc','#f0abfc'];
    Text that arrives as data (issue titles from factory.json, release notes, documents) is shown as it comes
    unless it happens to be listed here.
    ===================================================================== */
-var TR={
+var TR={'Fábrica sem supervisão':'Unattended factory',
 /* --- chrome --- */
 'Craftorio · construído em público':'Craftorio · built in public',
 'construído em público':'built in public',
@@ -1402,7 +1513,7 @@ var TR={
 'O fechamento garantido':'The close is guaranteed','Conectores e o atualizador do tracker':'Connectors and the tracker updater','Linear e fallback por MCP':'Linear and an MCP fallback','O assistente de configuração':'The configuration assistant',
 'issues de fora chegam às runs como spec':'outside issues reach runs as a spec','limpeza do histórico no fim da run':'history cleanup at the end of the run','revisão de PRs de pessoas':'review of people\'s PRs','épico de melhorias de workflows':'workflow improvements epic',
 /* roadmap, rendered from the data */
-'{0} de {1}':'{0} of {1}','~{0} h':'~{0} h','~{0} dias':'~{0} days','Nenhuma run agora':'No run right now','Fila vazia':'Empty queue','Nada aguardando design':'Nothing waiting for design','Nada pausado':'Nothing paused',
+'{0} de {1}':'{0} of {1}','pausadas':'paused','na fila':'in the queue','para esvaziar':'to empty','~{0} h':'~{0} h','~{0} dias':'~{0} days','Nenhuma run agora':'No run right now','Fila vazia':'Empty queue','Nada aguardando design':'Nothing waiting for design','Nada pausado':'Nothing paused',
 'depois da {0}':'after {0}','depois da {0}, entregue':'after {0}, delivered','entregue':'delivered','Release {0} · {1} entregas':'Release {0} · {1} deliveries',
 'Tudo o que foi entregue desde a última release.':'Everything delivered since the last release.',
 /* data-driven Iniciativas, Histórico and item page */
@@ -1413,6 +1524,17 @@ var TR={
 '{0} de {1} issues':'{0} of {1} issues','{0} issues':'{0} issues','concluída':'done','aberta':'open','Nenhuma issue ligada a esta iniciativa ainda.':'No issue linked to this initiative yet.',
 '{0} de {1} sub-issues concluídas':'{0} of {1} sub-issues done','Marco':'Milestone','Depende de: ':'Depends on: ','issue da iniciativa':'the initiative\'s issue',
 'Nenhuma decisão registrada nos documentos.':'No decision recorded in the documents.','Nenhuma pergunta em aberto nos documentos.':'No open question in the documents.','+ {0} nos documentos':'+ {0} more in the documents','Carregando…':'Loading…',
+/* Iniciativas: modes, labels, matrix */
+'Por etapa':'By stage','Por prioridade':'By priority','Matriz valor × esforço':'Value × effort matrix',
+'funcionalidade':'feature','tela':'screen','melhoria':'improvement','refatoração':'refactor','infra':'infra','estudo':'study','documentação':'docs',
+'valor':'value','esforço':'effort','medido':'measured','+{0} issues resolvidas':'+{0} issues resolved','+1 issue resolvida':'+1 issue resolved',
+'Todos os tipos':'All types','Todas as áreas':'All areas','Todos os pacotes':'All packages','incluir entregues':'include delivered',
+'Ganhos rápidos':'Quick wins','Grandes apostas':'Big bets','Preenchimento':'Fill-ins','Ralos':'Money pits',
+'alto valor, pouco esforço':'high value, low effort','alto valor, muito esforço':'high value, high effort','pouco valor, pouco esforço':'low value, low effort','pouco valor, muito esforço':'low value, high effort',
+'esforço →':'effort →','valor →':'value →','tamanho = issues que resolve':'size = issues it resolves','Sem estimativa':'No estimate','Pacote':'Package','Resolve':'Resolves','Tipo':'Type','Área':'Area','abrir →':'open →',
+'Disponível quando o site publica os dados das iniciativas.':'Available when the site publishes the initiatives data.','Nenhuma iniciativa com esses filtros.':'No initiative matches these filters.',
+'Valor, esforço e rótulos são valores de exemplo enquanto os documentos não trazem esses campos.':'Value, effort and labels are sample values until the documents carry these fields.',
+'Resolve também':'Also resolves','Code & Build':'Code & Build','Conectores':'Connectors','issue no GitHub':'issue on GitHub','(valores de exemplo)':'(sample values)',
 /* working hours */
 'Horário de funcionamento':'Working hours','últimos 7 dias':'last 7 days','madrugada':'night','manhã':'morning','tarde':'afternoon','noite':'evening',
 'Ligada há {0} horas':'On for {0} hours','Ligada há 1 hora':'On for 1 hour','Ligada há {0} dias':'On for {0} days','Desligada agora':'Off now','{0}% da semana':'{0}% of the week',
@@ -1567,11 +1689,11 @@ function syncRows(box,items,cls,empty,inst){
 function renderRoadmap(inst){
   var F=FACTORY,s=stats(F),R=F.status!=='off'?F.release:null,Y=F.yard,i,items;if(!$('r-run'))return;
   /* top cards */
-  setHTML($('r-slots'),F_('{0} de {1}',s.occ,s.n),inst);
+  setHTML($('r-slots'),(R&&!R.ok)?'1':F_('{0} de {1}',s.occ,s.n),inst);
+  setHTML($('r-ndesign'),String(Y.design.length),inst);setHTML($('r-npaused'),String((Y.paused||[]).length),inst);
   var sq=$('r-sq');if(sq.children.length!==s.n)sq.innerHTML=F.slots.map(function(){return '<i></i>';}).join('');
   F.slots.forEach(function(sl,i){var c=sl?(sl.gate?'g':''):'f';if(sq.children[i].className!==c)sq.children[i].className=c;});
   setHTML($('r-ready'),String(s.ready),inst);
-  var qq=$('r-sqq'),nq=Math.min(s.ready,10);while(qq.children.length<nq)qq.appendChild(document.createElement('i'));while(qq.children.length>nq)qq.lastChild.remove();
   /* time to empty the queue: today's deliveries per hour the factory was on; hidden when there is no basis */
   var U=F.uptime,onH=0;if(U&&U.days&&U.days.length)U.days[U.days.length-1].hours.forEach(function(v){if(v)onH+=v;});
   var rate=onH>0?F.delivered.today/onH:0,eta=(rate>0&&s.ready>0&&F.status!=='off'&&!(R&&!R.ok))?s.ready/rate:0;
@@ -1750,30 +1872,184 @@ function chgReleases(){return (chgList()||[]).filter(function(e){return !/unrele
 function chgUnreleased(){return (chgList()||[]).filter(function(e){return /unreleased|n[ãa]o lan[çc]ad|próxima/i.test(e.v);})[0]||null;}
 function failNote(box,msg){if(!box)return;box.innerHTML='<p class="sitefail">'+msg+'</p>';}
 
-/* ---- Iniciativas: the board from index.json + each item's front matter (+ sub-issue progress from github.json) ---- */
+/* ---- initiative labels: type, area, package, value, effort, resolves, related (front matter of the lead document) ---- */
+var PKG={'code-build':['Code & Build','#7c9cff'],'planning':['Planejamento','#c084fc'],'distributed':['Trabalho distribuído','#7dd3fc'],'connectors':['Conectores','#4ade80'],'new-project':['Novo projeto','#facc15'],'autonomy':['Fábrica sem supervisão','#fb923c']};
+var TYPEN={feature:'funcionalidade',screen:'tela',improvement:'melhoria',fix:'correção',refactor:'refatoração',infra:'infra',study:'estudo',docs:'documentação'};
+/* SAMPLE VALUES — used only for an item whose front matter does not carry these fields yet. Delete an entry (or the
+   whole table) once the documents have them; an item with neither shows no label and stays out of the matrix. */
+var SAMPLE_META={
+  '2026-10-31-documentation-agent':{type:'feature',area:['workflows','docs'],package:'planning',value:3,effort:3},
+  '2026-10-31-first-project-onboarding':{type:'feature',area:['app'],package:'new-project',value:5,effort:5},
+  '2026-10-31-open-source-release':{type:'infra',area:['site','docs'],package:'code-build',value:4,effort:3},
+  '2026-10-31-project-mockups':{type:'screen',area:['app'],package:'planning',value:3,effort:3},
+  '2026-10-31-write-doc':{type:'feature',area:['workflows','docs'],package:'planning',value:4,effort:3},
+  '2026-11-26-agentic-factories':{type:'study',area:['engine'],package:'distributed',value:3,effort:1},
+  '2026-11-29-modular-monolith':{type:'refactor',area:['engine'],package:'distributed',value:4,effort:5},
+  '2026-12-01-e2e-scenarios':{type:'improvement',area:['engine'],package:'code-build',value:3,effort:2},
+  '2026-12-01-prs-screen-design':{type:'screen',area:['app'],package:'code-build',value:4,effort:2},
+  '2026-12-02-frontend-modules':{type:'refactor',area:['app'],package:'distributed',value:3,effort:4},
+  '2026-12-02-project-templates':{type:'feature',area:['engine','app'],package:'new-project',value:4,effort:4},
+  '2026-12-03-craftorio-docs':{type:'infra',area:['docs','site'],package:'planning',value:3,effort:2},
+  '2026-12-03-workflow-schedules':{type:'feature',area:['workflows','engine'],package:'code-build',value:3,effort:3},
+  '2026-12-05-sdlc-design-flow':{type:'feature',area:['workflows'],package:'planning',value:4,effort:3},
+  '2026-12-05-workflows-by-intent':{type:'feature',area:['workflows'],package:'code-build',value:5,effort:3},
+  '2026-12-06-documents-screens':{type:'screen',area:['app'],package:'planning',value:5,effort:4,resolves:['262','265']},
+  '2026-12-06-exploratory-user-agents':{type:'feature',area:['workflows'],package:'code-build',value:3,effort:3},
+  '2026-12-06-horizontal-scaling':{type:'infra',area:['engine'],package:'distributed',value:4,effort:5},
+  '2026-12-06-inbox':{type:'screen',area:['app'],package:'planning',value:4,effort:3},
+  '2026-12-06-mockups-screen':{type:'screen',area:['app'],package:'planning',value:3,effort:4},
+  '2026-12-08-continuous-flow':{type:'feature',area:['engine'],package:'distributed',value:5,effort:3,resolves:['424','370']},
+  '2026-12-08-fast-execution':{type:'improvement',area:['engine'],package:'distributed',value:5,effort:4,resolves:['309']},
+  '2026-12-08-issue-trackers':{type:'feature',area:['engine','app'],package:'connectors',value:5,effort:4,resolves:['252','353']},
+  '2026-12-08-menu-reorganisation':{type:'improvement',area:['app'],package:'code-build',value:2,effort:1},
+  '2026-12-08-night-report':{type:'feature',area:['workflows','site'],package:'code-build',value:2,effort:2},
+  '2026-12-08-tests-tab':{type:'screen',area:['app'],package:'distributed',value:3,effort:2}
+};
+function fmList(v){return Array.isArray(v)?v.map(String):(v==null||v===''||v===true||v===false?[]:String(v).replace(/[\[\]]/g,'').split(/\s*,\s*/).filter(Boolean));}
+function metaOf(o){
+  if(o.meta)return o.meta;
+  var f=o.fm||{},s=SAMPLE_META[o.name]||{},has=function(k){return f[k]!=null&&f[k]!==''&&!(Array.isArray(f[k])&&!f[k].length);};
+  var real=has('value')||has('effort')||has('type')||has('package')||has('area');
+  if(real)s={};   /* as soon as the document carries any of the fields, no sample value is mixed in */
+  var num=function(k){var n=parseInt(f[k],10);return n>=1&&n<=5?n:(s[k]||0);};
+  o.meta={type:has('type')?String(f.type).toLowerCase():(s.type||''),area:has('area')?fmList(f.area):(s.area||[]),package:has('package')?String(f.package):(s.package||''),
+    value:num('value'),effort:num('effort'),
+    resolves:(has('resolves')?fmList(f.resolves):(s.resolves||[])).map(function(x){return String(x).replace(/\D/g,'');}).filter(Boolean),
+    related:has('related')?fmList(f.related):(s.related||[]),sample:!real&&!!SAMPLE_META[o.name]};
+  return o.meta;
+}
+/* effort measured from GitHub: the sum of the sub-issues' complexity:n labels, when github.json carries labels */
+function measuredEffort(gh,o){
+  var pr=o.issue?ghProgress(gh,o.issue):null,sum=0,n=0;if(!pr)return null;
+  pr.list.forEach(function(c){var labs=c.labels||(gh.issues[c.number]&&gh.issues[c.number].labels)||[];labs.forEach(function(l){var m=/^complexity:(\d+)/.exec(String(l.name||l));if(m){sum+=+m[1];n++;}});});
+  return n?sum:null;
+}
+function pkgName(k){return PKG[k]?T_(PKG[k][0]):k;}
+function pkgColor(k){return PKG[k]?PKG[k][1]:'#8a91a3';}
+function meter(n,cls){var o='<span class="mt '+(cls||'')+'">';for(var i=1;i<=5;i++)o+='<i'+(i<=n?' class="on"':'')+'></i>';return o+'</span>';}
+function metaChips(o,opt){var m=metaOf(o),h='';opt=opt||{};
+  if(m.package)h+='<span class="ch pkg"><i style="background:'+pkgColor(m.package)+'"></i>'+esc(pkgName(m.package))+'</span>';
+  if(m.type)h+='<span class="ch">'+esc(T_(TYPEN[m.type]||m.type))+'</span>';
+  m.area.forEach(function(a){h+='<span class="ch ar">'+esc(a)+'</span>';});
+  if(opt.ve&&m.value)h+='<span class="ch ve" title="'+T_('valor')+'">'+T_('valor')+' '+m.value+'</span>';
+  if(opt.ve&&m.effort)h+='<span class="ch ve" title="'+T_('esforço')+'">'+T_('esforço')+' '+m.effort+'</span>';
+  return h;}
+
+/* ---- Iniciativas: three readings of the same data (index.json + front matter + github.json) ---- */
 var COLS=[['study','Estudo'],['intent','Intent'],['spec','Spec'],['plan','Plano'],['building','Construção'],['released','Entregue']];
+var IMODE=(function(){var m=/[?&]modo=(etapa|prioridade|matriz)\b/.exec(location.search);if(m)return m[1];
+  try{var s=localStorage.getItem('craftorio-ini-mode');if(s==='etapa'||s==='prioridade'||s==='matriz')return s;}catch(e){}return 'etapa';})();
+var IFIL={type:'',area:'',pkg:'',done:false};
+/* the SDLC trail of one initiative: Intent, Spec, Plano, Construção, Entregue */
+function trailHTML(o,cls){
+  var k=STAGES.indexOf(o.stage)-1,draft=String(o.fm.status||'')==='draft',h='<span class="mini '+(cls||'s')+(o.onHold?' hold':'')+'" title="'+['Intent','Spec','Plano','Construção','Entregue'].map(T_).join(' → ')+'">';
+  for(var j=0;j<5;j++)h+='<i'+(j<k?' class="d"':j===k?(draft?' class="c dr"':' class="c"'):'')+'></i>';
+  return h+'</span>';
+}
+function stageName(o){for(var i=0;i<COLS.length;i++)if(COLS[i][0]===o.stage)return T_(COLS[i][1]);return o.stage;}
+function resolvesText(n){return n===1?T_('+1 issue resolvida'):F_('+{0} issues resolvidas',n);}
+function score(m){return m.value&&m.effort?m.value/m.effort:0;}
+function iniFiltered(){
+  return (SITE.items||[]).filter(function(o){var m=metaOf(o);
+    if(!IFIL.done&&o.stage==='released')return false;
+    if(IFIL.type&&m.type!==IFIL.type)return false;
+    if(IFIL.area&&m.area.indexOf(IFIL.area)<0)return false;
+    if(IFIL.pkg&&m.package!==IFIL.pkg)return false;
+    return true;});
+}
 function renderInitiatives(){
   var board=$('board');if(!board)return;
-  if(!SITE.items){if(SITE.itemsFail&&!DEMO){failNote(board,T_('Não foi possível carregar as iniciativas agora.'));document.querySelectorAll('#v-initiatives .rail,#ifilters').forEach(function(e){e.hidden=true;});}return;}
-  var its=SITE.items,by={},cnt={all:its.length,build:0,plan:0,done:0,hold:0};
-  COLS.forEach(function(c){by[c[0]]=[];});
-  its.forEach(function(o){by[o.stage].push(o);o.s=o.onHold?'hold':o.stage==='released'?'done':o.stage==='building'?'build':'plan';cnt[o.s]++;});
-  COLS.forEach(function(c){by[c[0]].sort(function(a,b){return a.docDate<b.docDate?1:a.docDate>b.docDate?-1:0;});});
+  var views={etapa:[document.querySelector('#v-initiatives .rail'),board,$('ifilters')],prioridade:[$('iprio'),$('ifilters2')],matriz:[$('imatrix'),$('ifilters2')]},k;
+  for(k in views)views[k].forEach(function(e){if(e)e.hidden=true;});
+  views[IMODE].forEach(function(e){if(e)e.hidden=false;});
+  document.querySelectorAll('#imode button').forEach(function(b){var on=b.dataset.m===IMODE;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  if(!SITE.items){
+    if(SITE.itemsFail&&!DEMO){failNote(board,T_('Não foi possível carregar as iniciativas agora.'));var rl=document.querySelector('#v-initiatives .rail');if(rl)rl.hidden=true;$('ifilters').hidden=true;}
+    var msg='<p class="sitefail">'+T_('Disponível quando o site publica os dados das iniciativas.')+'</p>';$('iprio').innerHTML=msg;$('imatrix').innerHTML=msg;return;}
+  var its=SITE.items,cnt={all:its.length,build:0,plan:0,done:0,hold:0},anySample=false;
+  its.forEach(function(o){o.s=o.onHold?'hold':o.stage==='released'?'done':o.stage==='building'?'build':'plan';cnt[o.s]++;if(metaOf(o).sample)anySample=true;});
   var eb=document.querySelector('#v-initiatives .eyebrow');if(eb)eb.innerHTML='<b>'+T_('Iniciativas')+'</b> '+F_('· {0} no total',its.length);
   var sup=document.querySelector('.nav a[data-v="initiatives"] sup');if(sup)sup.textContent=its.length;
+  var sn=$('isample');if(sn){sn.hidden=!anySample;sn.textContent=T_('Valor, esforço e rótulos são valores de exemplo enquanto os documentos não trazem esses campos.');}
   document.querySelectorAll('#ifilters button').forEach(function(b){var e=b.querySelector('em');if(e&&cnt[b.dataset.f]!=null)e.textContent=cnt[b.dataset.f];});
-  var rh=document.querySelectorAll('#v-initiatives .rail .rh b');
+  /* the selects of the priority and matrix modes, from what the data has */
+  function opts(sel,all,vals,cur,lab){if(!sel)return;var h='<option value="">'+T_(all)+'</option>'+vals.map(function(v){return '<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(lab(v))+'</option>';}).join('');if(sel._h!==h){sel._h=h;sel.innerHTML=h;}}
+  var ts={},as={},ps={};its.forEach(function(o){var m=metaOf(o);if(m.type)ts[m.type]=1;m.area.forEach(function(a){as[a]=1;});if(m.package)ps[m.package]=1;});
+  opts($('if-type'),'Todos os tipos',Object.keys(ts).sort(),IFIL.type,function(v){return T_(TYPEN[v]||v);});
+  opts($('if-area'),'Todas as áreas',Object.keys(as).sort(),IFIL.area,function(v){return v;});
+  opts($('if-pkg'),'Todos os pacotes',Object.keys(PKG).filter(function(p){return ps[p];}),IFIL.pkg,pkgName);
+  if($('if-done'))$('if-done').checked=IFIL.done;
+  if(IMODE==='etapa')renderStage(its);else if(IMODE==='prioridade')renderPriority();else renderMatrix();
+}
+/* 1 · by stage: the board, each card with its trail and labels */
+function renderStage(its){
+  var board=$('board'),by={},rh=document.querySelectorAll('#v-initiatives .rail .rh b');
+  COLS.forEach(function(c){by[c[0]]=[];});its.forEach(function(o){by[o.stage].push(o);});
+  COLS.forEach(function(c){by[c[0]].sort(function(a,b){return a.docDate<b.docDate?1:a.docDate>b.docDate?-1:0;});});
   board.innerHTML=COLS.map(function(c,ci){var list=by[c[0]],max=c[0]==='released'?5:99;
     if(rh[ci]){clearTimeout(rh[ci]._t);rh[ci].dataset.n=list.length;rh[ci].textContent=list.length;}
     return '<div class="col"><h3 class="colh"><b>'+list.length+'</b>'+T_(c[1])+'</h3>'+list.map(function(o,i){
-      var pr=o.issue?ghProgress(SITE.gh,o.issue):null,meta=o.onHold?'<span class="badge hold">'+T_('pausado')+'</span>':o.stage==='released'?'<span>'+esc(o.release||dateShort(o.docDate))+'</span>':pr?'<span>'+F_('{0} de {1}',pr.done,pr.total)+'</span>':'<span>'+ageText(o.docDate)+'</span>';
-      return '<a class="card ic'+(o.onHold?' hold':'')+(i>=max?' xtra':'')+'" data-s="'+o.s+'" href="item.html?item='+encodeURIComponent(o.name)+'"><b>'+esc(itemTitle(o))+'</b><div class="m">'+meta+(o.issue?'<em>#'+o.issue+'</em>':'')+'</div>'+
+      var m=metaOf(o),pr=o.issue?ghProgress(SITE.gh,o.issue):null,meta=o.onHold?'<span class="badge hold">'+T_('pausado')+'</span>':o.stage==='released'?'<span>'+esc(o.release||dateShort(o.docDate))+'</span>':pr?'<span>'+F_('{0} de {1}',pr.done,pr.total)+'</span>':'<span>'+ageText(o.docDate)+'</span>';
+      return '<a class="card ic'+(o.onHold?' hold':'')+(i>=max?' xtra':'')+'" data-s="'+o.s+'" href="item.html?item='+encodeURIComponent(o.name)+'"><b>'+esc(itemTitle(o))+'</b>'+
+        trailHTML(o)+'<div class="chs">'+metaChips(o)+'</div>'+
+        ((m.value||m.effort)?'<div class="ve2"><span>'+T_('valor')+meter(m.value,'v')+'</span><span>'+T_('esforço')+meter(m.effort,'e')+'</span></div>':'')+
+        (m.resolves.length?'<div class="rsv">'+resolvesText(m.resolves.length)+'</div>':'')+
+        '<div class="m">'+meta+(o.issue?'<em>#'+o.issue+'</em>':'')+'</div>'+
         (pr&&o.stage!=='released'?'<div class="prog"><i style="width:'+Math.round(pr.done/pr.total*100)+'%"></i></div>':'')+'</a>';}).join('')+
       (list.length>max?'<button type="button" class="card ic more" data-more>'+F_('+ {0} outras',list.length-max)+'</button>':'')+
       (!list.length?'<p class="rempty">—</p>':'')+'</div>';}).join('');
   if(typeof applyF==='function')applyF();
 }
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-more]');if(b){b.parentNode.classList.add('open');b.remove();}});
+/* 2 · by priority: value divided by effort, more issues resolved first on a tie */
+function renderPriority(){
+  var list=iniFiltered().slice().sort(function(a,b){var ma=metaOf(a),mb=metaOf(b),d=score(mb)-score(ma);return d||(mb.resolves.length-ma.resolves.length)||(mb.value-ma.value)||(a.name<b.name?-1:1);});
+  var h='<div class="ptab"><div class="phead"><span></span><span>'+T_('Iniciativa')+'</span><span>'+T_('Tipo')+' · '+T_('Área')+'</span><span>'+T_('valor')+'</span><span>'+T_('esforço')+'</span><span>'+T_('Resolve')+'</span><span>'+T_('Pacote')+'</span></div>';
+  h+=list.map(function(o,i){var m=metaOf(o),me=measuredEffort(SITE.gh,o);
+    return '<a class="prw'+(o.onHold?' hold':'')+(score(m)?'':' none')+'" href="item.html?item='+encodeURIComponent(o.name)+'">'+
+      '<span class="rk">'+(score(m)?i+1:'–')+'</span>'+
+      '<span class="pti"><b>'+esc(itemTitle(o))+'</b><span class="ptr">'+trailHTML(o)+'<em>'+stageName(o)+(o.onHold?T_(' · pausado'):'')+'</em></span></span>'+
+      '<span class="pch">'+(m.type?'<span class="ch">'+esc(T_(TYPEN[m.type]||m.type))+'</span>':'')+m.area.map(function(a){return '<span class="ch ar">'+esc(a)+'</span>';}).join('')+'</span>'+
+      '<span class="pv" data-l="'+T_('valor')+'">'+(m.value?meter(m.value,'v'):'–')+'</span>'+
+      '<span class="pe" data-l="'+T_('esforço')+'">'+(m.effort?meter(m.effort,'e'):'–')+(me!=null?'<small>'+T_('medido')+' '+me+'</small>':'')+'</span>'+
+      '<span class="prs" data-l="'+T_('Resolve')+'">'+(m.resolves.length?'+'+m.resolves.length:'–')+'</span>'+
+      '<span class="ppk">'+(m.package?'<i style="background:'+pkgColor(m.package)+'"></i>'+esc(pkgName(m.package)):'')+'</span></a>';}).join('');
+  $('iprio').innerHTML=h+(list.length?'':'<p class="sitefail">'+T_('Nenhuma iniciativa com esses filtros.')+'</p>')+'</div>';
+}
+/* 3 · value x effort: one bubble per initiative, coloured by package, sized by the issues it resolves */
+var QUADS=[['q-win','Ganhos rápidos','alto valor, pouco esforço'],['q-bet','Grandes apostas','alto valor, muito esforço'],['q-fill','Preenchimento','pouco valor, pouco esforço'],['q-sink','Ralos','pouco valor, muito esforço']];
+function quadOf(m){return m.value>=3?(m.effort<=3?0:1):(m.effort<=3?2:3);}
+function renderMatrix(){
+  var all=iniFiltered(),list=all.filter(function(o){return score(metaOf(o));}),rest=all.filter(function(o){return !score(metaOf(o));}),groups={};
+  list.forEach(function(o){var m=metaOf(o),k=m.effort+'|'+m.value;(groups[k]=groups[k]||[]).push(o);});
+  var bub='';
+  Object.keys(groups).forEach(function(k){var g=groups[k],n=g.length;g.sort(function(a,b){return metaOf(b).resolves.length-metaOf(a).resolves.length;});
+    g.forEach(function(o,i){var m=metaOf(o),sz=20+Math.min(m.resolves.length,5)*7,ang=(i/n)*6.2832-1.2,rad=n>1?(15+n*4.5):0,
+      x=12+(m.effort-1)/4*76,y=88-(m.value-1)/4*76;   /* percentages: effort left to right, value bottom to top */
+      bub+='<a class="bb'+(o.onHold?' hold':'')+'" href="item.html?item='+encodeURIComponent(o.name)+'" data-it="'+esc(o.name)+'" style="left:calc('+x.toFixed(1)+'% + '+(Math.cos(ang)*rad).toFixed(1)+'px);top:calc('+y.toFixed(1)+'% + '+(Math.sin(ang)*rad).toFixed(1)+'px);width:'+sz+'px;height:'+sz+'px;--c:'+pkgColor(m.package)+'" aria-label="'+esc(itemTitle(o))+'"></a>';});});
+  var h='<div class="mx"><div class="mxy">'+T_('valor →')+'</div><div class="mxp">'+
+    QUADS.map(function(q,i){return '<div class="mq '+q[0]+'"><b>'+T_(q[1])+'</b><span>'+T_(q[2])+'</span></div>';}).join('')+bub+'</div><div class="mxx">'+T_('esforço →')+'</div></div>'+
+    '<div class="mxl">'+Object.keys(PKG).filter(function(p){return list.some(function(o){return metaOf(o).package===p;});}).map(function(p){return '<span><i style="background:'+pkgColor(p)+'"></i>'+esc(pkgName(p))+'</span>';}).join('')+'<span class="sz"><i></i><i></i>'+T_('tamanho = issues que resolve')+'</span></div>'+
+    '<div class="mql">'+QUADS.map(function(q,qi){var its=list.filter(function(o){return quadOf(metaOf(o))===qi;}).sort(function(a,b){return score(metaOf(b))-score(metaOf(a));});
+      return '<div class="mqc '+q[0]+'"><h4>'+T_(q[1])+' <em>'+its.length+'</em></h4>'+(its.length?its.map(function(o){var m=metaOf(o);return '<a href="item.html?item='+encodeURIComponent(o.name)+'"><i style="background:'+pkgColor(m.package)+'"></i><span>'+esc(itemTitle(o))+'</span><em>'+m.value+'/'+m.effort+(m.resolves.length?' · +'+m.resolves.length:'')+'</em></a>';}).join(''):'<p>—</p>')+'</div>';}).join('')+'</div>'+
+    (rest.length?'<p class="mrest"><b>'+T_('Sem estimativa')+':</b> '+rest.map(function(o){return '<a class="lk" href="item.html?item='+encodeURIComponent(o.name)+'">'+esc(itemTitle(o))+'</a>';}).join(' · ')+'</p>':'');
+  $('imatrix').innerHTML=h;
+}
+/* bubble label: hover on desktop; on touch the first tap shows it (with a link), so nothing opens by accident */
+var btip=document.createElement('div'),lastTouch=0;btip.className='utip btip';document.body.appendChild(btip);
+function bubbleTip(b){var o=(SITE.items||[]).filter(function(x){return x.name===b.dataset.it;})[0];if(!o)return;var m=metaOf(o);
+  btip.innerHTML='<b>'+esc(itemTitle(o))+'</b><span>'+T_('valor')+' '+m.value+' · '+T_('esforço')+' '+m.effort+(m.resolves.length?' · '+resolvesText(m.resolves.length):'')+'</span><a href="'+b.getAttribute('href')+'">'+T_('abrir →')+'</a>';
+  var q=b.getBoundingClientRect();btip.style.left=Math.max(8,Math.min(window.innerWidth-btip.offsetWidth-8,q.left+q.width/2-btip.offsetWidth/2))+'px';btip.style.top=Math.max(8,q.top-btip.offsetHeight-8)+'px';btip.classList.add('on');}
+document.addEventListener('touchstart',function(){lastTouch=Date.now();},{passive:true});
+document.addEventListener('mouseover',function(e){var b=e.target.closest&&e.target.closest('.bb');if(b)bubbleTip(b);else if(!(e.target.closest&&e.target.closest('.btip')))btip.classList.remove('on');});
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.bb'),mo=e.target.closest&&e.target.closest('#imode button'),mr=e.target.closest&&e.target.closest('[data-more]');
+  if(mr){mr.parentNode.classList.add('open');mr.remove();return;}
+  if(mo){IMODE=mo.dataset.m;try{localStorage.setItem('craftorio-ini-mode',IMODE);}catch(err){}btip.classList.remove('on');renderInitiatives();return;}
+  if(b&&Date.now()-lastTouch<900&&btip._for!==b){e.preventDefault();btip._for=b;bubbleTip(b);return;}
+  if(!(e.target.closest&&e.target.closest('.btip'))){btip.classList.remove('on');btip._for=null;}
+});
+['if-type','if-area','if-pkg','if-done'].forEach(function(id){var el=$(id);if(el)el.addEventListener('change',function(){IFIL.type=$('if-type').value;IFIL.area=$('if-area').value;IFIL.pkg=$('if-pkg').value;IFIL.done=$('if-done').checked;renderInitiatives();});});
+window.addEventListener('scroll',function(){btip.classList.remove('on');},{passive:true});
 
 /* ---- Histórico: activity.json for the numbers and the chart, the changelog for the releases ---- */
 function relRow(e,xtra){
@@ -2253,7 +2529,7 @@ function counts(v){
 }
 
 /* ================= staggered reveal ================= */
-var RV=['.eyebrow','h1','.status','.note','.upt','.lede','.kpi','.legend','.sh','.slotc','.done','.pk','.panel','.rel','.filters','.rh','.colh','.ic','.cap .card','.lane','.chain','.chart','.stp','.key','.cols2 .card','.morebtn','.iback','.sst','.icard','.idocs'];
+var RV=['.eyebrow','h1','.status','.note','.upt','.lede','.kpi','.legend','.sh','.slotc','.done','.pk','.panel','.rel','.filters','.rh','.colh','.ic','.cap .card','.lhd','.lane','.chain','.chart','.stp','.key','.cols2 .card','.morebtn','.iback','.sst','.icard','.idocs'];
 function stagger(v){
   var sel=RV.map(function(s){return '#v-'+v+' '+s;}).join(',');
   document.querySelectorAll(sel).forEach(function(e,i){e.classList.add('rv');e.style.setProperty('--d',Math.min(80+i*42,1350)+'ms');});

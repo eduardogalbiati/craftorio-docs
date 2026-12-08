@@ -17,6 +17,13 @@ prs: []
 release: null
 roadmap: null
 state_note: "Parked by the owner on 2026-12-08: registered, not scheduled."
+type: improvement
+area: [app]
+package: code-build
+value: 3
+effort: 3
+resolves: []
+related: []
 ---
 
 # Intent: reorganise the menu and the settings

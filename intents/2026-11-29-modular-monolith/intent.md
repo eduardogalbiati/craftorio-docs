@@ -35,6 +35,13 @@ prs: []
 release: null
 roadmap: null            # unknown at migration
 state_note: "plan accepted; every sub-issue open, no step started"
+type: refactor
+area: [engine]
+package: distributed
+value: 3
+effort: 5
+resolves: []
+related: []
 ---
 
 # Intent: the engine as a modular monolith

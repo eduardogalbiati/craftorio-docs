@@ -20,6 +20,11 @@ prs: []
 release: null
 roadmap: null            # unknown at migration
 state_note: "guess: the epic is closed in the old repository; whether it shipped in full or was folded into write-doc is not recorded here"
+type: feature
+area: [workflows, docs]
+package: none
+resolves: []
+related: []
 ---
 
 # Intent: documentation agent

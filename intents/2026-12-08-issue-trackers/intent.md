@@ -24,6 +24,13 @@ prs: []
 release: null
 roadmap: null
 state_note: "Opened by the owner on 2026-12-08 after the demo; phased: phase 0 (#467) goes on the roadmap, the rest waits."
+type: feature
+area: [engine, app]
+package: connectors
+value: 5
+effort: 5
+resolves: []
+related: []
 ---
 
 # Intent: issue-tracker integration — the card moves with the run

@@ -20,6 +20,13 @@ prs: []
 release: null
 roadmap: null            # unknown at migration
 state_note: "plan accepted; no issue filed yet. Migrated from the unpushed branch docs/project-templates (the loose copy in the Windows folder is an older draft)"
+type: feature
+area: [app, engine, workflows]
+package: new-project
+value: 4
+effort: 5
+resolves: []
+related: []
 ---
 
 # Intent: new projects from templates

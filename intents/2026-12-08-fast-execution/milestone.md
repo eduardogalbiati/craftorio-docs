@@ -29,6 +29,13 @@ prs: []
 release: null
 roadmap: null
 state_note: "An initiative grouping several intents as one concept (owner, 2026-12-08)."
+type: improvement
+area: [engine, workflows]
+package: distributed
+value: 5
+effort: 5
+resolves: []
+related: []
 ---
 
 # Milestone: fast, scalable execution

@@ -31,6 +31,13 @@ prs: []
 release: null
 roadmap: "craftorio stages J–R (2026-12-06)"
 state_note: "The Documents list (#319) shipped (2026-12-06). The editor's model C (C1–C8) was approved by the owner and split into #325–#334; #325 is being built (stage J) and #326–#334 follow in stages K–R, all but the history timeline (#330, later). Design frozen in assets/issues/editor-redesign/."
+type: screen
+area: [app]
+package: planning
+value: 4
+effort: 4
+resolves: []
+related: []
 ---
 
 # Intent: the Documents screens, from the list to the editor

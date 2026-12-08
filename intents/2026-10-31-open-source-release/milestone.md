@@ -16,6 +16,11 @@ prs: []
 release: null
 roadmap: null            # unknown at migration
 state_note: "guess: the product repository eduardogalbiati/craftorio is public"
+type: infra
+area: [docs]
+package: none
+resolves: []
+related: []
 ---
 
 # Milestone: final review to release as open source

@@ -32,6 +32,11 @@ prs: []
 release: v1.9.0
 roadmap: null
 state_note: "Steps done: 1. The issue's type; 2. The kinds map for every type; 3. Conventional Commits, skill and guard; 3b. The defaults per type, wizard and Settings; 4. Releases read the types; 5. Workflows screen by category; 6. perf workflow; 7. chore and style workflows; 8. test workflow; 9. build/deps workflow; 10. ci workflow; 11. Release analysis on import; 12. revert workflow; 13. Breaking change modifier"
+type: feature
+area: [workflows, engine, app]
+package: none
+resolves: []
+related: []
 ---
 
 # Intent: workflows by intent

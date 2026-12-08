@@ -23,6 +23,13 @@ prs: []
 release: null
 roadmap: null
 state_note: "intent accepted and spec drafted on 2026-12-05; epic #292 with 6 issues; the prototypes' placement in imported projects is still open"
+type: feature
+area: [workflows, app]
+package: planning
+value: 4
+effort: 4
+resolves: []
+related: []
 ---
 
 # Intent: the SDLC design flow

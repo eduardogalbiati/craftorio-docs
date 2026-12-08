@@ -18,6 +18,11 @@ prs: []
 release: null
 roadmap: null            # unknown at migration
 state_note: "guess: epic and phase 1 closed, every plan step done; phases 2-6 have no plan of their own"
+type: feature
+area: [app, engine, workflows]
+package: none
+resolves: []
+related: []
 ---
 
 # Intent: first project onboarding

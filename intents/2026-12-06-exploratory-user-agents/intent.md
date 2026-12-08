@@ -17,6 +17,13 @@ prs: []
 release: null
 roadmap: null
 state_note: "Opened by the owner on 2026-12-06 after a night of exploratory subagents testing each roadmap stage; problem first, the solution is for the spec."
+type: feature
+area: [workflows, app, engine]
+package: distributed
+value: 4
+effort: 5
+resolves: []
+related: []
 ---
 
 # Intent: exploratory user agents after delivery

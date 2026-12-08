@@ -22,6 +22,13 @@ prs: []
 release: null
 roadmap: null
 state_note: "Opened by the owner on 2026-12-08: tests are a pain for most teams and for Craftorio itself; problem first, the solution is for the spec."
+type: feature
+area: [app, engine, workflows]
+package: distributed
+value: 4
+effort: 5
+resolves: []
+related: []
 ---
 
 # Intent: tests of imported projects — see them, improve them, run them faster

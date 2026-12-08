@@ -25,6 +25,11 @@ prs: []
 release: v1.5.0
 roadmap: null
 state_note: "the study became issues #216-#223, all closed, #217-#223 listed in the 1.5.0 changelog; #9 (the quarantined scenarios) is still open. Migrated from the local branch study/e2e-scenarios, commit 1bf3ee77"
+type: infra
+area: [app]
+package: none
+resolves: []
+related: []
 ---
 
 # Intent: fewer E2E scenarios, grouped by screen

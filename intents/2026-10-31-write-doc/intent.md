@@ -17,6 +17,11 @@ prs: []
 release: null
 roadmap: null            # unknown at migration
 state_note: "guess: phase 1 screens closed (#671 in the old repository); #636, which the documents cite, is not an issue there (perhaps a PR); the plan table was never filled in"
+type: feature
+area: [app, workflows]
+package: none
+resolves: []
+related: []
 ---
 
 # Intent: write doc

@@ -18,6 +18,11 @@ prs: []
 release: null
 roadmap: null            # unknown at migration
 state_note: "guess: the epic is closed in the old repository"
+type: feature
+area: [app, workflows]
+package: none
+resolves: []
+related: []
 ---
 
 # Intent: project mockups

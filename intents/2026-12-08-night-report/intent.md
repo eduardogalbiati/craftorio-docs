@@ -17,6 +17,13 @@ prs: []
 release: null
 roadmap: null
 state_note: "Opened by the owner on 2026-12-08 after an external user wrote, by hand, the morning report of his first night with Craftorio; problem first, the solution is for the spec."
+type: feature
+area: [app, engine, workflows]
+package: autonomy
+value: 5
+effort: 4
+resolves: []
+related: []
 ---
 
 # Intent: the morning report of a night of work

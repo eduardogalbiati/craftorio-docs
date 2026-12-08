@@ -15,7 +15,9 @@ date: 2026-12-08
 - No fluxo com PR o engine garante `Closes #<n>` na descrição do PR.
 - Depois do push, cada issue que deveria ter fechado e continua aberta é fechada com um comentário citando o commit (GitHub e GitLab).
 
-## Fase 1 — Conectores e o atualizador do tracker (#468, #469)
+## Fase 1 — Primeiro eventos e triggers, depois Conectores (#479, #468, #469)
+
+**Decisão (dono, 08/12): arquitetura primeiro.** A run emite eventos (run, etapa/agente começou, terminou, travou; gates; PR; push; release; fábrica ligou/desligou) e uma tela de **Triggers** guarda regras "quando <evento, filtros> então <ações>", gravadas no `.craftorio/project.yaml` ao lado dos triggers de entrada de hoje (#479). Atualizar um tracker, atualizar a documentação, notificar, chamar um webhook ou iniciar outro workflow são **ações**; um evento pode alimentar várias regras (por exemplo, "run entregue" move o card do Jira e atualiza a documentação). O atualizador do tracker abaixo é o primeiro conjunto de ações.
 
 **Configurações › Conectores.** Um cartão por conector, agrupados: Orquestradores (Claude, Codex, …), Hosts de código (GitHub, GitLab), Issue trackers (Jira, Linear, …). Cada cartão: status (conectado / não autenticado / não instalado), para que é usado, Conectar · Configurar · Desconectar. Um projeto cujo remote é GitHub ou GitLab mostra esse conector conectado, sem nenhum passo. Os passos de instalação e login do Setup reusam os mesmos cartões. Tokens guardados como segredos.
 

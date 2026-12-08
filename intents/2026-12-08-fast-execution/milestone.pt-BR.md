@@ -49,7 +49,7 @@ Cada um desses pontos tem o seu intent. Juntos, eles são um objetivo só: mais 
 
 | Pilar | O que entrega | Iniciativa |
 |---|---|---|
-| **Ver e melhorar os testes** | Uma aba Testes, um agente que propõe melhorias com os ganhos, seleção de testes por cobertura em qualquer repositório | [Aba Testes](../2026-12-08-tests-tab/intent.pt-BR.md) · #454, #455 |
+| **Ver e melhorar os testes** | Uma aba Testes com a cobertura e um passo a passo para refatorar e organizar os testes, um agente que propõe melhorias com os ganhos, testes novos isolados por regra | [Aba Testes](../2026-12-08-tests-tab/intent.pt-BR.md) · #454, #455 |
 | **Módulos com contrato** | O Craftorio em módulos, testes por módulo; o formato que os modelos de projeto seguem | [Monólito modular](../2026-11-29-modular-monolith/intent.md) · #172 |
 | **Workers** | Passos determinísticos em outras máquinas, com os agentes locais | [Escala horizontal](../2026-12-06-horizontal-scaling/intent.md) · #373, #380 |
 | **Agendamento sem conflito** | Links de dependência, nada de runs em paralelo nos mesmos arquivos, todas as vagas ocupadas | #381, #379 (dentro da #373) |
@@ -59,8 +59,8 @@ Cada um desses pontos tem o seu intent. Juntos, eles são um objetivo só: mais 
 ## Ordem sugerida
 
 1. **Agendamento** (a #381 está rodando): acaba com os conflitos entre runs em paralelo.
-2. **Seleção de testes por cobertura** (#455): todas as runs ficam mais rápidas, em qualquer repositório.
-3. **A aba Testes** (#454): a pessoa vê os testes e age a partir das propostas.
+2. **Testes novos já saem isolados** (#455): o test writer e o revisor garantem testes unitários com dependências mockadas e E2E por módulo, para nada piorar.
+3. **A aba Testes** (#454): a cobertura e depois a refatoração guiada dos testes existentes mantendo a cobertura, com os ganhos previstos.
 4. **Workers para os passos determinísticos** (#380, depois a #373).
 5. **Modelos de projeto** (#456).
 

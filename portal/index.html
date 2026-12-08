@@ -114,7 +114,7 @@ a.card:hover{border-color:var(--line2);transform:translateY(-2px)}
 .legend .r{margin-left:auto;color:var(--dim)}
 
 /* ---------- now ---------- */
-.now{display:grid;grid-template-columns:1fr 1fr 1fr 300px;gap:12px;align-items:stretch}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 300px;gap:12px;align-items:stretch}
 .slotc{padding:16px 18px 16px;display:flex;flex-direction:column}
 .slotc .k{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim)}
 .slotc .k b{color:var(--acc);font-weight:500}
@@ -287,7 +287,7 @@ footer .wrap span:last-child{margin-left:auto}
 @media(max-width:1180px){
   h1{font-size:42px}
   .head{flex-wrap:wrap;gap:24px}.kpis{margin-left:0}.kpi:first-child{border-left:0;padding-left:0}
-  .now{grid-template-columns:1fr 1fr 1fr}.done{grid-column:1/-1}
+  .now{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.done{grid-column:1/-1}
   .board,.rail{gap:8px}.rh b{font-size:32px}
   .lanes{grid-template-columns:1fr 1fr}
   .flow{grid-template-columns:repeat(3,1fr);row-gap:30px}.flow::before,.flow::after{display:none}
@@ -709,6 +709,11 @@ h1 em.w{color:var(--warn)}
   .pk.s-hoje .pkh .pstage{font-size:12.5px}
   .live{font-size:12.5px}
 }
+
+/* mobile: never wider than the screen (long live titles must not widen the grid) */
+.now>*{min-width:0}
+@media (max-width:760px){.now{grid-template-columns:minmax(0,1fr)}}
+html,body{overflow-x:clip}
 </style>
 
 </head>

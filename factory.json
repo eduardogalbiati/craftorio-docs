@@ -1,0 +1,764 @@
+{
+ "v": 1,
+ "updatedAt": "2026-12-12T15:02:01.445Z",
+ "dateISO": "2026-12-12T15:02:01.445Z",
+ "lastActivity": "2026-12-12T15:02:01.445Z",
+ "status": "running",
+ "stages": [
+  "Plano",
+  "Código",
+  "Revisão",
+  "Testes",
+  "Merge"
+ ],
+ "slots": [
+  null,
+  null,
+  null,
+  {
+   "n": "#714",
+   "title": "The Oracle analyses the whole run when a gate appears",
+   "stage": 1,
+   "label": "código, rodada 3",
+   "package": "code-build",
+   "pr": true
+  },
+  null,
+  null,
+  null
+ ],
+ "lanes": {
+  "machine": 3,
+  "pr": 4
+ },
+ "release": null,
+ "yard": {
+  "ideas": 7,
+  "design": [
+   "#673",
+   "#592",
+   "#583",
+   "#564",
+   "#561",
+   "#553",
+   "#551",
+   "#550",
+   "#534",
+   "#460",
+   "#386"
+  ],
+  "ready": {
+   "chain": [],
+   "unlocked": null,
+   "free": [
+    "#717",
+    "#718",
+    "#719",
+    "#723",
+    "#720",
+    "#722",
+    "#721"
+   ]
+  },
+  "paused": [
+   "#623",
+   "#627",
+   "#625",
+   "#626",
+   "#624",
+   "#608",
+   "#593",
+   "#637",
+   "#638",
+   "#504",
+   "#502"
+  ],
+  "plan": {
+   "rule": "stage",
+   "at": "2026-12-12T15:02:01.445Z",
+   "cars": [
+    {
+     "k": "#717",
+     "n": [
+      "#717",
+      "#718"
+     ],
+     "s": 3,
+     "a": "2026-12-12T15:12:01.445Z",
+     "b": "2026-12-12T16:45:01.445Z",
+     "est": false,
+     "why": "dep",
+     "wait": [
+      "#714"
+     ],
+     "hold": [],
+     "dep": [
+      "#714"
+     ],
+     "cx": 4,
+     "imp": 5,
+     "min": 93,
+     "gate": null,
+     "stg": "Onboarding: wizard analy",
+     "unl": 0,
+     "wide": false,
+     "by": [
+      "#714"
+     ],
+     "cpl": true,
+     "cplRun": true
+    },
+    {
+     "k": "#719",
+     "n": [
+      "#719",
+      "#723"
+     ],
+     "s": 4,
+     "a": "2026-12-12T15:12:01.445Z",
+     "b": "2026-12-12T16:30:01.445Z",
+     "est": false,
+     "why": "dep",
+     "wait": [
+      "#714"
+     ],
+     "hold": [],
+     "dep": [
+      "#714"
+     ],
+     "cx": 3,
+     "imp": 4,
+     "min": 78,
+     "gate": null,
+     "stg": "Onboarding: wizard analy",
+     "unl": 0,
+     "wide": false,
+     "by": [
+      "#714"
+     ],
+     "cpl": false
+    },
+    {
+     "k": "#721",
+     "n": [
+      "#721"
+     ],
+     "s": 4,
+     "a": "2026-12-12T16:30:01.445Z",
+     "b": "2026-12-12T17:48:01.445Z",
+     "est": false,
+     "why": "dep",
+     "wait": [
+      "#714"
+     ],
+     "hold": [],
+     "dep": [
+      "#714"
+     ],
+     "cx": 3,
+     "imp": 4,
+     "min": 78,
+     "gate": null,
+     "stg": "Onboarding: wizard analy",
+     "unl": 0,
+     "wide": false,
+     "by": [
+      "#714"
+     ],
+     "cpl": false
+    },
+    {
+     "k": "#720",
+     "n": [
+      "#720"
+     ],
+     "s": 5,
+     "a": "2026-12-12T15:12:01.445Z",
+     "b": "2026-12-12T16:45:01.445Z",
+     "est": false,
+     "why": "dep",
+     "wait": [
+      "#714"
+     ],
+     "hold": [],
+     "dep": [
+      "#714"
+     ],
+     "cx": 4,
+     "imp": 5,
+     "min": 93,
+     "gate": null,
+     "stg": "Onboarding: wizard analy",
+     "unl": 0,
+     "wide": false,
+     "by": [
+      "#714"
+     ],
+     "cpl": false
+    },
+    {
+     "k": "#722",
+     "n": [
+      "#722"
+     ],
+     "s": 6,
+     "a": "2026-12-12T15:12:01.445Z",
+     "b": "2026-12-12T16:30:01.445Z",
+     "est": false,
+     "why": "dep",
+     "wait": [
+      "#714"
+     ],
+     "hold": [],
+     "dep": [
+      "#714"
+     ],
+     "cx": 3,
+     "imp": 4,
+     "min": 78,
+     "gate": null,
+     "stg": "Onboarding: wizard analy",
+     "unl": 0,
+     "wide": false,
+     "by": [
+      "#714"
+     ],
+     "cpl": false
+    }
+   ],
+   "end": "2026-12-12T17:48:01.445Z",
+   "flow": {
+    "cars": [
+     {
+      "k": "#719",
+      "n": [
+       "#719",
+       "#723"
+      ],
+      "s": 3,
+      "a": "2026-12-12T15:12:01.445Z",
+      "b": "2026-12-12T16:30:01.445Z",
+      "est": false,
+      "why": "dep",
+      "wait": [
+       "#714"
+      ],
+      "hold": [],
+      "dep": [
+       "#714"
+      ],
+      "cx": 3,
+      "imp": 4,
+      "min": 78,
+      "gate": null,
+      "stg": "Onboarding: wizard analy",
+      "unl": 0,
+      "wide": false,
+      "by": [
+       "#714"
+      ],
+      "cpl": true,
+      "cplRun": true
+     },
+     {
+      "k": "#722",
+      "n": [
+       "#722"
+      ],
+      "s": 3,
+      "a": "2026-12-12T16:30:01.445Z",
+      "b": "2026-12-12T17:48:01.445Z",
+      "est": false,
+      "why": "branch",
+      "wait": [
+       "#714"
+      ],
+      "hold": [
+       "#719",
+       "#723"
+      ],
+      "dep": [
+       "#714"
+      ],
+      "cx": 3,
+      "imp": 4,
+      "min": 78,
+      "gate": null,
+      "stg": "Onboarding: wizard analy",
+      "unl": 0,
+      "wide": false,
+      "by": [
+       "#714"
+      ],
+      "cpl": false
+     },
+     {
+      "k": "#721",
+      "n": [
+       "#721"
+      ],
+      "s": 3,
+      "a": "2026-12-12T18:03:01.445Z",
+      "b": "2026-12-12T19:21:01.445Z",
+      "est": false,
+      "why": "branch",
+      "wait": [
+       "#714"
+      ],
+      "hold": [
+       "#719",
+       "#723"
+      ],
+      "dep": [
+       "#714"
+      ],
+      "cx": 3,
+      "imp": 4,
+      "min": 78,
+      "gate": null,
+      "stg": "Onboarding: wizard analy",
+      "unl": 0,
+      "wide": false,
+      "by": [
+       "#714"
+      ],
+      "cpl": false
+     },
+     {
+      "k": "#720",
+      "n": [
+       "#720"
+      ],
+      "s": 3,
+      "a": "2026-12-12T19:21:01.445Z",
+      "b": "2026-12-12T20:54:01.445Z",
+      "est": false,
+      "why": "branch",
+      "wait": [
+       "#714"
+      ],
+      "hold": [
+       "#719",
+       "#723"
+      ],
+      "dep": [
+       "#714"
+      ],
+      "cx": 4,
+      "imp": 5,
+      "min": 93,
+      "gate": null,
+      "stg": "Onboarding: wizard analy",
+      "unl": 0,
+      "wide": false,
+      "by": [
+       "#714"
+      ],
+      "cpl": false
+     },
+     {
+      "k": "#717",
+      "n": [
+       "#717",
+       "#718"
+      ],
+      "s": 4,
+      "a": "2026-12-12T16:30:01.445Z",
+      "b": "2026-12-12T18:03:01.445Z",
+      "est": false,
+      "why": "branch",
+      "wait": [
+       "#714"
+      ],
+      "hold": [
+       "#719",
+       "#723"
+      ],
+      "dep": [
+       "#714"
+      ],
+      "cx": 4,
+      "imp": 5,
+      "min": 93,
+      "gate": null,
+      "stg": "Onboarding: wizard analy",
+      "unl": 0,
+      "wide": false,
+      "by": [
+       "#714"
+      ],
+      "cpl": false
+     }
+    ],
+    "end": "2026-12-12T20:54:01.445Z"
+   },
+   "run": [
+    {
+     "k": "#714",
+     "s": 3,
+     "a": "2026-12-12T13:45:22.541Z",
+     "b": "2026-12-12T15:12:01.445Z",
+     "over": false,
+     "est": false,
+     "cx": 3,
+     "imp": 4,
+     "min": 78
+    }
+   ],
+   "stuck": [],
+   "gatesAssumed": false,
+   "dur": {
+    "med": {
+     "1": 31,
+     "2": 39,
+     "3": 78,
+     "4": 93,
+     "5": 69
+    },
+    "n": 230
+   }
+  }
+ },
+ "titles": {
+  "#717": "The import respects who merges",
+  "#718": "The import sees how the project publishes",
+  "#719": "The import sees the real tests and tools",
+  "#723": "The import reads people, languages and near-empty projects right",
+  "#720": "The import asks every question with the reading's…",
+  "#722": "The import's Oracle reads the repository it is importing",
+  "#721": "The import loses nothing: queued analyses survive a restart,…",
+  "#673": "Every human gate takes a free answer, and a resumed run…",
+  "#592": "Bring in the skills a person already has",
+  "#583": "Project activity: commits by person, pull requests, time to…",
+  "#564": "The Run screen reads as a conversation, with what each step…",
+  "#561": "The Roadmap shows a partial run and the tasks it left",
+  "#553": "Roadmap pause line and an insert point between stages",
+  "#551": "Roadmap branch groups: stages on their own branch, merged by…",
+  "#550": "Disable a release line on the roadmap so a planned release…",
+  "#534": "Night watch: the Oracle gets one permission per decision…",
+  "#460": "Self-healing the owner can turn on",
+  "#386": "The sidebar is grouped by kind of work, Workflows is one…",
+  "#623": "New menu 2: the live runs on the bar, with a panel of what…",
+  "#627": "New menu 6: the probe's offer, its launch and its report",
+  "#625": "New menu 4: the Home, the first screen of the day",
+  "#626": "New menu 5: \"What matters\", the project in five boxes with a…",
+  "#624": "New menu 3: the Oracle and the notices live on the bar, one…",
+  "#608": "\"How it works\" in the project's settings",
+  "#593": "pt-BR: say merge, not mesclar, and keep the words Brazilian…",
+  "#637": "Run the changed screens' E2E here before opening a pull…",
+  "#638": "The Roadmap foresees the files a change really touches, so…",
+  "#504": "New mockup starts with where it comes from",
+  "#502": "Mockups: the UI kit is generated first, before any mockup…"
+ },
+ "branches": [
+  {
+   "name": "refactor/modules",
+   "package": "refactor",
+   "today": 0,
+   "list": []
+  }
+ ],
+ "created": {
+  "today": 53,
+  "list": [
+   "#723",
+   "#722",
+   "#721",
+   "#720",
+   "#719"
+  ],
+  "window": "24h"
+ },
+ "delivered": {
+  "window": "24h",
+  "today": 43,
+  "byPackage": {
+   "code-build": 43
+  },
+  "list": [
+   {
+    "n": "#582",
+    "t": "The import reads the README and the project's AI…"
+   },
+   {
+    "n": "#698",
+    "t": "An issue without an Expected files section is scheduled from…"
+   },
+   {
+    "n": "#703",
+    "t": "A PR red only on the commit subject rule loops in ci"
+   },
+   {
+    "n": "#691",
+    "t": "Resuming a run whose work already landed"
+   },
+   {
+    "n": "#704",
+    "t": "The issue contract check looks for code paths in the…"
+   }
+  ],
+  "numbers": [
+   582,
+   698,
+   703,
+   691,
+   704,
+   690,
+   652,
+   694,
+   692,
+   689,
+   699,
+   688,
+   696,
+   697,
+   687,
+   686,
+   685,
+   684,
+   667,
+   568,
+   600,
+   647,
+   654,
+   640,
+   651,
+   577,
+   567,
+   644,
+   639,
+   661,
+   660,
+   580,
+   646,
+   607,
+   645,
+   535,
+   621,
+   578,
+   622,
+   613,
+   601,
+   606,
+   576
+  ]
+ },
+ "kpis": {
+  "closed30": 435,
+  "life": 1.1
+ },
+ "uptime": {
+  "days": [
+   {
+    "date": "2026-12-06",
+    "hours": [
+     1,
+     0.62,
+     1,
+     1,
+     1,
+     0.41,
+     0.23,
+     0.05,
+     0,
+     0,
+     0,
+     0.36,
+     0.83,
+     1,
+     0.86,
+     0.9,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "date": "2026-12-07",
+    "hours": [
+     0.63,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0.66,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.19,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "date": "2026-12-08",
+    "hours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0.48,
+     0,
+     0.26,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0.98,
+     0.21,
+     0.21,
+     0.96,
+     1,
+     0.97,
+     0.86
+    ]
+   },
+   {
+    "date": "2026-12-09",
+    "hours": [
+     1,
+     1,
+     0.98,
+     0.57,
+     0.04,
+     0.3,
+     0.17,
+     0.87,
+     1,
+     0.59,
+     0.77,
+     0.58,
+     0.94,
+     0.44,
+     0.98,
+     0.69,
+     0.18,
+     0.99,
+     0.81,
+     0.95,
+     0.59,
+     0.99,
+     0.99,
+     0.99
+    ]
+   },
+   {
+    "date": "2026-12-10",
+    "hours": [
+     1,
+     1,
+     0.99,
+     1,
+     0.33,
+     0.58,
+     0,
+     0.49,
+     1,
+     1,
+     0.98,
+     0.42,
+     1,
+     0.66,
+     1,
+     1,
+     0.46,
+     0.61,
+     0.8,
+     1,
+     1,
+     0.5,
+     0.54,
+     1
+    ]
+   },
+   {
+    "date": "2026-12-11",
+    "hours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0.75,
+     0.88,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0.55,
+     0.78
+    ]
+   },
+   {
+    "date": "2026-12-12",
+    "hours": [
+     1,
+     1,
+     0.98,
+     0.97,
+     0,
+     0,
+     0,
+     0,
+     0.98,
+     1,
+     0.47,
+     0.52,
+     0.01,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  ],
+  "streakHours": 5,
+  "weekPct": 74,
+  "source": "runs"
+ },
+ "main": {
+  "issues": 121,
+  "since": "v1.11.1"
+ }
+}

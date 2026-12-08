@@ -778,6 +778,29 @@ main,.nav,footer{transition:opacity .18s ease}
   .pill.fut{opacity:0;pointer-events:none}
 }
 
+/* ---------- a5 v4: working hours as one quiet strip ---------- */
+.upt,#v-overview .upt{display:block;width:auto;max-width:none;padding:0;border:0;background:none;margin-top:22px}
+.uline{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-size:13.5px;color:var(--soft);margin-bottom:8px}
+.utxt b{font-weight:600;color:var(--ink)}
+.utxt::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:9px;vertical-align:1px}
+.upt.off .utxt::before{background:#5a6276}.upt.off .utxt b{color:var(--soft)}
+.uwin{font-size:12px;color:var(--dim);white-space:nowrap}
+.ustrip{display:flex;height:7px;cursor:crosshair;padding:8px 0;margin:-8px 0;background-clip:content-box}
+.ustrip i{flex:1 1 0;min-width:0;height:7px;background:#262b37;transition:background .6s,opacity .6s}
+.ustrip i.on{background:var(--ok)}
+.ustrip i.part{background:rgba(74,222,128,.42)}
+.ustrip i.fut{opacity:0}
+.ustrip i.first{border-radius:4px 0 0 4px}
+.ustrip i.last{border-radius:0 4px 4px 0}
+.udays{display:flex;margin-top:9px}
+.udays span{flex:1 1 0;min-width:0;font-size:11px;color:var(--dim);border-left:1px solid var(--line2);padding-left:5px;line-height:1;text-transform:lowercase;overflow:hidden;white-space:nowrap}
+.udays span:last-child{color:var(--soft)}
+@media(max-width:760px){
+  #v-overview .upt{margin-top:18px}
+  .uline{font-size:13px}
+  .udays span{padding-left:3px;font-size:10.5px}
+}
+
 .now>*{min-width:0}
 @media (max-width:760px){.now{grid-template-columns:minmax(0,1fr)}}
 html,body{overflow-x:clip}
@@ -1437,45 +1460,41 @@ function renderRelease(){
     if(ch)ch.style.display=ok?'none':'';});
   if(changed)applyStatic();
 }
-/* ---- working hours, last 7 days: built once, then only the dots or pills that changed are touched ---- */
-var UBANDS=[['madrugada',0],['manhã',6],['tarde',12],['noite',18]];
+/* ---- working hours: the last 7 days as one thin strip of hourly segments. Built once; a poll only changes
+        the class of the segments that changed. ---- */
 function upState(v){return v==null?'fut':v>=0.75?'on':v>0?'part':'off';}
 function renderUptime(inst){
-  var box=$('f-uptime'),U=FACTORY.uptime,b,k,h;if(!box)return;
+  var box=$('f-uptime'),U=FACTORY.uptime,i;if(!box)return;
   if(!U||!U.days||!U.days.length){box.hidden=true;return;}box.hidden=false;
-  var loc=LANG==='pt'?'pt-BR':'en-US',key=LANG+U.days.map(function(d){return d.date;}).join();
+  var loc=LANG==='pt'?'pt-BR':'en-US',nd=U.days.length,key=LANG+U.days.map(function(d){return d.date;}).join();
   if(box._key!==key){box._key=key;
-    var o='<div class="ugrid"><h3>'+T_('Horário de funcionamento')+'<span>'+T_('últimos 7 dias')+'</span></h3><div class="uhd">'+UBANDS.map(function(x){return '<span><em>'+x[1]+'h</em>'+T_(x[0])+'</span>';}).join('')+'</div>';
-    U.days.forEach(function(d,di){var dt=new Date(d.date+'T12:00:00'),last=di===U.days.length-1,wd=dt.toLocaleDateString(loc,{weekday:'short'}).replace('.','');
-      o+='<div class="ur'+(last?' today':'')+'" data-d="'+di+'" data-wd="'+esc(wd)+'"><span class="ud">'+esc(wd)+' '+dt.getDate()+(last?'<em>'+T_('hoje')+'</em>':'')+'</span><div class="ub">';
-      for(b=0;b<4;b++){o+='<span class="band">';for(k=0;k<6;k++)o+='<i class="dot" data-h="'+(b*6+k)+'"></i>';o+='</span>';}
-      o+='</div><div class="up">';for(b=0;b<4;b++)o+='<i class="pill" data-b="'+b+'"><b></b></i>';o+='</div></div>';});
-    o+='</div><div class="usum"><b id="u-streak"></b><span id="u-week"></span></div>';
-    box.innerHTML=o;}
-  var rows=box.querySelectorAll('.ur');
-  U.days.forEach(function(d,di){var r=rows[di];if(!r)return;var dots=r.querySelectorAll('.dot'),pills=r.querySelectorAll('.pill');
-    for(h=0;h<24;h++){var c='dot '+upState(d.hours[h]);if(dots[h].className!==c)dots[h].className=c;}
-    for(b=0;b<4;b++){var sum=0,n=0;for(k=0;k<6;k++){var v=d.hours[b*6+k];if(v!=null){sum+=v;n++;}}
-      var pc=n?Math.round(sum/n*100):-1,p=pills[b];if(p._pc!==pc){p._pc=pc;p.className='pill'+(pc<0?' fut':'');p.firstChild.style.width=Math.max(pc,0)+'%';}}});
+    var o='<div class="uline"><span class="utxt" id="u-txt"></span><span class="uwin">'+T_('últimos 7 dias')+'</span></div><div class="ustrip" id="u-strip">';
+    for(i=0;i<nd*24;i++)o+='<i></i>';
+    o+='</div><div class="udays">';
+    U.days.forEach(function(d,di){var dt=new Date(d.date+'T12:00:00');o+='<span>'+(di===nd-1?T_('hoje'):esc(dt.toLocaleDateString(loc,{weekday:'short'}).replace('.','')))+'</span>';});
+    box.innerHTML=o+'</div>';}
+  var seg=$('u-strip').children,last=-1,flat=[];
+  U.days.forEach(function(d){for(i=0;i<24;i++)flat.push(d.hours[i]);});
+  for(i=0;i<flat.length;i++)if(flat[i]!=null)last=i;
+  for(i=0;i<seg.length;i++){var c=upState(flat[i])+(i===0?' first':'')+(i===last?' last':'');if(seg[i].className!==c)seg[i].className=c;}
   var sh=U.streakHours||0,off=FACTORY.status==='off'||!sh;
-  setHTML($('u-streak'),off?T_('Desligada agora'):sh>=48?F_('Ligada há {0} dias',Math.floor(sh/24)):Math.round(sh)===1?T_('Ligada há 1 hora'):F_('Ligada há {0} horas',Math.round(sh)),inst);
-  $('u-streak').className=off?'off':'';
-  setHTML($('u-week'),F_('{0}% da semana',Math.round(U.weekPct||0)),inst);
+  box.classList.toggle('off',off);
+  setHTML($('u-txt'),'<b>'+(off?T_('Desligada agora'):sh>=48?F_('Ligada há {0} dias',Math.floor(sh/24)):Math.round(sh)===1?T_('Ligada há 1 hora'):F_('Ligada há {0} horas',Math.round(sh)))+'</b> · '+F_('{0}% da semana',Math.round(U.weekPct||0)),inst);
 }
-/* tooltip: hover on desktop, tap on the phone */
+/* tooltip: the hour under the pointer (or the finger), found by its x position on the strip */
 var utip=document.createElement('div'),utT;utip.className='utip';document.body.appendChild(utip);
 function upTip(e){
-  var t=e.target.closest&&e.target.closest('#f-uptime .dot,#f-uptime .pill');
-  if(!t||!FACTORY.uptime){utip.classList.remove('on');return;}
-  var r=t.closest('.ur'),d=FACTORY.uptime.days[+r.dataset.d],wd=r.dataset.wd,txt,v;
-  function st(pc){return pc>=100?T_('ligada')+' 100%':pc>0?T_('ligada')+' '+pc+'%':T_('desligada ').trim();}
-  if(t.dataset.h!=null){var hh=+t.dataset.h;v=d.hours[hh];if(v==null){utip.classList.remove('on');return;}txt=wd+', '+hh+'h–'+(hh+1)+'h · '+st(Math.round(v*100));}
-  else{var bb=+t.dataset.b;if(t._pc<0){utip.classList.remove('on');return;}txt=wd+', '+T_(UBANDS[bb][0])+' ('+bb*6+'h–'+(bb*6+6)+'h) · '+st(t._pc);}
-  utip.textContent=txt;var q=t.getBoundingClientRect();
-  utip.style.left=Math.max(8,Math.min(window.innerWidth-utip.offsetWidth-8,q.left+q.width/2-utip.offsetWidth/2))+'px';utip.style.top=(q.top-36)+'px';utip.classList.add('on');
-  clearTimeout(utT);if(e.type==='click')utT=setTimeout(function(){utip.classList.remove('on');},2600);
+  var st=$('u-strip'),U=FACTORY.uptime;if(!st||!U||!e.target.closest||!e.target.closest('#u-strip')){utip.classList.remove('on');return;}
+  var q=st.getBoundingClientRect(),n=U.days.length*24,x=(e.touches&&e.touches[0]?e.touches[0].clientX:e.clientX),idx=Math.max(0,Math.min(n-1,Math.floor((x-q.left)/q.width*n)));
+  var di=Math.floor(idx/24),hh=idx%24,d=U.days[di],v=d.hours[hh];
+  if(v==null){utip.classList.remove('on');return;}
+  var wd=new Date(d.date+'T12:00:00').toLocaleDateString(LANG==='pt'?'pt-BR':'en-US',{weekday:'short'}).replace('.',''),pc=Math.round(v*100);
+  utip.textContent=wd+', '+hh+'h–'+(hh+1)+'h · '+(pc>0?T_('ligada')+' '+pc+'%':T_('desligada ').trim());
+  utip.style.left=Math.max(8,Math.min(window.innerWidth-utip.offsetWidth-8,x-utip.offsetWidth/2))+'px';utip.style.top=(q.top-38)+'px';utip.classList.add('on');
+  clearTimeout(utT);if(e.type!=='mousemove')utT=setTimeout(function(){utip.classList.remove('on');},2600);
 }
-if($('f-uptime')){$('f-uptime').addEventListener('mouseover',upTip);$('f-uptime').addEventListener('click',upTip);$('f-uptime').addEventListener('mouseleave',function(){utip.classList.remove('on');});
+if($('f-uptime')){['mousemove','click','touchstart'].forEach(function(ev){$('f-uptime').addEventListener(ev,upTip,{passive:true});});
+  $('f-uptime').addEventListener('mouseleave',function(){utip.classList.remove('on');});
   window.addEventListener('scroll',function(){utip.classList.remove('on');},{passive:true});}
 function renderPage(inst){
   var F=FACTORY,s=stats(F),h,note='',cInst=!!inst&&F.status==='off',dp=dateParts(F);

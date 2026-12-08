@@ -39,8 +39,9 @@ Running tests is the slowest and most expensive part of a run, and it gets worse
 
 - **A Tests tab on every imported project**, next to Security and Quality: coverage (overall and by area), the map of how tests are organised (by folder or module, by type: unit, integration, E2E), suite time and the slowest files, flaky tests, and whether the suite can run in parallel and how.
 - **Deterministic first.** Coverage, timings, the test-to-source map and flakiness come from running the suite and reading its results, with no model.
-- **A tests agent in the tab.** It reads that data and the code and proposes improvements, each with its **expected gain** (minutes, cost per run, risk): split a slow file, isolate shared state so tests can run in parallel, remove duplicated tests, add missing coverage on risky code, choose tests by coverage (#455). Each proposal can become an issue or a roadmap item with one click.
-- **Faster runs on any repository.** A run selects tests from the coverage map when it is fresh and falls back to the import graph and then the whole suite when it is not (#455). The whole suite still runs at release and at night.
+- **A tests agent in the tab.** It reads that data and the code and proposes improvements, each with its **expected gain** (minutes, cost per run, risk): split a slow file, isolate shared state so tests can run in parallel, remove duplicated tests, add missing coverage on risky code. Each proposal can become an issue or a roadmap item with one click.
+- **A guided path to better tests**, step by step in the tab, each step with its predicted gain: (1) **see the coverage**; (2) **refactor the tests keeping the coverage**, which is the safety net when changing tests (tests have no tests of their own); (3) **organise them**: unit tests isolated with their dependencies mocked, E2E grouped by module, so a run tests only the touched module without guessing; (4) **run in parallel**, and on a worker if one is connected. No map of "what affects what" is needed once the tests are organised.
+- **New tests come out right** (#455): the test writer writes isolated unit tests and E2E grouped by module, and the reviewer blocks the ones that aren't, so the problem does not come back.
 - **Deterministic steps on other machines.** With the horizontal scaling intent, the steps the orchestrator runs without a model (suites, checks, builds) can run on configured workers while the agents stay local: "run this workflow here, its suites there".
 - **New projects start right.** A project created by Craftorio (project templates) comes with coverage, a parallel-ready test layout and this tab already working.
 
@@ -49,7 +50,7 @@ Running tests is the slowest and most expensive part of a run, and it gets worse
 - **People with an imported project:** see their tests' state and act on proposals.
 - **Craftorio's own repository:** the first project to use it (the modular monolith refactor and #175 are its in-house version).
 - **App:** a Tests tab on the project screen (like Security and Quality), proposals as issues.
-- **Engine:** coverage collection and storage, the test selector (#455), suite timing and flakiness records, workers for deterministic steps (horizontal scaling), the tests agent.
+- **Engine:** coverage collection and storage, suite timing and flakiness records, the test writer and reviewer rules (#455), workers for deterministic steps (horizontal scaling), the tests agent.
 
 ## Constraints
 
@@ -61,11 +62,11 @@ Running tests is the slowest and most expensive part of a run, and it gets worse
 
 ## Open questions
 
-1. **Where to start:** the Tests tab (visibility) first, or test selection by coverage (#455) first, since it speeds up every run?
+1. **Where to start:** the rules for new tests (#455) first, so nothing gets worse, then the tab with coverage and the guided refactor path?
 2. **Coverage cadence:** collect at night, at each release, or on demand from the tab?
 3. **The agent's proposals:** issues in the project's backlog, or a dedicated "test improvements" roadmap stage?
 4. **Workers:** reuse the GitHub Actions POC (#380) as the first kind of worker for suites, or a machine of the person's own?
 5. **Flakiness:** quarantine automatically (with a gate) or only report?
 6. **Craftorio's own tests:** run the modular monolith steps (#173, #174, #175) as the first application of this intent, or keep them separate?
 
-Related: #454 (epic), #455 (coverage-based selection), #373 (horizontal scaling epic), #380 (GitHub Actions workers POC), #172 (modular monolith), #175 (Craftorio's selection by module, held), #153 (Security tab).
+Related: #454 (epic), #455 (new tests isolated, enforced by the test writer and reviewer), #373 (horizontal scaling epic), #380 (GitHub Actions workers POC), #172 (modular monolith), #175 (Craftorio's selection by module, held), #153 (Security tab).

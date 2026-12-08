@@ -49,7 +49,7 @@ Each of these has its own intent. Together they are one goal: more delivered iss
 
 | Pillar | What it gives | Initiative |
 |---|---|---|
-| **See and improve tests** | A Tests tab, an agent proposing improvements with their gains, test selection by coverage on any repository | [Tests tab](../2026-12-08-tests-tab/intent.md) · #454, #455 |
+| **See and improve tests** | A Tests tab with coverage and a guided path to refactor and organise tests, an agent proposing improvements with their gains, new tests isolated by rule | [Tests tab](../2026-12-08-tests-tab/intent.md) · #454, #455 |
 | **Modules with contracts** | Craftorio in modules, tests by module; the layout templates follow | [Modular monolith](../2026-11-29-modular-monolith/intent.md) · #172 |
 | **Workers** | Deterministic steps on other machines while agents stay local | [Horizontal scaling](../2026-12-06-horizontal-scaling/intent.md) · #373, #380 |
 | **Scheduling without conflicts** | Dependency links, no parallel runs on the same files, every slot busy | #381, #379 (under #373) |
@@ -59,8 +59,8 @@ Each of these has its own intent. Together they are one goal: more delivered iss
 ## Suggested order
 
 1. **Scheduling** (#381 is running): stops conflicts between parallel runs.
-2. **Test selection by coverage** (#455): every run gets faster, on any repository.
-3. **The Tests tab** (#454): people see their tests and act on proposals.
+2. **New tests come out isolated** (#455): the test writer and the reviewer enforce unit tests with mocked dependencies and E2E by module, so nothing gets worse.
+3. **The Tests tab** (#454): coverage, then a guided refactor of the existing tests keeping coverage, with predicted gains.
 4. **Workers for deterministic steps** (#380, then #373).
 5. **Templates** (#456).
 

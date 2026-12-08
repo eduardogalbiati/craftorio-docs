@@ -1155,7 +1155,7 @@ function docOf(k){var d=DOCS[k];return d?(LANG==='pt'&&d.pt?d.pt:d.en):null;}
 function inl(s){
   s=esc(s).replace(/>/g,'&gt;');
   s=s.replace(/`([^`]+)`/g,function(m,c){return '<code>'+c+'</code>';});
-  s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g,function(m,a,u){return '<img alt="'+a+'" src="'+(/^(https?:|\/)/.test(u)?u:WORK+NAME+'/'+u)+'" loading="lazy">';});
+  s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g,function(m,a,u){var m2=/^(?:\.\.\/)+(assets\/.+)$/.exec(u);return '<img alt="'+a+'" src="'+(/^(https?:|\/)/.test(u)?u:m2?'https://raw.githubusercontent.com/eduardogalbiati/craftorio-docs/main/'+m2[1]:WORK+NAME+'/'+u)+'" loading="lazy">';});
   s=s.replace(/\[([^\]]+)\]\(([^)\s]+)[^)]*\)/g,function(m,a,u){
     if(/^https?:/.test(u))return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+a+'</a>';
     var o=/^\.\.\/([^\/]+)\//.exec(u);if(o)return '<a href="item.html?item='+encodeURIComponent(o[1])+'">'+a+'</a>';

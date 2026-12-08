@@ -1,5 +1,7 @@
 ---
 item: 2026-12-08-fast-execution
+title: Fast, scalable execution
+summary: "More delivered issues per hour and per dollar: tests, modules, workers, scheduling, cost per step, templates."
 issue: "eduardogalbiati/craftorio#457"
 doc_stage: plan
 status: proposed

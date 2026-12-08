@@ -1,5 +1,7 @@
 ---
 item: 2026-12-08-fast-execution
+title: Execução rápida e escalável
+summary: "Mais issues entregues por hora e por dólar: testes, módulos, workers, agendamento, custo por passo, modelos."
 issue: "eduardogalbiati/craftorio#457"
 doc_stage: plan
 status: proposed

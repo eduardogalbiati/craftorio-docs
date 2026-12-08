@@ -16,7 +16,9 @@ translation: spec.pt-BR.md
 - On the PR path the engine ensures the PR description holds `Closes #<n>`.
 - After the push, each issue that should have closed and is still open is closed with a comment naming the commit (GitHub and GitLab).
 
-## Phase 1 — Connectors and the tracker updater (#468, #469)
+## Phase 1 — Run events and triggers first, then Connectors (#479, #468, #469)
+
+**Decision (owner, 2026-12-08): architecture first.** The run emits events (run, step/agent started, finished, stuck; gates; PR; push; release; factory on/off) and a **Triggers** screen holds rules "when <event, filters> then <actions>", stored in `.craftorio/project.yaml` beside today's inbound triggers (#479). Updating a tracker, updating the documentation, notifying, a webhook or starting another workflow are **actions**; one event can feed several rules (e.g. "run delivered" moves the Jira card and updates the docs). The tracker updater below is the first action set.
 
 **Settings › Connectors.** One card per connector, grouped: Orchestrators (Claude, Codex, …), Code hosts (GitHub, GitLab), Issue trackers (Jira, Linear, …). Each card: status (connected / not signed in / not installed), what it is used for, Connect · Configure · Disconnect. A project whose remote is GitHub or GitLab shows that connector connected with no step. Setup's install and sign-in steps reuse the same cards. Tokens are stored as secrets.
 

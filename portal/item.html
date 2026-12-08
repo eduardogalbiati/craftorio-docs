@@ -1,22 +1,1295 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Craftorio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/icon.png">
-<link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/reader.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/15.0.7/marked.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.4/purify.min.js"></script>
-<script src="assets/order.js"></script>
-<script src="assets/reader.js"></script>
+<title>Craftorio · construído em público</title>
+<style>
+:root{
+  --bg:#0e1014;--panel:#151820;--panel2:#1b1f29;--line:#262b37;--line2:#323848;
+  --ink:#e6e8ee;--soft:#b4bacb;--dim:#8a91a3;
+  --acc:#7c9cff;--accdim:#3d4a7a;--ok:#4ade80;--warn:#facc15;
+  --disp:"Segoe UI",system-ui,sans-serif;
+  --sans:"Segoe UI",system-ui,sans-serif;
+  --mono:"Cascadia Code",Consolas,"SF Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:stretch;gap:36px;height:60px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{display:block}
+.brand b{font:700 20px/1 var(--disp);letter-spacing:-.02em}
+.brand span{font-size:12.5px;color:var(--dim);margin-left:2px;white-space:nowrap}
+.nav{display:flex;align-items:stretch;gap:26px;margin-left:8px}
+.nav a{position:relative;display:flex;align-items:center;gap:6px;color:var(--soft);font-size:14.5px;white-space:nowrap;transition:color .15s}
+.nav a:hover{color:var(--ink)}
+.nav a sup{font:11px var(--mono);color:var(--dim);position:relative;top:-1px}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.nav a.on{color:var(--ink);font-weight:500}
+.nav a.on::after{transform:scaleX(1)}
+.bar .right{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:13px;color:var(--soft);white-space:nowrap}
+.bar .right b{color:var(--ink);font-weight:500;font-family:var(--mono);font-size:12.5px}
+.lang{display:flex;gap:10px}.lang .on{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.gh{color:var(--ink)}
+@media(max-width:1180px){.brand span,.bar .lastrel{display:none}.nav{gap:18px}.bar .wrap{gap:22px}}
+
+/* ---------- views ---------- */
+.view{display:none;padding-bottom:90px}
+.view.on{display:block}
+.view.on .rv{animation:rise .75s cubic-bezier(.16,.84,.24,1) backwards;animation-delay:var(--d,0ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.view.on h1.rv{animation-name:h1in;animation-duration:1s}
+@keyframes h1in{from{opacity:0;transform:translateY(36px);letter-spacing:-.01em;clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;letter-spacing:-.035em;clip-path:inset(-10% 0 -10% 0)}}
+.view.on .floor{animation:dolly 2.2s cubic-bezier(.16,.84,.24,1) backwards}
+@keyframes dolly{from{opacity:0;transform:scale(1.09) translateY(26px)}35%{opacity:1}to{opacity:1;transform:none}}
+.view.on .fl{animation:flin .5s ease-out backwards;animation-delay:var(--d,0ms)}
+@keyframes flin{from{opacity:0}to{opacity:1}}
+.fl.tg{animation:none!important;opacity:0;transition:opacity .45s ease-out}
+.fl.tg.in{opacity:1}
+.fl.tg .tag{transform:translateY(8px) scale(.96);transition:transform .5s cubic-bezier(.2,1.3,.3,1),border-color .15s}
+.fl.tg.in .tag{transform:none}
+.fl.dl{animation:none!important;opacity:0;font-size:12px;color:var(--soft);background:#1b1f29;border:1px solid var(--line2);border-radius:4px;padding:2px 8px;pointer-events:none}
+.fl.dl b{font:500 12px var(--mono);color:var(--ok)}
+.settled .rv,.settled .floor,.settled .fl,.settled .bars i,.settled .rail::after,.settled .rels::before,.settled .cn::before{animation:none!important}
+.settled .fl.tg,.settled .fl.tg .tag{transition:none}
+[data-n],.fl.pal b{font-variant-numeric:tabular-nums}
+/* shutter */
+.shut{position:fixed;inset:0;z-index:60;display:flex;pointer-events:none}
+.shut i{flex:1;background:#151820;border-top:2px solid var(--acc);transform:scaleY(0);transform-origin:bottom;margin-right:-1px}
+.shut.in i{transform:scaleY(1);transition:transform .38s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--i)*32ms)}
+.shut.out i{transform:scaleY(0);transform-origin:top;border-top:0;border-bottom:2px solid var(--acc);transition:transform .5s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--i)*32ms)}
+.shut b{position:absolute;left:0;right:0;top:50%;text-align:center;font:600 64px/1 var(--disp);letter-spacing:-.035em;color:var(--ink);opacity:0;transform:translateY(-30%)}
+.shut.in b{opacity:1;transform:translateY(-50%);transition:opacity .25s .22s,transform .5s .18s cubic-bezier(.2,.8,.2,1)}
+.shut.out b{opacity:0;transform:translateY(-80%);transition:opacity .2s,transform .35s}
+.head{display:flex;align-items:flex-end;gap:40px;padding:44px 0 0}
+.eyebrow{font-size:13.5px;color:var(--soft);margin:0 0 10px}
+.eyebrow b{color:var(--ink);font-weight:500}
+h1{font:600 54px/1.02 var(--disp);letter-spacing:-.035em;margin:0;font-variation-settings:"opsz" 96}
+h1 em{font-style:normal;color:var(--acc)}
+.lede{margin:14px 0 0;color:var(--soft);font-size:16.5px;max-width:720px;line-height:1.5}
+.kpis{margin-left:auto;display:flex;gap:0;flex:none}
+.kpi{padding:0 26px;border-left:1px solid var(--line)}
+.kpi:last-child{padding-right:0}
+.kpi b{display:block;font:600 30px/1 var(--disp);letter-spacing:-.02em}
+.kpi span{display:block;font-size:12.5px;color:var(--soft);margin-top:6px;white-space:nowrap}
+.kpi.hot b{color:var(--acc)}
+.sec{margin-top:54px}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.sh h2{margin:0;font:600 24px/1.1 var(--disp);letter-spacing:-.02em}
+.sh .r{margin-left:auto;font-size:13px;color:var(--dim)}
+.sh .r a,.lk{color:var(--ink);border-bottom:1px solid var(--line2);padding-bottom:1px;transition:border-color .15s}
+.sh .r a:hover,.lk:hover{border-color:var(--acc)}
+.card{border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+a.card{transition:border-color .18s,transform .18s}
+a.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.num{font-family:var(--mono)}
+
+/* ---------- the floor ---------- */
+.floor{position:relative;margin-top:14px}
+.floor canvas{display:block;width:100%;height:100%}
+.fl{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
+.fl.st{font:500 13px var(--sans);color:var(--soft)}
+.fl.zone{font-size:12.5px;color:var(--soft)}
+.fl.zone b{color:var(--ink);font-weight:500}
+.fl.q{font:11.5px var(--mono);color:var(--soft)}
+.fl.q.ghost{color:var(--dim)}
+.fl.slot{font-size:12px;color:var(--dim)}
+.fl.pal{text-align:center;line-height:1.1}
+.fl.pal b{display:block;font:600 34px/1 var(--disp);color:var(--ok);letter-spacing:-.02em}
+.fl.pal span{font-size:12.5px;color:var(--soft)}
+.tag{display:block;background:#1b1f29;border:1px solid var(--line2);border-radius:6px;padding:9px 13px 10px;min-width:210px;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:border-color .15s}
+.tag:hover{border-color:var(--acc)}
+.tag .l1{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+.tag .n{font:500 17px/1 var(--mono);color:var(--acc)}
+.tag .s{font-size:12px;color:var(--soft)}
+.tag .t{display:block;font-size:13.5px;font-weight:500;margin-top:5px;color:var(--ink)}
+.legend{display:flex;gap:22px;font-size:12.5px;color:var(--soft);margin-top:4px;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:-1px}
+.legend .r{margin-left:auto;color:var(--dim)}
+
+/* ---------- now ---------- */
+.now{display:grid;grid-template-columns:1fr 1fr 1fr 300px;gap:12px;align-items:stretch}
+.slotc{padding:16px 18px 16px;display:flex;flex-direction:column}
+.slotc .k{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim)}
+.slotc .k b{color:var(--acc);font-weight:500}
+.slotc .n{font:500 46px/1.05 var(--mono);margin-top:14px;letter-spacing:-.04em}
+.slotc .t{font-size:16px;line-height:1.35;margin-top:6px;min-height:43px}
+.trk{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:auto;padding-top:14px}
+.trk i{height:6px;background:#262b37;border-radius:1px}
+.trk i.d{background:var(--accdim)}
+.trk i.c{background:repeating-linear-gradient(115deg,var(--acc) 0 7px,#a9bdff 7px 14px);background-size:200% 100%;animation:belt 1.4s linear infinite}
+@keyframes belt{to{background-position:-30.9px 0}}
+.trl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11.5px;color:var(--dim);margin-top:6px}
+.trl .c{color:var(--ink);font-weight:500}
+.slotc .where{font-size:13px;color:var(--soft);margin-top:10px}
+.slotc .where b{color:var(--ink);font-weight:500}
+.done{padding:16px 18px}
+.done .big{display:flex;align-items:baseline;gap:10px}
+.done .big b{font:600 40px/1 var(--disp);color:var(--ok);letter-spacing:-.02em}
+.done .big span{color:var(--soft);font-size:13px}
+.done ul{list-style:none;margin:12px 0 0;padding:0}
+.done li{font-size:13.5px;line-height:1.3;padding:6px 0;border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.done li em{font:12.5px var(--mono);font-style:normal;color:var(--soft);display:inline-block;width:48px}
+.done .lk{display:inline-block;margin-top:10px;font-size:13px}
+
+/* ---------- next ---------- */
+.next{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:start}
+.panel{padding:8px 20px 14px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 6px}
+.ph b{font:600 17px var(--disp);letter-spacing:-.01em}.ph span{font-size:12.5px;color:var(--dim)}
+.grp h4{margin:14px 0 2px;font-size:13px;font-weight:500;color:var(--soft)}
+.grp h4 span{font-family:var(--mono);font-size:12px;color:var(--dim);margin-right:8px}
+.row{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row em{font:12.5px var(--mono);font-style:normal;color:var(--soft);flex:0 0 42px}
+.row span{font-size:14.5px}
+.row small{margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap}
+.row:hover span{color:#fff}
+.it{display:block;padding:12px 0;border-top:1px solid var(--line)}
+.it .l1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.it b{font-size:15px;font-weight:600}
+.it .ref{font:12.5px var(--mono);color:var(--dim)}
+.it .sub{font-size:13px;color:var(--soft);margin-top:2px}
+.it .trk{padding-top:9px}.it .trk i{height:4px}.it .trk i.c{animation:none;background:var(--acc)}
+.badge{display:inline-block;line-height:1.6;white-space:nowrap;font-size:12px;padding:1px 8px;border-radius:3px;background:var(--panel2);color:var(--soft)}
+.badge.meta{border:1px solid var(--line2);background:none;font-family:var(--mono);font-size:11.5px}
+.badge.hold{color:#0e1014;background:repeating-linear-gradient(135deg,var(--warn) 0 6px,#d4a90f 6px 12px);font-weight:600}
+.holdl{display:flex;align-items:center;gap:10px;padding:12px 0 2px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+
+/* ---------- releases ---------- */
+.rels{position:relative}
+.rels::before{content:"";position:absolute;left:5px;top:26px;bottom:20px;width:1px;background:var(--line2);transform-origin:top;animation:drawy 1.6s .3s cubic-bezier(.3,.7,.2,1) backwards}
+@keyframes drawy{from{transform:scaleY(0)}}
+@keyframes drawx{from{transform:scaleX(0)}}
+.rel{position:relative;display:grid;grid-template-columns:150px 1fr auto;gap:24px;padding:18px 0 18px 30px;border-top:1px solid var(--line)}
+.rel::before{content:"";position:absolute;left:0;top:25px;width:11px;height:11px;background:var(--ink);outline:4px solid var(--bg)}
+.rel.main::before{background:var(--bg);border:2px solid var(--acc)}
+.rel .v b{display:block;font:500 20px/1.2 var(--mono);letter-spacing:-.02em}
+.rel.main .v b{color:var(--acc)}
+.rel .v span{font-size:12.5px;color:var(--dim)}
+.rel p{margin:0;font-size:15px;max-width:760px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips a{font-size:12.5px;padding:2px 9px;border-radius:3px;border:1px solid var(--line2);color:var(--soft)}
+.cnt{display:flex;gap:16px;font-size:12.5px;color:var(--soft);white-space:nowrap;align-self:start;padding-top:4px}
+.cnt b{color:var(--ink);font-weight:600;font-family:var(--mono)}
+.rel.off{display:none}
+
+/* ---------- initiatives ---------- */
+.filters{display:flex;gap:6px;margin:30px 0 0;align-items:center}
+.filters button{font:13px var(--sans);padding:6px 12px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--soft);cursor:pointer;transition:all .15s}
+.filters button:hover{color:var(--ink);border-color:var(--line2)}
+.filters button.on{background:var(--ink);color:#0e1014;border-color:var(--ink);font-weight:500}
+.filters button em{font:11.5px var(--mono);font-style:normal;margin-left:7px;opacity:.7}
+.filters input{margin-left:auto;font:13px var(--sans);padding:7px 12px;width:210px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);outline:none}
+.filters input:focus{border-color:var(--soft)}
+.filters input::placeholder{color:var(--dim)}
+.rail{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:30px;position:relative}
+.rail::before{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--line2)}
+.rail::after{content:"";position:absolute;left:0;bottom:5px;height:3px;width:100%;background:linear-gradient(90deg,var(--acc),var(--acc)) no-repeat;background-size:83.3% 100%;animation:railin 1.5s .35s cubic-bezier(.3,.7,.2,1) backwards}
+@keyframes railin{from{background-size:0 100%}}
+.rh{position:relative;padding-bottom:32px}
+.rh b{display:block;font:600 40px/1 var(--disp);letter-spacing:-.03em}
+.rh span{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.rh::after{content:"";position:absolute;left:0;bottom:1px;width:11px;height:11px;background:var(--ink);z-index:1;outline:4px solid var(--bg)}
+.rh.last b{color:var(--ok)}.rh.last::after{background:var(--ok)}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:start;margin-top:14px}
+.ic{display:block;padding:12px 14px;margin-bottom:8px;transition:opacity .25s,border-color .18s,transform .18s}
+.ic b{display:block;font-size:14px;line-height:1.3;font-weight:600}
+.ic .m{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--dim)}
+.ic .m em{font:12px var(--mono);font-style:normal;color:var(--soft)}
+.prog{height:4px;background:#262b37;margin-top:10px;overflow:hidden;border-radius:1px}.prog i{display:block;height:100%;background:var(--acc)}
+.ic.hold .prog i{background:var(--warn)}
+.ic.dim{opacity:.22}
+.ic.more b{font-weight:400;color:var(--soft)}
+
+/* ---------- roadmap ---------- */
+.cap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.cap .card{padding:20px 22px;display:flex;align-items:center;gap:20px}
+.cap b{display:block;font:600 34px/1 var(--disp);letter-spacing:-.03em;white-space:nowrap}
+.cap span{font-size:13.5px;color:var(--soft)}
+.cap .sq{display:flex;gap:5px;margin-left:auto}
+.cap .sq i{width:22px;height:22px;background:var(--acc)}
+.view.on .cap .sq i{animation:pop .5s cubic-bezier(.2,1.5,.3,1) backwards}.cap .sq i:nth-child(1){animation-delay:.6s}.cap .sq i:nth-child(2){animation-delay:.72s}.cap .sq i:nth-child(3){animation-delay:.84s}.cap .sq i:nth-child(4){animation-delay:.96s}
+@keyframes pop{from{transform:scale(0)}}
+.cap .sq.q i{background:#7f879b}
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px;align-items:start}
+.lane{padding:16px 18px 8px}
+.lane h3{margin:0;font:600 18px var(--disp);letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.lane h3 i{width:10px;height:10px;flex:none}
+.lane>p{margin:2px 0 12px;font-size:12.5px;color:var(--soft)}
+.rc{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.3}
+.rc em{font:12.5px var(--mono);font-style:normal;color:var(--soft);flex:0 0 42px;padding-top:1px}
+.rc small{display:block;font-size:12px;color:var(--dim);margin-top:3px}
+.lane.run .rc small{color:var(--acc)}
+.chain{display:flex;align-items:stretch;padding:26px 24px;gap:0;overflow:hidden}
+.cn{flex:1;position:relative;padding-top:26px}
+.cn::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--line2);transform-origin:left;animation:drawx .7s cubic-bezier(.3,.7,.2,1) backwards}
+.cn:nth-child(1)::before{animation-delay:.7s}.cn:nth-child(2)::before{animation-delay:1.1s}.cn:nth-child(3)::before{animation-delay:1.5s}
+.cn:last-child::before{right:auto;width:0}
+.cn::after{content:"";position:absolute;left:0;top:0;width:11px;height:11px;background:#7f879b}
+.cn.ok::after{background:var(--ok)}
+.cn.ok::before{background:var(--ok)}
+.cn em{font:500 16px var(--mono);font-style:normal;display:block}
+.cn span{display:block;font-size:14px;color:var(--ink);margin-top:2px}
+.cn small{display:block;font-size:12px;color:var(--dim);margin-top:3px}
+.cn.ok small{color:var(--ok)}
+
+/* ---------- history ---------- */
+.chart{padding:26px 26px 18px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:190px;border-bottom:1px solid var(--line2)}
+.bars div{flex:1;height:100%;display:flex;align-items:flex-end}
+.bars i{display:block;width:100%;background:#353c4d;transform-origin:bottom;animation:grow 1.1s cubic-bezier(.2,.9,.2,1) backwards;animation-delay:.5s}
+.bars div:last-child i{background:var(--acc)}
+.bars div:nth-child(2) i{animation-delay:0.63s}.bars div:nth-child(3) i{animation-delay:0.76s}.bars div:nth-child(4) i{animation-delay:0.89s}.bars div:nth-child(5) i{animation-delay:1.02s}.bars div:nth-child(6) i{animation-delay:1.15s}.bars div:nth-child(7) i{animation-delay:1.28s}.bars div:nth-child(8) i{animation-delay:1.41s}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+.bl{display:flex;gap:14px;margin-top:8px}
+.bl span{flex:1;font-size:12px;color:var(--dim)}
+.bl span:last-child{color:var(--ink)}
+.tog{display:flex;gap:4px}
+.tog button{font:13px var(--sans);padding:4px 10px;border-radius:4px;border:1px solid transparent;background:none;color:var(--soft);cursor:pointer}
+.tog button.on{border-color:var(--line2);color:var(--ink)}
+.morebtn{display:inline-block;margin:14px 0 0 30px;font-size:13.5px}
+
+/* ---------- how ---------- */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:44px;position:relative}
+.flow::before{content:"";position:absolute;left:0;right:0;top:22px;height:8px;background:repeating-linear-gradient(90deg,#262b37 0 10px,#1b1f29 10px 20px);animation:conv 1.2s linear infinite}
+@keyframes conv{to{background-position:20px 0}}
+.flow::after{content:"";position:absolute;top:17px;left:0;width:18px;height:18px;background:var(--acc);outline:1px solid #0e1014;animation:ride 11s 1.2s linear infinite backwards}
+@keyframes ride{from{left:0}to{left:calc(100% - 18px)}}
+.stp .mk{z-index:1}
+.stp{position:relative;padding:64px 18px 0 0}
+.stp .mk{position:absolute;left:0;top:8px;width:36px;height:36px;display:grid;place-items:center;font:500 15px var(--mono);background:var(--bg)}
+.stp.p .mk{border:2px solid var(--ink);border-radius:50%;color:var(--ink)}
+.stp.a .mk{background:var(--acc);color:#0e1014}
+.stp b{display:block;font:600 22px/1.1 var(--disp);letter-spacing:-.02em;margin-bottom:8px}
+.stp p{margin:0;font-size:13.5px;color:var(--soft);line-height:1.5}
+.stp .who{margin-top:12px;font-size:12.5px;font-weight:500}
+.stp.p .who{color:var(--ink)}.stp.a .who{color:var(--acc)}
+.key{display:flex;gap:24px;margin-top:30px;font-size:13px;color:var(--soft);align-items:center}
+.key i{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-2px}
+.key .kp{border:2px solid var(--ink);border-radius:50%}.key .ka{background:var(--acc)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.cols2 .card{padding:22px 24px}
+.cols2 h3{margin:0 0 10px;font:600 19px var(--disp);letter-spacing:-.01em}
+.cols2 ul{margin:0;padding:0;list-style:none;color:var(--soft);font-size:14.5px}
+.cols2 li{padding:8px 0;border-top:1px solid var(--line)}
+.cols2 li code{font:13px var(--mono);color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--dim)}
+footer .wrap{display:flex;gap:20px}
+footer .wrap span:last-child{margin-left:auto}
+
+@media(max-width:1180px){
+  h1{font-size:42px}
+  .head{flex-wrap:wrap;gap:24px}.kpis{margin-left:0}.kpi:first-child{border-left:0;padding-left:0}
+  .now{grid-template-columns:1fr 1fr 1fr}.done{grid-column:1/-1}
+  .board,.rail{gap:8px}.rh b{font-size:32px}
+  .lanes{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:repeat(3,1fr);row-gap:30px}.flow::before,.flow::after{display:none}
+  .wrap{padding:0 24px}
+  .tag{min-width:0}.tag .t{font-size:12.5px}
+  .rel{grid-template-columns:110px 1fr}.rel .cnt{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}
+}
+
+/* ---------- a2: theme, switcher, lane colours ---------- */
+.brand img{display:block}
+.nav .sm{display:none}
+h1{font-weight:600}
+.fabsw{display:flex;align-items:center;gap:6px;margin-top:28px;font-size:13px;color:var(--dim)}
+.fabsw span{margin-right:6px}
+.fabsw a{padding:5px 11px;border:1px solid var(--line);border-radius:4px;color:var(--soft);white-space:nowrap;transition:all .15s}
+.fabsw a:hover{color:var(--ink);border-color:var(--line2)}
+.fabsw a.on{background:var(--panel2);border-color:var(--line2);color:var(--ink);font-weight:600}
+.floor{margin-top:16px}
+.legend{margin-top:10px;flex-wrap:wrap;gap:8px 22px}
+.legend i{border-radius:2px}.legend i+i{margin-left:-3px}
+.slotc .k b{color:var(--c)}
+.slotc .k span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin-right:7px}
+.slotc .trk i.d{background:var(--c);opacity:.38}
+.slotc .trk i.c{background:repeating-linear-gradient(115deg,transparent 0 7px,rgba(255,255,255,.34) 7px 14px) var(--c);background-size:200% 100%}
+.slotc .where b{color:var(--c)}
+.colh{display:none}
+@media(max-width:760px){
+  body{padding-bottom:62px;font-size:14.5px}
+  .wrap{padding:0 16px}
+  .bar .wrap{height:52px;gap:12px}
+  .brand span,.bar .lastrel{display:none}
+  .bar .right{gap:16px}
+  .nav{position:fixed;left:0;right:0;bottom:0;height:58px;margin:0;gap:0;background:var(--bg);border-top:1px solid var(--line);z-index:30;padding:0 4px}
+  .nav a{flex:1;justify-content:center;font-size:12.5px}
+  .nav a::after{bottom:auto;top:-1px;left:18%;right:18%;background:var(--acc)}
+  .nav a sup,.nav .lg{display:none}.nav .sm{display:inline}
+  .head{display:block;padding-top:26px}
+  h1{font-size:34px;line-height:1.05}
+  .lede{font-size:15px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:16px 0;margin:22px 0 0}
+  .kpi,.kpi:first-child,.kpi:last-child{padding:0 0 0 14px;border-left:1px solid var(--line)}
+  .kpi b{font-size:24px}
+  #v-overview .wrap{display:flex;flex-direction:column}
+  #v-overview .head{display:contents}
+  #v-overview .head>div:first-child{order:0;padding-top:24px}
+  #v-overview .fabsw{order:1;margin-top:18px;font-size:12.5px}
+  #v-overview .fabsw span{display:none}
+  #v-overview .fabsw a{padding:5px 8px;flex:1;text-align:center}
+  #v-overview .floor{order:2;margin-top:14px}
+  #v-overview .legend{order:3}
+  #v-overview .kpis{order:4;margin-top:26px}
+  #v-overview .sec{order:5}
+  .legend{font-size:12px;gap:6px 14px}.legend .r{display:none}
+  .sec{margin-top:40px}
+  .sh h2{font-size:21px}
+  .now,.next,.cap,.lanes,.cols2{grid-template-columns:1fr}
+  .slotc .t{min-height:0}.slotc .n{font-size:38px}.slotc .trk{margin-top:14px;padding-top:0}
+  .row{flex-wrap:wrap;gap:2px 12px}.row span{flex:1;min-width:0}.row small{margin-left:54px;flex-basis:100%}
+  .rel{grid-template-columns:1fr;gap:6px;padding:16px 0 16px 26px}.rel .cnt{grid-column:1;flex-wrap:wrap;gap:4px 14px;padding-top:2px}
+  .filters{flex-wrap:wrap}.filters input{width:100%;margin:6px 0 0}
+  .rail{display:none}
+  .board{grid-template-columns:1fr;gap:0;margin-top:8px}
+  .colh{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;font-size:14px;font-weight:400;color:var(--soft)}
+  .colh b{font-size:26px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+  .col:last-child .colh b{color:var(--ok)}
+  .chain{flex-direction:column;padding:18px}
+  .cn{padding:0 0 18px 26px}
+  .cn::before{left:5px;right:auto;top:6px;bottom:-6px;width:1px;height:auto;animation:none}
+  .cn:last-child::before{display:none}
+  .cn::after{top:3px}
+  .chart{padding:16px 12px 12px}.bars{gap:6px;height:150px}.bl{gap:6px}.bl span{font-size:10.5px}
+  .sh{flex-wrap:wrap;gap:6px 14px}.sh .r.tog{margin-left:0}
+  .morebtn{margin-left:26px}
+  .flow{grid-template-columns:1fr;row-gap:24px;margin-top:30px}
+  .flow::before,.flow::after{display:none}
+  .stp{padding:0 0 0 54px}.stp .mk{top:0}
+  .key{flex-wrap:wrap;gap:10px 20px}
+  .cols2 .card{padding:18px}
+  .cols2 li code{word-break:break-all}
+  footer{padding-bottom:20px}footer .wrap{flex-direction:column;gap:6px}footer .wrap span:last-child{margin-left:0}
+  .shut b{font-size:34px}
+}
+
+/* ---------- a3: the line language everywhere ---------- */
+.legend i{border-radius:50%;width:11px;height:11px;box-sizing:border-box}
+.legend .dbl{display:inline-block;width:26px;height:7px;margin-right:8px;vertical-align:1px;border-top:2.5px solid #5a6276;border-bottom:2.5px solid #5a6276;box-sizing:border-box}
+.mini{display:flex;align-items:center;margin:10px 0 2px}
+.mini i{position:relative;width:11px;height:11px;border-radius:50%;border:2px solid #6b7388;background:var(--bg);margin-right:24px;box-sizing:border-box;flex:none}
+.mini i::after{content:"";position:absolute;left:9px;top:1.5px;width:24px;height:4px;background:#323848}
+.mini i:last-child{margin-right:0}.mini i:last-child::after{display:none}
+.mini i.d{background:var(--c);border-color:var(--c)}.mini i.d::after{background:var(--c)}
+.mini i.c{background:var(--c);border-color:var(--ink);outline:2px solid var(--c);outline-offset:2px}
+.chain{padding:30px 28px 26px}
+.cn{padding-top:30px}
+.cn::before{top:4px;height:6px;border-radius:3px;background:#5a6276}
+.cn.ok::before{background:var(--ok)}
+.cn::after{width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid #7f879b;box-sizing:border-box;z-index:1}
+.cn.ok::after{background:var(--ok);border-color:var(--ok)}
+.cn:nth-child(2)::before,.cn:nth-child(3)::before{background:linear-gradient(#5a6276 0 2px,transparent 2px 4px,#5a6276 4px 6px)}
+.cap .sq i{border-radius:50%}
+.flow::before{top:24px;height:4px;border-radius:2px;background:var(--line2);animation:none}
+.flow::after{top:18px;width:16px;height:16px;border-radius:5px;outline:1.5px solid var(--ink)}
+@media(max-width:760px){
+  .cn{padding:0 0 18px 28px}
+  .cn::before{left:4px;top:6px;bottom:-6px;width:6px;height:auto}
+  .cn:nth-child(2)::before,.cn:nth-child(3)::before{background:linear-gradient(90deg,#5a6276 0 2px,transparent 2px 4px,#5a6276 4px 6px)}
+  .cn::after{top:2px}
+  #v-overview .floor{margin-top:22px}
+}
+
+/* ---------- a4: status badge, scenario states ---------- */
+.status{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:6px 14px 6px 12px;border:1px solid var(--line2);border-radius:999px;font-size:13.5px;background:var(--panel);--sc:#8a91a3}
+.status i{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:var(--sc)}
+.status b{font-weight:600}.status span{color:var(--soft)}
+.status.run{--sc:#4ade80}.status.gate{--sc:#facc15;border-color:#6b5a12}.status.off{--sc:#5a6276}.status.off b{color:var(--soft)}
+.status.pulse i::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--sc);animation:spulse 2.4s ease-out infinite}
+@keyframes spulse{0%{transform:scale(1);opacity:.75}70%,100%{transform:scale(2.8);opacity:0}}
+.note{margin:14px 0 0;max-width:620px;font-size:14.5px;color:var(--soft);line-height:1.5}
+h1 em.w{color:var(--warn)}
+.preview{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:26px;padding:8px 10px;border:1px dashed var(--line2);border-radius:6px;font-size:12.5px;color:var(--dim)}
+.preview span{margin-right:6px}
+.preview a{padding:4px 10px;border:1px solid var(--line);border-radius:4px;color:var(--soft);white-space:nowrap}
+.preview a.on{background:var(--panel2);border-color:var(--line2);color:var(--ink);font-weight:600}
+.slotc.free{border-style:dashed;background:none}
+.slotc.free .k b{color:var(--dim)}.slotc.free .n{color:var(--dim)}.slotc.free .t{color:var(--soft)}
+.slotc.gate{border-color:#6b5a12}
+.slotc.gate .k b,.slotc.gate .where b{color:var(--warn)}
+.slotc.gate .trk i.c{background:var(--warn);animation:none}
+.legend .dsh{display:inline-block;width:26px;height:0;margin-right:8px;vertical-align:3px;border-top:3px dashed #5a6276}
+@media(max-width:760px){
+  #v-overview .preview{order:1;margin-top:18px}
+  .preview span{flex-basis:100%;margin:0 0 2px}
+  .status{font-size:13px;margin-top:16px;flex-wrap:wrap}
+}
+
+/* ---------- a4 v2: "A seguir" as a route of feature packages ---------- */
+.route{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr 1fr;gap:14px;align-items:stretch}
+.pk{display:flex;flex-direction:column;min-width:0;position:relative}
+.pkstop{position:relative;height:46px}
+.pkstop span{font-size:13.5px;font-weight:600;color:var(--soft)}
+.pkstop span.rep{visibility:hidden}
+.pkstop::before{content:"";position:absolute;left:0;right:-14px;bottom:5px;height:6px;background:#5a6276}
+.pk:first-child .pkstop::before{border-radius:3px 0 0 3px}
+.pk:last-child .pkstop::before{right:0;border-radius:0 3px 3px 0}
+.pkstop i{position:absolute;left:0;bottom:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid #7f879b;box-sizing:border-box;z-index:1}
+.pk.s-andamento .pkstop::before{background:var(--acc)}
+.pk.s-andamento .pkstop i{border:2px solid var(--ink);background:var(--acc);outline:2px solid var(--acc);outline-offset:2px}
+.pk.s-andamento .pkstop span{color:var(--ink)}
+.pk.s-proxima .pkstop i{border-color:var(--acc)}
+.pk.s-porvir .pkstop::before{background:repeating-linear-gradient(90deg,#5a6276 0 9px,transparent 9px 17px)}
+.pk.s-porvir .pkstop i{border-style:dashed;border-width:2px}
+.pkbody{flex:1;margin-top:14px;padding:18px 18px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.pk.s-andamento .pkbody{border-color:var(--accdim);background:var(--panel2);padding:22px 24px 14px}
+.pk.s-porvir .pkbody{border-style:dashed;background:none}
+.chip{display:inline-block;font-size:12px;line-height:1.5;padding:1px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--soft);white-space:nowrap}
+.pk.s-andamento .chip{background:var(--acc);border-color:var(--acc);color:#0e1014;font-weight:600}
+.pk.s-proxima .chip{border-color:var(--accdim);color:var(--acc)}
+.pk h3{margin:12px 0 4px;font:600 19px/1.2 var(--disp);letter-spacing:-.01em}
+.pk.s-andamento h3{font-size:28px;letter-spacing:-.025em;margin-top:14px}
+.pk p{margin:0;color:var(--soft);font-size:14px;line-height:1.45}
+.pk.s-andamento p{font-size:15.5px}
+.pk ul{list-style:none;margin:14px 0 0;padding:0}
+.pk li{position:relative;padding:8px 0 8px 18px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.35}
+.pk.s-andamento li{font-size:14.5px;padding:9px 0 9px 20px}
+.pk li::before{content:"";position:absolute;left:1px;top:14px;width:7px;height:7px;border-radius:50%;border:1.5px solid #7f879b;box-sizing:border-box}
+.pk.s-andamento li::before{background:var(--acc);border-color:var(--acc);top:16px}
+@media(max-width:1180px){
+  .route{grid-template-columns:1fr;gap:0}
+  .pk{display:block;padding:0 0 24px 32px}
+  .pkstop{position:static;height:auto;min-height:20px}
+  .pkstop span.rep{visibility:visible}
+  .pkstop::before,.pk:last-child .pkstop::before{left:5px;right:auto;top:6px;bottom:-6px;width:6px;height:auto;border-radius:0}
+  .pk:last-child .pkstop::before{bottom:24px}
+  .pkstop i{left:0;top:2px;bottom:auto}
+  .pk.s-porvir .pkstop::before{background:repeating-linear-gradient(#5a6276 0 9px,transparent 9px 17px)}
+  .pkbody{margin-top:8px}
+  .pk.s-andamento h3{font-size:23px}
+}
+
+/* ---------- a4 v3: initiatives inside each package ---------- */
+.pkbody{display:flex;flex-direction:column}
+.pkh{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.pstage{font-size:12px;color:var(--dim)}.pstage b{color:var(--soft);font-weight:600}
+.pits{margin-top:18px;padding-top:2px}
+.pits h4{margin:0 0 2px;font-size:12.5px;font-weight:600;color:var(--dim)}
+.pit{padding:12px 0 12px;border-top:1px solid var(--line)}
+.pit>b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.pit.plain>b{color:var(--soft)}
+.pit.plain p{font-size:13px;margin-top:3px;color:var(--dim)}
+.pnote{display:inline-block;font-size:11.5px;font-weight:400;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:0 6px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.ptrk{display:flex;align-items:center;gap:12px;margin-top:9px}
+.ptrk em{font-style:normal;font-size:12.5px;color:var(--ink);white-space:nowrap}
+.pk .mini{--c:var(--acc);margin:0}
+.pk .mini i{width:9px;height:9px;margin-right:14px}
+.pk .mini i::after{left:7px;top:1.5px;width:14px;height:2px}
+.pk .mini i.c{outline-width:1.5px}
+.pit.hold .mini{--c:var(--warn)}.pit.hold .ptrk em{color:var(--warn)}
+.doc{display:inline-block;margin-top:10px;font-size:12.5px;padding:3px 11px;border:1px solid var(--line2);border-radius:4px;color:var(--ink);transition:border-color .15s,background .15s}
+.doc:hover{border-color:var(--acc);background:rgba(124,156,255,.08)}
+.doc::after{content:" →";color:var(--dim)}
+@media(max-width:1180px){
+  .pit{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+  .pit>b{grid-column:1/-1}
+  .pit.plain p{grid-column:1/-1}
+  .ptrk{margin-top:6px}.doc{margin-top:6px}
+}
+
+/* ---------- a4 v4: Hoje, then the next packages ---------- */
+.route.r1{grid-template-columns:1fr 1fr}
+.route.r2{grid-template-columns:repeat(4,1fr);margin-top:30px}
+.pk.s-hoje .pkstop::before{background:var(--acc)}
+.pk.s-hoje .pkstop i{border:2px solid var(--ink);background:var(--ok);outline:2px solid var(--ok);outline-offset:2px}
+.pk.s-hoje .pkstop span{color:var(--ink)}
+.pk.s-hoje .pkbody{border-color:#2d5a41;background:var(--panel2);padding:22px 24px 14px}
+.pk.s-hoje .chip{background:var(--ok);border-color:var(--ok);color:#0e1014;font-weight:600}
+.pk.s-hoje h3{font-size:28px;letter-spacing:-.025em;margin-top:14px}
+.pk.s-andamento .pkstop i{background:var(--bg);border:4px solid var(--acc);outline:0}
+.hstats{display:flex;gap:36px;margin-top:16px}
+.hstats b{display:block;font:600 40px/1 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hstats div:first-child b{color:var(--ok)}.hstats div+div b{color:var(--acc)}
+.hstats span{display:block;font-size:12.5px;color:var(--soft);margin-top:5px}
+.trs{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tr{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 11px 3px 9px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);white-space:nowrap}
+.tr i{width:15px;height:9px;border-radius:3px;background:var(--c);flex:none}
+.tr.gate{border-color:#6b5a12;color:var(--warn)}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:9px}
+.prow .ptrk{margin-top:0;flex-wrap:wrap;gap:6px 12px}.prow .doc{margin-top:0;white-space:nowrap}
+@media(max-width:1180px){
+  .route.r1,.route.r2{grid-template-columns:1fr;margin-top:0}
+  .pit{display:block}
+  .pk.s-hoje h3{font-size:23px}
+  .hstats b{font-size:34px}
+}
+
+/* ---------- a4 v4: the initiative page ---------- */
+.iback{display:inline-block;margin-top:30px;font-size:13.5px}
+#v-item .ihead{padding-top:18px}
+#v-item h1{font-size:46px}
+#v-item .eyebrow code{font:12.5px var(--mono);color:var(--ink)}
+.sdlc{display:grid;grid-template-columns:repeat(5,1fr);margin-top:42px}
+.sst{position:relative;padding:30px 18px 0 0;min-width:0}
+.sst::before{content:"";position:absolute;left:0;right:0;top:5px;height:6px;background:#3a4152}
+.sst:last-child::before{display:none}
+.sst i{position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid #5a6276;box-sizing:border-box;z-index:1}
+.sst.cur i{background:var(--acc);border:2px solid var(--ink);outline:2px solid var(--acc);outline-offset:2px}
+.sst.cur::before{background:repeating-linear-gradient(90deg,var(--acc) 0 9px,transparent 9px 17px)}
+.sst.draft i{border:2.5px dashed var(--acc)}
+.sst b{display:block;font:600 21px/1.2 var(--disp);letter-spacing:-.01em}
+.sst.todo b{color:var(--dim)}
+.sst .stt{display:block;font-size:13px;margin:3px 0 8px;color:var(--dim)}
+.sst.cur .stt,.sst.draft .stt{color:var(--acc)}
+.sst small{display:block;font-size:12.5px;line-height:1.45;color:var(--soft)}
+.iglance{display:grid;grid-template-columns:1.1fr 1fr 1.05fr;gap:12px;margin-top:44px;align-items:start}
+.icard{padding:20px 22px 16px}
+.icard h3{margin:0 0 6px;font:600 19px var(--disp);letter-spacing:-.01em;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.icard h3 em{font-style:normal;font-size:12.5px;font-weight:400;color:var(--dim);white-space:nowrap}
+.icard ul,.icard ol{list-style:none;margin:0;padding:0}
+.dec li,.opn li{position:relative;padding:9px 0 9px 24px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45;color:var(--soft)}
+.opn li b{color:var(--ink);font-weight:600}
+.dec li{color:var(--ink)}
+.dec li::before{content:"";position:absolute;left:1px;top:14px;width:11px;height:11px;border-radius:50%;background:var(--ok)}
+.dec li::after{content:"";position:absolute;left:4.5px;top:16.5px;width:3px;height:5px;border:solid #0e1014;border-width:0 1.6px 1.6px 0;transform:rotate(40deg)}
+.opn li::before{content:"?";position:absolute;left:0;top:11px;width:13px;height:13px;border-radius:50%;border:1.5px solid var(--warn);color:var(--warn);font:600 9.5px/13px var(--sans);text-align:center}
+.by{margin:8px 0 0;font-size:12.5px;color:var(--dim)}
+.wbar{height:8px;border-radius:4px;background:#262b37;overflow:hidden;margin-top:10px}.wbar i{display:block;height:100%;background:var(--ok)}
+.phs{margin-top:10px!important}
+.phs li{display:grid;grid-template-columns:52px 1fr;gap:2px 8px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.35}
+.phs .pn{font:12.5px var(--mono);color:var(--soft);padding-top:1px}
+.phs .pt small{display:block;font:12px var(--mono);color:var(--dim);margin-top:2px}
+.phs .pb{grid-column:2;justify-self:start;margin-top:3px}
+.pb{display:inline-block;font:400 11.5px/1.5 var(--sans);letter-spacing:0;padding:0 8px;border-radius:999px;border:1px solid var(--line2);color:var(--soft);white-space:nowrap;vertical-align:2px}
+.pb.def{border-color:#2d5a41;color:var(--ok)}
+.pb.drf{border-style:dashed}
+.igrid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:30px;margin-top:44px;align-items:start}
+.itabs{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto}
+.itabs button{font:500 14.5px var(--sans);padding:10px 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--soft);cursor:pointer;white-space:nowrap}
+.itabs button em{font-style:normal;font-weight:400;font-size:11.5px;color:var(--dim);margin-left:7px}
+.itabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.itabs button.none{color:var(--dim)}
+.ilang{margin-left:auto;display:flex;gap:2px;padding-left:12px}
+.ilang button{font-size:12.5px;padding:4px 9px;border:1px solid transparent;border-radius:4px;margin:0}
+.ilang button.on{border-color:var(--line2)}
+.docb{padding:26px 0 0;max-width:760px}
+.docb h2{font:600 26px/1.2 var(--disp);letter-spacing:-.02em;margin:0 0 6px}
+.docb h3{font:600 18px/1.3 var(--disp);margin:30px 0 8px;letter-spacing:-.005em}
+.docb p,.docb li{font-size:15.5px;line-height:1.65;color:#c9cedb}
+.docb p{margin:10px 0}
+.docb ul,.docb ol{margin:8px 0;padding-left:22px}
+.docb li{margin:7px 0}
+.docb strong{color:var(--ink);font-weight:600}
+.docb code{font:13.5px var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:0 5px;color:var(--ink)}
+.tw{overflow-x:auto;margin:14px 0}
+.docb table{border-collapse:collapse;width:100%;font-size:14px}
+.docb th,.docb td{text-align:left;padding:9px 12px;border:1px solid var(--line);vertical-align:top;line-height:1.5;color:#c9cedb}
+.docb th{background:var(--panel);color:var(--ink);font-weight:600}
+.docb.empty{padding:44px 0;color:var(--soft)}
+.docb.empty b{font:600 19px var(--disp);color:var(--ink)}
+.iaside{display:flex;flex-direction:column;gap:12px}
+.tl{position:relative}
+.tl li{position:relative;padding:10px 0 10px 24px;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.tl li::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:3px;background:#3a4152}
+.tl li:first-child::before{top:16px}.tl li:last-child::before{bottom:auto;height:16px}
+.tl li::after{content:"";position:absolute;left:0;top:14px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2.5px solid #7f879b;box-sizing:border-box}
+.tl li:last-child::after{border-color:var(--acc);background:var(--acc)}
+.tl .td{display:block;font-size:12px;color:var(--dim);margin-bottom:1px}
+.rel2 li{padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft)}
+.rel2 li em{font:12.5px var(--mono);font-style:normal;color:var(--ink);display:inline-block;width:46px}
+.rel2 a{color:var(--ink);border-bottom:1px solid var(--line2)}
+@media(max-width:1180px){
+  .iglance{grid-template-columns:1fr}
+  .igrid{grid-template-columns:1fr}
+  .iaside{order:-1}
+}
+@media(max-width:760px){
+  #v-item h1{font-size:30px}
+  .sdlc{grid-template-columns:1fr;margin-top:28px}
+  .sst{padding:0 0 18px 30px}
+  .sst::before{left:5px;right:auto;top:6px;bottom:-6px;width:6px;height:auto}
+  .sst.cur::before{background:repeating-linear-gradient(var(--acc) 0 9px,transparent 9px 17px)}
+  .sst i{top:2px}
+  .sst b{font-size:18px}
+  .iglance,.igrid{margin-top:30px}
+  .docb h2{font-size:22px}
+  .docb p,.docb li{font-size:15px}
+  .itabs button{padding:10px 10px;font-size:14px}
+}
+
+/* ---------- a4 v5: live updates without flashing ---------- */
+.xf{transition:opacity .22s ease}
+.floor canvas{transition:opacity .3s ease}
+.status{transition:border-color .4s}.status i{transition:background .4s}
+.stx{display:inline-flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.slotc{transition:border-color .4s,background .4s,transform .18s}
+.slotc .trk i{transition:background .5s,opacity .5s}
+.slotc .k b{transition:color .4s}
+.slotc.free .trk,.slotc.free .trl,.slotc.free .where{visibility:hidden}
+.done li.new{animation:linew .7s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes linew{from{opacity:0;transform:translateY(-10px);background:rgba(74,222,128,.14)}}
+.tr{transition:border-color .4s,color .4s,opacity .4s}.tr.off{opacity:.55}.tr.off i{background:none;border:1px dashed var(--dim)}
+.preview .sep{width:1px;height:18px;background:var(--line2);margin:0 6px;flex:none}
+.preview #demo.on{border-color:var(--acc);color:var(--acc)}
+@media(max-width:760px){.preview .sep{display:none}}
+@media(max-width:1180px){.igrid{grid-template-columns:minmax(0,1fr)}.idocs,.iaside{min-width:0}.docb{max-width:none}}
+
+/* ---------- a4 v6: "Hoje" as the title, the future dashed, and no squares ---------- */
+.sh h2.today{font-size:36px;letter-spacing:-.03em;line-height:1.05}
+.sh h2.today small{font-size:17px;font-weight:400;letter-spacing:0;color:var(--soft);margin-left:12px;white-space:nowrap}
+/* today is solid, what comes next is dashed */
+.pk.s-hoje .pkstop::before{background:linear-gradient(90deg,var(--acc) 0 34%,transparent 34%),repeating-linear-gradient(90deg,var(--acc) 0 9px,transparent 9px 17px)}
+.pk.s-andamento .pkstop::before{background:repeating-linear-gradient(90deg,var(--acc) 0 9px,transparent 9px 17px)}
+.pk.s-proxima .pkstop::before,.pk.s-depois .pkstop::before{background:repeating-linear-gradient(90deg,#5a6276 0 9px,transparent 9px 17px)}
+.pk.s-porvir .pkstop::before{background:repeating-linear-gradient(90deg,#5a6276 0 3px,transparent 3px 13px)}
+.pkstop::before,.pk:first-child .pkstop::before,.pk:last-child .pkstop::before{border-radius:0}
+.route.r2{margin-top:34px}
+/* round markers everywhere */
+.rel::before{border-radius:50%;width:12px;height:12px;top:24px}
+.rel.main::before{border-radius:50%}
+.rh::after{border-radius:50%;width:12px;height:12px}
+.slotc .k span::before{border-radius:50%}
+.lane h3 i{border-radius:50%;width:11px;height:11px}
+.stp.a .mk{border-radius:50%}
+.key .ka{border-radius:50%}
+.flow::after{border-radius:50%}
+.tr i{width:9px;height:9px;border-radius:50%}
+.trk i{border-radius:3px}.it .trk i{border-radius:2px}
+.prog{border-radius:2px}.prog i{border-radius:2px}
+.badge,.badge.meta,.chips a,.pnote{border-radius:999px}
+.badge{padding:1px 10px}
+.bars i{border-radius:3px 3px 0 0}
+.legend i{border-radius:50%}
+@media(max-width:1180px){
+  .route.r2{margin-top:0}
+  .pk.s-hoje .pkstop::before{background:linear-gradient(var(--acc) 0 34%,transparent 34%),repeating-linear-gradient(var(--acc) 0 9px,transparent 9px 17px)}
+  .pk.s-andamento .pkstop::before{background:repeating-linear-gradient(var(--acc) 0 9px,transparent 9px 17px)}
+  .pk.s-proxima .pkstop::before,.pk.s-depois .pkstop::before{background:repeating-linear-gradient(#5a6276 0 9px,transparent 9px 17px)}
+  .pk.s-porvir .pkstop::before{background:repeating-linear-gradient(#5a6276 0 3px,transparent 3px 13px)}
+}
+@media(max-width:760px){
+  .sh h2.today{font-size:28px}
+  .sh h2.today small{display:block;margin:6px 0 0;font-size:15px}
+}
+
+/* ---------- a4 v7: taller tab bar, live corner on today's card, planning dividers ---------- */
+.route.r0,.route.r1{grid-template-columns:1fr}
+.route.r2{margin-top:0}
+.pk.s-hoje .pkstop::before{background:var(--acc)}
+.pkh{min-height:24px}
+.pk.s-hoje .pkh .pstage{font-size:13.5px;color:var(--soft)}
+.live{margin-left:auto;display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;--sc:#8a91a3}
+.live i{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:var(--sc);transition:background .4s}
+.live.run{--sc:#4ade80}.live.gate{--sc:#facc15;color:var(--warn)}.live.off{--sc:#5a6276;color:var(--dim)}.live.idle{color:var(--soft)}
+.live.pulse i::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--sc);animation:spulse 2.4s ease-out infinite}
+.hcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:start}
+.hcols .pits{margin-top:14px}
+.route.r1 .pk ul{columns:2;column-gap:40px}
+.route.r1 .pk li{break-inside:avoid}
+.pdiv{display:flex;align-items:center;gap:18px;margin:64px 0 26px}
+.pdiv span{font:600 22px/1.2 var(--disp);letter-spacing:-.015em;white-space:nowrap}
+.pdiv::after{content:"";flex:1;height:0;border-top:2px dashed var(--line2)}
+@media(max-width:1180px){
+  .hcols{grid-template-columns:minmax(0,1fr)}
+  .hcols .pits{margin-top:18px}
+  .route.r1 .pk ul{columns:1}
+  .pk.s-hoje .pkstop::before{background:var(--acc)}
+  .pdiv{margin:44px 0 22px}
+}
+@media(max-width:760px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .nav{height:calc(64px + env(safe-area-inset-bottom));padding:0 2px env(safe-area-inset-bottom)}
+  .nav a{min-height:64px;font-size:13px;padding:0 2px}
+  .nav a::after{left:14%;right:14%;height:3px}
+  .pdiv{margin:38px 0 20px;gap:12px}
+  .pdiv span{font-size:19px;white-space:normal}
+  .pdiv::after{min-width:24px}
+  .pk.s-hoje .pkh{flex-wrap:nowrap}
+  .pk.s-hoje .pkh .pstage{font-size:12.5px}
+  .live{font-size:12.5px}
+}
+
+/* ---------- a5: the release ---------- */
+.status.rls{--sc:#c084fc;border-color:#5b3f7a}
+.live.rls{--sc:#c084fc}
+h1 em.r{color:#c084fc}
+.note a.lk{color:var(--ink)}
+.rel.relnew::before{background:var(--ok)}
+.rel.relnew .v b{color:var(--ok)}
+.rel.relnew:not([hidden]){animation:relin .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:1.2s}
+@keyframes relin{from{opacity:0;transform:translateY(-14px);background:rgba(74,222,128,.10)}}
+[hidden]{display:none!important}
+
+/* ---------- a5 v2: language switch ---------- */
+.langsw{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--panel);flex:none}
+.langsw button{font:600 13px var(--sans);min-width:46px;height:34px;padding:0 12px;border:0;background:none;color:var(--soft);cursor:pointer;transition:background .15s,color .15s}
+.langsw button+button{border-left:1px solid var(--line2)}
+.langsw button:hover{color:var(--ink)}
+.langsw button.on{background:var(--ink);color:#0e1014}
+main,.nav,footer{transition:opacity .18s ease}
+.lx main,.lx .nav,.lx footer{opacity:0}
+@media(max-width:760px){
+  .bar .wrap{height:60px}
+  .langsw button{height:44px;min-width:50px;font-size:14px}
+}
+
+/* ---------- a5 v3: working hours, last 7 days ---------- */
+.upt{display:flex;align-items:center;gap:56px;margin-top:30px;padding:18px 24px 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel);width:fit-content;max-width:100%;box-sizing:border-box;padding-right:44px}
+.upt h3{margin:0;font:600 15px var(--disp)}
+.upt h3 span{font-weight:400;font-size:12.5px;color:var(--dim);margin-left:10px}
+.uhd{display:flex;gap:14px;margin:12px 0 6px 92px}
+.uhd span{width:85px;font-size:11.5px;color:var(--soft);white-space:nowrap}
+.uhd em{font:11px var(--mono);font-style:normal;color:var(--dim);margin-right:6px}
+.ur{display:flex;align-items:center;height:18px}
+.ud{width:92px;font-size:12.5px;color:var(--soft);white-space:nowrap;text-transform:lowercase}
+.ud em{font-style:normal;font-size:11px;color:var(--ok);border:1px solid #2d5a41;border-radius:999px;padding:0 7px;margin-left:7px}
+.ur.today .ud{color:var(--ink);font-weight:600}
+.ub{display:flex;gap:14px}
+.band{display:flex;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:1.5px solid #3a4152;background:transparent;transition:background .6s,border-color .6s,opacity .6s;cursor:default}
+.dot.on{background:var(--ok);border-color:var(--ok)}
+.dot.part{background:rgba(74,222,128,.32);border-color:rgba(74,222,128,.7)}
+.dot.fut{opacity:0;pointer-events:none}
+.up{display:none}
+.usum{display:flex;flex-direction:column;gap:6px;min-width:0}
+.usum b{font:600 24px/1.15 var(--disp);letter-spacing:-.02em;color:var(--ink)}
+.usum b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:12px;vertical-align:3px}
+.usum b.off{color:var(--soft)}.usum b.off::before{background:#5a6276}
+.usum span{font-size:14.5px;color:var(--soft);padding-left:22px}
+.utip{position:fixed;z-index:70;left:0;top:0;padding:5px 10px;border-radius:6px;background:#262b37;border:1px solid var(--line2);color:var(--ink);font-size:12.5px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+.utip.on{opacity:1}
+@media(max-width:760px){
+  #v-overview .upt{order:1;margin-top:20px}
+  .upt{flex-direction:column;align-items:stretch;gap:16px;padding:16px 16px 14px;width:auto}
+  .ugrid{order:2}
+  .usum{order:1;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+  .usum b{font-size:19px}.usum span{padding-left:0;font-size:13.5px}
+  .uhd{margin:10px 0 6px 78px;gap:6px}
+  .uhd span{width:auto;flex:1;font-size:11px;overflow:hidden}
+  .uhd em{display:none}
+  .ur{height:24px}
+  .ud{width:78px;font-size:12px}
+  .ud em{margin-left:5px;padding:0 5px}
+  .ub{display:none}
+  .up{display:flex;gap:6px;flex:1}
+  .pill{flex:1;height:12px;border-radius:6px;background:#262b37;overflow:hidden;display:block}
+  .pill b{display:block;height:100%;width:0;background:var(--ok);border-radius:6px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .pill.fut{opacity:0;pointer-events:none}
+}
+
+/* ---------- a5 v4: working hours as one quiet strip ---------- */
+.upt,#v-overview .upt{display:block;width:auto;max-width:none;padding:0;border:0;background:none;margin-top:22px}
+.uline{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-size:13.5px;color:var(--soft);margin-bottom:8px}
+.utxt b{font-weight:600;color:var(--ink)}
+.utxt::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:9px;vertical-align:1px}
+.upt.off .utxt::before{background:#5a6276}.upt.off .utxt b{color:var(--soft)}
+.uwin{font-size:12px;color:var(--dim);white-space:nowrap}
+.ustrip{display:flex;height:7px;cursor:crosshair;padding:8px 0;margin:-8px 0;background-clip:content-box}
+.ustrip i{flex:1 1 0;min-width:0;height:7px;background:#262b37;transition:background .6s,opacity .6s}
+.ustrip i.on{background:var(--ok)}
+.ustrip i.part{background:rgba(74,222,128,.42)}
+.ustrip i.fut{opacity:0}
+.ustrip i.first{border-radius:4px 0 0 4px}
+.ustrip i.last{border-radius:0 4px 4px 0}
+.udays{display:flex;margin-top:9px}
+.udays span{flex:1 1 0;min-width:0;font-size:11px;color:var(--dim);border-left:1px solid var(--line2);padding-left:5px;line-height:1;text-transform:lowercase;overflow:hidden;white-space:nowrap}
+.udays span:last-child{color:var(--soft)}
+@media(max-width:760px){
+  #v-overview .upt{margin-top:18px}
+  .uline{font-size:13px}
+  .udays span{padding-left:3px;font-size:10.5px}
+}
+
+/* ---------- a5 v5: Roadmap from the data ---------- */
+.lane.run .rc small{color:var(--soft)}
+.rc.new,.cn.new{animation:rcin .6s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rcin{from{opacity:0;transform:translateY(-8px)}}
+.rc.gone,.cn.gone{opacity:0;transition:opacity .4s}
+.rempty{margin:0;padding:12px 0 10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--dim)}
+.cap .sq i{transition:background .5s,border-color .5s;box-sizing:border-box}
+.cap .sq i.f{background:none;border:2px dashed var(--line2)}
+.cap .sq i.g{background:var(--warn)}
+.cn:nth-child(2)::before,.cn:nth-child(3)::before{background:#5a6276}
+.cn:not(.ok):not(:last-child)::before{background:linear-gradient(#5a6276 0 2px,transparent 2px 4px,#5a6276 4px 6px)}
+.cn.ok::before{background:var(--ok)}
+.cn:last-child::before{display:none}
+@media(max-width:760px){
+  .cn:not(.ok):not(:last-child)::before{background:linear-gradient(90deg,#5a6276 0 2px,transparent 2px 4px,#5a6276 4px 6px)}
+  .cn:last-child::before{display:none}
+}
+.rel2 li a em{border-bottom:1px solid var(--line2)}
+.rel2 li a{border-bottom:0}
+span.morebtn{display:inline-block}
+
+/* ---------- a5 v6: Iniciativas, Histórico and the item page from the site's data ---------- */
+.sitefail{padding:18px 0;color:var(--soft);font-size:14.5px;grid-column:1/-1}
+.col .xtra{display:none}.col.open .xtra{display:block}
+button.ic.more{width:100%;text-align:left;font:inherit;font-size:14px;color:var(--soft);cursor:pointer}
+#rels .rel.xtra{display:none}#rels.open .rel.xtra{display:grid}
+button.lk{background:none;border:0;border-bottom:1px solid var(--line2);padding:0 0 1px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;margin-right:18px}
+button.lk:hover{border-color:var(--acc)}
+.rel p code{font:13px var(--mono);color:var(--ink)}
+.sst.done i{background:var(--acc);border-color:var(--acc)}.sst.done::before{background:var(--acc)}
+.sst.hold i{background:var(--warn);outline-color:var(--warn)}.sst.hold .stt{color:var(--warn)}
+.sdlc.n6{grid-template-columns:repeat(6,1fr)}
+.inote{margin:12px 0 0;max-width:860px;font-size:14px;line-height:1.55;color:var(--soft)}
+.inote a,.docb a{color:var(--ink);border-bottom:1px solid var(--line2)}
+.inote code{font:12.5px var(--mono);color:var(--ink)}
+.phs .pn a{color:var(--soft)}
+.phs li.more,.dec li.more,.opn li.more{color:var(--dim);padding-left:0;display:block}
+.dec li.more::before,.dec li.more::after,.opn li.more::before{display:none}
+.dec li small{color:var(--dim)}.dec li a,.opn li a{color:inherit;border-bottom:1px solid var(--line2)}
+.dec li code,.opn li code{font:12.5px var(--mono);color:var(--ink)}
+.docb h4{font:600 15.5px var(--disp);margin:22px 0 6px}
+.docb blockquote{margin:12px 0;padding:4px 0 4px 16px;border-left:3px solid var(--line2);color:var(--soft);font-size:15px;line-height:1.6}
+.docb pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto}
+.docb pre code{border:0;background:none;padding:0;font-size:13px}
+.docb img{max-width:100%;border:1px solid var(--line);border-radius:6px;margin:8px 0}
+.docb li.sub{margin-left:22px}
+.docb hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.iload{padding:60px 0;color:var(--dim)}
+@media(max-width:760px){.sdlc.n6{grid-template-columns:1fr}}
+</style>
+
 </head>
 <body>
-<div id="app"></div>
-<script>SdlcReader.item();</script>
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#overview" aria-label="Craftorio">
+    <img src="data:image/png;base64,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" width="28" height="28" alt="">
+    <b>Craftorio</b><span>construído em público</span>
+  </a>
+  <nav class="nav">
+    <a href="index.html#overview" data-v="overview" data-name="Visão geral"><span class="lg">Visão geral</span><span class="sm">Visão</span></a>
+    <a href="index.html#initiatives" data-v="initiatives" data-name="Iniciativas">Iniciativas</a>
+    <a href="index.html#roadmap" data-v="roadmap" data-name="Roadmap">Roadmap</a>
+    <a href="index.html#history" data-v="history" data-name="Histórico">Histórico</a>
+    <a href="index.html#how" data-v="how" data-name="Como trabalhamos"><span class="lg">Como trabalhamos</span><span class="sm">Como</span></a>
+  </nav>
+  <div class="right">
+    <div class="langsw" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button></div>
+    <a class="gh" href="https://github.com/eduardogalbiati/craftorio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</div></header>
+
+<main>
+<div class="view on" id="v-item"><div class="wrap" id="item-root"></div></div>
+</main>
+<footer><div class="wrap"><span>Craftorio · construído em público</span><span>Esta página lê os documentos direto do repositório craftorio-docs</span></div></footer>
+
+<script>
+(function(){
+'use strict';
+var html=document.documentElement;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function $(id){return document.getElementById(id);}
+var TR={
+/* --- chrome --- */
+'Craftorio · construído em público':'Craftorio · built in public',
+'construído em público':'built in public',
+'Visão geral':'Overview','Visão':'Overview','Iniciativas':'Initiatives','Roadmap':'Roadmap','Histórico':'History','Como trabalhamos':'How we work','Como':'How',
+'Última release':'Latest release','· 6 dez':'· Dec 6','Última release 1.9.0 · 6 dez':'Latest release 1.9.0 · Dec 6',
+'Esta página lê os documentos direto do repositório craftorio-docs':'This page reads the documents straight from the craftorio-docs repository',
+'Iniciativa':'Initiative','Buscar…':'Search…','Buscar iniciativas':'Search initiatives',
+/* --- overview: static --- */
+'rodando agora':'running now','entregues hoje':'delivered today','fechadas em 30 dias':'closed in 30 days','vida média de uma issue':'average life of an issue',
+'Prévia de cenários':'Scenario preview','3 linhas':'3 lines','2 linhas':'2 lines','1 linha':'1 line','vazia':'empty','gate':'gate','desligada':'off',
+'release':'release','release: correções':'release: fixes','release: gate':'release: gate','release publicada':'release published',
+'▶ simular ao vivo':'▶ simulate live','■ parar simulação':'■ stop simulation','dados reais':'real data',
+'ideia':'idea','aguardando design':'waiting for design','fila pronta':'ready queue','linhas dos slots 1, 2 e 3':'lines of slots 1, 2 and 3','entregue hoje':'delivered today',
+'traço duplo: uma espera a outra':'double stroke: one waits for the other','slot livre':'free slot',
+'Cada issue é um trem na linha do seu slot: plano, código, revisão, testes, merge.':'Each issue is a train on its slot\'s line: plan, code, review, tests, merge.',
+'Agora':'Now','Hoje':'Today','ver o roadmap detalhado':'see the detailed roadmap','ver tudo':'see all','hoje':'today',
+/* --- releases --- */
+'Merge automático nativo, revisão de PRs de pessoas, novo cartão de human gate, idioma do repositório, slots devolvidos enquanto a run espera.':'Native auto-merge, review of people\'s PRs, a new human gate card, repository language, slots handed back while a run waits.',
+'issues':'issues','na main':'on main','próxima release':'next release','6 dez':'Dec 6','4 dez':'Dec 4','3 dez':'Dec 3',
+'Issues com tipo e flag de breaking change, um workflow por tipo, o Craftorio entende como o projeto faz release, e documentos em um repositório separado.':'Issues with a type and a breaking-change flag, one workflow per type, Craftorio understands how the project releases, and documents in a separate repository.',
+'Workflows por intenção':'Workflows by intent','Repositório de documentação':'Documentation repository',
+'novos':'new','mudados':'changed','correções':'fixes','correção':'fix','novo':'new',
+'A tela de Releases avisa quando a main local está atrás da origin.':'The Releases screen warns when local main is behind origin.',
+'Nova tela de Runs com um quadro ao vivo do que roda, do que precisa de você e do que terminou.':'New Runs screen with a live board of what is running, what needs you and what finished.',
+'Nova tela de Releases, configurações do projeto em seções e arquivos nas abas Qualidade e Segurança.':'New Releases screen, project settings in sections, and files in the Quality and Security tabs.',
+'Documentos do SDLC num repositório de documentação separado.':'SDLC documents in a separate documentation repository.',
+'Carregar releases anteriores':'Load earlier releases','Ver releases anteriores no GitHub':'See earlier releases on GitHub','Changelog completo':'Full changelog',
+/* --- initiatives --- */
+'· 24 no total':'· 24 in total','Da ideia à entrega,':'From idea to delivery,','em seis estações.':'in six stations.',
+'Cada funcionalidade nasce como intent, ganha spec e plano aprovados por uma pessoa, e só então vai para as runs.':'Every feature starts as an intent, gets a spec and a plan approved by a person, and only then goes to the runs.',
+'Todas':'All','Em construção':'Building','Planejadas':'Planned','Entregues':'Delivered','Pausadas':'Paused',
+'Estudo':'Study','Intent':'Intent','Spec':'Spec','Plano':'Plan','Construção':'Building','Entregue':'Delivered',
+'Craftorio e as fábricas agênticas':'Craftorio and the agentic factories','13 dias':'13 days','3 dias':'3 days','6 dias':'6 days','4 dias':'4 days','10 dias':'10 days','7 dias':'7 days',
+'Fluxo contínuo':'Continuous flow','Testes dos projetos importados':'Tests of imported projects','Relatório da manhã':'Morning report','Escala horizontal com workers':'Horizontal scaling with workers',
+'Agentes exploratórios de usuário':'Exploratory user agents','Inbox, onde o trabalho começa':'Inbox, where work starts','Rotinas agendadas de workflows':'Scheduled workflow routines',
+'Fluxo de design no SDLC':'Design flow in the SDLC','O engine como monólito modular':'The engine as a modular monolith','O frontend em módulos':'The frontend in modules',
+'Projetos novos a partir de modelos':'New projects from templates','As telas de Documentos':'The Documents screens','22 de 32':'22 of 32','A tela de Mockups':'The Mockups screen','pausado':'paused',
+'Menos cenários E2E, por tela':'Fewer E2E scenarios, per screen','Tela de PRs, proposta visual':'PRs screen, visual proposal','Primeiro projeto: onboarding':'First project: onboarding','+ 3 outras':'+ 3 more',
+/* --- roadmap --- */
+'· o que a fábrica vai executar, em ordem':'· what the factory will run, in order','Três runs por vez.':'Three runs at a time.','Nada fura a fila.':'Nothing jumps the queue.',
+'O que a fábrica vai executar, em ordem. Três runs por vez; uma issue só entra quando o que ela depende já foi entregue.':'What the factory will run, in order. Three runs at a time; an issue only enters once what it depends on has been delivered.',
+'3 de 3':'3 of 3','slots ocupados':'slots in use','issues prontas na fila':'issues ready in the queue','~1 dia':'~1 day','para esvaziar a fila no ritmo de hoje':'to empty the queue at today\'s pace',
+'Rodando':'Running','nos slots agora':'in the slots now','Issues com links de dependência':'Issues with dependency links','Slot 1 · código, rodada 3':'Slot 1 · code, round 3',
+'Windows lê UTF-8 certo':'Windows reads UTF-8 correctly','Slot 2 · testes':'Slot 2 · tests','Aprovar o próprio PR mostra 422':'Approving your own PR shows 422','Slot 3 · código':'Slot 3 · code',
+'Na fila':'In the queue','entram quando um slot abre':'enter when a slot opens','Conflito de teste vai ao test writer':'Test conflicts go to the test writer','depois da #370, entregue':'after #370, delivered',
+'Limite de contexto como proteção':'Context limit as a safeguard','depois da #252':'after #252','Fila de runs na tela Runs':'Run queue on the Runs screen','Textos sem cara de IA':'Text that does not read as AI','depois da #309':'after #309',
+'Aguardando design':'Waiting for design','entram quando os mockups forem aprovados':'enter once the mockups are approved','Autor responde revisões sozinho':'Author answers reviews by itself','Revisar PRs de colegas':'Review colleagues\' PRs',
+'depois da #435':'after #435','Seção Pull requests':'Pull requests section','depois da #434':'after #434','Pausado':'Paused','fora do roadmap por enquanto':'off the roadmap for now',
+'Congelar mockups na aprovação do plano':'Freeze mockups when the plan is approved','Validar telas contra os mockups':'Validate screens against the mockups','Mockups: ajustes de layout':'Mockups: layout adjustments','da etapa Mockups':'from the Mockups stage',
+'Cadeia de dependências da fila':'Dependency chain of the queue','cada uma espera a anterior':'each one waits for the previous','rebase quando a main anda':'rebase when main moves','conflito de teste':'test conflict',
+'próxima a entrar':'next to enter','limite de contexto':'context limit','textos sem cara de IA':'text that does not read as AI',
+/* --- history --- */
+'· últimos 30 dias':'· last 30 days','Tudo o que saiu,':'Everything that shipped,','release por release.':'release by release.','commits em 30 dias':'commits in 30 days','issues fechadas':'issues closed','releases':'releases',
+'Commits por semana':'Commits per week','semana de 2 dez é a mais intensa até agora':'the week of Dec 2 is the busiest so far',
+'14 out':'Oct 14','21 out':'Oct 21','28 out':'Oct 28','4 nov':'Nov 4','11 nov':'Nov 11','18 nov':'Nov 18','25 nov':'Nov 25','2 dez':'Dec 2',
+'Releases':'Releases','todas':'all','só novidades':'new only','só correções':'fixes only',
+/* --- how --- */
+'Agentes constroem.':'Agents build.','Pessoas decidem.':'People decide.',
+'Workflows multiagente em YAML, executados por agentes de código, com uma pessoa em cada decisão.':'Multi-agent workflows in YAML, run by coding agents, with a person at every decision.',
+'Ideia':'Idea','Uma conversa ou entrevista vira um intent: o problema, para quem, como saber que deu certo.':'A conversation or interview becomes an intent: the problem, who it is for, how to know it worked.','pessoa aceita':'a person accepts',
+'O que muda na tela e no comportamento, com mockups quando há interface.':'What changes on screen and in behaviour, with mockups when there is an interface.','pessoa aprova':'a person approves',
+'Issues com dependências e arquivos previstos, prontas para o roadmap.':'Issues with dependencies and expected files, ready for the roadmap.',
+'Agentes desenvolvem, revisam e testam; três runs por vez.':'Agents develop, review and test; three runs at a time.','agentes':'agents','Merge':'Merge',
+'PR com CI verde entra sozinho; dúvidas param num gate.':'A PR with green CI merges by itself; doubts stop at a gate.','agentes · gate se preciso':'agents · gate if needed','Release':'Release',
+'Regressão, correções e notas, publicadas com a versão.':'Regression, fixes and notes, published with the version.','pessoa publica':'a person publishes',
+'decisão de uma pessoa':'a person\'s decision','trabalho dos agentes':'the agents\' work',
+'O que fica com as pessoas':'What stays with people','Aceitar o problema e a solução':'Accept the problem and the solution','Aprovar design e plano':'Approve design and plan','Decidir nos gates que pedem julgamento':'Decide at the gates that need judgement','Publicar a release':'Publish the release',
+'O que fica com os agentes':'What stays with the agents','Escrever código e testes':'Write code and tests','Revisar código e tela':'Review code and screens','Corrigir testes quebrados e conflitos':'Fix broken tests and conflicts','Abrir, acompanhar e mesclar PRs':'Open, follow and merge PRs',
+'Documentos públicos':'Public documents','Intents, specs e planos ficam no repositório':'Intents, specs and plans live in the repository','Esta página lê esses arquivos direto do repositório':'This page reads those files straight from the repository',
+'Comece a usar':'Get started','Código e instruções:':'Code and instructions:','Funciona com GitHub e GitLab':'Works with GitHub and GitLab',
+/* --- overview: dynamic --- */
+'atualizado às {0}':'updated at {0}','Hoje, {0}':'Today, {0}',
+'Uma issue':'One issue','Duas issues':'Two issues','Três issues':'Three issues','Quatro issues':'Four issues',
+'um slot livre':'one free slot','dois slots livres':'two free slots','três slots livres':'three free slots',
+'<em>{0}</em> rodando<br>ao mesmo tempo.':'<em>{0}</em> running<br>at the same time.',
+'<em>Uma issue</em> rodando.':'<em>One issue</em> running.',
+'<em>{0}</em> rodando,<br>{1}.':'<em>{0}</em> running,<br>{1}.',
+'<em>{0}</em> rodando,<br><em class="w">uma espera</em> uma pessoa.':'<em>{0}</em> running,<br><em class="w">one waits</em> for a person.',
+'<em>{0}</em> rodando,<br><em class="w">{1} esperam</em> uma pessoa.':'<em>{0}</em> running,<br><em class="w">{1} wait</em> for a person.',
+'<em class="w">Uma run espera</em> uma pessoa.':'<em class="w">One run waits</em> for a person.',
+'<em class="w">{0} runs esperam</em> uma pessoa.':'<em class="w">{0} runs wait</em> for a person.',
+'A fábrica está<br>desligada.':'The factory is<br>off.','Fábrica ligada,<br>sem trabalho na fila.':'Factory on,<br>no work in the queue.',
+'Nada está rodando. No pátio esperam {0} issues prontas, {1} aguardando design e {2} ideias. Os números abaixo são da última atividade, às {3}.':'Nothing is running. In the yard: {0} issues ready, {1} waiting for design and {2} ideas. The numbers below are from the last activity, at {3}.',
+'Nenhuma issue pronta para rodar. A fábrica começa sozinha quando a próxima entrar na fila.':'No issue is ready to run. The factory starts by itself when the next one enters the queue.',
+'Uma run parou num gate e só continua quando alguém decidir. As outras seguem.':'A run stopped at a gate and only continues when someone decides. The others carry on.',
+'Fábrica em funcionamento':'Factory running','ao vivo':'live','Aguardando uma pessoa':'Waiting for a person','uma run parada num gate':'a run stopped at a gate',
+'Ligada, sem trabalho':'On, no work','esperando a próxima issue':'waiting for the next issue','Fábrica desligada':'Factory off','última atividade às {0}':'last activity at {0}',
+'fábrica desligada':'factory off','{0} de {1} slots ocupados':'{0} of {1} slots in use','release em andamento · slots em espera':'release in progress · slots on hold',
+'desligado':'off','livre':'free','em espera':'on hold','aguardando uma pessoa':'waiting for a person','rodando':'running',
+'Parado até a fábrica ligar de novo':'Stopped until the factory is on again','Em espera até a release {0} sair.':'On hold until release {0} ships.',
+'Slot livre. A próxima da fila é a {0}.':'Free slot. Next in the queue is {0}.','Slot livre. Sem trabalho na fila.':'Free slot. No work in the queue.',
+'Parada num gate em: ':'Stopped at a gate in: ','Etapa atual: ':'Current stage: ','Ver as outras {0}':'See the other {0}',
+/* release texts */
+'Release <em class="r">{0}</em><br>publicada.':'Release <em class="r">{0}</em><br>published.',
+'Publicada às {0}. As {1} entregas desde a {2} agora estão no <a class="lk" href="#history">Histórico</a>; a fila volta a rodar.':'Published at {0}. The {1} deliveries since {2} are now in <a class="lk" href="#history">History</a>; the queue runs again.',
+'A release <em class="r">{0}</em><br><em class="w">espera por você.</em>':'Release <em class="r">{0}</em><br><em class="w">is waiting for you.</em>',
+'A release parou no gate e só é publicada quando você aprovar. A fila continua esperando no pátio.':'The release stopped at the gate and is only published when you approve. The queue keeps waiting in the yard.',
+'Gerando a release <em class="r">{0}</em>:<br>corrigindo testes.':'Building release <em class="r">{0}</em>:<br>fixing tests.',
+'Uma suíte falhou. A release entrou no desvio de correções e volta aos testes em seguida (volta {0}).':'A suite failed. The release took the fixes loop and goes back to the tests next (round {0}).',
+'Gerando a release<br><em class="r">{0}</em>.':'Building release<br><em class="r">{0}</em>.',
+'A release leva as {0} entregas desde a {1}. Enquanto ela roda, nenhuma run nova começa: a fila espera no pátio.':'The release carries the {0} deliveries since {1}. While it runs no new run starts: the queue waits in the yard.',
+'Release {0} publicada':'Release {0} published','às {0}':'at {0}','agora':'just now','Release aguardando você':'Release waiting for you','gate da release {0}':'release {0} gate','Gerando a release {0}':'Building release {0}',
+'Nada novo desde a {0}.':'Nothing new since {0}.',
+/* stage names and labels that come in the demo data */
+'Código':'Code','Revisão':'Review','Testes':'Tests','Versão':'Version','Notas':'Notes','Segurança':'Security','Publicação':'Publish',
+'plano':'plan','código':'code','revisão':'review','testes':'tests','merge':'merge','código, rodada 3':'code, round 3',
+'testes E2E':'E2E tests','corrigindo testes, volta 2':'fixing tests, round 2','gate da release':'release gate','publicada':'published',
+'Windows lê documentos UTF-8 certo':'Windows reads UTF-8 documents correctly','Aprovar o próprio PR mostra 422 cru':'Approving your own PR shows a raw 422',
+'Merge refaz o rebase quando a main anda':'Merge redoes the rebase when main moves','Crash do app no Windows':'App crash on Windows','Idioma do repositório para issues e PRs':'Repository language for issues and PRs',
+'Novo cartão de human gate':'New human gate card','Merge automático que faz merge':'Auto-merge that actually merges','Limite de contexto como proteção ':'Context limit as a safeguard',
+/* packages */
+'Estamos aqui':'We are here','o trabalho de hoje pertence a':'today\'s work belongs to','fábrica desligada; o que saiu hoje pertence a':'factory off; what shipped today belongs to',
+'Nenhum pacote hoje':'No package today',' e ':' and ','entregas hoje':'deliveries today','em andamento agora':'in progress now','Iniciativas tocadas hoje':'Initiatives touched today',
+'Ao vivo':'Live','Desligada':'Off','Release publicada':'Release published','Gerando a release':'Building the release',
+'Planejamento da próxima semana':'Planning for next week','Planejamento das próximas semanas':'Planning for the coming weeks',
+'Próxima semana':'Next week','Próximas semanas':'Coming weeks','Por vir':'To come',
+'em andamento':'in progress','próxima':'next','depois':'later','por vir':'to come','terminando':'finishing','etapa mais avançada: ':'most advanced stage: ',
+'Abrir intent':'Open intent','Ver documentação':'See documentation',' · pausado':' · paused',
+'Code & Build redondo':'Code & Build, rounded off','Para quem já usa o Craftorio no dia a dia.':'For those who already use Craftorio every day.',
+'Runs que terminam sozinhas':'Runs that finish by themselves','Issues que fecham sozinhas no GitHub':'Issues that close by themselves on GitHub','Documentos fora do repositório da pessoa':'Documents kept out of the person\'s repository',
+'A fila de runs visível':'The run queue, visible','Revisão de PRs: dos colegas e respondendo às revisões':'PR review: colleagues\' PRs and answering reviews',
+'Integração com issue trackers':'Issue-tracker integration','fase 0: fechar issues':'phase 0: closing issues','Melhorias contínuas':'Continuous improvements','O resto é correção e polimento: não precisa de intent.':'The rest is fixes and polish: no intent needed.',
+'Planejamento':'Planning','Da ideia ao plano aprovado.':'From the idea to the approved plan.','Telas de Documentos':'Documents screens','Mockups':'Mockups','Entrevista e protótipo antes das issues':'Interview and prototype before the issues',
+'Trabalho distribuído':'Distributed work','Mais runs ao mesmo tempo, sem conflito, em várias máquinas.':'More runs at the same time, without conflicts, on several machines.','Workers em outras máquinas':'Workers on other machines','Testes mais rápidos':'Faster tests',
+'Execução rápida e escalável':'Fast, scalable execution','meta':'goal',
+'Conectores e Jira':'Connectors and Jira','O card anda junto com a run.':'The card moves with the run.','Tela de Conectores':'Connectors screen','rascunho de spec':'spec draft',
+'Novo projeto':'New project','Projetos novos já nascem prontos para agentes.':'New projects are born ready for agents.','Modelos de projeto com módulos e testes prontos':'Project templates with modules and tests ready',
+/* map */
+'Ideias':'Ideas','Fila pronta':'Ready queue','Correções':'Fixes','aguardando você':'waiting for you','Sem trabalho na fila':'No work in the queue',
+'a fábrica está ligada, esperando a próxima issue':'the factory is on, waiting for the next issue','última atividade às ':'last activity at ','publicada às ':'published at ','a publicar':'to be published',' entregas':' deliveries','desde a ':'since ',
+/* item page */
+'← Iniciativas':'← Initiatives','épico':'epic','aberta em':'opened on','Faz parte de:':'Part of:','Code & Build redondo (fase 0)':'Code & Build, rounded off (phase 0)',
+'rascunho, aguardando aceite':'draft, waiting for acceptance','primeiro rascunho':'first draft','não começou':'not started','rascunho':'draft',
+'Aberto em 08/12 · versão 1':'Opened on Dec 8 · version 1','Autor: Claude (sessão Code), a partir da ideia do dono':'Author: Claude (Code session), from the owner\'s idea','Aprovador: Eduardo Galbiati (dono do produto)':'Approver: Eduardo Galbiati (product owner)',
+'Escrita em 08/12 · versão 1':'Written on Dec 8 · version 1','Em 5 fases, para o dono moldar':'In 5 phases, for the owner to shape','Ainda não aprovada':'Not approved yet','Nasce quando a spec for aprovada':'Starts when the spec is approved','Só a fase 0 está no roadmap':'Only phase 0 is on the roadmap',
+'Definido':'Defined','{0} decisões':'{0} decisions','Todas: decisão ({0}).':'All: decision ({0}).','dono, 08/12':'owner, Dec 8','Em aberto':'Open','{0} pendências':'{0} pending',
+'Trabalho gerado':'Work generated','{0} de {1} sub-issues':'{0} of {1} sub-issues','{0} concluídas, {1} abertas. Nada foi construído ainda.':'{0} done, {1} open. Nothing has been built yet.','{0} concluídas, {1} abertas.':'{0} done, {1} open.',
+'Fase':'Phase','definida':'defined','definida · no roadmap':'defined · on the roadmap','rascunho · espera o dono':'draft · waiting for the owner',
+'Como evoluiu':'How it evolved','Relacionadas':'Related','Pacote: ':'Package: ','Teste':'Test','Deploy':'Deploy',
+'{0}: ainda não existe':'{0}: does not exist yet',
+'O plano nasce quando a spec for aprovada: issues com dependências e arquivos previstos.':'The plan starts when the spec is approved: issues with dependencies and expected files.',
+'O registro de testes aparece quando a construção começar.':'The test record appears when building starts.','O registro de deploy aparece quando a primeira fase for entregue numa release.':'The deploy record appears when the first phase ships in a release.',
+'origem':'origin','evidência':'evidence','decisão':'decision','documento':'document','trabalho':'work','07/12':'Dec 7','08/12':'Dec 8',
+'Na demo, o time que planeja no Jira copia os cards para o GitHub à mão. O card do Jira nunca é atualizado.':'At the demo, the team that plans in Jira copies the cards to GitHub by hand. The Jira card is never updated.',
+'A #252 e a #353 chegam à main e continuam abertas: fechar a issue dependia de um agente lembrar.':'#252 and #353 reach main and stay open: closing the issue depended on an agent remembering.',
+'O dono decide registrar o intent e uma spec por fases: primeiro destravar o básico, depois enriquecer.':'The owner decides to register the intent and a phased spec: first unblock the basics, then enrich.',
+'Intent, versão 1 (rascunho). Aguarda o aceite do dono, Eduardo Galbiati.':'Intent, version 1 (draft). Waiting for acceptance by the owner, Eduardo Galbiati.',
+'Spec, versão 1 (rascunho em 5 fases). Sem versão anterior para comparar.':'Spec, version 1 (draft in 5 phases). No earlier version to compare.',
+'Épico #474 aberto com 7 sub-issues (#467 a #473). Só a fase 0 entra no roadmap; o resto espera o dono.':'Epic #474 opened with 7 sub-issues (#467 to #473). Only phase 0 goes on the roadmap; the rest waits for the owner.',
+'Registrar o intent e uma spec por fases; primeiro destravar o básico, depois enriquecer.':'Register the intent and a phased spec; first unblock the basics, then enrich.',
+'Quem garante o fechamento da issue é o último passo determinístico do engine, não um agente (fase 0).':'The engine\'s last deterministic step guarantees the issue closes, not an agent (phase 0).',
+'Uma tela de Conectores com tudo o que o Setup instala e autentica, mais os issue trackers; GitHub e GitLab já vêm configurados.':'A Connectors screen with everything Setup installs and signs in, plus the issue trackers; GitHub and GitLab come configured.',
+'Um atualizador do tracker que reage aos eventos da run: passo determinístico, GitHub por padrão.':'A tracker updater that reacts to the run\'s events: a deterministic step, GitHub by default.',
+'Conector de Jira: board, URL, status por etapa, quais comentários deixar, "aguardando review" do modelo por PR e um botão Sincronizar.':'Jira connector: board, URL, status per step, which comments to leave, the PR model\'s "awaiting review" and a Sync button.',
+'Sempre que algo é configurado, uma opção em que a IA preenche a tela e tira dúvidas. Começa pela tela de Conectores.':'Whenever something is configured, an option where the AI pre-fills the screen and answers questions. Starts with the Connectors screen.',
+'Entrada':'Inbound','um card do Jira também vira issue no GitHub (para os links do host de código), ou fica só no Jira?':'should a Jira card become a GitHub issue too (for the code host\'s links), or stay only in Jira?',
+'Status no GitHub':'Status on GitHub','labels, colunas do Projects, ou os dois?':'labels, Projects columns, or both?','Comentários':'Comments','um modelo para todos os eventos, ou um por evento?':'one template for all events, or one per event?',
+'Assistente em todo lugar':'Assistant everywhere','quais telas de configuração adotam em seguida?':'which configuration screens adopt it next?',
+'a tela de Conectores e o resultado do Sincronizar ainda precisam de mockup antes de construir.':'the Connectors screen and the Sync result still need a mockup before building.',
+'O fechamento garantido':'The close is guaranteed','Conectores e o atualizador do tracker':'Connectors and the tracker updater','Linear e fallback por MCP':'Linear and an MCP fallback','O assistente de configuração':'The configuration assistant',
+'issues de fora chegam às runs como spec':'outside issues reach runs as a spec','limpeza do histórico no fim da run':'history cleanup at the end of the run','revisão de PRs de pessoas':'review of people\'s PRs','épico de melhorias de workflows':'workflow improvements epic',
+/* roadmap, rendered from the data */
+'{0} de {1}':'{0} of {1}','~{0} h':'~{0} h','~{0} dias':'~{0} days','Nenhuma run agora':'No run right now','Fila vazia':'Empty queue','Nada aguardando design':'Nothing waiting for design','Nada pausado':'Nothing paused',
+'depois da {0}':'after {0}','depois da {0}, entregue':'after {0}, delivered','entregue':'delivered','Release {0} · {1} entregas':'Release {0} · {1} deliveries',
+'Tudo o que foi entregue desde a última release.':'Everything delivered since the last release.',
+/* data-driven Iniciativas, Histórico and item page */
+'Não foi possível carregar as iniciativas agora.':'The initiatives could not be loaded right now.','· {0} no total':'· {0} in total','+ {0} outras':'+ {0} more','1 dia':'1 day','{0} dias':'{0} days',
+'mudado':'changed','semana de {0} é a mais intensa até agora':'the week of {0} is the busiest so far',
+'Este documento nasce quando a iniciativa chegar a essa etapa.':'This document starts when the initiative reaches that stage.','Iniciativa não encontrada':'Initiative not found',
+'Não foi possível carregar os documentos desta iniciativa.':'The documents of this initiative could not be loaded.','Autor: ':'Author: ','Aprovador: ':'Approver: ','concluído':'done',
+'{0} de {1} issues':'{0} of {1} issues','{0} issues':'{0} issues','concluída':'done','aberta':'open','Nenhuma issue ligada a esta iniciativa ainda.':'No issue linked to this initiative yet.',
+'{0} de {1} sub-issues concluídas':'{0} of {1} sub-issues done','Marco':'Milestone','Depende de: ':'Depends on: ','issue da iniciativa':'the initiative\'s issue',
+'Nenhuma decisão registrada nos documentos.':'No decision recorded in the documents.','Nenhuma pergunta em aberto nos documentos.':'No open question in the documents.','+ {0} nos documentos':'+ {0} more in the documents','Carregando…':'Loading…',
+/* working hours */
+'Horário de funcionamento':'Working hours','últimos 7 dias':'last 7 days','madrugada':'night','manhã':'morning','tarde':'afternoon','noite':'evening',
+'Ligada há {0} horas':'On for {0} hours','Ligada há 1 hora':'On for 1 hour','Ligada há {0} dias':'On for {0} days','Desligada agora':'Off now','{0}% da semana':'{0}% of the week',
+'ligada':'on','desligada ':'off','ligada o tempo todo':'on the whole time'
+};
+var LANG=(function(){var m=/[?&]lang=(pt|en)\b/.exec(location.search);if(m)return m[1];
+  try{var s=localStorage.getItem('craftorio-lang');if(s==='pt'||s==='en')return s;}catch(e){}
+  return /^pt/i.test(navigator.language||'')?'pt':'en';})();
+function T_(s){return LANG==='en'&&Object.prototype.hasOwnProperty.call(TR,s)?TR[s]:s;}
+function F_(s){var a=arguments;return T_(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1];});}
+function applyStatic(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+  while((n=w.nextNode())){
+    if(n._pt==null){if(!n.parentElement||n.parentElement.closest('#item-root,script,style,.langsw'))continue;n._pt=n.nodeValue;}
+    var key=n._pt.replace(/\s+/g,' ').trim();if(!key)continue;
+    var out=n._pt;if(LANG==='en'&&Object.prototype.hasOwnProperty.call(TR,key))out=n._pt.match(/^\s*/)[0]+TR[key]+n._pt.match(/\s*$/)[0];
+    if(n.nodeValue!==out)n.nodeValue=out;}
+}
+/* =====================================================================
+   SITE — the data the site publishes next to this page (same origin):
+     docs/work/index.json      the public items
+     docs/work/<name>/*.md     each item's documents, with YAML front matter
+     docs/work/github.json     issue states and sub-issues
+     docs/work/activity.json   commits per week, closed issues, average life
+     CHANGELOG.md / .pt-BR.md  the releases
+   Every read is optional: when a file does not load, what depends on it is hidden or left as it is.
+   ===================================================================== */
+var WORK='docs/work/',GHREPO='https://github.com/eduardogalbiati/craftorio';
+function getText(u){return (window.fetch?fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();}):Promise.reject()).catch(function(){return null;});}
+function getJSON(u){return getText(u).then(function(t){try{return t?JSON.parse(t):null;}catch(e){return null;}});}
+function fmClean(v){v=v.trim();var q=/^"((?:[^"\\]|\\.)*)"/.exec(v);if(q)return q[1].replace(/\\"/g,'"');
+  v=v.replace(/\s+#.*$/,'').trim().replace(/^'(.*)'$/,'$1');return v==='null'||v==='~'?null:v==='[]'?[]:v==='true'?true:v==='false'?false:v;}
+/* a markdown document -> {fm, body, h1}; the front matter is the small YAML subset these documents use */
+function parseDoc(t){
+  var fm={},body=t||'',m=/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(body);
+  if(m){body=body.slice(m[0].length);var cur=null;
+    m[1].split(/\r?\n/).forEach(function(l){var a;
+      if((a=/^\s+-\s+(.*)$/.exec(l))&&cur){if(!Array.isArray(fm[cur]))fm[cur]=[];fm[cur].push(fmClean(a[1]));return;}
+      if((a=/^([A-Za-z_]+):\s*(.*)$/.exec(l))){cur=a[1];fm[cur]=a[2].trim()===''?[]:fmClean(a[2]);}});}
+  var h=/^# (.+)$/m.exec(body);return {fm:fm,body:body,h1:h?h[1].trim():''};
+}
+function cap1(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+/* "Intent: issue-tracker integration — the card moves with the run" -> title + promise */
+function titleParts(h1){var t=String(h1||'').replace(/^(Intent|Intenção|Study|Estudo|Spec|Especificação|Plan|Plano|Milestone|Marco)\s*:\s*/i,''),p=t.split(/\s+[—–]\s+/);return {title:cap1(p[0]),promise:cap1(p.slice(1).join(' — '))};}
+function issueNum(v){var m=/#(\d+)/.exec(String(v||''));return m?m[1]:'';}
+function isoDate(s){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(String(s||''));return m?new Date(+m[1],+m[2]-1,+m[3],12):null;}
+function dateShort(s){var d=isoDate(s);if(!d)return String(s||'');try{return d.toLocaleDateString(LANG==='pt'?'pt-BR':'en-US',{day:'numeric',month:'short'}).replace(/\./g,'').replace(/ de /,' ');}catch(e){return s;}}
+function daysAgo(s){var d=isoDate(s);if(!d)return null;var n=new Date();return Math.max(0,Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate(),12)-d)/86400000));}
+function ageText(s){var n=daysAgo(s);return n==null?'':n===0?T_('hoje'):n===1?T_('1 dia'):F_('{0} dias',n);}
+var STAGES=['study','intent','spec','plan','building','released'];
+/* sub-issue progress of an item's issue, from github.json */
+function ghProgress(gh,num){var i=gh&&gh.issues&&gh.issues[num];if(!i||!i.children||!i.children.length)return null;var flat=[];
+  (function walk(a){a.forEach(function(c){flat.push(c);if(c.children&&c.children.length)walk(c.children);});})(i.children);
+  return {done:flat.filter(function(c){return c.state==='closed';}).length,total:flat.length,list:flat,issue:i};}
+/* one item: its lead document (and, in Portuguese, the translation for the title) */
+function loadItem(it){
+  var leads=it.kind==='milestone'?['milestone.md','intent.md']:['intent.md','study.md','milestone.md'],dir=WORK+it.name+'/';
+  function tryLead(k){if(k>=leads.length)return Promise.resolve(null);return getText(dir+leads[k]).then(function(t){return t?{file:leads[k],doc:parseDoc(t)}:tryLead(k+1);});}
+  return tryLead(0).then(function(l){
+    var o={name:it.name,kind:it.kind,date:it.date,lead:l?l.file:'',fm:l?l.doc.fm:{},doc:l?l.doc:null,title:{en:'',pt:''},promise:{en:'',pt:''},note:{en:'',pt:''}};
+    if(l){var tp=titleParts(l.doc.fm.title&&typeof l.doc.fm.title==='string'?l.doc.fm.title:l.doc.h1);o.title.en=tp.title||it.name;o.promise.en=tp.promise||(typeof l.doc.fm.summary==='string'?l.doc.fm.summary:'');o.note.en=typeof l.doc.fm.state_note==='string'?l.doc.fm.state_note:'';}
+    else o.title.en=it.name;
+    o.stage=STAGES.indexOf(o.fm.stage)>=0?o.fm.stage:(it.kind==='milestone'?'released':'intent');
+    o.onHold=o.fm.on_hold===true;o.issue=issueNum(o.fm.issue||(Array.isArray(o.fm.issues)?o.fm.issues[0]:''));
+    o.release=typeof o.fm.release==='string'?o.fm.release.replace(/^v/,''):'';o.docDate=typeof o.fm.date==='string'?o.fm.date:it.date;
+    return o;});
+}
+function loadItemPT(o){
+  if(o.ptDone||!o.doc)return Promise.resolve(o);o.ptDone=true;
+  var tr=typeof o.fm.translation==='string'?o.fm.translation:o.lead.replace(/\.md$/,'.pt-BR.md');
+  return getText(WORK+o.name+'/'+tr).then(function(t){if(t){var d=parseDoc(t),tp=titleParts(typeof d.fm.title==='string'?d.fm.title:d.h1);o.docPT=d;o.title.pt=tp.title;o.promise.pt=tp.promise||(typeof d.fm.summary==='string'?d.fm.summary:'');o.note.pt=typeof d.fm.state_note==='string'?d.fm.state_note:'';}return o;});
+}
+function itemTitle(o){return (LANG==='pt'&&o.title.pt)||o.title.en||o.name;}
+/* CHANGELOG -> [{v, date, sum, add, chg, fix}], newest first as written */
+function parseChangelog(t){
+  var out=[],cur=null,sec='';
+  String(t||'').split(/\r?\n/).forEach(function(l){var m;
+    if((m=/^## \[?([^\]\s]+)\]?(?:\s*[-–]\s*(\S+))?/.exec(l))){cur={v:m[1],date:m[2]||'',sum:'',add:0,chg:0,fix:0,oth:0};out.push(cur);sec='';return;}
+    if(!cur)return;
+    if((m=/^### (.+)/.exec(l))){var s=m[1].trim().toLowerCase();sec=/^(added|adicionad|novo)/.test(s)?'add':/^(changed|alterad|mudad)/.test(s)?'chg':/^(fixed|corrigid)/.test(s)?'fix':'oth';return;}
+    if((m=/^>\s?(.+)/.exec(l))&&!cur.sum){cur.sum=m[1].trim();return;}
+    if(/^- /.test(l))cur[sec||'oth']++;});
+  return out;
+}
+
+
+/* ================= the initiative page: item.html?item=<name> ================= */
+var NAME=(function(){var m=/[?&]item=([^&#]+)/.exec(location.search);try{return m?decodeURIComponent(m[1]):'';}catch(e){return '';}})();
+var IT=null,GH=null,DOCS={},tab='lead',failed=false;
+var OTHER=[['spec','Spec'],['plan','Plano'],['test','Teste'],['deploy','Deploy']];
+var STAT={draft:'rascunho',accepted:'aceito','signed off':'assinado',approved:'aprovado',proposed:'proposto','not started':'não começou',built:'construído',planned:'planejado','in progress':'em andamento',done:'concluído',collecting:'coletando','no incidents':'sem incidentes'};
+function stat(s){s=String(s||'').trim();return !s?'':LANG==='pt'?(STAT[s]||s):s;}
+function docOf(k){var d=DOCS[k];return d?(LANG==='pt'&&d.pt?d.pt:d.en):null;}
+/* markdown, enough for these documents */
+function inl(s){
+  s=esc(s).replace(/>/g,'&gt;');
+  s=s.replace(/`([^`]+)`/g,function(m,c){return '<code>'+c+'</code>';});
+  s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g,function(m,a,u){return '<img alt="'+a+'" src="'+(/^(https?:|\/)/.test(u)?u:WORK+NAME+'/'+u)+'" loading="lazy">';});
+  s=s.replace(/\[([^\]]+)\]\(([^)\s]+)[^)]*\)/g,function(m,a,u){
+    if(/^https?:/.test(u))return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+a+'</a>';
+    var o=/^\.\.\/([^\/]+)\//.exec(u);if(o)return '<a href="item.html?item='+encodeURIComponent(o[1])+'">'+a+'</a>';
+    return a;});
+  s=s.replace(/~~([^~]+)~~/g,'<s>$1</s>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,'$1<em>$2</em>');
+  return s.replace(/(^|[\s(])#(\d{1,5})\b/g,function(m,p,n){return p+'<a href="'+GHREPO+'/issues/'+n+'" target="_blank" rel="noopener noreferrer">#'+n+'</a>';});
+}
+function md(src){
+  var L=String(src||'').split(/\r?\n/),o='',i=0,m;
+  while(i<L.length){var l=L[i];
+    if(!l.trim()){i++;continue;}
+    if(/^```/.test(l)){var code=[];i++;while(i<L.length&&!/^```/.test(L[i])){code.push(L[i]);i++;}i++;o+='<pre><code>'+esc(code.join('\n'))+'</code></pre>';continue;}
+    if((m=/^# (.*)/.exec(l))){o+='<h2>'+inl(m[1])+'</h2>';i++;continue;}
+    if((m=/^## (.*)/.exec(l))){o+='<h3>'+inl(m[1])+'</h3>';i++;continue;}
+    if((m=/^#{3,6} (.*)/.exec(l))){o+='<h4>'+inl(m[1])+'</h4>';i++;continue;}
+    if(/^(-{3,}|\*{3,})\s*$/.test(l)){o+='<hr>';i++;continue;}
+    if(/^>/.test(l)){var q=[];while(i<L.length&&/^>/.test(L[i])){q.push(L[i].replace(/^>\s?/,''));i++;}o+='<blockquote>'+inl(q.join(' '))+'</blockquote>';continue;}
+    if(/^\|/.test(l)){var rows=[];while(i<L.length&&/^\|/.test(L[i])){rows.push(L[i]);i++;}
+      o+='<div class="tw"><table>';rows.forEach(function(r,ri){if(/^\|\s*:?-/.test(r))return;var cells=r.replace(/^\||\|\s*$/g,'').split('|');o+='<tr>'+cells.map(function(c){return (ri===0?'<th>':'<td>')+inl(c.trim())+(ri===0?'</th>':'</td>');}).join('')+'</tr>';});
+      o+='</table></div>';continue;}
+    if(/^\s*([-*]|\d+\.) /.test(l)){var ord=/^\s*\d+\./.test(l),items=[];
+      while(i<L.length&&(/^\s*([-*]|\d+\.) /.test(L[i])||(/^\s{2,}\S/.test(L[i])&&items.length))){
+        if(/^\s*([-*]|\d+\.) /.test(L[i])){var sub=/^\s{2,}/.test(L[i]);items.push({t:L[i].replace(/^\s*([-*]|\d+\.) /,''),sub:sub});}else items[items.length-1].t+=' '+L[i].trim();i++;}
+      o+=(ord?'<ol>':'<ul>')+items.map(function(x){var t=x.t.replace(/^\[ \] /,'☐ ').replace(/^\[x\] /i,'☑ ');return '<li'+(x.sub?' class="sub"':'')+'>'+inl(t)+'</li>';}).join('')+(ord?'</ol>':'</ul>');continue;}
+    var par=[];while(i<L.length&&L[i].trim()&&!/^(#|\s*[-*] |\s*\d+\. |\||>|```)/.test(L[i])){par.push(L[i]);i++;}
+    if(!par.length){par.push(L[i]);i++;}
+    o+='<p>'+inl(par.join(' '))+'</p>';
+  }
+  return o;
+}
+/* list items under a "## heading" that matches re */
+function sectionItems(body,re){
+  var L=String(body||'').split(/\r?\n/),inS=false,out=[];
+  L.forEach(function(l){var m;
+    if((m=/^## (.*)/.exec(l))){inS=re.test(m[1].trim());return;}
+    if(!inS)return;
+    if((m=/^(?:[-*]|\d+\.) (.*)/.exec(l)))out.push(m[1].trim());
+    else if(/^\s{2,}[^-*\s\d]/.test(l)&&out.length)out[out.length-1]+=' '+l.trim();});
+  return out;
+}
+function collect(){
+  var dec=[],open=[],seen={};
+  ['lead'].concat(OTHER.map(function(x){return x[0];})).forEach(function(k){var d=docOf(k);if(!d)return;
+    d.body.split(/\r?\n/).forEach(function(l){var m=/^\*\*(?:Decision|Decisão)\s*(\([^)]*\))?\s*:?\s*(.*?)\*\*\s*(.*)$/.exec(l);if(m){var t=(m[2]+' '+m[3]).trim();if(t&&!seen['d'+t]){seen['d'+t]=1;dec.push({t:t,by:(m[1]||'').replace(/[()]/g,'')});}}});
+    sectionItems(d.body,/^(Decisions|Decisões)/i).forEach(function(t){if(/^\[ \]/.test(t))return;t=t.replace(/^\[x\]\s*/i,'');if(!seen['d'+t]){seen['d'+t]=1;dec.push({t:t,by:''});}});
+    sectionItems(d.body,/^(Open questions|Perguntas em aberto|Questões em aberto)/i).forEach(function(t){if(seen['o'+t])return;seen['o'+t]=1;if(/^~~/.test(t)){var c=t.replace(/~~/g,'');if(!seen['d'+c]){seen['d'+c]=1;dec.push({t:c,by:''});}}else open.push(t);});});
+  return {dec:dec,open:open};
+}
+function capList(arr,max,fn,lab){return arr.slice(0,max).map(fn).join('')+(arr.length>max?'<li class="more">'+F_(lab||'+ {0} nos documentos',arr.length-max)+'</li>':'');}
+function leadName(){return IT.lead==='study.md'?'Estudo':IT.lead==='milestone.md'?'Marco':'Intent';}
+function renderDocs(){
+  var tabs=[['lead',leadName()]].concat(OTHER),h='<div class="itabs">'+tabs.map(function(t){var d=DOCS[t[0]],st=d?stat(d.en.fm.status):'';
+    return '<button data-tab="'+t[0]+'" class="'+(t[0]===tab?'on':'')+(d?'':' none')+'">'+T_(t[1])+(st?'<em>'+esc(st)+'</em>':'')+'</button>';}).join('')+'</div>';
+  var d=docOf(tab);
+  if(d)h+='<div class="docb">'+md(d.body)+'</div>';
+  else{var nm=T_(tabs.filter(function(t){return t[0]===tab;})[0][1]);h+='<div class="docb empty"><b>'+F_('{0}: ainda não existe',nm)+'</b><p>'+T_('Este documento nasce quando a iniciativa chegar a essa etapa.')+'</p></div>';}
+  $('item-docs').innerHTML=h;
+}
+function render(){
+  var root=$('item-root');
+  if(failed||!IT){root.innerHTML='<a class="iback lk" href="index.html#initiatives">'+T_('← Iniciativas')+'</a><div class="ihead"><div><h1>'+T_('Iniciativa não encontrada')+'</h1><p class="lede">'+(NAME?esc(NAME)+'. ':'')+T_('Não foi possível carregar os documentos desta iniciativa.')+'</p></div></div>';return;}
+  var o=IT,fm=o.fm,pt=LANG==='pt',title=(pt&&o.title.pt)||o.title.en,promise=(pt&&o.promise.pt)||o.promise.en,note=(pt&&o.note.pt)||o.note.en;
+  document.title=title+' · Craftorio';
+  var pr=o.issue?ghProgress(GH,o.issue):null,c=collect();
+  /* stations */
+  var list=(o.stage==='study'||o.lead==='study.md')?['study','intent','spec','plan','building','released']:['intent','spec','plan','building','released'];
+  var NM={study:'Estudo',intent:'Intent',spec:'Spec',plan:'Plano',building:'Construção',released:'Entregue'},DK={study:'lead',intent:'lead',spec:'spec',plan:'plan',released:'deploy'};
+  if(o.lead==='study.md')DK.intent=null;
+  var cur=Math.max(0,list.indexOf(o.stage));
+  var st=list.map(function(s,i){var d=DK[s]?DOCS[DK[s]]:null,f=d?d.en.fm:null,lines=[],state=i<cur?'done':i===cur?('cur'+(o.onHold?' hold':'')):(d?'draft':'todo'),status='';
+    if(f){status=(i<=cur&&/^not started$/i.test(String(f.status||'')))?'':stat(f.status);if(typeof f.date==='string')lines.push(dateShort(f.date));if(typeof f.author==='string')lines.push(T_('Autor: ')+f.author);if(typeof f.approver==='string')lines.push(T_('Aprovador: ')+f.approver);}
+    if(s==='building'&&pr){status=status||F_('{0} de {1} sub-issues',pr.done,pr.total);if(status.indexOf(String(pr.total))<0)lines.push(F_('{0} de {1} sub-issues',pr.done,pr.total));}
+    if(s==='released'&&i===cur&&!status)status=o.release?'v'+o.release:T_('entregue');
+    if(s==='released'&&o.release){lines.push(T_('Release')+' '+o.release);}
+    if(i===cur&&o.onHold)status=T_('pausado')+(status?' · '+status:'');
+    if(!status)status=i<cur?T_('concluído'):i===cur?T_('em andamento'):T_('não começou');
+    return '<div class="sst '+state+'"><i></i><b>'+T_(NM[s])+'</b><span class="stt">'+esc(status)+'</span>'+lines.map(function(l){return '<small>'+esc(l)+'</small>';}).join('')+'</div>';}).join('');
+  /* work generated */
+  var work='',issues=Array.isArray(fm.issues)?fm.issues.map(issueNum).filter(Boolean):[];
+  function irow(n,t,state){return '<li><span class="pn"><a href="'+GHREPO+'/issues/'+n+'" target="_blank" rel="noopener noreferrer">#'+n+'</a></span><span class="pt">'+esc(t||'')+'</span>'+(state?'<span class="pb '+(state==='closed'?'def':'drf')+'">'+T_(state==='closed'?'concluída':'aberta')+'</span>':'')+'</li>';}
+  if(pr){work='<h3>'+T_('Trabalho gerado')+' <em>'+F_('{0} de {1} sub-issues',pr.done,pr.total)+'</em></h3><div class="wbar"><i style="width:'+Math.round(pr.done/pr.total*100)+'%"></i></div><p class="by">'+F_('{0} concluídas, {1} abertas.',pr.done,pr.total-pr.done)+'</p><ul class="phs">'+
+      capList(pr.list.filter(function(x){return x.state!=='closed';}).concat(pr.list.filter(function(x){return x.state==='closed';})),10,function(x){return irow(x.number,x.title,x.state);},'+ {0} outras')+'</ul>';}
+  else if(issues.length){var known=issues.map(function(n){return GH&&GH.issues&&GH.issues[n];}),dn=known.filter(function(x){return x&&x.state==='closed';}).length,all=known.filter(Boolean).length;
+    work='<h3>'+T_('Trabalho gerado')+' <em>'+(all?F_('{0} de {1} issues',dn,issues.length):F_('{0} issues',issues.length))+'</em></h3>'+(all?'<div class="wbar"><i style="width:'+Math.round(dn/issues.length*100)+'%"></i></div>':'')+'<ul class="phs">'+capList(issues,10,function(n,i){var g=GH&&GH.issues&&GH.issues[n];return irow(n,g?g.title:'',g?g.state:'');},'+ {0} outras')+'</ul>';}
+  else work='<h3>'+T_('Trabalho gerado')+'</h3><p class="by">'+T_('Nenhuma issue ligada a esta iniciativa ainda.')+'</p>';
+  /* how it evolved: what the documents and GitHub say, by date */
+  var tl=[];
+  [['lead',leadName()]].concat(OTHER).forEach(function(t){var d=DOCS[t[0]];if(!d)return;var f=d.en.fm;
+    tl.push({d:typeof f.date==='string'?f.date:o.date,k:'documento',t:T_(t[1])+(f.status?': '+stat(f.status):'')+(typeof f.approver==='string'&&/accept|approv|sign/i.test(String(f.status))?' · '+f.approver:'')});});
+  if(pr){var cl=pr.list.filter(function(x){return x.closed;}).map(function(x){return String(x.closed).slice(0,10);}).sort();if(cl.length)tl.push({d:cl[cl.length-1],k:'trabalho',t:F_('{0} de {1} sub-issues concluídas',pr.done,pr.total)});}
+  if(o.release)tl.push({d:DOCS.deploy&&typeof DOCS.deploy.en.fm.date==='string'?DOCS.deploy.en.fm.date:'9999',k:'release',t:T_('Release')+' '+o.release});
+  tl.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0;});
+  var deps=(Array.isArray(fm.depends_on)?fm.depends_on:typeof fm.depends_on==='string'?[fm.depends_on]:[]).filter(Boolean);
+  var prs=Array.isArray(fm.prs)?fm.prs.map(issueNum).filter(Boolean):[];
+  root.innerHTML='<a class="iback lk" href="index.html#initiatives">'+T_('← Iniciativas')+'</a>'+
+    '<div class="ihead"><div><p class="eyebrow"><b>'+T_(o.kind==='milestone'?'Marco':'Iniciativa')+'</b> · <code>'+esc(o.name)+'</code>'+(o.issue?' · <a class="lk" href="'+GHREPO+'/issues/'+o.issue+'" target="_blank" rel="noopener noreferrer">#'+o.issue+'</a>':'')+' · '+T_('aberta em')+' '+esc(dateShort(o.date))+'</p><h1>'+esc(title)+'</h1>'+
+      (promise?'<p class="lede">'+esc(promise)+'</p>':'')+(note?'<p class="inote">'+inl(note)+'</p>':'')+'</div></div>'+
+    '<div class="sdlc n'+list.length+'">'+st+'</div>'+
+    '<div class="iglance">'+
+      '<div class="card icard"><h3>'+T_('Definido')+' <em>'+F_('{0} decisões',c.dec.length)+'</em></h3>'+(c.dec.length?'<ul class="dec">'+capList(c.dec,8,function(d){return '<li>'+inl(d.t)+(d.by?' <small>'+esc(d.by)+'</small>':'')+'</li>';})+'</ul>':'<p class="by">'+T_('Nenhuma decisão registrada nos documentos.')+'</p>')+'</div>'+
+      '<div class="card icard"><h3>'+T_('Em aberto')+' <em>'+F_('{0} pendências',c.open.length)+'</em></h3>'+(c.open.length?'<ul class="opn">'+capList(c.open,8,function(q){return '<li>'+inl(q)+'</li>';})+'</ul>':'<p class="by">'+T_('Nenhuma pergunta em aberto nos documentos.')+'</p>')+'</div>'+
+      '<div class="card icard">'+work+'</div>'+
+    '</div>'+
+    '<div class="igrid"><div class="idocs" id="item-docs"></div>'+
+      '<aside class="iaside"><div class="card icard"><h3>'+T_('Como evoluiu')+'</h3><ol class="tl">'+tl.map(function(e){return '<li><span class="td">'+(e.d==='9999'?'':esc(dateShort(e.d))+' · ')+T_(e.k)+'</span>'+esc(e.t)+'</li>';}).join('')+'</ol></div>'+
+      ((deps.length||prs.length||o.issue)?'<div class="card icard"><h3>'+T_('Relacionadas')+'</h3><ul class="rel2">'+
+        deps.map(function(n){return '<li><a href="item.html?item='+encodeURIComponent(n)+'">'+T_('Depende de: ')+esc(n.replace(/^\d{4}-\d\d-\d\d-/,'').replace(/-/g,' '))+'</a></li>';}).join('')+
+        (o.issue?'<li><a href="'+GHREPO+'/issues/'+o.issue+'" target="_blank" rel="noopener noreferrer"><em>#'+o.issue+'</em></a>'+esc(GH&&GH.issues&&GH.issues[o.issue]?GH.issues[o.issue].title:T_('issue da iniciativa'))+'</li>':'')+
+        prs.map(function(n){return '<li><a href="'+GHREPO+'/pull/'+n+'" target="_blank" rel="noopener noreferrer"><em>#'+n+'</em></a>pull request</li>';}).join('')+'</ul></div>':'')+
+      '</aside></div>';
+  renderDocs();
+}
+$('item-root').addEventListener('click',function(e){var b=e.target.closest('button[data-tab]');if(b){tab=b.dataset.tab;renderDocs();}});
+function setLang(l,save){
+  LANG=l;if(save){try{localStorage.setItem('craftorio-lang',l);}catch(e){}}
+  html.lang=l==='pt'?'pt-BR':'en';applyStatic();
+  document.querySelectorAll('.langsw button').forEach(function(b){var on=b.dataset.lang===LANG;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  if(IT&&LANG==='pt'&&!IT.ptDone)loadItemPT(IT).then(render);else render();
+}
+document.querySelectorAll('.langsw button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.lang===LANG)return;document.body.classList.add('lx');setTimeout(function(){setLang(b.dataset.lang,true);document.body.classList.remove('lx');},190);});});
+html.lang=LANG==='pt'?'pt-BR':'en';applyStatic();
+document.querySelectorAll('.langsw button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===LANG);});
+$('item-root').innerHTML='<p class="iload">'+T_('Carregando…')+'</p>';
+if(!NAME){failed=true;render();}
+else getJSON(WORK+'index.json').then(function(ix){
+  var meta=(Array.isArray(ix)?ix:[]).filter(function(x){return x.name===NAME;})[0]||{name:NAME,kind:'item',date:(NAME.match(/^\d{4}-\d\d-\d\d/)||[''])[0]};
+  return loadItem(meta);}).then(function(o){
+    if(!o.doc){failed=true;render();return;}
+    IT=o;DOCS.lead={en:o.doc,pt:null};
+    var jobs=[loadItemPT(o).then(function(){DOCS.lead.pt=o.docPT||null;}),getJSON(WORK+'github.json').then(function(g){GH=g;})];
+    OTHER.forEach(function(x){jobs.push(getText(WORK+NAME+'/'+x[0]+'.md').then(function(t){if(!t)return;DOCS[x[0]]={en:parseDoc(t),pt:null};
+      return getText(WORK+NAME+'/'+x[0]+'.pt-BR.md').then(function(p){if(p)DOCS[x[0]].pt=parseDoc(p);});}));});
+    return Promise.all(jobs).then(render);});
+})();
+</script>
 </body>
 </html>

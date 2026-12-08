@@ -822,6 +822,35 @@ main,.nav,footer{transition:opacity .18s ease}
 .rel2 li a{border-bottom:0}
 span.morebtn{display:inline-block}
 
+/* ---------- a5 v6: Iniciativas, Histórico and the item page from the site's data ---------- */
+.sitefail{padding:18px 0;color:var(--soft);font-size:14.5px;grid-column:1/-1}
+.col .xtra{display:none}.col.open .xtra{display:block}
+button.ic.more{width:100%;text-align:left;font:inherit;font-size:14px;color:var(--soft);cursor:pointer}
+#rels .rel.xtra{display:none}#rels.open .rel.xtra{display:grid}
+button.lk{background:none;border:0;border-bottom:1px solid var(--line2);padding:0 0 1px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;margin-right:18px}
+button.lk:hover{border-color:var(--acc)}
+.rel p code{font:13px var(--mono);color:var(--ink)}
+.sst.done i{background:var(--acc);border-color:var(--acc)}.sst.done::before{background:var(--acc)}
+.sst.hold i{background:var(--warn);outline-color:var(--warn)}.sst.hold .stt{color:var(--warn)}
+.sdlc.n6{grid-template-columns:repeat(6,1fr)}
+.inote{margin:12px 0 0;max-width:860px;font-size:14px;line-height:1.55;color:var(--soft)}
+.inote a,.docb a{color:var(--ink);border-bottom:1px solid var(--line2)}
+.inote code{font:12.5px var(--mono);color:var(--ink)}
+.phs .pn a{color:var(--soft)}
+.phs li.more,.dec li.more,.opn li.more{color:var(--dim);padding-left:0;display:block}
+.dec li.more::before,.dec li.more::after,.opn li.more::before{display:none}
+.dec li small{color:var(--dim)}.dec li a,.opn li a{color:inherit;border-bottom:1px solid var(--line2)}
+.dec li code,.opn li code{font:12.5px var(--mono);color:var(--ink)}
+.docb h4{font:600 15.5px var(--disp);margin:22px 0 6px}
+.docb blockquote{margin:12px 0;padding:4px 0 4px 16px;border-left:3px solid var(--line2);color:var(--soft);font-size:15px;line-height:1.6}
+.docb pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto}
+.docb pre code{border:0;background:none;padding:0;font-size:13px}
+.docb img{max-width:100%;border:1px solid var(--line);border-radius:6px;margin:8px 0}
+.docb li.sub{margin-left:22px}
+.docb hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.iload{padding:60px 0;color:var(--dim)}
+@media(max-width:760px){.sdlc.n6{grid-template-columns:1fr}}
+
 .now>*{min-width:0}
 @media (max-width:760px){.now{grid-template-columns:minmax(0,1fr)}}
 html,body{overflow-x:clip}
@@ -844,7 +873,7 @@ html,body{overflow-x:clip}
     <a href="#how" data-v="how" data-name="Como trabalhamos"><span class="lg">Como trabalhamos</span><span class="sm">Como</span></a>
   </nav>
   <div class="right">
-    <span class="lastrel">Última release <b>1.9.0</b> · 6 dez</span>
+    <span class="lastrel" id="lastrel">Última release <b>1.9.0</b> · 6 dez</span>
     <div class="langsw" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button></div>
     <a class="gh" href="https://github.com/eduardogalbiati/craftorio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </div>
@@ -931,24 +960,24 @@ html,body{overflow-x:clip}
   </div>
   <div class="board" id="board">
     <div class="col"><h3 class="colh"><b>1</b>Estudo</h3>
-      <a class="card ic" data-s="plan" href="#item"><b>Craftorio e as fábricas agênticas</b><div class="m"><span>13 dias</span></div></a></div>
+      <a class="card ic" data-s="plan" href="item.html"><b>Craftorio e as fábricas agênticas</b><div class="m"><span>13 dias</span></div></a></div>
     <div class="col"><h3 class="colh"><b>7</b>Intent</h3>
-      <a class="card ic" data-s="plan" href="#item"><b>Fluxo contínuo</b><div class="m"><span>hoje</span><em>#464</em></div></a>
-      <a class="card ic" data-s="plan" href="#item"><b>Testes dos projetos importados</b><div class="m"><span>hoje</span><em>#454</em></div></a>
-      <a class="card ic" data-s="plan" href="#item"><b>Relatório da manhã</b><div class="m"><span>hoje</span><em>#449</em></div></a>
-      <a class="card ic" data-s="plan" href="#item"><b>Escala horizontal com workers</b><div class="m"><span>3 dias</span><em>#373</em></div></a>
-      <a class="card ic" data-s="plan" href="#item"><b>Agentes exploratórios de usuário</b><div class="m"><span>3 dias</span><em>#377</em></div></a>
-      <a class="card ic" data-s="plan" href="#item"><b>Inbox, onde o trabalho começa</b><div class="m"><span>3 dias</span></div></a>
-      <a class="card ic" data-s="plan" href="#item"><b>Rotinas agendadas de workflows</b><div class="m"><span>6 dias</span></div></a></div>
+      <a class="card ic" data-s="plan" href="item.html"><b>Fluxo contínuo</b><div class="m"><span>hoje</span><em>#464</em></div></a>
+      <a class="card ic" data-s="plan" href="item.html"><b>Testes dos projetos importados</b><div class="m"><span>hoje</span><em>#454</em></div></a>
+      <a class="card ic" data-s="plan" href="item.html"><b>Relatório da manhã</b><div class="m"><span>hoje</span><em>#449</em></div></a>
+      <a class="card ic" data-s="plan" href="item.html"><b>Escala horizontal com workers</b><div class="m"><span>3 dias</span><em>#373</em></div></a>
+      <a class="card ic" data-s="plan" href="item.html"><b>Agentes exploratórios de usuário</b><div class="m"><span>3 dias</span><em>#377</em></div></a>
+      <a class="card ic" data-s="plan" href="item.html"><b>Inbox, onde o trabalho começa</b><div class="m"><span>3 dias</span></div></a>
+      <a class="card ic" data-s="plan" href="item.html"><b>Rotinas agendadas de workflows</b><div class="m"><span>6 dias</span></div></a></div>
     <div class="col"><h3 class="colh"><b>1</b>Spec</h3>
-      <a class="card ic" data-s="plan" href="#item"><b>Fluxo de design no SDLC</b><div class="m"><span>4 dias</span><em>#292</em></div><div class="prog"><i style="width:0%"></i></div></a></div>
+      <a class="card ic" data-s="plan" href="item.html"><b>Fluxo de design no SDLC</b><div class="m"><span>4 dias</span><em>#292</em></div><div class="prog"><i style="width:0%"></i></div></a></div>
     <div class="col"><h3 class="colh"><b>3</b>Plano</h3>
-      <a class="card ic" data-s="plan" href="#item"><b>O engine como monólito modular</b><div class="m"><span>10 dias</span><em>#172</em></div><div class="prog"><i style="width:0%"></i></div></a>
-      <a class="card ic" data-s="plan" href="#item"><b>O frontend em módulos</b><div class="m"><span>7 dias</span></div></a>
-      <a class="card ic" data-s="plan" href="#item"><b>Projetos novos a partir de modelos</b><div class="m"><span>7 dias</span><em>#456</em></div></a></div>
+      <a class="card ic" data-s="plan" href="item.html"><b>O engine como monólito modular</b><div class="m"><span>10 dias</span><em>#172</em></div><div class="prog"><i style="width:0%"></i></div></a>
+      <a class="card ic" data-s="plan" href="item.html"><b>O frontend em módulos</b><div class="m"><span>7 dias</span></div></a>
+      <a class="card ic" data-s="plan" href="item.html"><b>Projetos novos a partir de modelos</b><div class="m"><span>7 dias</span><em>#456</em></div></a></div>
     <div class="col"><h3 class="colh"><b>2</b>Construção</h3>
-      <a class="card ic" data-s="build" href="#item"><b>As telas de Documentos</b><div class="m"><span>22 de 32</span><em>#260</em></div><div class="prog"><i style="width:69%"></i></div></a>
-      <a class="card ic hold" data-s="hold" href="#item"><b>A tela de Mockups</b><div class="m"><span class="badge hold">pausado</span><em>#348</em></div><div class="prog"><i style="width:75%"></i></div></a></div>
+      <a class="card ic" data-s="build" href="item.html"><b>As telas de Documentos</b><div class="m"><span>22 de 32</span><em>#260</em></div><div class="prog"><i style="width:69%"></i></div></a>
+      <a class="card ic hold" data-s="hold" href="item.html"><b>A tela de Mockups</b><div class="m"><span class="badge hold">pausado</span><em>#348</em></div><div class="prog"><i style="width:75%"></i></div></a></div>
     <div class="col"><h3 class="colh"><b>8</b>Entregue</h3>
       <a class="card ic" data-s="done" href="#history"><b>Workflows por intenção</b><div class="m"><span>1.9.0</span></div></a>
       <a class="card ic" data-s="done" href="#history"><b>Repositório de documentação</b><div class="m"><span>1.9.0</span></div></a>
@@ -1016,7 +1045,7 @@ html,body{overflow-x:clip}
       <div class="rel" data-k="nov fix"><div class="v"><b>1.7.0</b><span>4 dez</span></div><div><p>Nova tela de Releases, configurações do projeto em seções e arquivos nas abas Qualidade e Segurança.</p></div><div class="cnt"><span><b>6</b> novos</span><span><b>2</b> mudados</span><span><b>2</b> correções</span></div></div>
       <div class="rel" data-k="nov"><div class="v"><b>1.6.0</b><span>3 dez</span></div><div><p>Documentos do SDLC num repositório de documentação separado.</p></div><div class="cnt"><span><b>1</b> novo</span></div></div>
     </div>
-    <span class="morebtn"><a class="lk" href="https://github.com/eduardogalbiati/craftorio/releases" target="_blank" rel="noopener noreferrer">Ver releases anteriores no GitHub</a> <a class="lk" href="CHANGELOG.md" style="margin-left:18px">Changelog completo</a></span>
+    <span class="morebtn"><button type="button" class="lk" id="rel-more" hidden>Carregar releases anteriores</button><a class="lk" href="https://github.com/eduardogalbiati/craftorio/releases" target="_blank" rel="noopener noreferrer">Ver releases anteriores no GitHub</a> <a class="lk" href="CHANGELOG.md" style="margin-left:18px">Changelog completo</a></span>
   </section>
 </div></div>
 
@@ -1048,11 +1077,9 @@ html,body{overflow-x:clip}
   </section>
 </div></div>
 
-<!-- ============ ITEM (initiative page) ============ -->
-<div class="view" id="v-item"><div class="wrap" id="item-root"></div></div>
 
 </main>
-<footer><div class="wrap"><span>Craftorio · construído em público</span><span>Última release 1.9.0 · 6 dez</span><span>Esta página lê os documentos direto do repositório craftorio-docs</span></div></footer>
+<footer><div class="wrap"><span>Craftorio · construído em público</span><span id="lastrel-f">Última release 1.9.0 · 6 dez</span><span>Esta página lê os documentos direto do repositório craftorio-docs</span></div></footer>
 
 <script>
 (function(){
@@ -1158,7 +1185,7 @@ var FACTORY={
 };
 
 /* seed: the live snapshot at publish time (the page polls factory.json right after load) */
-Object.assign(FACTORY,{"status": "running", "slots": [{"n": "#481", "title": "Nightly E2E failed on main", "stage": 1, "label": "código", "package": "code-build"}, null, null], "yard": {"ideas": 7, "design": ["#434", "#435", "#436"], "ready": {"chain": [], "unlocked": null, "free": []}, "paused": ["#349", "#350", "#334", "#375"]}, "delivered": {"today": 47, "byPackage": {"code-build": 47}, "list": [{"n": "#475", "t": "Importing a project keeps its documents local by default,…"}, {"n": "#467", "t": "The engine guarantees Closes #n on a run's commits and…"}, {"n": "#432", "t": "AI-written text for people has no AI slop"}, {"n": "#424", "t": "Show the run queue on the Runs screen and in a sidebar…"}, {"n": "#309", "t": "The context limit is a guard rail around 200M tokens, not a…"}]}, "kpis": {"closed30": 297, "life": 1.1}, "release": null, "uptime": {"days": [{"date": "2026-12-02", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-03", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-04", "hours": [1, 0.19, 0, 0, 0, 0, 0, 0, 0, 0.78, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.61, 0, 0]}, {"date": "2026-12-05", "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0.07, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-06", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-07", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.88, 1, 1, 1, 1, 1]}, {"date": "2026-12-08", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 0.15, null, null, null, null, null, null]}], "streakHours": 82, "weekPct": 87}, "titles": {"#434": "Review colleagues' PRs with Craftorio", "#435": "PR author side answers reviews by itself", "#436": "Project settings: a Pull requests section (auto-merge,…", "#349": "Freeze a mockup at the plan's sign-off", "#350": "Plan sign-off: validate the mockups before freezing, then…", "#334": "Spec: propose one mockup per screen from the requirements,…", "#375": "Mockups designer drawer follows frames Cd/Ce/Cf"}});
+Object.assign(FACTORY,{"status": "running", "slots": [null, null, null], "yard": {"ideas": 7, "design": ["#434", "#435", "#436"], "ready": {"chain": [], "unlocked": null, "free": []}, "paused": ["#349", "#350", "#334", "#375"]}, "delivered": {"today": 48, "byPackage": {"code-build": 48}, "list": [{"n": "#481", "t": "Nightly E2E failed on main"}, {"n": "#475", "t": "Importing a project keeps its documents local by default,…"}, {"n": "#467", "t": "The engine guarantees Closes #n on a run's commits and…"}, {"n": "#432", "t": "AI-written text for people has no AI slop"}, {"n": "#424", "t": "Show the run queue on the Runs screen and in a sidebar…"}]}, "kpis": {"closed30": 298, "life": 1.1}, "release": {"version": "1.10.0", "from": "1.9.0", "issues": 91, "stage": 2, "phase": "regression", "label": "testes", "round": 1, "gate": false, "ok": false}, "uptime": {"days": [{"date": "2026-12-02", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-03", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-04", "hours": [1, 0.19, 0, 0, 0, 0, 0, 0, 0, 0.78, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.61, 0, 0]}, {"date": "2026-12-05", "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0.07, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-06", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-07", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.88, 1, 1, 1, 1, 1]}, {"date": "2026-12-08", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 1, 0.15, null, null, null, null, null]}], "streakHours": 83, "weekPct": 87}, "titles": {"#434": "Review colleagues' PRs with Craftorio", "#435": "PR author side answers reviews by itself", "#436": "Project settings: a Pull requests section (auto-merge,…", "#349": "Freeze a mockup at the plan's sign-off", "#350": "Plan sign-off: validate the mockups before freezing, then…", "#334": "Spec: propose one mockup per screen from the requirements,…", "#375": "Mockups designer drawer follows frames Cd/Ce/Cf"}, "main": {"issues": 91, "since": "v1.9.0"}});
 /* ---------- PREVIEW ONLY: scenarios for ?cenario=3|2|1|vazia|gate|desligada. Remove this block and the #preview element for production. ---------- */
 var BASE=JSON.stringify(FACTORY);
 var SCEN={
@@ -1378,6 +1405,14 @@ var TR={
 '{0} de {1}':'{0} of {1}','~{0} h':'~{0} h','~{0} dias':'~{0} days','Nenhuma run agora':'No run right now','Fila vazia':'Empty queue','Nada aguardando design':'Nothing waiting for design','Nada pausado':'Nothing paused',
 'depois da {0}':'after {0}','depois da {0}, entregue':'after {0}, delivered','entregue':'delivered','Release {0} · {1} entregas':'Release {0} · {1} deliveries',
 'Tudo o que foi entregue desde a última release.':'Everything delivered since the last release.',
+/* data-driven Iniciativas, Histórico and item page */
+'Não foi possível carregar as iniciativas agora.':'The initiatives could not be loaded right now.','· {0} no total':'· {0} in total','+ {0} outras':'+ {0} more','1 dia':'1 day','{0} dias':'{0} days',
+'mudado':'changed','semana de {0} é a mais intensa até agora':'the week of {0} is the busiest so far',
+'Este documento nasce quando a iniciativa chegar a essa etapa.':'This document starts when the initiative reaches that stage.','Iniciativa não encontrada':'Initiative not found',
+'Não foi possível carregar os documentos desta iniciativa.':'The documents of this initiative could not be loaded.','Autor: ':'Author: ','Aprovador: ':'Approver: ','concluído':'done',
+'{0} de {1} issues':'{0} of {1} issues','{0} issues':'{0} issues','concluída':'done','aberta':'open','Nenhuma issue ligada a esta iniciativa ainda.':'No issue linked to this initiative yet.',
+'{0} de {1} sub-issues concluídas':'{0} of {1} sub-issues done','Marco':'Milestone','Depende de: ':'Depends on: ','issue da iniciativa':'the initiative\'s issue',
+'Nenhuma decisão registrada nos documentos.':'No decision recorded in the documents.','Nenhuma pergunta em aberto nos documentos.':'No open question in the documents.','+ {0} nos documentos':'+ {0} more in the documents','Carregando…':'Loading…',
 /* working hours */
 'Horário de funcionamento':'Working hours','últimos 7 dias':'last 7 days','madrugada':'night','manhã':'morning','tarde':'afternoon','noite':'evening',
 'Ligada há {0} horas':'On for {0} hours','Ligada há 1 hora':'On for 1 hour','Ligada há {0} dias':'On for {0} days','Desligada agora':'Off now','{0}% da semana':'{0}% of the week',
@@ -1415,8 +1450,8 @@ function setLang(l,save){
     if(current==='overview'){renderPage(true);
       document.querySelectorAll('#f-kpis b,#f-now [data-f="dn"],#hs-del,#hs-run').forEach(function(e){if(e._v!=null){clearTimeout(e._t);e.textContent=fmt(e._v,e._dec||0)+(e._suf||'');}});
       if(D)draw();}
-    if(current==='item')renderItem();
     if(current==='roadmap')renderRoadmap(true);
+    siteLang();renderInitiatives();renderHistory();
   }
   if(langFirst||reduce){apply();langFirst=false;return;}
   /* a short cross-fade, never a reload */
@@ -1441,7 +1476,6 @@ function itemRow(it){
   if(!it.folder)return '<div class="pit plain"><b>'+esc(T_(it.title))+'</b><p>'+esc(T_(it.text||''))+'</p></div>';
   var k=SDLC.indexOf(it.stage),dots='';
   SDLC.forEach(function(x,j){dots+='<i'+(j<k?' class="d"':j===k?' class="c"':'')+'></i>';});
-  /* on the real site the button goes to item.html?item=<folder>; in this mock-up every button opens the example page (#item) */
   return '<div class="pit'+(it.paused?' hold':'')+'"><b>'+esc(T_(it.title))+(it.note?' <span class="pnote">'+esc(T_(it.note))+'</span>':'')+'</b>'+
     '<div class="prow"><div class="ptrk"><span class="mini" title="'+SDLCN.map(T_).join(', ')+'">'+dots+'</span><em>'+T_(SDLCN[k])+(it.paused?T_(' · pausado'):'')+'</em></div>'+
     '<a class="doc" href="item.html?item='+encodeURIComponent(it.folder)+'">'+T_(it.stage==='intent'?'Abrir intent':'Ver documentação')+'</a></div></div>';
@@ -1465,16 +1499,16 @@ function packagesHTML(F,tIds){
 /* a published release hands off to the Histórico: its card appears at the top of both release lists */
 document.querySelectorAll('.rel.main').forEach(function(e){e._p=e.querySelector('p').innerHTML;e._c=e.querySelector('.cnt').innerHTML;});
 function renderRelease(){
-  var R=FACTORY.release,ok=!!(R&&R.ok),key=LANG+(ok?R.version+'|'+R.publishedAt+'|'+R.issues:'')+'|'+JSON.stringify(FACTORY.main||0)+'|'+(R?R.issues:''),changed=false;
+  var R=FACTORY.release,ok=!!(R&&R.ok),key=LANG+(ok?R.version+'|'+R.publishedAt+'|'+R.issues:'')+'|'+JSON.stringify(FACTORY.main||0)+'|'+(R?R.issues:'')+'|'+(chgList()?chgList().length+JSON.stringify(chgUnreleased()):''),changed=false;
   document.querySelectorAll('.relnew').forEach(function(e){if(e._key===key)return;e._key=key;
     if(ok){e.querySelector('.v b').textContent=R.version;e.querySelector('.v span').textContent=T_('hoje')+(R.publishedAt?' · '+R.publishedAt:'');e.querySelector('.cnt b').textContent=R.issues;}
-    e.hidden=!ok;});
+    e.hidden=!ok||chgReleases().some(function(x){return x.v===R.version;});});
   document.querySelectorAll('.rel.main').forEach(function(e){if(e._key===key)return;e._key=key;changed=true;var p=e.querySelector('p'),c=e.querySelector('.cnt'),ch=e.querySelector('.chips');
-    var Mn=FACTORY.main,cntN=(R&&!R.ok)?R.issues:(Mn&&Mn.issues!=null?Mn.issues:null);
+    var Mn=FACTORY.main,UN=chgUnreleased(),cntN=(R&&!R.ok)?R.issues:UN?(UN.add+UN.chg+UN.fix+UN.oth):(Mn&&Mn.issues!=null?Mn.issues:null);
     if(ok){p.textContent=F_('Nada novo desde a {0}.',R.version);c.innerHTML='<span><b>0</b> issues</span>';}
-    else{if(Mn&&Mn.summary)p.textContent=T_(Mn.summary);else if(Mn)p.innerHTML=e._p;else p.textContent=T_('Tudo o que foi entregue desde a última release.');
+    else{if(UN&&UN.sum)p.innerHTML=inlMd(UN.sum);else if(Mn&&Mn.summary)p.textContent=T_(Mn.summary);else if(Mn&&!chgList())p.innerHTML=e._p;else p.textContent=T_('Tudo o que foi entregue desde a última release.');
       c.innerHTML=cntN!=null?'<span><b>'+cntN+'</b> issues</span>':'';}
-    if(ch)ch.style.display=(ok||!Mn||Mn.summary)?'none':'';});
+    if(ch)ch.style.display=(ok||!Mn||Mn.summary||chgList())?'none':'';});
   if(changed)applyStatic();
 }
 /* ---- working hours: the last 7 days as one thin strip of hourly segments. Built once; a poll only changes
@@ -1634,6 +1668,168 @@ function renderPage(inst){
   renderRelease();
   wrap.setAttribute('aria-label',st[1]+'. '+F.slots.filter(Boolean).map(function(x){return x.n+': '+T_(x.label);}).join('; ')+'. '+T_('Fila pronta')+': '+s.ready+'. '+T_('Aguardando design')+': '+F.yard.design.length+'. '+T_('Ideias')+': '+F.yard.ideas+'. '+F.delivered.today+' '+T_('entregues hoje')+'.');
   document.querySelectorAll('#preview a[data-c]').forEach(function(a){a.classList.toggle('on',PREVIEW&&!demoT&&a.dataset.c===scen||(!PREVIEW&&a.dataset.c==='live'));});
+}
+
+/* =====================================================================
+   SITE — the data the site publishes next to this page (same origin):
+     docs/work/index.json      the public items
+     docs/work/<name>/*.md     each item's documents, with YAML front matter
+     docs/work/github.json     issue states and sub-issues
+     docs/work/activity.json   commits per week, closed issues, average life
+     CHANGELOG.md / .pt-BR.md  the releases
+   Every read is optional: when a file does not load, what depends on it is hidden or left as it is.
+   ===================================================================== */
+var WORK='docs/work/',GHREPO='https://github.com/eduardogalbiati/craftorio';
+function getText(u){return (window.fetch?fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();}):Promise.reject()).catch(function(){return null;});}
+function getJSON(u){return getText(u).then(function(t){try{return t?JSON.parse(t):null;}catch(e){return null;}});}
+function fmClean(v){v=v.trim();var q=/^"((?:[^"\\]|\\.)*)"/.exec(v);if(q)return q[1].replace(/\\"/g,'"');
+  v=v.replace(/\s+#.*$/,'').trim().replace(/^'(.*)'$/,'$1');return v==='null'||v==='~'?null:v==='[]'?[]:v==='true'?true:v==='false'?false:v;}
+/* a markdown document -> {fm, body, h1}; the front matter is the small YAML subset these documents use */
+function parseDoc(t){
+  var fm={},body=t||'',m=/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(body);
+  if(m){body=body.slice(m[0].length);var cur=null;
+    m[1].split(/\r?\n/).forEach(function(l){var a;
+      if((a=/^\s+-\s+(.*)$/.exec(l))&&cur){if(!Array.isArray(fm[cur]))fm[cur]=[];fm[cur].push(fmClean(a[1]));return;}
+      if((a=/^([A-Za-z_]+):\s*(.*)$/.exec(l))){cur=a[1];fm[cur]=a[2].trim()===''?[]:fmClean(a[2]);}});}
+  var h=/^# (.+)$/m.exec(body);return {fm:fm,body:body,h1:h?h[1].trim():''};
+}
+function cap1(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+/* "Intent: issue-tracker integration — the card moves with the run" -> title + promise */
+function titleParts(h1){var t=String(h1||'').replace(/^(Intent|Intenção|Study|Estudo|Spec|Especificação|Plan|Plano|Milestone|Marco)\s*:\s*/i,''),p=t.split(/\s+[—–]\s+/);return {title:cap1(p[0]),promise:cap1(p.slice(1).join(' — '))};}
+function issueNum(v){var m=/#(\d+)/.exec(String(v||''));return m?m[1]:'';}
+function isoDate(s){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(String(s||''));return m?new Date(+m[1],+m[2]-1,+m[3],12):null;}
+function dateShort(s){var d=isoDate(s);if(!d)return String(s||'');try{return d.toLocaleDateString(LANG==='pt'?'pt-BR':'en-US',{day:'numeric',month:'short'}).replace(/\./g,'').replace(/ de /,' ');}catch(e){return s;}}
+function daysAgo(s){var d=isoDate(s);if(!d)return null;var n=new Date();return Math.max(0,Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate(),12)-d)/86400000));}
+function ageText(s){var n=daysAgo(s);return n==null?'':n===0?T_('hoje'):n===1?T_('1 dia'):F_('{0} dias',n);}
+var STAGES=['study','intent','spec','plan','building','released'];
+/* sub-issue progress of an item's issue, from github.json */
+function ghProgress(gh,num){var i=gh&&gh.issues&&gh.issues[num];if(!i||!i.children||!i.children.length)return null;var flat=[];
+  (function walk(a){a.forEach(function(c){flat.push(c);if(c.children&&c.children.length)walk(c.children);});})(i.children);
+  return {done:flat.filter(function(c){return c.state==='closed';}).length,total:flat.length,list:flat,issue:i};}
+/* one item: its lead document (and, in Portuguese, the translation for the title) */
+function loadItem(it){
+  var leads=it.kind==='milestone'?['milestone.md','intent.md']:['intent.md','study.md','milestone.md'],dir=WORK+it.name+'/';
+  function tryLead(k){if(k>=leads.length)return Promise.resolve(null);return getText(dir+leads[k]).then(function(t){return t?{file:leads[k],doc:parseDoc(t)}:tryLead(k+1);});}
+  return tryLead(0).then(function(l){
+    var o={name:it.name,kind:it.kind,date:it.date,lead:l?l.file:'',fm:l?l.doc.fm:{},doc:l?l.doc:null,title:{en:'',pt:''},promise:{en:'',pt:''},note:{en:'',pt:''}};
+    if(l){var tp=titleParts(l.doc.fm.title&&typeof l.doc.fm.title==='string'?l.doc.fm.title:l.doc.h1);o.title.en=tp.title||it.name;o.promise.en=tp.promise||(typeof l.doc.fm.summary==='string'?l.doc.fm.summary:'');o.note.en=typeof l.doc.fm.state_note==='string'?l.doc.fm.state_note:'';}
+    else o.title.en=it.name;
+    o.stage=STAGES.indexOf(o.fm.stage)>=0?o.fm.stage:(it.kind==='milestone'?'released':'intent');
+    o.onHold=o.fm.on_hold===true;o.issue=issueNum(o.fm.issue||(Array.isArray(o.fm.issues)?o.fm.issues[0]:''));
+    o.release=typeof o.fm.release==='string'?o.fm.release.replace(/^v/,''):'';o.docDate=typeof o.fm.date==='string'?o.fm.date:it.date;
+    return o;});
+}
+function loadItemPT(o){
+  if(o.ptDone||!o.doc)return Promise.resolve(o);o.ptDone=true;
+  var tr=typeof o.fm.translation==='string'?o.fm.translation:o.lead.replace(/\.md$/,'.pt-BR.md');
+  return getText(WORK+o.name+'/'+tr).then(function(t){if(t){var d=parseDoc(t),tp=titleParts(typeof d.fm.title==='string'?d.fm.title:d.h1);o.docPT=d;o.title.pt=tp.title;o.promise.pt=tp.promise||(typeof d.fm.summary==='string'?d.fm.summary:'');o.note.pt=typeof d.fm.state_note==='string'?d.fm.state_note:'';}return o;});
+}
+function itemTitle(o){return (LANG==='pt'&&o.title.pt)||o.title.en||o.name;}
+/* CHANGELOG -> [{v, date, sum, add, chg, fix}], newest first as written */
+function parseChangelog(t){
+  var out=[],cur=null,sec='';
+  String(t||'').split(/\r?\n/).forEach(function(l){var m;
+    if((m=/^## \[?([^\]\s]+)\]?(?:\s*[-–]\s*(\S+))?/.exec(l))){cur={v:m[1],date:m[2]||'',sum:'',add:0,chg:0,fix:0,oth:0};out.push(cur);sec='';return;}
+    if(!cur)return;
+    if((m=/^### (.+)/.exec(l))){var s=m[1].trim().toLowerCase();sec=/^(added|adicionad|novo)/.test(s)?'add':/^(changed|alterad|mudad)/.test(s)?'chg':/^(fixed|corrigid)/.test(s)?'fix':'oth';return;}
+    if((m=/^>\s?(.+)/.exec(l))&&!cur.sum){cur.sum=m[1].trim();return;}
+    if(/^- /.test(l))cur[sec||'oth']++;});
+  return out;
+}
+
+/* ---- what the pages do with that data ---- */
+var SITE={items:null,itemsFail:false,gh:null,act:null,actFail:false,chg:{}},DEMO=location.protocol==='file:';   /* opened as a local file: nothing to fetch, the sample content stays */
+/* numbers of the overview that come from the site's data rather than from factory.json */
+function overlay(f){
+  if(SITE.items)f.yard.ideas=SITE.items.filter(function(o){return o.stage==='intent'||o.stage==='study';}).length;
+  if(SITE.act){if(SITE.act.closed30!=null)f.kpis.closed30=SITE.act.closed30;if(SITE.act.avgDays30!=null)f.kpis.life=SITE.act.avgDays30;}
+  return f;
+}
+function chgList(){return SITE.chg[LANG]||SITE.chg.en||null;}
+function chgReleases(){return (chgList()||[]).filter(function(e){return !/unreleased|n[ãa]o lan[çc]ad|próxima/i.test(e.v);});}
+function chgUnreleased(){return (chgList()||[]).filter(function(e){return /unreleased|n[ãa]o lan[çc]ad|próxima/i.test(e.v);})[0]||null;}
+function failNote(box,msg){if(!box)return;box.innerHTML='<p class="sitefail">'+msg+'</p>';}
+
+/* ---- Iniciativas: the board from index.json + each item's front matter (+ sub-issue progress from github.json) ---- */
+var COLS=[['study','Estudo'],['intent','Intent'],['spec','Spec'],['plan','Plano'],['building','Construção'],['released','Entregue']];
+function renderInitiatives(){
+  var board=$('board');if(!board)return;
+  if(!SITE.items){if(SITE.itemsFail&&!DEMO){failNote(board,T_('Não foi possível carregar as iniciativas agora.'));document.querySelectorAll('#v-initiatives .rail,#ifilters').forEach(function(e){e.hidden=true;});}return;}
+  var its=SITE.items,by={},cnt={all:its.length,build:0,plan:0,done:0,hold:0};
+  COLS.forEach(function(c){by[c[0]]=[];});
+  its.forEach(function(o){by[o.stage].push(o);o.s=o.onHold?'hold':o.stage==='released'?'done':o.stage==='building'?'build':'plan';cnt[o.s]++;});
+  COLS.forEach(function(c){by[c[0]].sort(function(a,b){return a.docDate<b.docDate?1:a.docDate>b.docDate?-1:0;});});
+  var eb=document.querySelector('#v-initiatives .eyebrow');if(eb)eb.innerHTML='<b>'+T_('Iniciativas')+'</b> '+F_('· {0} no total',its.length);
+  var sup=document.querySelector('.nav a[data-v="initiatives"] sup');if(sup)sup.textContent=its.length;
+  document.querySelectorAll('#ifilters button').forEach(function(b){var e=b.querySelector('em');if(e&&cnt[b.dataset.f]!=null)e.textContent=cnt[b.dataset.f];});
+  var rh=document.querySelectorAll('#v-initiatives .rail .rh b');
+  board.innerHTML=COLS.map(function(c,ci){var list=by[c[0]],max=c[0]==='released'?5:99;
+    if(rh[ci]){clearTimeout(rh[ci]._t);rh[ci].dataset.n=list.length;rh[ci].textContent=list.length;}
+    return '<div class="col"><h3 class="colh"><b>'+list.length+'</b>'+T_(c[1])+'</h3>'+list.map(function(o,i){
+      var pr=o.issue?ghProgress(SITE.gh,o.issue):null,meta=o.onHold?'<span class="badge hold">'+T_('pausado')+'</span>':o.stage==='released'?'<span>'+esc(o.release||dateShort(o.docDate))+'</span>':pr?'<span>'+F_('{0} de {1}',pr.done,pr.total)+'</span>':'<span>'+ageText(o.docDate)+'</span>';
+      return '<a class="card ic'+(o.onHold?' hold':'')+(i>=max?' xtra':'')+'" data-s="'+o.s+'" href="item.html?item='+encodeURIComponent(o.name)+'"><b>'+esc(itemTitle(o))+'</b><div class="m">'+meta+(o.issue?'<em>#'+o.issue+'</em>':'')+'</div>'+
+        (pr&&o.stage!=='released'?'<div class="prog"><i style="width:'+Math.round(pr.done/pr.total*100)+'%"></i></div>':'')+'</a>';}).join('')+
+      (list.length>max?'<button type="button" class="card ic more" data-more>'+F_('+ {0} outras',list.length-max)+'</button>':'')+
+      (!list.length?'<p class="rempty">—</p>':'')+'</div>';}).join('');
+  if(typeof applyF==='function')applyF();
+}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-more]');if(b){b.parentNode.classList.add('open');b.remove();}});
+
+/* ---- Histórico: activity.json for the numbers and the chart, the changelog for the releases ---- */
+function relRow(e,xtra){
+  var c='';function part(n,one,many){if(n)c+='<span><b>'+n+'</b> '+T_(n===1?one:many)+'</span>';}
+  part(e.add,'novo','novos');part(e.chg,'mudado','mudados');part(e.fix,'correção','correções');
+  return '<div class="rel dyn'+(xtra?' xtra':'')+'" data-k="'+(e.add?'nov ':'')+(e.fix?'fix':'')+'"><div class="v"><b>'+esc(e.v)+'</b><span>'+esc(dateShort(e.date))+'</span></div><div><p>'+inlMd(e.sum)+'</p></div><div class="cnt">'+c+'</div></div>';
+}
+function inlMd(s){return esc(s||'').replace(/>/g,'&gt;').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');}
+function renderHistory(){
+  var A=SITE.act,k=document.querySelectorAll('#v-history .kpi'),rel=chgReleases(),haveChg=!!chgList();
+  function kpi(i,v){if(!k[i])return;var b=k[i].querySelector('b');if(v==null){if(!DEMO)k[i].hidden=true;return;}k[i].hidden=false;clearTimeout(b._t);b.dataset.n=v;b.textContent=fmt(v,0);}
+  if(A||SITE.actFail){kpi(0,A?A.commits30:null);kpi(1,A&&A.closed30!=null?A.closed30:null);}
+  if(haveChg)kpi(2,rel.length);else if(SITE.chg[LANG]===null&&!DEMO)kpi(2,null);
+  /* weekly chart */
+  var bars=document.querySelector('#v-history .bars'),bl=document.querySelector('#v-history .bl'),note=document.querySelector('#v-history .chart')&&document.querySelector('#v-history .chart').parentNode.querySelector('.sh .r');
+  if(A&&A.weeks&&A.weeks.length&&bars){var mx=Math.max.apply(null,A.weeks.map(function(w){return w.commits;}).concat([1])),top=A.weeks.reduce(function(a,w){return w.commits>a.commits?w:a;},A.weeks[0]);
+    var key=JSON.stringify(A.weeks);if(bars._key!==key){bars._key=key;bars.innerHTML=A.weeks.map(function(w){return '<div title="'+w.commits+'"><i style="height:'+Math.max(w.commits?3:0,Math.round(w.commits/mx*100))+'%"></i></div>';}).join('');}
+    bl.innerHTML=A.weeks.map(function(w){return '<span>'+esc(dateShort(w.start))+'</span>';}).join('');
+    if(note)note.textContent=top.commits?F_('semana de {0} é a mais intensa até agora',dateShort(top.start)):'';}
+  else if(SITE.actFail&&!DEMO){var ch=document.querySelector('#v-history .chart');if(ch)ch.parentNode.hidden=true;}
+  /* release lists: the full one here, the first three on the overview */
+  var full=$('rels'),ov=document.querySelector('#v-overview .rels');
+  [[full,99],[ov,3]].forEach(function(p){var box=p[0];if(!box)return;
+    if(!haveChg){if(SITE.chg[LANG]===null&&!DEMO){Array.prototype.slice.call(box.querySelectorAll('.rel:not(.main):not(.relnew)')).forEach(function(e){e.remove();});}return;}
+    Array.prototype.slice.call(box.querySelectorAll('.rel:not(.main):not(.relnew)')).forEach(function(e){e.remove();});
+    box.insertAdjacentHTML('beforeend',rel.slice(0,p[1]).map(function(e,i){return relRow(e,p[1]>3&&i>=6);}).join(''));});
+  var mb=$('rel-more');if(mb){mb.hidden=!(haveChg&&rel.length>6)||full.classList.contains('open');}
+  /* header, footer, tab count */
+  if(haveChg&&rel.length){var L=rel[0],txt=' <b>'+esc(L.v)+'</b> · '+esc(dateShort(L.date));
+    var h=$('lastrel');if(h)h.innerHTML=T_('Última release')+txt;var f=$('lastrel-f');if(f)f.textContent=T_('Última release')+' '+L.v+' · '+dateShort(L.date);
+    var sup=document.querySelector('.nav a[data-v="history"] sup');if(sup)sup.textContent=rel.length;}
+  renderRelease();
+}
+if($('rel-more'))$('rel-more').addEventListener('click',function(){$('rels').classList.add('open');this.hidden=true;});
+
+/* ---- loading ---- */
+function siteRefresh(){
+  renderInitiatives();renderHistory();
+  var nf=overlay(JSON.parse(JSON.stringify(FACTORY)));if(JSON.stringify(nf)!==JSON.stringify(FACTORY))applyState(nf);
+}
+function loadChangelog(){
+  if(SITE.chg[LANG]!==undefined)return Promise.resolve();
+  var pt=LANG==='pt';
+  return getText(pt?'CHANGELOG.pt-BR.md':'CHANGELOG.md').then(function(t){return (!t&&pt)?getText('CHANGELOG.md'):t;}).then(function(t){SITE.chg[LANG]=t?parseChangelog(t):null;});
+}
+function siteLang(){   /* called when the language changes: Portuguese titles and the other changelog are fetched once */
+  var jobs=[loadChangelog()];if(LANG==='pt'&&SITE.items)jobs.push(Promise.all(SITE.items.map(loadItemPT)));
+  Promise.all(jobs).then(function(){renderInitiatives();renderHistory();});
+}
+function loadSite(){
+  getJSON(WORK+'activity.json').then(function(a){SITE.act=a;SITE.actFail=!a;siteRefresh();});
+  getJSON(WORK+'github.json').then(function(g){SITE.gh=g;if(g)siteRefresh();});
+  getJSON(WORK+'index.json').then(function(ix){
+    if(!Array.isArray(ix)){SITE.itemsFail=true;siteRefresh();return;}
+    Promise.all(ix.map(loadItem)).then(function(list){SITE.items=list;return LANG==='pt'?Promise.all(list.map(loadItemPT)):0;}).then(siteRefresh);});
+  loadChangelog().then(siteRefresh);
 }
 
 /* ================= the line map ================= */
@@ -1999,7 +2195,7 @@ function normalize(j){
       f.status='off';f.lastActivity=f.lastActivity&&isNaN(Date.parse(f.lastActivity))?f.lastActivity:hhmm(ts);f.slots=f.slots.map(function(){return null;});}}
   if(f.lastActivity&&!isNaN(Date.parse(f.lastActivity))&&/T/.test(f.lastActivity))f.lastActivity=hhmm(Date.parse(f.lastActivity));
   f.lastActivity=f.lastActivity||f.updated;
-  return f;
+  return overlay(f);
 }
 function poll(){
   if(PREVIEW||!window.fetch)return;
@@ -2032,7 +2228,7 @@ function demoStep(){
   if(demoI>=DEMO.length){demoStop();toScenario('3');return;}
   var f=clone(FACTORY);DEMO[demoI++](f);var mi=45+demoI;f.updated='13:'+mi;f.lastActivity=f.updated;applyState(f);
 }
-function toScenario(k){var prev=FACTORY;loadScenario(k);var nf=FACTORY;FACTORY=prev;applyState(nf);}
+function toScenario(k){var prev=FACTORY;loadScenario(k);var nf=overlay(FACTORY);FACTORY=prev;applyState(nf);}
 function demoStop(){clearInterval(demoT);demoT=0;demoI=0;var b=$('demo');if(b){b.textContent=T_('▶ simular ao vivo');b.classList.remove('on');}}
 function demoStart(){PREVIEW=true;toScenario('3');demoI=0;clearInterval(demoT);demoT=setInterval(demoStep,4200);var b=$('demo');b.textContent=T_('■ parar simulação');b.classList.add('on');
   document.querySelectorAll('#preview a[data-c]').forEach(function(a){a.classList.remove('on');});}
@@ -2044,107 +2240,6 @@ document.querySelectorAll('#preview a[data-c]').forEach(function(a){a.addEventLi
 if($('demo'))$('demo').addEventListener('click',function(e){e.preventDefault();if(demoT)demoStop();else demoStart();});
 if(/[?&]demo=1/.test(location.search))setTimeout(demoStart,3500);   /* ?demo=1 starts the simulation by itself */
 /* ---------- end of preview block ---------- */
-
-var ITEM_DOCS={"intent":{"pt":"# Intent: integração com issue trackers — o card anda junto com a run\n\n## Problema\n\nO Craftorio pressupõe que a issue mora no GitHub ou no GitLab, e mesmo lá quase não mexe nela.\n\n- **Times no Jira fazem a ponte à mão.** Na demo de 07/12 o time, que planeja no Jira, precisou conectar uma IA ao Jira para copiar os cards para issues do GitHub, para o Craftorio trabalhar nelas, e comentar lá. No fim o card do Jira nunca foi atualizado: quem acompanha o trabalho no Jira não viu nada andar.\n- **Mesmo no GitHub, fechar é sorte.** No fluxo local a issue só fecha se um agente escrever `Closes #n` num commit. Em 08/12 a #252 e a #353 chegaram à `main` e ficaram abertas.\n- **A run é invisível no tracker.** Começou, abriu PR, está esperando uma pessoa, falhou: nada disso chega ao card.\n- **As conexões estão espalhadas.** Os orquestradores são instalados no Setup, GitHub e GitLab vêm do remote e das CLIs, e nada mais pode ser conectado.\n\n## Resultado proposto\n\n- **Uma tela de Conectores** nas Configurações: os orquestradores que o Setup instala (Claude e outros), GitHub e GitLab (já configurados quando o remote do projeto é um deles) e os issue trackers.\n- **O card anda junto com a run.** Um atualizador determinístico reage aos eventos da run (começou, PR aberto, esperando num gate, entregue, falhou), muda o status no tracker e deixa comentários, cada um podendo ser ligado ou desligado, sem chamada de modelo.\n- **Conectores de Jira e Linear**: board e URL, para qual status cada evento move o card, quais comentários deixar (por exemplo, não comentar gates humanos), o \"aguardando review\" do modelo por PR, um botão Sincronizar que pega PRs mesclados fora do Craftorio, e cards que podem iniciar uma run direto, com segurança.\n- **Uma IA na tela** que lê o board, as colunas e o histórico, sugere o mapeamento, preenche o formulário e tira dúvidas. O mesmo padrão deve chegar a toda tela de configuração.\n- **Entregue por fases**, para destravar o básico primeiro: 0 o engine garante o fechamento; 1 a tela e o atualizador no GitHub/GitLab; 2 Jira; 3 Linear e um fallback por MCP; 4 o assistente.\n\n## Para quem\n\nTimes cujo planejamento mora fora do GitHub (Jira, Linear), e todo dono que acompanha o trabalho pelo tracker e não pelo Craftorio.\n\n## Como vamos saber\n\n- Issues abertas depois da entrega: zero.\n- Um time no Jira roda o Craftorio sem copiar cards para o GitHub e vê os cards andarem.\n- Tempo para configurar um tracker, com e sem o assistente.\n\n## Fora do escopo\n\nSubstituir as automações do próprio tracker; sincronizar todos os campos nos dois sentidos; trackers além de Jira e Linear, fora o fallback por MCP.\n\n## Perguntas em aberto\n\n1. **Entrada:** um card do Jira também vira issue no GitHub (para os links do host de código), ou fica só no Jira?\n2. **Status no GitHub:** labels, colunas do Projects, ou os dois?\n3. **Comentários:** um modelo para todos os eventos, ou um por evento?\n4. **Assistente em todo lugar:** quais telas de configuração adotam em seguida?\n\nRelacionados: #474 (épico), #118 (issues de fora chegam às runs como spec), #425 (limpeza do histórico).","en":"# Intent: issue-tracker integration — the card moves with the run\n\n## Problem\n\nCraftorio assumes the issue lives on GitHub or GitLab, and even there it barely touches it.\n\n- **Teams on Jira bridge by hand.** At the 2026-12-07 demo the team, who plan in Jira, had to connect an AI to Jira to copy cards into GitHub issues so Craftorio could work on them, and comment there. In the end the Jira card was never updated: the people who follow the work in Jira saw nothing move.\n- **Even on GitHub the close is luck.** On the local path the issue closes only if an agent writes `Closes #n` in a commit. On 2026-12-08 #252 and #353 reached `main` and stayed open.\n- **A run is invisible on the tracker.** Started, PR opened, waiting for a person, failed: none of it reaches the card.\n- **Connections are scattered.** Orchestrators are installed in Setup, GitHub/GitLab come from the remote and the CLIs, and nothing else can be connected.\n\n## Proposed outcome\n\n- **A Connectors screen** in Settings: the orchestrators Setup installs (Claude and others), GitHub and GitLab (configured by default when the project's remote is one of them), and the issue trackers.\n- **The card moves with the run.** A deterministic updater reacts to the run's events (started, PR opened, waiting at a gate, delivered, failed) and sets the tracker's status and leaves comments, each switchable, with no model call.\n- **Jira and Linear connectors**: board and URL, which status each event moves the card to, which comments to leave (e.g. not on human gates), the PR model's \"awaiting review\", a Sync button that catches PRs merged outside Craftorio, and cards that can start a run directly, safely.\n- **An AI on the screen** that reads the board, its columns and history, suggests the mapping, pre-fills the form and answers questions. The same pattern should reach every configuration screen.\n- **Delivered in phases** so the basics unblock first: 0 the engine guarantees the close; 1 the screen and the updater on GitHub/GitLab; 2 Jira; 3 Linear and an MCP fallback; 4 the assistant.\n\n## Who it is for\n\nTeams whose planning lives outside GitHub (Jira, Linear), and every owner who follows work on the tracker rather than in Craftorio.\n\n## How we'll know\n\n- Issues left open after delivery: zero.\n- A Jira team runs Craftorio with no copy of cards into GitHub and sees its cards move.\n- Time to configure a tracker, with and without the assistant.\n\n## Out of scope\n\nReplacing the tracker's own automation; two-way sync of every field; trackers other than Jira and Linear beyond the MCP fallback.\n\n## Open questions\n\n1. **Inbound:** should a Jira card become a GitHub issue too (for the code host's links), or stay only in Jira?\n2. **Status on GitHub:** labels, Projects columns, or both?\n3. **Comments:** one template for all events, or per event?\n4. **Assistant everywhere:** which configuration screens adopt it next?\n\nRelated: #474 (epic), #118 (outside issues reach runs as a spec), #425 (history cleanup)."},"spec":{"pt":"# Spec: integração com issue trackers, por fases\n\n## Fase 0 — o fechamento garantido (#467)\n\n- Quando a branch da run é juntada na base local, o engine confere se algum commit fecha cada issue da run; se não, acrescenta `Closes #\u003cn>` ao último commit (depois da limpeza do histórico, sem commit vazio).\n- No fluxo com PR o engine garante `Closes #\u003cn>` na descrição do PR.\n- Depois do push, cada issue que deveria ter fechado e continua aberta é fechada com um comentário citando o commit (GitHub e GitLab).\n\n## Fase 1 — Conectores e o atualizador do tracker (#468, #469)\n\n**Configurações › Conectores.** Um cartão por conector, agrupados: Orquestradores (Claude, Codex, …), Hosts de código (GitHub, GitLab), Issue trackers (Jira, Linear, …). Cada cartão: status (conectado / não autenticado / não instalado), para que é usado, Conectar · Configurar · Desconectar. Um projeto cujo remote é GitHub ou GitLab mostra esse conector conectado, sem nenhum passo. Os passos de instalação e login do Setup reusam os mesmos cartões. Tokens guardados como segredos.\n\n**Eventos da run → ações no tracker.** Um atualizador determinístico, sem chamada de modelo:\n\n| Evento da run | Ação padrão (cada uma pode ser desligada) |\n|---|---|\n| Run começou | status \"em desenvolvimento\" (GitHub: label; GitLab: label/lista do board); comentário com o link da run |\n| PR aberto | status \"aguardando review\"; comentário com o link do PR |\n| Esperando num gate humano | comentário (desligado por padrão) |\n| Entregue (PR mesclado, ou merge local e push) | status \"concluído\"/fechar; comentário com os commits |\n| Falhou de vez | status volta para \"a fazer\"; comentário com o motivo |\n\nUma chamada ao tracker que falha é registrada e tentada de novo, e nunca derruba a run.\n\n## Fase 2 — Jira (#470, #471)\n\n- **Conectar:** URL do site, e-mail e token de API; projeto e board escolhidos a partir da API; Testar conexão.\n- **Mapeamento:** os status reais do board listados; cada evento da run ligado a uma transição; eventos sem mapeamento não mudam nada.\n- **Comentários:** por evento, liga/desliga e um modelo curto.\n- **Modelo por PR:** a entrega é o merge do PR; o card espera no status mapeado como \"aguardando review\" até lá.\n- **Sincronizar:** um botão que compara PRs mesclados/fechados com os cards e aplica as transições que faltam, listando o que mudou.\n- **Entrada:** o backlog lista os cards do board (filtro por status/JQL); um card pode iniciar uma run; o texto dele só chega aos agentes como spec da #118.\n\n## Fase 3 — Linear e outros (#472)\n\nLinear com o mesmo contrato (time, estados do workflow, comentários, modelo por PR, Sincronizar, entrada). Trackers sem adaptador: um fallback opcional, conduzido por modelo, pelo servidor MCP do tracker, com o custo mostrado.\n\n## Fase 4 — o assistente de configuração (#473)\n\n\"Sugerir para mim\" num tracker conectado lê os status, as movimentações recentes dos cards e o fluxo de PR, e preenche o mapeamento e as opções de comentário, cada um com um motivo; nada é salvo até ser aceito. Uma caixa de perguntas responde no contexto. Feito como peça reutilizável por outras telas de configuração.\n\n## Mockups a fazer antes de construir\n\nA tela de Conectores (cartões e o painel de configuração de um tracker com a tabela de mapeamento), e o resultado do Sincronizar.","en":"# Spec: issue-tracker integration, in phases\n\n## Phase 0 — the close is guaranteed (#467)\n\n- When a run's branch is merged into the local base, the engine checks that some commit closes each of the run's issues; if not, it appends `Closes #\u003cn>` to the last commit (after the history cleanup, no empty commit).\n- On the PR path the engine ensures the PR description holds `Closes #\u003cn>`.\n- After the push, each issue that should have closed and is still open is closed with a comment naming the commit (GitHub and GitLab).\n\n## Phase 1 — Connectors and the tracker updater (#468, #469)\n\n**Settings › Connectors.** One card per connector, grouped: Orchestrators (Claude, Codex, …), Code hosts (GitHub, GitLab), Issue trackers (Jira, Linear, …). Each card: status (connected / not signed in / not installed), what it is used for, Connect · Configure · Disconnect. A project whose remote is GitHub or GitLab shows that connector connected with no step. Setup's install and sign-in steps reuse the same cards. Tokens are stored as secrets.\n\n**Run events → tracker actions.** A deterministic updater, no model call:\n\n| Run event | Default action (each switchable) |\n|---|---|\n| Run started | status \"in development\" (GitHub: label; GitLab: label/board list); comment with the run link |\n| PR opened | status \"awaiting review\"; comment with the PR link |\n| Waiting at a human gate | comment (off by default) |\n| Delivered (PR merged, or merged locally and pushed) | status \"done\"/close; comment with the commits |\n| Failed for good | status back to \"to do\"; comment with the reason |\n\nA failed tracker call is logged and retried and never fails the run.\n\n## Phase 2 — Jira (#470, #471)\n\n- **Connect:** site URL, email and API token; project and board picked from the API; Test connection.\n- **Mapping:** the board's real statuses listed; each run event mapped to a transition; unmapped events change nothing.\n- **Comments:** per event on/off and a short template.\n- **PR model:** delivery is the PR merge; the card waits in the mapped \"awaiting review\" status until then.\n- **Sync:** a button that compares merged/closed PRs with the cards and applies missing transitions, listing what it changed.\n- **Inbound:** the backlog lists the board's cards (status/JQL filter); a card can start a run; its text reaches agents only as a #118 spec.\n\n## Phase 3 — Linear and others (#472)\n\nLinear with the same contract (team, workflow states, comments, PR model, Sync, inbound). Trackers without an adapter: an opt-in, model-driven fallback through the tracker's MCP server, with its cost shown.\n\n## Phase 4 — the configuration assistant (#473)\n\n\"Suggest for me\" on a connected tracker reads its statuses, recent card movements and the PR flow, and pre-fills the mapping and comment options with a reason each; nothing is saved until accepted. A question box answers in context. Built as a reusable piece for other configuration screens.\n\n## Mock-ups to make before building\n\nThe Connectors screen (cards and a tracker's configuration panel with the mapping table), and the Sync result."},"plan":null,"test":null,"deploy":null};
-/* =====================================================================
-   ITEM — the initiative page (#item here; item.html?item=<folder> on the real site).
-   One object per initiative; the documents are the real markdown files.
-   ===================================================================== */
-var ITEM={
-  folder:'2026-12-08-issue-trackers',title:'Integração com issue trackers',promise:'O card anda junto com a run.',
-  epic:'#474',kind:'feature',opened:'08/12',packages:['Conectores e Jira','Code & Build redondo (fase 0)'],
-  stages:[
-    {name:'Intent',state:'cur',status:'rascunho, aguardando aceite',lines:['Aberto em 08/12 · versão 1','Autor: Claude (sessão Code), a partir da ideia do dono','Aprovador: Eduardo Galbiati (dono do produto)']},
-    {name:'Spec',state:'draft',status:'primeiro rascunho',lines:['Escrita em 08/12 · versão 1','Em 5 fases, para o dono moldar','Ainda não aprovada']},
-    {name:'Plano',state:'todo',status:'não começou',lines:['Nasce quando a spec for aprovada']},
-    {name:'Construção',state:'todo',status:'não começou',lines:['Só a fase 0 está no roadmap']},
-    {name:'Entregue',state:'todo',status:'não começou',lines:[]}
-  ],
-  timeline:[
-    {d:'07/12',kind:'origem',t:'Na demo, o time que planeja no Jira copia os cards para o GitHub à mão. O card do Jira nunca é atualizado.'},
-    {d:'08/12',kind:'evidência',t:'A #252 e a #353 chegam à main e continuam abertas: fechar a issue dependia de um agente lembrar.'},
-    {d:'08/12',kind:'decisão',t:'O dono decide registrar o intent e uma spec por fases: primeiro destravar o básico, depois enriquecer.'},
-    {d:'08/12',kind:'documento',t:'Intent, versão 1 (rascunho). Aguarda o aceite do dono, Eduardo Galbiati.'},
-    {d:'08/12',kind:'documento',t:'Spec, versão 1 (rascunho em 5 fases). Sem versão anterior para comparar.'},
-    {d:'08/12',kind:'trabalho',t:'Épico #474 aberto com 7 sub-issues (#467 a #473). Só a fase 0 entra no roadmap; o resto espera o dono.'}
-  ],
-  decisions:[
-    'Registrar o intent e uma spec por fases; primeiro destravar o básico, depois enriquecer.',
-    'Quem garante o fechamento da issue é o último passo determinístico do engine, não um agente (fase 0).',
-    'Uma tela de Conectores com tudo o que o Setup instala e autentica, mais os issue trackers; GitHub e GitLab já vêm configurados.',
-    'Um atualizador do tracker que reage aos eventos da run: passo determinístico, GitHub por padrão.',
-    'Conector de Jira: board, URL, status por etapa, quais comentários deixar, "aguardando review" do modelo por PR e um botão Sincronizar.',
-    'Sempre que algo é configurado, uma opção em que a IA preenche a tela e tira dúvidas. Começa pela tela de Conectores.'
-  ],
-  decidedBy:'dono, 08/12',
-  open:[
-    {k:'Entrada',t:'um card do Jira também vira issue no GitHub (para os links do host de código), ou fica só no Jira?'},
-    {k:'Status no GitHub',t:'labels, colunas do Projects, ou os dois?'},
-    {k:'Comentários',t:'um modelo para todos os eventos, ou um por evento?'},
-    {k:'Assistente em todo lugar',t:'quais telas de configuração adotam em seguida?'},
-    {k:'Mockups',t:'a tela de Conectores e o resultado do Sincronizar ainda precisam de mockup antes de construir.'}
-  ],
-  phases:[
-    {n:0,t:'O fechamento garantido',issues:['#467'],state:'def',note:'definida · no roadmap',done:0},
-    {n:1,t:'Conectores e o atualizador do tracker',issues:['#468','#469'],state:'drf',note:'rascunho · espera o dono',done:0},
-    {n:2,t:'Jira',issues:['#470','#471'],state:'drf',note:'rascunho · espera o dono',done:0},
-    {n:3,t:'Linear e fallback por MCP',issues:['#472'],state:'drf',note:'rascunho · espera o dono',done:0},
-    {n:4,t:'O assistente de configuração',issues:['#473'],state:'drf',note:'rascunho · espera o dono',done:0}
-  ],
-  related:[
-    {n:'#118',t:'issues de fora chegam às runs como spec'},
-    {n:'#425',t:'limpeza do histórico no fim da run'},
-    {n:'#421',t:'revisão de PRs de pessoas'},
-    {n:'#144',t:'épico de melhorias de workflows'}
-  ],
-  tabs:[['intent','Intent','rascunho'],['spec','Spec','rascunho'],['plan','Plano',''],['test','Teste',''],['deploy','Deploy','']],
-  docs:ITEM_DOCS
-};
-var itemTab='intent';
-function inl(s){s=esc(s).replace(/>/g,'&gt;');return s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');}
-function md(src){
-  var L=src.split(/\r?\n/),o='',i=0,m;
-  while(i<L.length){var l=L[i];
-    if(!l.trim()){i++;continue;}
-    if((m=/^# (.*)/.exec(l))){o+='<h2>'+inl(m[1])+'</h2>';i++;continue;}
-    if((m=/^## (.*)/.exec(l))){var ph=/^(?:Fase|Phase) (\d)/.exec(m[1]),b='';if(ph&&ITEM.phases[+ph[1]]){var P=ITEM.phases[+ph[1]];b=' <span class="pb '+P.state+'">'+T_(P.state==='def'?'definida':'rascunho')+'</span>';}
-      o+='<h3>'+inl(m[1])+b+'</h3>';i++;continue;}
-    if(/^\|/.test(l)){var rows=[];while(i<L.length&&/^\|/.test(L[i])){rows.push(L[i]);i++;}
-      o+='<div class="tw"><table>';rows.forEach(function(r,ri){if(/^\|\s*-/.test(r))return;var cells=r.replace(/^\||\|\s*$/g,'').split('|');o+='<tr>'+cells.map(function(c){return (ri===0?'<th>':'<td>')+inl(c.trim())+(ri===0?'</th>':'</td>');}).join('')+'</tr>';});
-      o+='</table></div>';continue;}
-    if(/^- /.test(l)){o+='<ul>';while(i<L.length&&/^- /.test(L[i])){o+='<li>'+inl(L[i].slice(2))+'</li>';i++;}o+='</ul>';continue;}
-    if(/^\d+\. /.test(l)){o+='<ol>';while(i<L.length&&/^\d+\. /.test(L[i])){o+='<li>'+inl(L[i].replace(/^\d+\. /,''))+'</li>';i++;}o+='</ol>';continue;}
-    var par=[];while(i<L.length&&L[i].trim()&&!/^(#|- |\d+\. |\|)/.test(L[i])){par.push(L[i]);i++;}
-    o+='<p>'+inl(par.join(' '))+'</p>';
-  }
-  return o;
-}
-/* the documents follow the page language: the EN markdown when English is chosen */
-function renderDocs(){
-  var I=ITEM,d=I.docs[itemTab],h='<div class="itabs">'+I.tabs.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(t[0]===itemTab?'on':'')+(I.docs[t[0]]?'':' none')+'">'+T_(t[1])+(t[2]?'<em>'+T_(t[2])+'</em>':'')+'</button>';}).join('')+'</div>';
-  if(d)h+='<div class="docb">'+md(d[LANG]||d.pt)+'</div>';
-  else{var nm=T_(I.tabs.filter(function(t){return t[0]===itemTab;})[0][1]),why={plan:'O plano nasce quando a spec for aprovada: issues com dependências e arquivos previstos.',test:'O registro de testes aparece quando a construção começar.',deploy:'O registro de deploy aparece quando a primeira fase for entregue numa release.'}[itemTab];
-    h+='<div class="docb empty"><b>'+F_('{0}: ainda não existe',nm)+'</b><p>'+T_(why)+'</p></div>';}
-  $('item-docs').innerHTML=h;
-}
-function renderItem(){
-  var I=ITEM,done=0,total=0;I.phases.forEach(function(p){done+=p.done;total+=p.issues.length;});
-  var h='<a class="iback lk" href="#initiatives">'+T_('← Iniciativas')+'</a>'+
-    '<div class="ihead"><div><p class="eyebrow"><b>'+T_('Iniciativa')+'</b> · <code>'+esc(I.folder)+'</code> · '+T_('épico')+' '+esc(I.epic)+' · '+T_('aberta em')+' '+esc(T_(I.opened))+'</p><h1>'+esc(T_(I.title))+'</h1><p class="lede">'+esc(T_(I.promise))+' '+T_('Faz parte de:')+' '+I.packages.map(function(p){return esc(T_(p));}).join(T_(' e '))+'.</p></div></div>'+
-    '<div class="sdlc">'+I.stages.map(function(s){return '<div class="sst '+s.state+'"><i></i><b>'+T_(s.name)+'</b><span class="stt">'+esc(T_(s.status))+'</span>'+s.lines.map(function(l){return '<small>'+esc(T_(l))+'</small>';}).join('')+'</div>';}).join('')+'</div>'+
-    '<div class="iglance">'+
-      '<div class="card icard"><h3>'+T_('Definido')+' <em>'+F_('{0} decisões',I.decisions.length)+'</em></h3><ul class="dec">'+I.decisions.map(function(d){return '<li>'+esc(T_(d))+'</li>';}).join('')+'</ul><p class="by">'+F_('Todas: decisão ({0}).',esc(T_(I.decidedBy)))+'</p></div>'+
-      '<div class="card icard"><h3>'+T_('Em aberto')+' <em>'+F_('{0} pendências',I.open.length)+'</em></h3><ul class="opn">'+I.open.map(function(q){return '<li><b>'+esc(T_(q.k))+':</b> '+esc(T_(q.t))+'</li>';}).join('')+'</ul></div>'+
-      '<div class="card icard"><h3>'+T_('Trabalho gerado')+' <em>'+F_('{0} de {1} sub-issues',done,total)+'</em></h3><div class="wbar"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div><p class="by">'+F_(done?'{0} concluídas, {1} abertas.':'{0} concluídas, {1} abertas. Nada foi construído ainda.',done,total-done)+'</p>'+
-        '<ul class="phs">'+I.phases.map(function(p){return '<li><span class="pn">'+T_('Fase')+' '+p.n+'</span><span class="pt">'+esc(T_(p.t))+'<small>'+p.issues.join(' ')+'</small></span><span class="pb '+p.state+'">'+esc(T_(p.note))+'</span></li>';}).join('')+'</ul></div>'+
-    '</div>'+
-    '<div class="igrid"><div class="idocs" id="item-docs"></div>'+
-      '<aside class="iaside"><div class="card icard"><h3>'+T_('Como evoluiu')+'</h3><ol class="tl">'+I.timeline.map(function(e){return '<li><span class="td">'+T_(e.d)+' · '+T_(e.kind)+'</span>'+esc(T_(e.t))+'</li>';}).join('')+'</ol></div>'+
-      '<div class="card icard"><h3>'+T_('Relacionadas')+'</h3><ul class="rel2">'+I.packages.map(function(p){return '<li><a href="#overview">'+T_('Pacote: ')+esc(T_(p))+'</a></li>';}).join('')+I.related.map(function(r){return '<li><a href="https://github.com/eduardogalbiati/craftorio/issues/'+r.n.replace('#','')+'" target="_blank" rel="noopener noreferrer"><em>'+r.n+'</em></a>'+esc(T_(r.t))+'</li>';}).join('')+'</ul></div></aside></div>';
-  $('item-root').innerHTML=h;renderDocs();
-}
-$('item-root').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  if(b.dataset.tab){itemTab=b.dataset.tab;renderDocs();}});
 
 /* ================= numbers that count up (static views) ================= */
 function counts(v){
@@ -2165,7 +2260,7 @@ function stagger(v){
 }
 
 /* ================= routing with a shutter between views ================= */
-var current='overview', VIEWS=['overview','initiatives','roadmap','history','how','item'], first=true, swapT, endT, setT;
+var current='overview', VIEWS=['overview','initiatives','roadmap','history','how'], first=true, swapT, endT, setT;
 var shut=$('shut'), shutB=shut.querySelector('b');
 function activate(v){
   current=v;
@@ -2176,7 +2271,6 @@ function activate(v){
     /* entering the view: numbers count from zero again; everything else is set in one go */
     document.querySelectorAll('#f-kpis b,#f-now [data-f="dn"],#hs-del,#hs-run').forEach(function(e){e._v=null;});
     renderPage(true);}
-  if(v==='item')renderItem();
   if(v==='roadmap')renderRoadmap(true);
   renderRelease();
   stagger(v);counts(v);
@@ -2185,10 +2279,10 @@ function activate(v){
   clearTimeout(setT);setT=setTimeout(function(){html.classList.add('settled');},3300);
 }
 function route(){
+  if(location.hash==='#item'){location.replace('item.html');return;}
   var v=(location.hash||'#overview').slice(1);if(VIEWS.indexOf(v)<0)v='overview';
   var name='';
   document.querySelectorAll('.nav a[data-v]').forEach(function(a){var on=a.dataset.v===v;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');name=T_(a.dataset.name);}else a.removeAttribute('aria-current');});
-  if(v==='item')name=T_('Iniciativa');
   clearTimeout(swapT);clearTimeout(endT);
   if(first||reduce){first=false;shut.className='shut';activate(v);return;}
   if(v===current&&shut.className==='shut')return;
@@ -2197,6 +2291,7 @@ function route(){
 }
 setLang(LANG,false);
 window.addEventListener('hashchange',route);route();
+loadSite();
 
 /* ================= initiatives filters ================= */
 var fstate='all',q='';

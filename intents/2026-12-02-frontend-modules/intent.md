@@ -29,7 +29,7 @@ roadmap: null            # unknown at migration
 state_note: "plan approved; every sub-issue open, no step started"
 type: refactor
 area: [app]
-package: distributed
+package: refactor
 value: 3
 effort: 5
 resolves: []

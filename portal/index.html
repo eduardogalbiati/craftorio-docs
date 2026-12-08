@@ -1267,7 +1267,7 @@ var FACTORY={
      item.stage: 'intent' | 'spec' | 'plan' | 'building' | 'delivered'; folder = the item's document folder (item.html?item=<folder>).
      An item without folder is a plain line (no SDLC track, no document button). */
   packages:[
-    {id:'refactor',when:'Próxima semana',stage:'andamento',name:'Refatoração em módulos',promise:'O código do Craftorio em módulos com contrato, para crescer sem virar bagunça.',
+    {id:'refactor',when:'Próxima semana',stage:'proxima',name:'Refatoração em módulos',promise:'O código do Craftorio em módulos com contrato, para crescer sem virar bagunça.',
      outcomes:['O engine em módulos, sem ciclo entre pastas','O frontend em módulos','Testes por módulo e suíte mais rápida','Regra de camadas checada a cada mudança'],
      items:[
        {folder:'2026-11-29-modular-monolith',title:'O engine como monólito modular',stage:'plan'},
@@ -1360,7 +1360,7 @@ var SLOTC=['#7c9cff','#c084fc','#7dd3fc','#f0abfc'];
    Text that arrives as data (issue titles from factory.json, release notes, documents) is shown as it comes
    unless it happens to be listed here.
    ===================================================================== */
-var TR={'O código do Craftorio em módulos com contrato, para crescer sem virar bagunça.':"Craftorio's code in modules with contracts, so it can grow without turning into a mess.",'O engine em módulos, sem ciclo entre pastas':'The engine in modules, no cycle between folders','Testes por módulo e suíte mais rápida':'Tests per module and a faster suite','Regra de camadas checada a cada mudança':'Layer rule checked on every change','Fábrica sem supervisão':'Unattended factory',
+var TR={'começa':'starts','O código do Craftorio em módulos com contrato, para crescer sem virar bagunça.':"Craftorio's code in modules with contracts, so it can grow without turning into a mess.",'O engine em módulos, sem ciclo entre pastas':'The engine in modules, no cycle between folders','Testes por módulo e suíte mais rápida':'Tests per module and a faster suite','Regra de camadas checada a cada mudança':'Layer rule checked on every change','Fábrica sem supervisão':'Unattended factory',
 /* --- chrome --- */
 'Craftorio · construído em público':'Craftorio · built in public',
 'construído em público':'built in public',
@@ -1652,7 +1652,7 @@ function packagesHTML(F,TD){
   var r0='<article class="pk s-hoje"><div class="pkstop"><i></i><span>'+T_('Estamos aqui')+'</span></div><div class="pkbody"><div class="pkh"><span class="pstage">'+lead+'</span><span class="live" id="hs-live"><i></i><span></span></span></div><div class="hcols"><div><h3>'+name+'</h3>'+
     '<div class="hstats"><div><b id="hs-del"></b><span>'+T_(rel?'entregas na release':'entregas hoje')+'</span></div><div><b id="hs-run"></b><span>'+T_('em andamento agora')+'</span></div></div>'+
     '<div class="trs" id="hs-trs"></div></div><div class="pits"><h4>'+T_(TD.touched.length?'Iniciativas tocadas hoje':'O que saiu hoje')+'</h4>'+items+'</div></div></div></article>',r1='',r2='',prevWhen='';
-  pk.forEach(function(p){var c=pkCard(p,p.when!==prevWhen,true,p.stage==='andamento'?T_('terminando'):'');prevWhen=p.when;if(p.stage==='andamento')r1+=c;else r2+=c;});
+  pk.forEach(function(p){var nx=p.when==='Próxima semana';var c=pkCard(p,p.when!==prevWhen,true,nx?T_(p.note||(p.stage==='andamento'?'terminando':'começa')):'');prevWhen=p.when;if(nx)r1+=c;else r2+=c;});
   return '<div class="route r0">'+r0+'</div>'+
     (r1?'<div class="pdiv"><span>'+T_('Planejamento da próxima semana')+'</span></div><div class="route r1">'+r1+'</div>':'')+
     (r2?'<div class="pdiv"><span>'+T_('Planejamento das próximas semanas')+'</span></div><div class="route r2">'+r2+'</div>':'');

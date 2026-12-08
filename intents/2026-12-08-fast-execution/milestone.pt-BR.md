@@ -52,7 +52,7 @@ Cada um desses pontos tem o seu intent. Juntos, eles são um objetivo só: mais 
 | **Ver e melhorar os testes** | Uma aba Testes com a cobertura e um passo a passo para refatorar e organizar os testes, um agente que propõe melhorias com os ganhos, testes novos isolados por regra | [Aba Testes](../2026-12-08-tests-tab/intent.pt-BR.md) · #454, #455 |
 | **Módulos com contrato** | O Craftorio em módulos, testes por módulo; o formato que os modelos de projeto seguem | [Monólito modular](../2026-11-29-modular-monolith/intent.md) · #172 |
 | **Workers** | Passos determinísticos em outras máquinas, com os agentes locais | [Escala horizontal](../2026-12-06-horizontal-scaling/intent.md) · #373, #380 |
-| **Agendamento sem conflito** | Links de dependência, nada de runs em paralelo nos mesmos arquivos, todas as vagas ocupadas | #381, #379 (dentro da #373) |
+| **Agendamento sem conflito** | Links de dependência, nada de runs em paralelo nos mesmos arquivos, todas as vagas ocupadas | #381, #379 (dentro da #373); [Fluxo contínuo](../2026-12-08-continuous-flow/intent.pt-BR.md) · #464 |
 | **Custo por passo** | O modelo de melhor custo por passo, medido; o desenvolvimento no Opus | #450 |
 | **Projetos novos já otimizados** | Modelos com módulos, testes prontos para rodar em paralelo e a aba Testes funcionando | [Modelos de projeto](../2026-12-02-project-templates/intent.md) · #456 |
 

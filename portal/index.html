@@ -734,6 +734,50 @@ main,.nav,footer{transition:opacity .18s ease}
   .langsw button{height:44px;min-width:50px;font-size:14px}
 }
 
+/* ---------- a5 v3: working hours, last 7 days ---------- */
+.upt{display:flex;align-items:center;gap:56px;margin-top:30px;padding:18px 24px 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel);width:fit-content;max-width:100%;box-sizing:border-box;padding-right:44px}
+.upt h3{margin:0;font:600 15px var(--disp)}
+.upt h3 span{font-weight:400;font-size:12.5px;color:var(--dim);margin-left:10px}
+.uhd{display:flex;gap:14px;margin:12px 0 6px 92px}
+.uhd span{width:85px;font-size:11.5px;color:var(--soft);white-space:nowrap}
+.uhd em{font:11px var(--mono);font-style:normal;color:var(--dim);margin-right:6px}
+.ur{display:flex;align-items:center;height:18px}
+.ud{width:92px;font-size:12.5px;color:var(--soft);white-space:nowrap;text-transform:lowercase}
+.ud em{font-style:normal;font-size:11px;color:var(--ok);border:1px solid #2d5a41;border-radius:999px;padding:0 7px;margin-left:7px}
+.ur.today .ud{color:var(--ink);font-weight:600}
+.ub{display:flex;gap:14px}
+.band{display:flex;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:1.5px solid #3a4152;background:transparent;transition:background .6s,border-color .6s,opacity .6s;cursor:default}
+.dot.on{background:var(--ok);border-color:var(--ok)}
+.dot.part{background:rgba(74,222,128,.32);border-color:rgba(74,222,128,.7)}
+.dot.fut{opacity:0;pointer-events:none}
+.up{display:none}
+.usum{display:flex;flex-direction:column;gap:6px;min-width:0}
+.usum b{font:600 24px/1.15 var(--disp);letter-spacing:-.02em;color:var(--ink)}
+.usum b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:12px;vertical-align:3px}
+.usum b.off{color:var(--soft)}.usum b.off::before{background:#5a6276}
+.usum span{font-size:14.5px;color:var(--soft);padding-left:22px}
+.utip{position:fixed;z-index:70;left:0;top:0;padding:5px 10px;border-radius:6px;background:#262b37;border:1px solid var(--line2);color:var(--ink);font-size:12.5px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+.utip.on{opacity:1}
+@media(max-width:760px){
+  #v-overview .upt{order:1;margin-top:20px}
+  .upt{flex-direction:column;align-items:stretch;gap:16px;padding:16px 16px 14px;width:auto}
+  .ugrid{order:2}
+  .usum{order:1;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+  .usum b{font-size:19px}.usum span{padding-left:0;font-size:13.5px}
+  .uhd{margin:10px 0 6px 78px;gap:6px}
+  .uhd span{width:auto;flex:1;font-size:11px;overflow:hidden}
+  .uhd em{display:none}
+  .ur{height:24px}
+  .ud{width:78px;font-size:12px}
+  .ud em{margin-left:5px;padding:0 5px}
+  .ub{display:none}
+  .up{display:flex;gap:6px;flex:1}
+  .pill{flex:1;height:12px;border-radius:6px;background:#262b37;overflow:hidden;display:block}
+  .pill b{display:block;height:100%;width:0;background:var(--ok);border-radius:6px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .pill.fut{opacity:0;pointer-events:none}
+}
+
 .now>*{min-width:0}
 @media (max-width:760px){.now{grid-template-columns:minmax(0,1fr)}}
 html,body{overflow-x:clip}
@@ -780,6 +824,7 @@ html,body{overflow-x:clip}
       <div class="kpi"><b>1,1 d</b><span>vida média de uma issue</span></div>
     </div>
   </div>
+  <section class="upt" id="f-uptime" hidden></section>
 
   <div class="floor" id="floor" role="img" aria-label="O mapa de linhas agora. Antes da linha: 7 ideias, 3 issues aguardando design (#435, #434, #436) e 4 na fila pronta (#252, #309, #424, #432). Na linha: #381 em código (rodada 3), #353 em testes, #317 em código. 18 entregues hoje.">
     <canvas></canvas>
@@ -1021,6 +1066,20 @@ var FACTORY={
     {n:'#437',t:'Merge automático que faz merge'}
   ]},
   kpis:{closed30:287,life:1.1},
+  /* working hours of the last 7 days, oldest first, today last. Each number is the fraction of that hour the factory
+     was on (a human gate counts as on); null = an hour that has not happened yet. Hours are local time. */
+  uptime:{
+    days:[
+      {date:'2026-12-02',hours:[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},
+      {date:'2026-12-03',hours:[1,1,1,0,0,0,0,0,0,0.5,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},
+      {date:'2026-12-04',hours:[1,1,1,1,1,1,1,1,1,1,1,1,1,0.3,1,1,1,1,1,1,1,1,1,1]},
+      {date:'2026-12-05',hours:[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0]},
+      {date:'2026-12-06',hours:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1]},
+      {date:'2026-12-07',hours:[1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0]},
+      {date:'2026-12-08',hours:[0,0,0,0,0,0,0,0.25,1,1,1,1,1,0.75,null,null,null,null,null,null,null,null,null,null]}
+    ],
+    streakHours:6,weekPct:61
+  },
   /* release: null, or the release run in progress. While it runs the slots are empty (the release owns main).
      stage = index in the release stations [Versão, Notas, Testes, Segurança, Publicação];
      phase: 'regression' | 'fix' | 'ship' ('fix' = the loop back to the suites); gate: stopped at the release gate; ok: published. */
@@ -1067,7 +1126,7 @@ var FACTORY={
 };
 
 /* seed: the live snapshot at publish time (the page polls factory.json right after load) */
-Object.assign(FACTORY,{"status": "running", "slots": [{"n": "#475", "title": "Importing a project keeps its documents local by default,…", "stage": 2, "label": "revisão", "package": "code-build"}, {"n": "#467", "title": "The engine guarantees Closes #n on a run's commits and…", "stage": 1, "label": "código", "package": "code-build"}, null], "yard": {"ideas": 7, "design": ["#434", "#435", "#436"], "ready": {"chain": [], "unlocked": null, "free": []}}, "delivered": {"today": 45, "byPackage": {"code-build": 45}, "list": [{"n": "#432", "t": "AI-written text for people has no AI slop"}, {"n": "#424", "t": "Show the run queue on the Runs screen and in a sidebar…"}, {"n": "#309", "t": "The context limit is a guard rail around 200M tokens, not a…"}, {"n": "#381", "t": "Issues are created with their dependency links, so…"}, {"n": "#252", "t": "resolve_merge: test conflicts go to the test writer by…"}]}, "kpis": {"closed30": 295, "life": 1.1}, "release": null});
+Object.assign(FACTORY,{"status": "running", "slots": [{"n": "#475", "title": "Importing a project keeps its documents local by default,…", "stage": 0, "label": "plano", "package": "code-build"}, {"n": "#467", "title": "The engine guarantees Closes #n on a run's commits and…", "stage": 1, "label": "código, rodada 2", "package": "code-build"}, null], "yard": {"ideas": 7, "design": ["#434", "#435", "#436"], "ready": {"chain": [], "unlocked": null, "free": []}}, "delivered": {"today": 45, "byPackage": {"code-build": 45}, "list": [{"n": "#432", "t": "AI-written text for people has no AI slop"}, {"n": "#424", "t": "Show the run queue on the Runs screen and in a sidebar…"}, {"n": "#309", "t": "The context limit is a guard rail around 200M tokens, not a…"}, {"n": "#381", "t": "Issues are created with their dependency links, so…"}, {"n": "#252", "t": "resolve_merge: test conflicts go to the test writer by…"}]}, "kpis": {"closed30": 295, "life": 1.1}, "release": null, "uptime": {"days": [{"date": "2026-12-02", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.45, 1, 0.6]}, {"date": "2026-12-03", "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0.15, 1, 0.65, 0.5, 0.35, 0.25, 0, 0.15, 0.15, 1, 0.1, 1, 1, 0.5, 1, 1]}, {"date": "2026-12-04", "hours": [1, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.15, 0.1, 0.25, 0.1, 0.2, 0, 0, 0.2, 0, 0, 0, 0]}, {"date": "2026-12-05", "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-06", "hours": [1, 1, 1, 1, 1, 0.6, 0.45, 0.15, 0, 0.4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-07", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.65, 1, 1, 1, 1, 1]}, {"date": "2026-12-08", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0.8, 1, 1, 1, 1, 1, null, null, null, null, null, null, null]}], "streakHours": 6, "weekPct": 61}});
 /* ---------- PREVIEW ONLY: scenarios for ?cenario=3|2|1|vazia|gate|desligada. Remove this block and the #preview element for production. ---------- */
 var BASE=JSON.stringify(FACTORY);
 var SCEN={
@@ -1076,7 +1135,7 @@ var SCEN={
   '1':function(f){f.slots[1]=null;f.slots[2]=null;},
   'vazia':function(f){f.status='idle';f.slots=[null,null,null];f.yard.ready={chain:[],unlocked:null,free:[]};},
   'gate':function(f){f.status='gate';f.slots[1].gate=true;},
-  'desligada':function(f){f.status='off';f.slots=[null,null,null];},
+  'desligada':function(f){f.status='off';f.slots=[null,null,null];f.uptime.streakHours=0;var t=f.uptime.days[6].hours;t[12]=0.4;t[13]=0;},
   'release':function(f){f.slots=[null,null,null];f.release={version:'1.10.0',from:'1.9.0',issues:40,stage:2,phase:'regression',label:'testes E2E',round:1,gate:false,ok:false};},
   'release-fix':function(f){f.slots=[null,null,null];f.release={version:'1.10.0',from:'1.9.0',issues:40,stage:2,phase:'fix',label:'corrigindo testes, volta 2',round:2,gate:false,ok:false};},
   'release-gate':function(f){f.slots=[null,null,null];f.release={version:'1.10.0',from:'1.9.0',issues:40,stage:3,phase:'ship',label:'gate da release',round:2,gate:true,ok:false};},
@@ -1282,7 +1341,11 @@ var TR={
 'Assistente em todo lugar':'Assistant everywhere','quais telas de configuração adotam em seguida?':'which configuration screens adopt it next?',
 'a tela de Conectores e o resultado do Sincronizar ainda precisam de mockup antes de construir.':'the Connectors screen and the Sync result still need a mockup before building.',
 'O fechamento garantido':'The close is guaranteed','Conectores e o atualizador do tracker':'Connectors and the tracker updater','Linear e fallback por MCP':'Linear and an MCP fallback','O assistente de configuração':'The configuration assistant',
-'issues de fora chegam às runs como spec':'outside issues reach runs as a spec','limpeza do histórico no fim da run':'history cleanup at the end of the run','revisão de PRs de pessoas':'review of people\'s PRs','épico de melhorias de workflows':'workflow improvements epic'
+'issues de fora chegam às runs como spec':'outside issues reach runs as a spec','limpeza do histórico no fim da run':'history cleanup at the end of the run','revisão de PRs de pessoas':'review of people\'s PRs','épico de melhorias de workflows':'workflow improvements epic',
+/* working hours */
+'Horário de funcionamento':'Working hours','últimos 7 dias':'last 7 days','madrugada':'night','manhã':'morning','tarde':'afternoon','noite':'evening',
+'Ligada há {0} horas':'On for {0} hours','Ligada há 1 hora':'On for 1 hour','Ligada há {0} dias':'On for {0} days','Desligada agora':'Off now','{0}% da semana':'{0}% of the week',
+'ligada':'on','desligada ':'off','ligada o tempo todo':'on the whole time'
 };
 
 /* ?lang=pt|en wins (handy for testing); then the saved choice; then the browser language */
@@ -1292,7 +1355,7 @@ var LANG=(function(){var m=/[?&]lang=(pt|en)\b/.exec(location.search);if(m)retur
 function T_(s){return LANG==='en'&&Object.prototype.hasOwnProperty.call(TR,s)?TR[s]:s;}
 function F_(s){var a=arguments;return T_(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1];});}
 /* static text: every text node outside the JS-rendered areas is looked up in the table */
-var I18N_SKIP='#f-eyebrow,#f-h1,#f-status,#f-note,#f-kpis b,#f-slots,#f-now,#f-packages,#f-today,#item-root,script,style,canvas,.langsw,[data-n]';
+var I18N_SKIP='#f-uptime,#f-eyebrow,#f-h1,#f-status,#f-note,#f-kpis b,#f-slots,#f-now,#f-packages,#f-today,#item-root,script,style,canvas,.langsw,[data-n]';
 function applyStatic(){
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
   while((n=w.nextNode())){
@@ -1374,6 +1437,46 @@ function renderRelease(){
     if(ch)ch.style.display=ok?'none':'';});
   if(changed)applyStatic();
 }
+/* ---- working hours, last 7 days: built once, then only the dots or pills that changed are touched ---- */
+var UBANDS=[['madrugada',0],['manhã',6],['tarde',12],['noite',18]];
+function upState(v){return v==null?'fut':v>=0.75?'on':v>0?'part':'off';}
+function renderUptime(inst){
+  var box=$('f-uptime'),U=FACTORY.uptime,b,k,h;if(!box)return;
+  if(!U||!U.days||!U.days.length){box.hidden=true;return;}box.hidden=false;
+  var loc=LANG==='pt'?'pt-BR':'en-US',key=LANG+U.days.map(function(d){return d.date;}).join();
+  if(box._key!==key){box._key=key;
+    var o='<div class="ugrid"><h3>'+T_('Horário de funcionamento')+'<span>'+T_('últimos 7 dias')+'</span></h3><div class="uhd">'+UBANDS.map(function(x){return '<span><em>'+x[1]+'h</em>'+T_(x[0])+'</span>';}).join('')+'</div>';
+    U.days.forEach(function(d,di){var dt=new Date(d.date+'T12:00:00'),last=di===U.days.length-1,wd=dt.toLocaleDateString(loc,{weekday:'short'}).replace('.','');
+      o+='<div class="ur'+(last?' today':'')+'" data-d="'+di+'" data-wd="'+esc(wd)+'"><span class="ud">'+esc(wd)+' '+dt.getDate()+(last?'<em>'+T_('hoje')+'</em>':'')+'</span><div class="ub">';
+      for(b=0;b<4;b++){o+='<span class="band">';for(k=0;k<6;k++)o+='<i class="dot" data-h="'+(b*6+k)+'"></i>';o+='</span>';}
+      o+='</div><div class="up">';for(b=0;b<4;b++)o+='<i class="pill" data-b="'+b+'"><b></b></i>';o+='</div></div>';});
+    o+='</div><div class="usum"><b id="u-streak"></b><span id="u-week"></span></div>';
+    box.innerHTML=o;}
+  var rows=box.querySelectorAll('.ur');
+  U.days.forEach(function(d,di){var r=rows[di];if(!r)return;var dots=r.querySelectorAll('.dot'),pills=r.querySelectorAll('.pill');
+    for(h=0;h<24;h++){var c='dot '+upState(d.hours[h]);if(dots[h].className!==c)dots[h].className=c;}
+    for(b=0;b<4;b++){var sum=0,n=0;for(k=0;k<6;k++){var v=d.hours[b*6+k];if(v!=null){sum+=v;n++;}}
+      var pc=n?Math.round(sum/n*100):-1,p=pills[b];if(p._pc!==pc){p._pc=pc;p.className='pill'+(pc<0?' fut':'');p.firstChild.style.width=Math.max(pc,0)+'%';}}});
+  var sh=U.streakHours||0,off=FACTORY.status==='off'||!sh;
+  setHTML($('u-streak'),off?T_('Desligada agora'):sh>=48?F_('Ligada há {0} dias',Math.floor(sh/24)):Math.round(sh)===1?T_('Ligada há 1 hora'):F_('Ligada há {0} horas',Math.round(sh)),inst);
+  $('u-streak').className=off?'off':'';
+  setHTML($('u-week'),F_('{0}% da semana',Math.round(U.weekPct||0)),inst);
+}
+/* tooltip: hover on desktop, tap on the phone */
+var utip=document.createElement('div'),utT;utip.className='utip';document.body.appendChild(utip);
+function upTip(e){
+  var t=e.target.closest&&e.target.closest('#f-uptime .dot,#f-uptime .pill');
+  if(!t||!FACTORY.uptime){utip.classList.remove('on');return;}
+  var r=t.closest('.ur'),d=FACTORY.uptime.days[+r.dataset.d],wd=r.dataset.wd,txt,v;
+  function st(pc){return pc>=100?T_('ligada')+' 100%':pc>0?T_('ligada')+' '+pc+'%':T_('desligada ').trim();}
+  if(t.dataset.h!=null){var hh=+t.dataset.h;v=d.hours[hh];if(v==null){utip.classList.remove('on');return;}txt=wd+', '+hh+'h–'+(hh+1)+'h · '+st(Math.round(v*100));}
+  else{var bb=+t.dataset.b;if(t._pc<0){utip.classList.remove('on');return;}txt=wd+', '+T_(UBANDS[bb][0])+' ('+bb*6+'h–'+(bb*6+6)+'h) · '+st(t._pc);}
+  utip.textContent=txt;var q=t.getBoundingClientRect();
+  utip.style.left=Math.max(8,Math.min(window.innerWidth-utip.offsetWidth-8,q.left+q.width/2-utip.offsetWidth/2))+'px';utip.style.top=(q.top-36)+'px';utip.classList.add('on');
+  clearTimeout(utT);if(e.type==='click')utT=setTimeout(function(){utip.classList.remove('on');},2600);
+}
+if($('f-uptime')){$('f-uptime').addEventListener('mouseover',upTip);$('f-uptime').addEventListener('click',upTip);$('f-uptime').addEventListener('mouseleave',function(){utip.classList.remove('on');});
+  window.addEventListener('scroll',function(){utip.classList.remove('on');},{passive:true});}
 function renderPage(inst){
   var F=FACTORY,s=stats(F),h,note='',cInst=!!inst&&F.status==='off',dp=dateParts(F);
   setHTML($('f-eyebrow'),'<b>'+T_('Visão geral')+'</b> · '+esc(dp.wd+(dp.dm?', '+dp.dm:''))+' · '+F_('atualizado às {0}',esc(F.updated)),inst);
@@ -1443,6 +1546,7 @@ function renderPage(inst){
       fillPk(cInst);}
     else{pbox.classList.add('xf');pbox.style.opacity=0;setTimeout(function(){pbox.innerHTML=packagesHTML(FACTORY,tIds);fillPk(true);pbox.style.opacity='';},240);}
   }else fillPk(cInst);
+  renderUptime(inst);
   renderRelease();
   wrap.setAttribute('aria-label',st[1]+'. '+F.slots.filter(Boolean).map(function(x){return x.n+': '+T_(x.label);}).join('; ')+'. '+T_('Fila pronta')+': '+s.ready+'. '+T_('Aguardando design')+': '+F.yard.design.length+'. '+T_('Ideias')+': '+F.yard.ideas+'. '+F.delivered.today+' '+T_('entregues hoje')+'.');
   document.querySelectorAll('#preview a[data-c]').forEach(function(a){a.classList.toggle('on',PREVIEW&&!demoT&&a.dataset.c===scen||(!PREVIEW&&a.dataset.c==='live'));});
@@ -1968,7 +2072,7 @@ function counts(v){
 }
 
 /* ================= staggered reveal ================= */
-var RV=['.eyebrow','h1','.status','.note','.lede','.kpi','.legend','.sh','.slotc','.done','.pk','.panel','.rel','.filters','.rh','.colh','.ic','.cap .card','.lane','.chain','.chart','.stp','.key','.cols2 .card','.morebtn','.iback','.sst','.icard','.idocs'];
+var RV=['.eyebrow','h1','.status','.note','.upt','.lede','.kpi','.legend','.sh','.slotc','.done','.pk','.panel','.rel','.filters','.rh','.colh','.ic','.cap .card','.lane','.chain','.chart','.stp','.key','.cols2 .card','.morebtn','.iback','.sst','.icard','.idocs'];
 function stagger(v){
   var sel=RV.map(function(s){return '#v-'+v+' '+s;}).join(',');
   document.querySelectorAll(sel).forEach(function(e,i){e.classList.add('rv');e.style.setProperty('--d',Math.min(80+i*42,1350)+'ms');});

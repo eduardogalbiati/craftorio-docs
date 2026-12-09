@@ -1198,13 +1198,10 @@ html,body{overflow-x:clip}
     <div class="rh last"><b data-n="8">8</b><span>Entregue</span></div>
   </div>
   <div class="board" id="board">
-    <div class="col"><h3 class="colh"><b>1</b>Estudo</h3>
-      <a class="card ic" data-s="plan" href="item.html"><b>Craftorio e as fábricas agênticas</b><div class="m"><span>13 dias</span></div></a></div>
-    <div class="col"><h3 class="colh"><b>7</b>Intent</h3>
-      <a class="card ic" data-s="plan" href="item.html"><b>Fluxo contínuo</b><div class="m"><span>hoje</span><em>#464</em></div></a>
+    <div class="col"><h3 class="colh"><b>0</b>Estudo</h3></div>
+    <div class="col"><h3 class="colh"><b>5</b>Intent</h3>
       <a class="card ic" data-s="plan" href="item.html"><b>Testes dos projetos importados</b><div class="m"><span>hoje</span><em>#454</em></div></a>
       <a class="card ic" data-s="plan" href="item.html"><b>Relatório da manhã</b><div class="m"><span>hoje</span><em>#449</em></div></a>
-      <a class="card ic" data-s="plan" href="item.html"><b>Escala horizontal com workers</b><div class="m"><span>3 dias</span><em>#373</em></div></a>
       <a class="card ic" data-s="plan" href="item.html"><b>Agentes exploratórios de usuário</b><div class="m"><span>3 dias</span><em>#377</em></div></a>
       <a class="card ic" data-s="plan" href="item.html"><b>Inbox, onde o trabalho começa</b><div class="m"><span>3 dias</span></div></a>
       <a class="card ic" data-s="plan" href="item.html"><b>Rotinas agendadas de workflows</b><div class="m"><span>6 dias</span></div></a></div>
@@ -1411,18 +1408,11 @@ var FACTORY={
        {folder:'2026-12-05-sdlc-design-flow',title:'Fluxo de design no SDLC',stage:'spec'},
        {folder:'2026-12-06-inbox',title:'Inbox, onde o trabalho começa',stage:'intent'}
      ]},
-    {id:'distributed',when:'Próximas semanas',stage:'depois',name:'Trabalho distribuído',promise:'Mais runs ao mesmo tempo, sem conflito, em várias máquinas.',
-     outcomes:['Fluxo contínuo','Workers em outras máquinas','Testes mais rápidos'],
+    {id:'distributed',when:'Próximas semanas',stage:'depois',name:'Execução rápida',promise:'Mais trabalho por run, mais rápido e mais barato.',
+     outcomes:['Testes mais rápidos','Issues encadeadas'],
      items:[
-       {folder:'2026-12-08-fast-execution',title:'Execução rápida e escalável',note:'meta',stage:'intent'},
-       {folder:'2026-12-08-continuous-flow',title:'Fluxo contínuo',stage:'intent'},
-       {folder:'2026-12-06-horizontal-scaling',title:'Escala horizontal com workers',stage:'intent'},
+       {folder:'2026-12-08-fast-execution',title:'Execução rápida',note:'meta',stage:'intent'},
        {folder:'2026-12-08-tests-tab',title:'Testes dos projetos importados',stage:'intent'}
-     ]},
-    {id:'connectors',when:'Próximas semanas',stage:'depois',name:'Conectores e Jira',promise:'O card anda junto com a run.',
-     outcomes:['Tela de Conectores','Jira','Linear'],
-     items:[
-       {folder:'2026-12-08-issue-trackers',title:'Integração com issue trackers',note:'rascunho de spec',stage:'intent'}
      ]},
     {id:'new-project',when:'Por vir',stage:'porvir',name:'Novo projeto',promise:'Projetos novos já nascem prontos para agentes.',
      outcomes:['Modelos de projeto com módulos e testes prontos'],
@@ -1522,8 +1512,8 @@ var TR={'começa':'starts','O código do Craftorio em módulos com contrato, par
 'Cada funcionalidade nasce como intent, ganha spec e plano aprovados por uma pessoa, e só então vai para as runs.':'Every feature starts as an intent, gets a spec and a plan approved by a person, and only then goes to the runs.',
 'Todas':'All','Em construção':'Building','Planejadas':'Planned','Entregues':'Delivered','Pausadas':'Paused',
 'Estudo':'Study','Intent':'Intent','Spec':'Spec','Plano':'Plan','Construção':'Building','Entregue':'Delivered',
-'Craftorio e as fábricas agênticas':'Craftorio and the agentic factories','13 dias':'13 days','3 dias':'3 days','6 dias':'6 days','4 dias':'4 days','10 dias':'10 days','7 dias':'7 days',
-'Fluxo contínuo':'Continuous flow','Testes dos projetos importados':'Tests of imported projects','Relatório da manhã':'Morning report','Escala horizontal com workers':'Horizontal scaling with workers',
+'13 dias':'13 days','3 dias':'3 days','6 dias':'6 days','4 dias':'4 days','10 dias':'10 days','7 dias':'7 days',
+'Testes dos projetos importados':'Tests of imported projects','Relatório da manhã':'Morning report',
 'Agentes exploratórios de usuário':'Exploratory user agents','Inbox, onde o trabalho começa':'Inbox, where work starts','Rotinas agendadas de workflows':'Scheduled workflow routines',
 'Fluxo de design no SDLC':'Design flow in the SDLC','O engine como monólito modular':'The engine as a modular monolith','O frontend em módulos':'The frontend in modules',
 'Projetos novos a partir de modelos':'New projects from templates','As telas de Documentos':'The Documents screens','22 de 32':'22 of 32','A tela de Mockups':'The Mockups screen','pausado':'paused',
@@ -1621,11 +1611,11 @@ var TR={'começa':'starts','O código do Craftorio em módulos com contrato, par
 'Code & Build redondo':'Code & Build, rounded off','Para quem já usa o Craftorio no dia a dia.':'For those who already use Craftorio every day.',
 'Runs que terminam sozinhas':'Runs that finish by themselves','Issues que fecham sozinhas no GitHub':'Issues that close by themselves on GitHub','Documentos fora do repositório da pessoa':'Documents kept out of the person\'s repository',
 'A fila de runs visível':'The run queue, visible','Revisão de PRs: dos colegas e respondendo às revisões':'PR review: colleagues\' PRs and answering reviews',
-'Integração com issue trackers':'Issue-tracker integration','fase 0: fechar issues':'phase 0: closing issues','Melhorias contínuas':'Continuous improvements','O resto é correção e polimento: não precisa de intent.':'The rest is fixes and polish: no intent needed.',
+'fase 0: fechar issues':'phase 0: closing issues','Melhorias contínuas':'Continuous improvements','O resto é correção e polimento: não precisa de intent.':'The rest is fixes and polish: no intent needed.',
 'Planejamento':'Planning','Da ideia ao plano aprovado.':'From the idea to the approved plan.','Telas de Documentos':'Documents screens','Mockups':'Mockups','Entrevista e protótipo antes das issues':'Interview and prototype before the issues',
-'Trabalho distribuído':'Distributed work','Mais runs ao mesmo tempo, sem conflito, em várias máquinas.':'More runs at the same time, without conflicts, on several machines.','Workers em outras máquinas':'Workers on other machines','Testes mais rápidos':'Faster tests',
-'Execução rápida e escalável':'Fast, scalable execution','meta':'goal',
-'Conectores e Jira':'Connectors and Jira','O card anda junto com a run.':'The card moves with the run.','Tela de Conectores':'Connectors screen','rascunho de spec':'spec draft',
+'Execução rápida':'Fast execution','Mais trabalho por run, mais rápido e mais barato.':'More work per run, faster and cheaper.','Testes mais rápidos':'Faster tests',
+'Issues encadeadas':'Chained issues','meta':'goal',
+'rascunho de spec':'spec draft',
 'Novo projeto':'New project','Projetos novos já nascem prontos para agentes.':'New projects are born ready for agents.','Modelos de projeto com módulos e testes prontos':'Project templates with modules and tests ready',
 /* map */
 'Ideias':'Ideas','Fila pronta':'Ready queue','Correções':'Fixes','aguardando você':'waiting for you',
@@ -1643,7 +1633,7 @@ var TR={'começa':'starts','O código do Craftorio em módulos com contrato, par
 'O plano nasce quando a spec for aprovada: issues com dependências e arquivos previstos.':'The plan starts when the spec is approved: issues with dependencies and expected files.',
 'O registro de testes aparece quando a construção começar.':'The test record appears when building starts.','O registro de deploy aparece quando a primeira fase for entregue numa release.':'The deploy record appears when the first phase ships in a release.',
 'origem':'origin','evidência':'evidence','decisão':'decision','documento':'document','trabalho':'work','07/12':'Dec 7','08/12':'Dec 8',
-'Na demo, o time que planeja no Jira copia os cards para o GitHub à mão. O card do Jira nunca é atualizado.':'At the demo, the team that plans in Jira copies the cards to GitHub by hand. The Jira card is never updated.',
+
 'A #252 e a #353 chegam à main e continuam abertas: fechar a issue dependia de um agente lembrar.':'#252 and #353 reach main and stay open: closing the issue depended on an agent remembering.',
 'O dono decide registrar o intent e uma spec por fases: primeiro destravar o básico, depois enriquecer.':'The owner decides to register the intent and a phased spec: first unblock the basics, then enrich.',
 'Intent, versão 1 (rascunho). Aguarda o aceite do dono, Eduardo Galbiati.':'Intent, version 1 (draft). Waiting for acceptance by the owner, Eduardo Galbiati.',
@@ -1653,9 +1643,9 @@ var TR={'começa':'starts','O código do Craftorio em módulos com contrato, par
 'Quem garante o fechamento da issue é o último passo determinístico do engine, não um agente (fase 0).':'The engine\'s last deterministic step guarantees the issue closes, not an agent (phase 0).',
 'Uma tela de Conectores com tudo o que o Setup instala e autentica, mais os issue trackers; GitHub e GitLab já vêm configurados.':'A Connectors screen with everything Setup installs and signs in, plus the issue trackers; GitHub and GitLab come configured.',
 'Um atualizador do tracker que reage aos eventos da run: passo determinístico, GitHub por padrão.':'A tracker updater that reacts to the run\'s events: a deterministic step, GitHub by default.',
-'Conector de Jira: board, URL, status por etapa, quais comentários deixar, "aguardando review" do modelo por PR e um botão Sincronizar.':'Jira connector: board, URL, status per step, which comments to leave, the PR model\'s "awaiting review" and a Sync button.',
+
 'Sempre que algo é configurado, uma opção em que a IA preenche a tela e tira dúvidas. Começa pela tela de Conectores.':'Whenever something is configured, an option where the AI pre-fills the screen and answers questions. Starts with the Connectors screen.',
-'Entrada':'Inbound','um card do Jira também vira issue no GitHub (para os links do host de código), ou fica só no Jira?':'should a Jira card become a GitHub issue too (for the code host\'s links), or stay only in Jira?',
+'Entrada':'Inbound',
 'Status no GitHub':'Status on GitHub','labels, colunas do Projects, ou os dois?':'labels, Projects columns, or both?','Comentários':'Comments','um modelo para todos os eventos, ou um por evento?':'one template for all events, or one per event?',
 'Assistente em todo lugar':'Assistant everywhere','quais telas de configuração adotam em seguida?':'which configuration screens adopt it next?',
 'a tela de Conectores e o resultado do Sincronizar ainda precisam de mockup antes de construir.':'the Connectors screen and the Sync result still need a mockup before building.',
@@ -2072,7 +2062,7 @@ function chgUnreleased(){return (chgList()||[]).filter(function(e){return /unrel
 function failNote(box,msg){if(!box)return;box.innerHTML='<p class="sitefail">'+msg+'</p>';}
 
 /* ---- initiative labels: type, area, package, value, effort, resolves, related (front matter of the lead document) ---- */
-var PKG={'code-build':['Code & Build','#7c9cff'],'planning':['Planejamento','#c084fc'],'distributed':['Trabalho distribuído','#7dd3fc'],'connectors':['Conectores','#4ade80'],'new-project':['Novo projeto','#facc15'],'autonomy':['Fábrica sem supervisão','#fb923c'],'refactor':['Refatoração em módulos','#f472b6']};
+var PKG={'code-build':['Code & Build','#7c9cff'],'planning':['Planejamento','#c084fc'],'distributed':['Execução rápida','#7dd3fc'],'new-project':['Novo projeto','#facc15'],'autonomy':['Fábrica sem supervisão','#fb923c'],'refactor':['Refatoração em módulos','#f472b6']};
 var TYPEN={feature:'funcionalidade',screen:'tela',improvement:'melhoria',fix:'correção',refactor:'refatoração',infra:'infra',study:'estudo',docs:'documentação'};
 /* SAMPLE VALUES — used only for an item whose front matter does not carry these fields yet. Delete an entry (or the
    whole table) once the documents have them; an item with neither shows no label and stays out of the matrix. */
@@ -2082,7 +2072,6 @@ var SAMPLE_META={
   '2026-10-31-open-source-release':{type:'infra',area:['site','docs'],package:'code-build',value:4,effort:3},
   '2026-10-31-project-mockups':{type:'screen',area:['app'],package:'planning',value:3,effort:3},
   '2026-10-31-write-doc':{type:'feature',area:['workflows','docs'],package:'planning',value:4,effort:3},
-  '2026-11-26-agentic-factories':{type:'study',area:['engine'],package:'distributed',value:3,effort:1},
   '2026-11-29-modular-monolith':{type:'refactor',area:['engine'],package:'distributed',value:4,effort:5},
   '2026-12-01-e2e-scenarios':{type:'improvement',area:['engine'],package:'code-build',value:3,effort:2},
   '2026-12-01-prs-screen-design':{type:'screen',area:['app'],package:'code-build',value:4,effort:2},
@@ -2094,12 +2083,9 @@ var SAMPLE_META={
   '2026-12-05-workflows-by-intent':{type:'feature',area:['workflows'],package:'code-build',value:5,effort:3},
   '2026-12-06-documents-screens':{type:'screen',area:['app'],package:'planning',value:5,effort:4,resolves:['262','265']},
   '2026-12-06-exploratory-user-agents':{type:'feature',area:['workflows'],package:'code-build',value:3,effort:3},
-  '2026-12-06-horizontal-scaling':{type:'infra',area:['engine'],package:'distributed',value:4,effort:5},
   '2026-12-06-inbox':{type:'screen',area:['app'],package:'planning',value:4,effort:3},
   '2026-12-06-mockups-screen':{type:'screen',area:['app'],package:'planning',value:3,effort:4},
-  '2026-12-08-continuous-flow':{type:'feature',area:['engine'],package:'distributed',value:5,effort:3,resolves:['424','370']},
   '2026-12-08-fast-execution':{type:'improvement',area:['engine'],package:'distributed',value:5,effort:4,resolves:['309']},
-  '2026-12-08-issue-trackers':{type:'feature',area:['engine','app'],package:'connectors',value:5,effort:4,resolves:['252','353']},
   '2026-12-08-menu-reorganisation':{type:'improvement',area:['app'],package:'code-build',value:2,effort:1},
   '2026-12-08-night-report':{type:'feature',area:['workflows','site'],package:'code-build',value:2,effort:2},
   '2026-12-08-tests-tab':{type:'screen',area:['app'],package:'distributed',value:3,effort:2}

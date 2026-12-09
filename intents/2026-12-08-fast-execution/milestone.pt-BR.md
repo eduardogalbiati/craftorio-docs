@@ -1,6 +1,6 @@
 ---
 item: 2026-12-08-fast-execution
-title: Execução rápida e escalável
+title: Execução rápida
 summary: "Mais issues entregues por hora e por dólar: testes, módulos, agendamento, custo por passo, modelos."
 issue: "eduardogalbiati/craftorio#457"
 doc_stage: plan
@@ -29,7 +29,7 @@ roadmap: null
 state_note: "Uma iniciativa que agrupa vários intents como um só conceito (dono, 2026-12-08)."
 ---
 
-# Marco: execução rápida e escalável
+# Marco: execução rápida
 
 O Craftorio deve rodar mais trabalho, mais rápido e mais barato, em qualquer projeto, começando pelo próprio repositório.
 

@@ -1,6 +1,6 @@
 ---
 item: 2026-12-08-fast-execution
-title: Fast, scalable execution
+title: Fast execution
 summary: "More delivered issues per hour and per dollar: tests, modules, scheduling, cost per step, templates."
 issue: "eduardogalbiati/craftorio#457"
 doc_stage: plan
@@ -36,7 +36,7 @@ resolves: []
 related: []
 ---
 
-# Milestone: fast, scalable execution
+# Milestone: fast execution
 
 Craftorio should run more work, faster and cheaper, on any project, starting with its own repository.
 

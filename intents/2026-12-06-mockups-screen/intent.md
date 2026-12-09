@@ -83,8 +83,28 @@ The Mockups screen (Plan & Design › Mockups) is where a person sees and shapes
 - **Real data only:** each state comes from what the engine knows; a state it cannot tell is left out.
 - **i18n:** the screen in English and pt-BR.
 
+## Decisions
+
+### D1 · The UI kit as a prerequisite
+- [ ] **A · Required to freeze, optional to draw** (the 2026-12-06 proposal, frame Ci)
+  - **+** A draft can start at once.
+  - **−** Screens drawn before the kit do not look like the product.
+- [x] **B · Required to generate any mockup screen, and its build visible first** · decided by the owner (2026-12-09)
+  - **+** Every screen already looks like the product.
+  - **+** The kit is no longer hidden as the second tab: the person sees it being generated, then makes the mockup.
+  - **−** The first mockup waits for the kit build.
+
+> [!TIP]
+> Built in #502.
+
+### D2 · Icons in the kit
+- [x] **The kit's icon set (#343) is the icon set of every screen** · decided by the owner (2026-12-09)
+  - **+** The same action has the same icon everywhere.
+  - **−** 62 front files draw their own SVGs today and must change.
+
+> [!TIP]
+> Built in #503, last step of the frontend refactor (#482).
+
 ## Open questions
 
-1. **Kit as a prerequisite.** Confirm: required to freeze, optional to draw (frame Ci).
-2. **Icons in the kit.** The Craftorio kit has no icon set; #343 adds one. Does it replace the icons the other screens use today?
-3. **Flows.** How a person authors a flow, before #347 is built.
+1. **Flows.** How a person authors a flow, before #347 is built.

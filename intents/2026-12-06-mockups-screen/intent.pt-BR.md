@@ -56,8 +56,28 @@ A tela de Mockups (Planejar & Projetar › Mockups) é onde a pessoa vê e ajust
 - **Só dados reais:** cada estado vem do que o engine sabe; um estado que ele não consegue dizer fica de fora.
 - **i18n:** a tela em inglês e pt-BR.
 
+## Decisões
+
+### D1 · O UI Kit como pré-requisito
+- [ ] **A · Obrigatório para congelar, opcional para desenhar** (a proposta de 06/12, tela Ci)
+  - **+** Um rascunho começa na hora.
+  - **−** Telas desenhadas antes do kit não se parecem com o produto.
+- [x] **B · Obrigatório para gerar qualquer tela de mockup, com a geração do kit visível antes** · decidido pelo dono (09/12)
+  - **+** Toda tela já sai parecida com o produto.
+  - **+** O kit deixa de ficar escondido como a segunda aba: a pessoa vê o kit sendo gerado e só então faz o mockup.
+  - **−** O primeiro mockup espera a geração do kit.
+
+> [!TIP]
+> Construído na #502.
+
+### D2 · Ícones no kit
+- [x] **O conjunto de ícones do kit (#343) vale para todas as telas** · decidido pelo dono (09/12)
+  - **+** A mesma ação tem o mesmo ícone em todo lugar.
+  - **−** 62 arquivos do front desenham os próprios SVGs hoje e precisam mudar.
+
+> [!TIP]
+> Construído na #503, último passo do refactor do frontend (#482).
+
 ## Questões em aberto
 
-1. **O kit como pré-requisito.** Confirmar: obrigatório para congelar, opcional para desenhar (tela Ci).
-2. **Ícones no kit.** O kit do Craftorio não tem conjunto de ícones; a #343 cria um. Ele substitui os ícones que as outras telas usam hoje?
-3. **Fluxos.** Como a pessoa cria um fluxo, antes de a #347 ser construída.
+1. **Fluxos.** Como a pessoa cria um fluxo, antes de a #347 ser construída.

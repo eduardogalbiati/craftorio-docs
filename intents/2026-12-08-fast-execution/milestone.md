@@ -58,7 +58,7 @@ Each of these has its own intent. Together they are one goal: more delivered iss
 |---|---|---|
 | **See and improve tests** | A Tests tab with coverage and a guided path to refactor and organise tests, an agent proposing improvements with their gains, new tests isolated by rule | [Tests tab](../2026-12-08-tests-tab/intent.md) · #454, #455 |
 | **Modules with contracts** | Craftorio in modules, tests by module; the layout templates follow | [Modular monolith](../2026-11-29-modular-monolith/intent.md) · #172 |
-| **Scheduling without conflicts** | Dependency links, no parallel runs on the same files, every slot busy | #381, #379; [Continuous flow](../2026-12-08-continuous-flow/intent.md) · #464 |
+| **Scheduling without conflicts** | Dependency links, no parallel runs on the same files | #381 |
 | **Cost per step** | The most cost-effective model per step, measured; development on Opus | #450 |
 | **New projects born optimised** | Templates with modules, parallel-ready tests and the Tests tab working | [Project templates](../2026-12-02-project-templates/intent.md) · #456 |
 

@@ -8,7 +8,6 @@ approver: Eduardo Galbiati (product owner)
 date: 2026-12-08
 translation: intent.pt-BR.md
 depends_on:
-  - 2026-12-08-continuous-flow     # the PO per slot and self-healing live there (#464)
   - 2026-12-08-night-report        # the morning report the Oracle sends
 stage: intent
 stage_guess: false
@@ -26,7 +25,7 @@ type: feature
 
 ## Why
 
-For a week the factory ran with an assistant session operating it by hand. Every ten minutes it answered gates, retried runs, pushed branches, closed issues, filled slots and watched the engine. Along the way the owner took many decisions with it ("an epic stays off the roadmap until I schedule it", "a test-failure gate is answered with continue, then main is fixed", "push to my phone only when blocked"). Those decisions live in that session's notes and memory, not in Craftorio. A survey on 2026-12-08 found 22 such rules outside the product: 6 missing and 16 partly there.
+For a week the factory ran with an assistant session operating it by hand. Every ten minutes it answered gates, retried runs, pushed branches, closed issues, started the next stages and watched the engine. Along the way the owner took many decisions with it ("an epic stays off the roadmap until I schedule it", "a test-failure gate is answered with continue, then main is fixed", "push to my phone only when blocked"). Those decisions live in that session's notes and memory, not in Craftorio. A survey on 2026-12-08 found 22 such rules outside the product: 6 missing and 16 partly there.
 
 Craftorio already has three agents that could own them: the **Oracle** (the master agent the owner talks to), the **Product Owner** (the Backlog's planner) and the **Supervisor** (a run's recovery). Today their borders are blurry, and none of them acts on its own between the owner's visits. This intent draws the borders, turns the owner's decisions into data that all of them read, and plans how to check that they decide like the operator did. It also has to work for people who run Craftorio on their own computers, on Windows, Linux or macOS, with or without WSL.
 
@@ -35,7 +34,7 @@ Craftorio already has three agents that could own them: the **Oracle** (the mast
 | Role | Answers for | Decides alone | Raises to the Oracle |
 |---|---|---|---|
 | **Oracle** | the whole factory and the owner's policy | what the policy covers; waking the PO or the Supervisor; telling the owner (phone) only when the factory is blocked | what no rule covers goes to the owner |
-| **Product Owner** | what runs and when: backlog, dependencies, priority, filling slots, replanning on a schedule | order and dispatch inside the policy | scheduling an epic the owner left off; a bug that jumps the queue; a priority conflict |
+| **Product Owner** | what runs and when: backlog, dependencies, priority, the order of the stages, replanning on a schedule | order and dispatch inside the policy | scheduling an epic the owner left off; a bug that jumps the queue; a priority conflict |
 | **Supervisor** | how each run goes: failures, gates, stuck runs, resume or retry | recovering a run; answering a test-failure gate with continue | a workflow that is wrong for the issue; a bug in Craftorio itself; anything that changes the roadmap |
 | **Engine** (no AI) | the mechanical part of a run: push the destination branch, close the issues, publish the status | everything, deterministically | when it fails, it tells the Oracle |
 | **Machine daemon** (no AI) | the machine: the engine's health, restarts, updates, memory, and the report to the owner | everything, deterministically, by the policy | reports every incident to the owner and to the Oracle |
@@ -59,7 +58,6 @@ The owner edits the policy in a screen; the agents cite the rule id in every dec
 |---|---|---|---|
 | E1 Watch the engine and restart it when it stops answering | Machine daemon | manual | none |
 | E2 Self-healing: test-failure gate → continue; stuck run → stop and resume; failed run → retry or resume; issue left open → close | Supervisor (gates, runs) + Engine (close) | partly: Night watch only retries | #460 |
-| E3 Fill free slots with ready items of later stages | PO | partly: one stage at a time | #379, #458 |
 | E4 Restart a stopped roadmap while work remains | PO | manual | — |
 | E5 The engine updates itself when main gets fixes | Machine daemon | manual (the engine ran on 12-06 code) | none |
 | E6 Read GitHub's native "blocked by" links | PO | partly: only the `## Depends on` section | none |
@@ -84,9 +82,9 @@ The details of each rule, with the files that hold the partial support, are in t
 
 ## Checking that they decide like the operator
 
-1. **A case library from this week.** Every decision the operator took is turned into a case: the state the operator saw (run events, roadmap, gates), what was decided, and why. Examples: the #174 gate (a workflow that may not move tests), the 1.10.0 release gates, test-failure gates, filling a slot, closing an issue by hand. Each case is replayed against the agents; the result is the same decision, a different one, or "asks the owner".
+1. **A case library from this week.** Every decision the operator took is turned into a case: the state the operator saw (run events, roadmap, gates), what was decided, and why. Examples: the #174 gate (a workflow that may not move tests), the 1.10.0 release gates, test-failure gates, starting the next stage, closing an issue by hand. Each case is replayed against the agents; the result is the same decision, a different one, or "asks the owner".
 2. **Shadow mode.** For a period, the agents decide in parallel with the operator but act on nothing; each decision goes to a decision log with the rule it cites. A daily comparison lists agreements and differences per decision type.
-3. **Promotion per decision type.** A type (answer a test-failure gate, retry a failed run, fill a slot…) moves from shadow to active after enough agreements and no harmful difference. The owner sees the comparison and promotes; the decision log stays on.
+3. **Promotion per decision type.** A type (answer a test-failure gate, retry a failed run, start the next stage…) moves from shadow to active after enough agreements and no harmful difference. The owner sees the comparison and promotes; the decision log stays on.
 
 ## The machine daemon (owner's idea, 2026-12-08)
 
@@ -105,7 +103,7 @@ The watch over the engine should not live in the engine, nor in the desktop app,
 
 ## Out of scope
 
-The continuous-flow dispatch itself (#464, #458), the morning report itself (#449), the account screens (#494) and the refactor workflow kinds (#495) have their own issues; this intent only says which role owns them.
+The morning report itself (#449), the account screens (#494) and the refactor workflow kinds (#495) have their own issues; this intent only says which role owns them.
 
 ## Open questions
 

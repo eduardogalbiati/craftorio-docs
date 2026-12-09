@@ -13,7 +13,7 @@ source: intent.md (English)
 
 ## Por quê
 
-Durante uma semana, a fábrica rodou com uma sessão de assistente operando à mão. A cada dez minutos ela respondia gates, refazia runs, enviava branches, fechava issues, preenchia slots e vigiava o engine. No caminho, o dono tomou muitas decisões com ela ("um épico fica fora do roadmap até eu agendar", "um gate de falha de teste é respondido com continuar, e depois a main é corrigida", "celular só quando travar"). Essas decisões vivem nas notas e na memória daquela sessão, não no Craftorio. Um levantamento de 2026-12-08 encontrou 22 regras assim fora do produto: 6 não existem e 16 existem só em parte.
+Durante uma semana, a fábrica rodou com uma sessão de assistente operando à mão. A cada dez minutos ela respondia gates, refazia runs, enviava branches, fechava issues, iniciava as próximas etapas e vigiava o engine. No caminho, o dono tomou muitas decisões com ela ("um épico fica fora do roadmap até eu agendar", "um gate de falha de teste é respondido com continuar, e depois a main é corrigida", "celular só quando travar"). Essas decisões vivem nas notas e na memória daquela sessão, não no Craftorio. Um levantamento de 2026-12-08 encontrou 22 regras assim fora do produto: 6 não existem e 16 existem só em parte.
 
 O Craftorio já tem três agentes que poderiam ser donos delas: o **Oracle** (o agente principal com quem o dono conversa), o **Product Owner** (o planejador do Backlog) e o **Supervisor** (a recuperação de uma run). Hoje as fronteiras entre eles são confusas, e nenhum age sozinho entre as visitas do dono. Este intent define as fronteiras, transforma as decisões do dono em dados que todos leem e planeja como conferir que eles decidem como o operador decidiu. Também precisa funcionar para quem roda o Craftorio no próprio computador, em Windows, Linux ou macOS, com ou sem WSL.
 
@@ -22,7 +22,7 @@ O Craftorio já tem três agentes que poderiam ser donos delas: o **Oracle** (o 
 | Papel | Responde por | Decide sozinho | Leva ao Oracle |
 |---|---|---|---|
 | **Oracle** | a fábrica inteira e a política do dono | o que a política cobre; acionar o PO ou o Supervisor; avisar o dono (celular) só quando a fábrica travar | o que nenhuma regra cobre vai para o dono |
-| **Product Owner** | o que roda e quando: backlog, dependências, prioridade, preencher slots, replanejar de tempos em tempos | ordem e despacho dentro da política | agendar um épico que o dono deixou fora; bug que fura a fila; conflito de prioridade |
+| **Product Owner** | o que roda e quando: backlog, dependências, prioridade, a ordem das etapas, replanejar de tempos em tempos | ordem e despacho dentro da política | agendar um épico que o dono deixou fora; bug que fura a fila; conflito de prioridade |
 | **Supervisor** | como cada run anda: falhas, gates, runs paradas, retomar ou refazer | recuperar a run; responder gate de falha de teste com continuar | workflow errado para a issue; bug do próprio Craftorio; algo que mude o roadmap |
 | **Engine** (sem IA) | a parte mecânica de uma run: enviar a branch de destino, fechar as issues, publicar o status | tudo, de forma determinística | quando falhar, avisa o Oracle |
 | **Daemon da máquina** (sem IA) | a máquina: a saúde do engine, reinícios, atualizações, memória, e o relato ao dono | tudo, de forma determinística, pela política | relata cada incidente ao dono e ao Oracle |
@@ -46,7 +46,6 @@ O dono edita a política numa tela; os agentes citam o id da regra em cada decis
 |---|---|---|---|
 | E1 Vigiar o engine e reiniciar quando ele não responde | Daemon da máquina | à mão | nenhuma |
 | E2 Autocorreção: gate de falha de teste → continuar; run parada → parar e retomar; run que falhou → refazer ou retomar; issue que ficou aberta → fechar | Supervisor (gates, runs) + Engine (fechar) | em parte: o modo noturno só refaz | #460 |
-| E3 Preencher slots livres com itens prontos das próximas etapas | PO | em parte: uma etapa por vez | #379, #458 |
 | E4 Reiniciar um roadmap parado enquanto houver trabalho | PO | à mão | — |
 | E5 O engine se atualiza quando a main recebe correções | Daemon da máquina | à mão (o engine rodava código de 06/12) | nenhuma |
 | E6 Ler os links nativos "bloqueada por" do GitHub | PO | em parte: só a seção `## Depends on` | nenhuma |
@@ -71,9 +70,9 @@ Os detalhes de cada regra, com os arquivos que têm o suporte parcial, estão no
 
 ## Conferir que eles decidem como o operador
 
-1. **Uma biblioteca de casos desta semana.** Cada decisão do operador vira um caso: o estado que ele viu (eventos da run, roadmap, gates), o que decidiu e por quê. Exemplos: o gate da #174 (um workflow que não pode mover testes), os gates da release 1.10.0, gates de falha de teste, preencher um slot, fechar uma issue à mão. Cada caso é reproduzido contra os agentes; o resultado é a mesma decisão, uma diferente, ou "pergunta ao dono".
+1. **Uma biblioteca de casos desta semana.** Cada decisão do operador vira um caso: o estado que ele viu (eventos da run, roadmap, gates), o que decidiu e por quê. Exemplos: o gate da #174 (um workflow que não pode mover testes), os gates da release 1.10.0, gates de falha de teste, iniciar a próxima etapa, fechar uma issue à mão. Cada caso é reproduzido contra os agentes; o resultado é a mesma decisão, uma diferente, ou "pergunta ao dono".
 2. **Modo sombra.** Durante um período, os agentes decidem em paralelo com o operador, mas não agem; cada decisão vai para um registro com a regra que cita. Uma comparação diária lista as concordâncias e as diferenças por tipo de decisão.
-3. **Promoção por tipo de decisão.** Um tipo (responder gate de falha de teste, refazer run que falhou, preencher slot…) passa de sombra a ativo depois de concordâncias suficientes e nenhuma diferença danosa. O dono vê a comparação e promove; o registro de decisões continua ligado.
+3. **Promoção por tipo de decisão.** Um tipo (responder gate de falha de teste, refazer run que falhou, iniciar a próxima etapa…) passa de sombra a ativo depois de concordâncias suficientes e nenhuma diferença danosa. O dono vê a comparação e promove; o registro de decisões continua ligado.
 
 ## O daemon da máquina (ideia do dono, 2026-12-08)
 
@@ -92,7 +91,7 @@ A vigilância do engine não deve morar no engine, nem no app desktop, que pode 
 
 ## Fora do escopo
 
-O despacho em fluxo contínuo em si (#464, #458), o relatório da manhã em si (#449), as telas de contas (#494) e os tipos de workflow de refactor (#495) têm suas próprias issues; este intent só diz qual papel é dono deles.
+O relatório da manhã em si (#449), as telas de contas (#494) e os tipos de workflow de refactor (#495) têm suas próprias issues; este intent só diz qual papel é dono deles.
 
 ## Perguntas em aberto
 

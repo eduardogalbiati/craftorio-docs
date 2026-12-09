@@ -682,7 +682,7 @@ h1 em.w{color:var(--warn)}
 .pk.s-hoje .pkh .pstage{font-size:13.5px;color:var(--soft)}
 .live{margin-left:auto;display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;--sc:#8a91a3}
 .live i{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:var(--sc);transition:background .4s}
-.live.run{--sc:#4ade80}.live.gate{--sc:#facc15;color:var(--warn)}.live.off{--sc:#5a6276;color:var(--dim)}.live.idle{color:var(--soft)}
+.live.run{--sc:#4ade80}.live.gate{--sc:#facc15;color:var(--warn)}.live.off{--sc:#5a6276;color:var(--dim)}
 .live.pulse i::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--sc);animation:spulse 2.4s ease-out infinite}
 .hcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:start}
 .hcols .pits{margin-top:14px}
@@ -1016,6 +1016,7 @@ button.lk:hover{border-color:var(--acc)}
 .tmico:hover,.tm-on .tmico{opacity:.45}.board-on .tmico{display:none}
 @media (max-width:1180px){.tmico{right:52px}}
 /* the issue popover: a click or a tap on a train, its number or its label pins it */
+.slotc:not(.free) .n{width:max-content;max-width:100%}.slotc:not(.free) .n:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .tpop{position:fixed;z-index:70;left:0;top:0;width:max-content;max-width:min(330px,calc(100vw - 16px));padding:12px 14px 11px;border-radius:8px;background:#1b1f29;border:1px solid var(--line2);box-shadow:0 12px 34px rgba(0,0,0,.5);color:var(--ink);font-size:12.5px;line-height:1.45;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
 .tpop.on{opacity:1;visibility:visible}.tpop.pin{pointer-events:auto;border-color:#4a5163}
 .tpop .tp-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
@@ -1099,7 +1100,7 @@ html,body{overflow-x:clip}
     <span><svg class="brx" width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="2" width="20" height="10" rx="5" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.4"/><circle cx="15.5" cy="7" r="4.4" fill="#ff4545" fill-opacity=".28"/><circle cx="15.5" cy="7" r="2.6" fill="#ff4545"/></svg>farol vermelho: a próxima ainda não pode sair (clique nela para ver por quê)</span>
     <span><svg class="brx" width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="2" width="20" height="10" rx="5" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.4"/><circle cx="15.5" cy="7" r="4.4" fill="#4ade80" fill-opacity=".28"/><circle cx="15.5" cy="7" r="2.6" fill="#4ade80"/></svg>farol verde: rodando agora</span>
     <span><svg class="brx" width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="2" width="20" height="10" rx="5" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.4"/><circle cx="15.5" cy="7" r="4.4" fill="#facc15" fill-opacity=".28"/><circle cx="15.5" cy="7" r="2.6" fill="#facc15"/></svg>farol amarelo: parado num gate, esperando uma pessoa</span>
-    <span><i style="background:#facc15;width:4px;height:14px;border-radius:0;vertical-align:-3px"></i>barra âmbar: etapa desativada, liberação manual</span>
+    <span><i style="background:#facc15;width:4px;height:14px;border-radius:0;vertical-align:-3px"></i>barra amarela: travada, espera outra issue ou uma liberação manual</span>
     <span><i style="background:#7c9cff"></i><i style="background:#c084fc"></i><i style="background:#7dd3fc"></i>linhas dos slots 1, 2 e 3</span>
     <span><i style="background:#4ade80"></i>entregue nas últimas 24 horas</span>
     <span><b class="dsh"></b>slot livre</span>
@@ -1285,7 +1286,7 @@ html,body{overflow-x:clip}
 /* =====================================================================
    FACTORY — the one object that drives the map, the title, the status
    badge, the KPIs and the "Agora" cards. The real site fills it from JSON.
-   status: 'running' | 'gate' | 'idle' | 'off'
+   status: 'running' | 'gate' | 'off'   (off = no run is active; there is no "on with no work")
    updated: 'HH:MM' for display; the live JSON may instead send updatedAt (ISO), used for the 10-minute staleness check
    slots:  one entry per slot; null = free slot.
            stage is the index in `stages`; gate:true = stopped at a human gate;
@@ -1391,7 +1392,7 @@ var FACTORY={
 };
 
 /* seed: the live snapshot at publish time (the page polls factory.json right after load) */
-Object.assign(FACTORY,{"status": "idle", "slots": [null, null, null], "yard": {"ideas": 7, "design": ["#434", "#435", "#436"], "ready": {"chain": ["#180", "#179", "#178", "#177", "#176"], "unlocked": null, "free": []}, "paused": ["#349", "#350", "#334", "#375"], "plan": {"rule": "stage", "at": "2026-12-09T02:05:36.296Z", "cars": [{"k": "#176", "n": ["#176"], "s": 0, "a": "2026-12-09T02:05:36.296Z", "b": "2026-12-09T03:53:36.296Z", "est": false, "why": "gate", "wait": [], "hold": [], "dep": [], "cx": 4, "imp": 3, "min": 108, "gate": "R4", "stg": "R4", "unl": 4, "wide": true, "by": ["#173", "#495"], "cpl": false}, {"k": "#177", "n": ["#177"], "s": 0, "a": "2026-12-09T03:53:36.296Z", "b": "2026-12-09T05:58:36.296Z", "est": true, "why": "gate", "wait": ["#176"], "hold": [], "dep": ["#176"], "cx": 5, "imp": 3, "min": 125, "gate": "R5", "stg": "R5", "unl": 2, "wide": false, "by": ["#176", "#495"], "cpl": true}, {"k": "#179", "n": ["#179"], "s": 0, "a": "2026-12-09T05:58:36.296Z", "b": "2026-12-09T08:03:36.296Z", "est": true, "why": "gate", "wait": ["#176", "#177", "#178"], "hold": [], "dep": ["#177"], "cx": 5, "imp": 3, "min": 125, "gate": "R6", "stg": "R6", "unl": 0, "wide": false, "by": ["#177", "#495"], "cpl": true}, {"k": "#178", "n": ["#178"], "s": 1, "a": "2026-12-09T03:53:36.296Z", "b": "2026-12-09T05:41:36.296Z", "est": false, "why": "gate", "wait": ["#176"], "hold": [], "dep": ["#176"], "cx": 4, "imp": 3, "min": 108, "gate": "R5", "stg": "R5", "unl": 1, "wide": false, "by": ["#176"], "cpl": false}, {"k": "#180", "n": ["#180"], "s": 1, "a": "2026-12-09T08:03:36.296Z", "b": "2026-12-09T08:49:36.296Z", "est": false, "why": "gate", "wait": ["#176", "#177", "#178", "#179"], "hold": [], "dep": ["#177", "#178"], "cx": 2, "imp": 3, "min": 46, "gate": "R7", "stg": "R7", "unl": 0, "wide": false, "by": ["#175", "#177", "#178"], "cpl": false}], "end": "2026-12-09T08:49:36.296Z", "flow": {"cars": [{"k": "#176", "n": ["#176"], "s": 0, "a": "2026-12-09T02:05:36.296Z", "b": "2026-12-09T03:53:36.296Z", "est": false, "why": "gate", "wait": [], "hold": [], "dep": [], "cx": 4, "imp": 3, "min": 108, "gate": "R4", "stg": "R4", "unl": 4, "wide": true, "by": ["#173", "#495"], "cpl": false}, {"k": "#177", "n": ["#177"], "s": 0, "a": "2026-12-09T03:53:36.296Z", "b": "2026-12-09T05:58:36.296Z", "est": true, "why": "dep", "wait": ["#176"], "hold": [], "dep": ["#176"], "cx": 5, "imp": 3, "min": 125, "gate": "R5", "stg": "R5", "unl": 2, "wide": false, "by": ["#176", "#495"], "cpl": true}, {"k": "#180", "n": ["#180"], "s": 0, "a": "2026-12-09T05:58:36.296Z", "b": "2026-12-09T06:44:36.296Z", "est": false, "why": "dep", "wait": ["#177", "#178"], "hold": [], "dep": ["#177", "#178"], "cx": 2, "imp": 3, "min": 46, "gate": "R7", "stg": "R7", "unl": 0, "wide": false, "by": ["#175", "#177", "#178"], "cpl": true}, {"k": "#178", "n": ["#178"], "s": 1, "a": "2026-12-09T03:53:36.296Z", "b": "2026-12-09T05:41:36.296Z", "est": false, "why": "dep", "wait": ["#176"], "hold": [], "dep": ["#176"], "cx": 4, "imp": 3, "min": 108, "gate": "R5", "stg": "R5", "unl": 1, "wide": false, "by": ["#176"], "cpl": false}, {"k": "#179", "n": ["#179"], "s": 1, "a": "2026-12-09T05:58:36.296Z", "b": "2026-12-09T08:03:36.296Z", "est": true, "why": "dep", "wait": ["#177"], "hold": [], "dep": ["#177"], "cx": 5, "imp": 3, "min": 125, "gate": "R6", "stg": "R6", "unl": 0, "wide": false, "by": ["#177", "#495"], "cpl": false}], "end": "2026-12-09T08:03:36.296Z"}, "run": [], "stuck": [], "gatesAssumed": true, "dur": {"med": {"1": 39, "2": 46, "3": 93, "4": 108}, "n": 124}}}, "delivered": {"window": "24h", "today": 43, "byPackage": {"code-build": 43}, "list": [{"n": "#481", "t": "Nightly E2E failed on main"}, {"n": "#475", "t": "Importing a project keeps its documents local by default,…"}, {"n": "#467", "t": "The engine guarantees Closes #n on a run's commits and…"}, {"n": "#432", "t": "AI-written text for people has no AI slop"}, {"n": "#424", "t": "Show the run queue on the Runs screen and in a sidebar…"}], "numbers": [481, 475, 467, 432, 424, 309, 381, 252, 317, 353, 370, 355, 420, 403, 451, 416, 412, 411, 410, 446, 445, 405, 408, 404, 409, 417, 407, 427, 438, 444, 447, 443, 442, 425, 441, 440, 439, 421, 413, 423, 433, 406, 415]}, "created": {"today": 56, "list": ["#497", "#496", "#495", "#494", "#493"], "window": "24h"}, "kpis": {"closed30": 307, "life": 1.1}, "release": null, "uptime": {"days": [{"date": "2026-12-02", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-03", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-04", "hours": [1, 0.19, 0, 0, 0, 0, 0, 0, 0, 0.78, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.61, 0, 0]}, {"date": "2026-12-05", "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0.07, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-06", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-07", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.88, 1, 1, 1, 1, 1]}, {"date": "2026-12-08", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.95, 0.15]}], "streakHours": 88, "weekPct": 88}, "titles": {"#434": "Review colleagues' PRs with Craftorio", "#435": "PR author side answers reviews by itself", "#436": "Project settings: a Pull requests section (auto-merge,…", "#349": "Freeze a mockup at the plan's sign-off", "#350": "Plan sign-off: validate the mockups before freezing, then…", "#334": "Spec: propose one mockup per screen from the requirements,…", "#375": "Mockups designer drawer follows frames Cd/Ce/Cf", "#176": "Each engine module has a typed public entry, deep imports…", "#177": "No engine module requires a higher layer", "#178": "Contract tests per engine module, consumers run only…", "#179": "Split the run and service modules by feature", "#180": "Measure the modular monolith"}, "main": {"issues": 100, "since": "v1.9.0"}});
+Object.assign(FACTORY,{"status": "running", "slots": [{"n": "#176", "title": "Each engine module has a typed public entry, deep imports…", "stage": 1, "label": "código", "package": "refactor", "branch": "refactor/modules"}, null, null], "yard": {"ideas": 7, "design": ["#434", "#435", "#436"], "ready": {"chain": ["#180", "#179", "#178", "#177"], "unlocked": null, "free": []}, "paused": ["#349", "#350", "#334", "#375"], "plan": {"rule": "stage", "at": "2026-12-09T02:24:28.924Z", "cars": [{"k": "#177", "n": ["#177"], "s": 0, "a": "2026-12-09T03:56:10.275Z", "b": "2026-12-09T06:01:10.275Z", "est": true, "why": "stage", "wait": ["#176"], "hold": [], "dep": ["#176"], "cx": 5, "imp": 3, "min": 125, "gate": null, "stg": "R5", "unl": 2, "wide": false, "by": ["#176", "#495"], "cpl": true, "cplRun": true}, {"k": "#179", "n": ["#179"], "s": 0, "a": "2026-12-09T06:01:10.275Z", "b": "2026-12-09T08:06:10.275Z", "est": true, "why": "stage", "wait": ["#177", "#178", "#176"], "hold": [], "dep": ["#177"], "cx": 5, "imp": 3, "min": 125, "gate": null, "stg": "R6", "unl": 0, "wide": false, "by": ["#177", "#495"], "cpl": true}, {"k": "#178", "n": ["#178"], "s": 1, "a": "2026-12-09T03:56:10.275Z", "b": "2026-12-09T05:44:10.275Z", "est": false, "why": "stage", "wait": ["#176"], "hold": [], "dep": ["#176"], "cx": 4, "imp": 3, "min": 108, "gate": null, "stg": "R5", "unl": 1, "wide": false, "by": ["#176"], "cpl": false}, {"k": "#180", "n": ["#180"], "s": 1, "a": "2026-12-09T08:06:10.275Z", "b": "2026-12-09T08:52:10.275Z", "est": false, "why": "stage", "wait": ["#177", "#178", "#179", "#176"], "hold": [], "dep": ["#177", "#178"], "cx": 2, "imp": 3, "min": 46, "gate": null, "stg": "R7", "unl": 0, "wide": false, "by": ["#175", "#177", "#178"], "cpl": false}], "end": "2026-12-09T08:52:10.275Z", "flow": {"cars": [{"k": "#177", "n": ["#177"], "s": 0, "a": "2026-12-09T03:56:10.275Z", "b": "2026-12-09T06:01:10.275Z", "est": true, "why": "dep", "wait": ["#176"], "hold": [], "dep": ["#176"], "cx": 5, "imp": 3, "min": 125, "gate": null, "stg": "R5", "unl": 2, "wide": false, "by": ["#176", "#495"], "cpl": true, "cplRun": true}, {"k": "#180", "n": ["#180"], "s": 0, "a": "2026-12-09T06:01:10.275Z", "b": "2026-12-09T06:47:10.275Z", "est": false, "why": "dep", "wait": ["#177", "#178"], "hold": [], "dep": ["#177", "#178"], "cx": 2, "imp": 3, "min": 46, "gate": null, "stg": "R7", "unl": 0, "wide": false, "by": ["#175", "#177", "#178"], "cpl": true}, {"k": "#178", "n": ["#178"], "s": 1, "a": "2026-12-09T03:56:10.275Z", "b": "2026-12-09T05:44:10.275Z", "est": false, "why": "dep", "wait": ["#176"], "hold": [], "dep": ["#176"], "cx": 4, "imp": 3, "min": 108, "gate": null, "stg": "R5", "unl": 1, "wide": false, "by": ["#176"], "cpl": false}, {"k": "#179", "n": ["#179"], "s": 1, "a": "2026-12-09T06:01:10.275Z", "b": "2026-12-09T08:06:10.275Z", "est": true, "why": "dep", "wait": ["#177"], "hold": [], "dep": ["#177"], "cx": 5, "imp": 3, "min": 125, "gate": null, "stg": "R6", "unl": 0, "wide": false, "by": ["#177", "#495"], "cpl": false}], "end": "2026-12-09T08:06:10.275Z"}, "run": [{"k": "#176", "s": 0, "a": "2026-12-09T02:08:10.275Z", "b": "2026-12-09T03:56:10.275Z", "over": false, "est": false, "cx": 4, "imp": 3, "min": 108}], "stuck": [], "gatesAssumed": false, "dur": {"med": {"1": 39, "2": 46, "3": 93, "4": 108}, "n": 124}}}, "delivered": {"window": "24h", "today": 43, "byPackage": {"code-build": 43}, "list": [{"n": "#481", "t": "Nightly E2E failed on main"}, {"n": "#475", "t": "Importing a project keeps its documents local by default,…"}, {"n": "#467", "t": "The engine guarantees Closes #n on a run's commits and…"}, {"n": "#432", "t": "AI-written text for people has no AI slop"}, {"n": "#424", "t": "Show the run queue on the Runs screen and in a sidebar…"}], "numbers": [481, 475, 467, 432, 424, 309, 381, 252, 317, 353, 370, 355, 420, 403, 451, 416, 412, 411, 410, 446, 445, 405, 408, 404, 409, 417, 407, 427, 438, 444, 447, 443, 442, 425, 441, 440, 439, 421, 413, 423, 433, 406, 415]}, "created": {"today": 56, "list": ["#497", "#496", "#495", "#494", "#493"], "window": "24h"}, "kpis": {"closed30": 307, "life": 1.1}, "release": null, "uptime": {"days": [{"date": "2026-12-02", "hours": [1, 1, 1, 1, 1, 1, 1, 0.97, 0.95, 1, 1, 1, 0.97, 0.97, 1, 1, 1, 0.79, 1, 1, 1, 0.28, 0.78, 0.2]}, {"date": "2026-12-03", "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0.12, 0.65, 0.34, 0.24, 0.28, 0.15, 0, 0.11, 0.46, 0.66, 0.02, 0.48, 1, 0.54, 0.82, 1]}, {"date": "2026-12-04", "hours": [1, 0.16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.13, 0.04, 0.23, 0.04, 0, 0, 0, 0.15, 0, 0, 0, 0]}, {"date": "2026-12-05", "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.75, 0.93, 1, 1, 0.97, 1, 1, 0.98, 1, 1, 0.92, 1, 1]}, {"date": "2026-12-06", "hours": [1, 0.62, 1, 1, 1, 0.41, 0.23, 0.05, 0, 0, 0, 0.36, 0.83, 1, 0.86, 0.9, 1, 1, 1, 1, 1, 1, 1, 1]}, {"date": "2026-12-07", "hours": [0.63, 1, 1, 1, 1, 1, 1, 1, 0.66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.19, 1, 1, 1, 1, 1]}, {"date": "2026-12-08", "hours": [1, 1, 1, 1, 1, 1, 1, 1, 1, 0.48, 0, 0.26, 1, 1, 1, 1, 1, 0.98, 0.21, 0.21, 0.96, 1, 0.97, 0.27]}], "streakHours": 13, "weekPct": 55, "source": "runs"}, "titles": {"#434": "Review colleagues' PRs with Craftorio", "#435": "PR author side answers reviews by itself", "#436": "Project settings: a Pull requests section (auto-merge,…", "#349": "Freeze a mockup at the plan's sign-off", "#350": "Plan sign-off: validate the mockups before freezing, then…", "#334": "Spec: propose one mockup per screen from the requirements,…", "#375": "Mockups designer drawer follows frames Cd/Ce/Cf", "#177": "No engine module requires a higher layer", "#178": "Contract tests per engine module, consumers run only…", "#179": "Split the run and service modules by feature", "#180": "Measure the modular monolith"}, "main": {"issues": 100, "since": "v1.9.0"}});
 /* ---------- PREVIEW ONLY: scenarios for ?cenario=3|2|1|vazia|gate|desligada. Remove this block and the #preview element for production. ---------- */
 var BASE=JSON.stringify(FACTORY);
 var SCEN={
@@ -1400,7 +1401,7 @@ var SCEN={
   '1':function(f){f.slots[1]=null;f.slots[2]=null;},
   'refactor':function(f){f.slots=[{n:'#177',title:'Engine sem o ciclo de 25 pastas',stage:1,label:'refatorando',package:'refactor',branch:'refactor/modules'},{n:'#175',title:'Suíte escolhe testes por módulo',stage:3,label:'testes',package:'refactor',branch:'refactor/modules'},{n:'#381',title:'Issues com links de dependência',stage:2,label:'revisão',package:'code-build'}];f.branches=[{name:'refactor/modules',package:'refactor',today:2,list:['#173','#174']}];},
   'garagem':function(f){f.yard.ready.free=['#381','#424','#432','#309','#252'];},
-  'vazia':function(f){f.status='idle';f.slots=[null,null,null];f.yard.ready={chain:[],unlocked:null,free:[]};},
+  'vazia':function(f){f.status='off';f.slots=[null,null,null];f.yard.ready={chain:[],unlocked:null,free:[]};},
   'gate':function(f){f.status='gate';f.slots[1].gate=true;},
   'desligada':function(f){f.status='off';f.slots=[null,null,null];f.uptime.streakHours=0;var t=f.uptime.days[6].hours;t[12]=0.4;t[13]=0;},
   'release':function(f){f.slots=[null,null,null];f.release={version:'1.10.0',from:'1.9.0',issues:40,stage:2,phase:'regression',label:'testes E2E',round:1,gate:false,ok:false};},
@@ -1529,12 +1530,12 @@ var TR={'começa':'starts','O código do Craftorio em módulos com contrato, par
 '<em>{0}</em> rodando,<br><em class="w">{1} esperam</em> uma pessoa.':'<em>{0}</em> running,<br><em class="w">{1} wait</em> for a person.',
 '<em class="w">Uma run espera</em> uma pessoa.':'<em class="w">One run waits</em> for a person.',
 '<em class="w">{0} runs esperam</em> uma pessoa.':'<em class="w">{0} runs wait</em> for a person.',
-'A fábrica está<br>desligada.':'The factory is<br>off.','Fábrica ligada,<br>sem trabalho na fila.':'Factory on,<br>no work in the queue.',
+'A fábrica está<br>desligada.':'The factory is<br>off.',
 'Nada está rodando. No pátio esperam {0} issues prontas, {1} aguardando design e {2} ideias. Os números abaixo são da última atividade, às {3}.':'Nothing is running. In the yard: {0} issues ready, {1} waiting for design and {2} ideas. The numbers below are from the last activity, at {3}.',
-'Nenhuma issue pronta para rodar. A fábrica começa sozinha quando a próxima entrar na fila.':'No issue is ready to run. The factory starts by itself when the next one enters the queue.',
+
 'Uma run parou num gate e só continua quando alguém decidir. As outras seguem.':'A run stopped at a gate and only continues when someone decides. The others carry on.',
 'Fábrica em funcionamento':'Factory running','ao vivo':'live','Aguardando uma pessoa':'Waiting for a person','uma run parada num gate':'a run stopped at a gate',
-'Ligada, sem trabalho':'On, no work','esperando a próxima issue':'waiting for the next issue','Fábrica desligada':'Factory off','última atividade às {0}':'last activity at {0}',
+'Fábrica desligada':'Factory off','última atividade às {0}':'last activity at {0}',
 'fábrica desligada':'factory off','{0} de {1} slots ocupados':'{0} of {1} slots in use','release em andamento · slots em espera':'release in progress · slots on hold',
 'desligado':'off','livre':'free','em espera':'on hold','aguardando uma pessoa':'waiting for a person','rodando':'running',
 'Parado até a fábrica ligar de novo':'Stopped until the factory is on again','Em espera até a release {0} sair.':'On hold until release {0} ships.',
@@ -1571,7 +1572,7 @@ var TR={'começa':'starts','O código do Craftorio em módulos com contrato, par
 'Fim previsto com fluxo contínuo {0}; com a regra de hoje, {1}. O fluxo contínuo é uma ideia: o engine ainda roda uma etapa por vez.':"Forecast end with continuous flow {0}; with today's rule, {1}. Continuous flow is an idea: the engine still runs one stage at a time.",'Fim previsto {0}. Com fluxo contínuo seria {1}.':'Forecast end {0}. With continuous flow it would be {1}.','Supõe que cada etapa desativada é liberada assim que chega a vez dela (barra âmbar).':'Assumes each disabled stage is released as soon as its turn comes (amber bar).','A posição de cada trem é a hora prevista de saída. Duração prevista: a mediana real por complexity ({0} runs); quando a complexity não tem histórico, é uma estimativa (o popover avisa).':"Each train sits at its predicted departure time. Predicted duration: the real median per complexity ({0} runs); for a complexity with no history it is an estimate (the popover says so).",'{0} já passou da mediana da sua complexity.':'{0} is already past the median for its complexity.','Fora da previsão: {0} aguarda {1}, que não está no roadmap.':'Not in the forecast: {0} waits for {1}, which is not on the roadmap.','Sem previsão de horário nestes dados: só a ordem.':'No time forecast in this data: the order only.',
 'Regra de despacho':'Dispatch rule','Hoje: uma etapa por vez':'Today: one stage at a time','Fluxo contínuo (ideia)':'Continuous flow (idea)','sai {0}, termina {1}':'leaves {0}, ends {1}','complexity sem histórico: a duração é uma estimativa':'complexity with no history: the duration is an estimate','depende de {0}':'depends on {0}','engatada no trem que está rodando: sai quando ele terminar':'coupled to the train running now: leaves when it ends','engatada no trem da frente: sai quando ele terminar':'coupled to the train ahead: leaves when it ends','fim {0}':'end {0}','livre: nada previsto':'free: nothing planned','nada na fila':'nothing in the queue',
 'Slot livre. A próxima dele é a {0}, {1}.':'Free slot. Its next one is {0}, {1}.','Slot livre. A próxima dele é a {0}.':'Free slot. Its next one is {0}.','Slot livre: nada previsto para ele.':'Free slot: nothing planned for it.',
-'na fila: a distância até a saída é o tempo até partir':'in the queue: the distance to the exit is the time until it leaves','engate: uma espera a outra no mesmo trilho':'coupling: one waits for the other on the same track','farol vermelho: a próxima ainda não pode sair (clique nela para ver por quê)':'red headlight: the next one cannot leave yet (click it to see why)','farol verde: rodando agora':'green headlight: running now','barra âmbar: etapa desativada, liberação manual':'amber bar: disabled stage, released by hand',
+'na fila: a distância até a saída é o tempo até partir':'in the queue: the distance to the exit is the time until it leaves','engate: uma espera a outra no mesmo trilho':'coupling: one waits for the other on the same track','farol vermelho: a próxima ainda não pode sair (clique nela para ver por quê)':'red headlight: the next one cannot leave yet (click it to see why)','farol verde: rodando agora':'green headlight: running now','barra amarela: travada, espera outra issue ou uma liberação manual':'yellow bar: held, it waits for another issue or for a manual release',
 'aguarda':'waits for','pronta':'ready','em andamento':'in progress','próxima':'next','depois':'later','por vir':'to come','terminando':'finishing','etapa mais avançada: ':'most advanced stage: ',
 'Abrir intent':'Open intent','Ver documentação':'See documentation',' · pausado':' · paused',
 'Code & Build redondo':'Code & Build, rounded off','Para quem já usa o Craftorio no dia a dia.':'For those who already use Craftorio every day.',
@@ -1584,8 +1585,8 @@ var TR={'começa':'starts','O código do Craftorio em módulos com contrato, par
 'Conectores e Jira':'Connectors and Jira','O card anda junto com a run.':'The card moves with the run.','Tela de Conectores':'Connectors screen','rascunho de spec':'spec draft',
 'Novo projeto':'New project','Projetos novos já nascem prontos para agentes.':'New projects are born ready for agents.','Modelos de projeto com módulos e testes prontos':'Project templates with modules and tests ready',
 /* map */
-'Ideias':'Ideas','Fila pronta':'Ready queue','Correções':'Fixes','aguardando você':'waiting for you','Sem trabalho na fila':'No work in the queue',
-'a fábrica está ligada, esperando a próxima issue':'the factory is on, waiting for the next issue','última atividade às ':'last activity at ','publicada às ':'published at ','a publicar':'to be published',' entregas':' deliveries','desde a ':'since ',
+'Ideias':'Ideas','Fila pronta':'Ready queue','Correções':'Fixes','aguardando você':'waiting for you',
+'última atividade às ':'last activity at ','publicada às ':'published at ','a publicar':'to be published',' entregas':' deliveries','desde a ':'since ',
 /* item page */
 '← Iniciativas':'← Initiatives','épico':'epic','aberta em':'opened on','Faz parte de:':'Part of:','Code & Build redondo (fase 0)':'Code & Build, rounded off (phase 0)',
 'rascunho, aguardando aceite':'draft, waiting for acceptance','primeiro rascunho':'first draft','não começou':'not started','rascunho':'draft',
@@ -1744,10 +1745,10 @@ function todayRow(t){var o=t.o,bits=[];
     '<div class="prow"><div class="ptrk">'+trailHTML(o,'s')+'<em>'+stageName(o)+(o.onHold?T_(' · pausado'):'')+'</em></div>'+
     '<a class="doc" href="item.html?item='+encodeURIComponent(o.name)+'">'+T_(o.stage==='intent'||o.stage==='study'?'Abrir intent':'Ver documentação')+'</a></div></div>';}
 function packagesHTML(F,TD){
-  var pk=F.packages||[],R=F.status!=='off'?F.release:null,rel=R&&!R.ok,lead,name;
+  var pk=F.packages||[],R=!isOff(F)?F.release:null,rel=R&&!R.ok,lead,name;
   if(rel){lead=T_('hoje');name=F_('Gerando a release {0}',esc(R.version));}
   else if(TD.pkg==='*'){lead=T_('o trabalho de hoje se divide entre');name=T_('Vários pacotes');}
-  else if(TD.pkg){lead=T_(F.status==='off'?'fábrica desligada; o que saiu hoje pertence a':'o trabalho de hoje pertence a');name=esc(pkgName(TD.pkg));}
+  else if(TD.pkg){lead=T_(isOff(F)?'fábrica desligada; o que saiu hoje pertence a':'o trabalho de hoje pertence a');name=esc(pkgName(TD.pkg));}
   else{lead=T_('hoje');name=T_('Melhorias contínuas');}
   var items=TD.touched.map(todayRow).join('')+
     ((TD.loose&&(TD.touched.length||rel))?'<div class="pit plain"><b>'+T_('Melhorias contínuas')+'</b><p>'+(TD.loose===1?T_('1 entrega sem iniciativa: correções e polimento.'):F_('{0} entregas sem iniciativa: correções e polimento.',TD.loose))+'</p></div>':'')+
@@ -1793,7 +1794,7 @@ function renderUptime(inst){
   U.days.forEach(function(d){for(i=0;i<24;i++)flat.push(d.hours[i]);});
   for(i=0;i<flat.length;i++)if(flat[i]!=null)last=i;
   for(i=0;i<seg.length;i++){var c=upState(flat[i])+(i===0?' first':'')+(i===last?' last':'');if(seg[i].className!==c)seg[i].className=c;}
-  var sh=U.streakHours||0,off=FACTORY.status==='off'||!sh;
+  var sh=U.streakHours||0,off=isOff(FACTORY)||!sh;
   box.classList.toggle('off',off);
   setHTML($('u-txt'),'<b>'+(off?T_('Desligada agora'):sh>=48?F_('Ligada há {0} dias',Math.floor(sh/24)):Math.round(sh)===1?T_('Ligada há 1 hora'):F_('Ligada há {0} horas',Math.round(sh)))+'</b> · '+F_('{0}% da semana',Math.round(U.weekPct||0)),inst);
 }
@@ -1830,7 +1831,7 @@ function syncRows(box,items,cls,empty,inst){
   box._init=true;
 }
 function renderRoadmap(inst){
-  var F=FACTORY,s=stats(F),R=F.status!=='off'?F.release:null,Y=F.yard,i,items;if(!$('r-run'))return;
+  var F=FACTORY,s=stats(F),R=!isOff(F)?F.release:null,Y=F.yard,i,items;if(!$('r-run'))return;
   /* top cards */
   setHTML($('r-slots'),(R&&!R.ok)?'1':F_('{0} de {1}',s.occ,s.n),inst);
   setHTML($('r-ndesign'),String(Y.design.length),inst);setHTML($('r-npaused'),String((Y.paused||[]).length),inst);
@@ -1839,14 +1840,14 @@ function renderRoadmap(inst){
   setHTML($('r-ready'),String(s.ready),inst);
   /* time to empty the queue: today's deliveries per hour the factory was on; hidden when there is no basis */
   var U=F.uptime,onH=0;if(U&&U.days&&U.days.length)U.days[U.days.length-1].hours.forEach(function(v){if(v)onH+=v;});
-  var rate=onH>0?F.delivered.today/onH:0,eta=(rate>0&&s.ready>0&&F.status!=='off'&&!(R&&!R.ok))?s.ready/rate:0;
+  var rate=onH>0?F.delivered.today/onH:0,eta=(rate>0&&s.ready>0&&!isOff(F)&&!(R&&!R.ok))?s.ready/rate:0;
   $('r-eta-card').hidden=!eta;if(eta)setHTML($('r-eta'),eta>=36?F_('~{0} dias',Math.round(eta/24)):eta>=20?T_('~1 dia'):F_('~{0} h',Math.max(1,Math.round(eta))),inst);
   /* running */
   items=[];
   if(R)items.push({id:'rel',h:rcHTML(R.version,F_('Release {0} · {1} entregas',R.version,R.issues),esc(T_(R.gate&&!R.ok?'aguardando você':(R.label||''))),R.gate&&!R.ok?'var(--warn)':RELC,miniHTML(RELC,R.ok?RSTN.length:R.stage,RSTN.length,R.gate&&!R.ok))});
   F.slots.forEach(function(sl,i){if(!sl)return;var col=SLOTC[i%SLOTC.length];
     items.push({id:sl.n,h:rcHTML(sl.n,T_(sl.title||''),'Slot '+(i+1)+' · '+esc(T_(sl.gate?'aguardando uma pessoa':sl.label)),sl.gate?'var(--warn)':col,miniHTML(col,sl.stage,F.stages.length,sl.gate))});});
-  syncRows($('r-run'),items,'rc',T_(F.status==='off'?'Fábrica desligada':'Nenhuma run agora'),inst);
+  syncRows($('r-run'),items,'rc',T_(isOff(F)?'Fábrica desligada':'Nenhuma run agora'),inst);
   /* queue: the chain in the order it will enter, then the ones that depend on nothing */
   var ch=Y.ready.chain.slice().reverse();
   items=ch.map(function(n,i){return {id:n,h:rcHTML(n,titleOf(n),i===0?(Y.ready.unlocked?F_('depois da {0}, entregue',esc(Y.ready.unlocked)):''):F_('depois da {0}',esc(ch[i-1])))};});
@@ -1860,17 +1861,25 @@ function renderRoadmap(inst){
   ch.forEach(function(n,i){items.push({id:n,h:'<em>'+esc(n)+'</em><span>'+esc(titleOf(n))+'</span><small>'+(i===0?T_('próxima a entrar'):F_('depois da {0}',esc(ch[i-1])))+'</small>'});});
   syncRows($('r-chain'),items,'cn','',inst);
 }
+/* The factory is on only while a run is active (owner 2026-12-09): with no slot occupied and no release running its
+   status is "off". The one exception is display only: a release published in the last 30 minutes is still shown. */
+function isOff(F){return F.status==='off'&&!(F.release&&F.release.ok);}
+/* when a run was last active: "22:59", with the day when it was not today */
+function lastAct(F){var t=F.lastActivityTs;if(!t)return F.lastActivity||F.updated||'';
+  var d=new Date(t),n=new Date(),y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1),hm=hhmm(t);
+  if(d.toDateString()===n.toDateString())return hm;
+  if(d.toDateString()===y.toDateString())return hm+(LANG==='en'?' yesterday':' de ontem');
+  return hm+(LANG==='en'?' on ':' de ')+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);}
 function renderPage(inst){
-  var F=FACTORY,s=stats(F),h,note='',cInst=!!inst&&F.status==='off',dp=dateParts(F);
+  var F=FACTORY,s=stats(F),h,note='',cInst=!!inst&&isOff(F),dp=dateParts(F);
   setHTML($('f-eyebrow'),'<b>'+T_('Visão geral')+'</b> · '+esc(dp.wd+(dp.dm?', '+dp.dm:''))+' · '+F_('atualizado às {0}',esc(F.updated)),inst);
-  if(F.status==='off'){h=T_('A fábrica está<br>desligada.');note=F_('Nada está rodando. No pátio esperam {0} issues prontas, {1} aguardando design e {2} ideias. Os números abaixo são da última atividade, às {3}.',s.ready,F.yard.design.length,F.yard.ideas,esc(F.lastActivity));}
-  else if(s.occ===0){h=T_('Fábrica ligada,<br>sem trabalho na fila.');note=T_('Nenhuma issue pronta para rodar. A fábrica começa sozinha quando a próxima entrar na fila.');}
+  if(isOff(F)){h=T_('A fábrica está<br>desligada.');note=F_('Nada está rodando. No pátio esperam {0} issues prontas, {1} aguardando design e {2} ideias. Os números abaixo são da última atividade, às {3}.',s.ready,F.yard.design.length,F.yard.ideas,esc(lastAct(F)));}
   else if(s.gate){
     h=s.run?(s.gate===1?F_('<em>{0}</em> rodando,<br><em class="w">uma espera</em> uma pessoa.',T_(NUMW[s.run])):F_('<em>{0}</em> rodando,<br><em class="w">{1} esperam</em> uma pessoa.',T_(NUMW[s.run]),s.gate))
            :(s.gate===1?T_('<em class="w">Uma run espera</em> uma pessoa.'):F_('<em class="w">{0} runs esperam</em> uma pessoa.',s.gate));
     note=T_('Uma run parou num gate e só continua quando alguém decidir. As outras seguem.');}
   else h=s.free?F_('<em>{0}</em> rodando,<br>{1}.',T_(NUMW[s.run]),T_(FREEW[s.free])):(s.run===1?T_('<em>Uma issue</em> rodando.'):F_('<em>{0}</em> rodando<br>ao mesmo tempo.',T_(NUMW[s.run])));
-  var R=F.status!=='off'?F.release:null,rv=R?esc(R.version):'';
+  var R=!isOff(F)?F.release:null,rv=R?esc(R.version):'';
   if(R){
     if(R.ok){h=F_('Release <em class="r">{0}</em><br>publicada.',rv);note=F_('Publicada às {0}. As {1} entregas desde a {2} agora estão no <a class="lk" href="#history">Histórico</a>; a fila volta a rodar.',esc(R.publishedAt||F.updated),R.issues,esc(R.from));}
     else if(R.gate){h=F_('A release <em class="r">{0}</em><br><em class="w">espera por você.</em>',rv);note=T_('A release parou no gate e só é publicada quando você aprovar. A fila continua esperando no pátio.');}
@@ -1879,14 +1888,14 @@ function renderPage(inst){
   }
   setHTML($('f-h1'),h,inst);
   setHTML($('f-today'),todayTitle(F),inst);
-  var st={running:['run pulse',T_('Fábrica em funcionamento'),T_('ao vivo')],gate:['gate',T_('Aguardando uma pessoa'),T_('uma run parada num gate')],idle:['idle',T_('Ligada, sem trabalho'),T_('esperando a próxima issue')],off:['off',T_('Fábrica desligada'),F_('última atividade às {0}',esc(F.lastActivity))]}[F.status]||['idle','',''];
+  var st={running:['run pulse',T_('Fábrica em funcionamento'),T_('ao vivo')],gate:['gate',T_('Aguardando uma pessoa'),T_('uma run parada num gate')],off:['off',T_('Fábrica desligada'),F_('última atividade às {0}',esc(lastAct(F)))]}[F.status]||['off',T_('Fábrica desligada'),''];
   if(R)st=R.ok?['run',F_('Release {0} publicada',rv),R.publishedAt?F_('às {0}',esc(R.publishedAt)):T_('agora')]:R.gate?['gate',T_('Release aguardando você'),F_('gate da release {0}',rv)]:['rls pulse',F_('Gerando a release {0}',rv),esc(T_(R.label||''))];
   $('f-status').className='status '+st[0];setHTML($('f-stxt'),'<b>'+st[1]+'</b><span>· '+st[2]+'</span>',inst);
   setHTML($('f-note'),note,inst);
   var k=$('f-kpis').querySelectorAll('b'),relRun=(R&&!R.ok&&!R.gate)?1:0;
   countTo(k[0],s.run+relRun,0,'',cInst);countTo(k[1],F.delivered.today,0,'',cInst);countTo(k[2],F.kpis.closed30,0,'',cInst);countTo(k[3],F.kpis.life,1,' d',cInst);
   $('f-kpis').firstElementChild.className='kpi'+((s.run||relRun)?' hot':'')+($('f-kpis').firstElementChild.classList.contains('rv')?' rv':'');
-  setHTML($('f-slots'),(R&&!R.ok)?T_('release em andamento · slots em espera'):F.status==='off'?T_('fábrica desligada'):F_('{0} de {1} slots ocupados',s.occ,s.n),inst);
+  setHTML($('f-slots'),(R&&!R.ok)?T_('release em andamento · slots em espera'):isOff(F)?T_('fábrica desligada'):F_('{0} de {1} slots ocupados',s.occ,s.n),inst);
   /* "Agora": one card per slot, built once; afterwards only the fields that changed are touched */
   var box=$('f-now'),stg=F.stages.map(function(x){return T_(String(x).toLowerCase());}),key=LANG+'|'+s.n+'|'+stg.join(),i;
   if(box._key!==key){box._key=key;var ch='';
@@ -1900,9 +1909,9 @@ function renderPage(inst){
     return PLc.timed?F_('Slot livre. A próxima dele é a {0}, {1}.',esc(c.n.join(' + ')),hm10(Date.parse(c.a))):F_('Slot livre. A próxima dele é a {0}.',esc(c.n.join(' + ')));}
   F.slots.forEach(function(sl,i){var c=cards[i],q=function(f){return c.querySelector('[data-f="'+f+'"]');};
     c.classList.toggle('free',!sl);c.classList.toggle('gate',!!(sl&&sl.gate));
-    setHTML(q('st'),T_(!sl?(F.status==='off'?'desligado':(R&&!R.ok)?'em espera':'livre'):sl.gate?'aguardando uma pessoa':'rodando'),inst);
+    setHTML(q('st'),T_(!sl?(isOff(F)?'desligado':(R&&!R.ok)?'em espera':'livre'):sl.gate?'aguardando uma pessoa':'rodando'),inst);
     setHTML(q('n'),sl?esc(sl.n):'—',inst);
-    setHTML(q('t'),sl?esc(T_(sl.title||'')):(F.status==='off'?T_('Parado até a fábrica ligar de novo'):(R&&!R.ok)?F_('Em espera até a release {0} sair.',rv):freeText(i)),inst);
+    setHTML(q('t'),sl?esc(T_(sl.title||'')):(isOff(F)?T_('Parado até a fábrica ligar de novo'):(R&&!R.ok)?F_('Em espera até a release {0} sair.',rv):freeText(i)),inst);
     setHTML(q('w'),sl?T_(sl.gate?'Parada num gate em: ':'Etapa atual: ')+'<b>'+esc(T_(sl.label))+'</b>':'',inst);
     var tk=c.querySelectorAll('.trk i'),tl=c.querySelectorAll('.trl span');
     for(var j=0;j<tk.length;j++){tk[j].className=sl?(j<sl.stage?'d':j===sl.stage?'c':''):'';tl[j].className=(sl&&j===sl.stage)?'c':'';}
@@ -1912,17 +1921,17 @@ function renderPage(inst){
   if(ul._ids!==ids){var had=(ul._ids||'').slice(2).split(','),was=ul._ids;ul.innerHTML=F.delivered.list.map(function(d){return '<li'+(was!=null&&was.slice(0,2)===LANG&&had.indexOf(d.n)<0?' class="new"':'')+'><em>'+esc(d.n)+'</em>'+esc(T_(d.t))+'</li>';}).join('');ul._ids=ids;}
   setHTML(dc.querySelector('[data-f="dm"]'),rest>0?F_('Ver as outras {0}',rest):'',inst);
   /* "Hoje" and what comes next: the structure is rebuilt only when the packages themselves change; numbers and chips update in place */
-  var TD=todayInfo(F),pbox=$('f-packages'),pkey=LANG+JSON.stringify([F.packages,TD.key,F.status==='off',R?[R.version,!!R.ok,R.issues]:0,!!SITE.items]);
+  var TD=todayInfo(F),pbox=$('f-packages'),pkey=LANG+JSON.stringify([F.packages,TD.key,isOff(F),R?[R.version,!!R.ok,R.issues]:0,!!SITE.items]);
   function fillPk(i2){
     countTo($('hs-del'),(R&&!R.ok)?R.issues:F.delivered.today,0,'',i2);countTo($('hs-run'),s.occ+relRun,0,'',i2);
     /* the live indicator in the corner of today's card follows the factory status */
-    var lv=$('hs-live');if(lv){var L={running:['run pulse','Ao vivo'],gate:['gate','Aguardando uma pessoa'],idle:['idle','Ligada, sem trabalho'],off:['off','Desligada']}[F.status]||['idle',''];
-      if(F.release&&F.status!=='off')L=F.release.ok?['run','Release publicada']:F.release.gate?['gate','Release aguardando você']:['rls pulse','Gerando a release'];
+    var lv=$('hs-live');if(lv){var L={running:['run pulse','Ao vivo'],gate:['gate','Aguardando uma pessoa'],off:['off','Desligada']}[F.status]||['off','Desligada'];
+      if(F.release&&!isOff(F))L=F.release.ok?['run','Release publicada']:F.release.gate?['gate','Release aguardando você']:['rls pulse','Gerando a release'];
       lv.className='live '+L[0];setHTML(lv.lastChild,T_(L[1]),i2);}
     var tr=$('hs-trs');if(!tr)return;
     if(tr.children.length!==s.n){tr.innerHTML=F.slots.map(function(x,i3){return '<span class="tr" style="--c:'+SLOTC[i3%SLOTC.length]+'"><i></i><span></span></span>';}).join('');}
     F.slots.forEach(function(sl,i3){var e=tr.children[i3];e.classList.toggle('gate',!!(sl&&sl.gate));e.classList.toggle('off',!sl);
-      setHTML(e.lastChild,'Slot '+(i3+1)+' · '+(sl?esc(T_(sl.gate?'aguardando uma pessoa':sl.label)):T_(F.status==='off'?'desligado':(R&&!R.ok)?'em espera':'livre')),i2);});}
+      setHTML(e.lastChild,'Slot '+(i3+1)+' · '+(sl?esc(T_(sl.gate?'aguardando uma pessoa':sl.label)):T_(isOff(F)?'desligado':(R&&!R.ok)?'em espera':'livre')),i2);});}
   if(pbox._key!==pkey){var firstP=pbox._key==null;pbox._key=pkey;
     if(firstP||inst||reduce){var od=$('hs-del'),ov=od?od._v:null,orr=$('hs-run'),orv=orr?orr._v:null;
       pbox.innerHTML=packagesHTML(F,TD);
@@ -2266,7 +2275,7 @@ var MF=null,RSTN=['Versão','Notas','Testes','Segurança','Publicação'],RELC='
 function mapModel(F){var r=F.release;if(!r)return F;var o={},k;for(k in F)o[k]=F[k];
   o.stages=RSTN;o.slots=[{n:r.version,label:r.label||'',stage:r.ok?RSTN.length-1:r.stage,gate:!!r.gate&&!r.ok}];o.rel=r;return o;}
 function palette(){
-  OFF=FACTORY.status==='off';
+  OFF=isOff(FACTORY);
   T={bg:'#0e1014',panel2:'#1b1f29',line2:'#323848',rail:OFF?'#3a4152':'#5a6276',text:OFF?'#9aa1b3':'#e6e8ee',muted:'#8a91a3',green:OFF?'#6b7388':'#4ade80',yellow:OFF?'#6b7388':'#e3bd3a',slate:OFF?'#4a5163':'#7f879b',amber:'#facc15'};
   MF=mapModel(FACTORY);
   LC=SLOTC.map(function(c){return OFF?'#59607a':c;});if(MF.rel&&!OFF)LC=[RELC];
@@ -2304,7 +2313,7 @@ function uT(){return (M.Ae+(vert?30:42)-M.A0)/M.cw;}
 function buildD(){
   var F=MF,Y=F.yard,i;
   D={line:mk(0,1,1300,450),yA:[mk(0,1,500,100),mk(0,1,500,220),mk(0,1,500,340)],caps:F.stages.map(function(s,i){return mk(0,1,450,500+i*120);}),
-    term:mk(0,1,500,800),count:mk(0,F.delivered.today,1350,1000),dots:dotsInit(F.delivered.today,1000,1350),pulseAt:0,note:mk(0,(F.status==='idle'||OFF)?1:0,500,1400),
+    term:mk(0,1,500,800),count:mk(0,F.delivered.today,1350,1000),dots:dotsInit(F.delivered.today,1000,1350),pulseAt:0,note:mk(0,OFF?1:0,500,1400),
     ideas:[],design:[],chain:[],free:[],unl:{id:Y.ready.unlocked,a:mk(0,Y.ready.unlocked?1:0,450,700)},slots:[]};
   for(i=0;i<Math.min(Y.ideas,8);i++)D.ideas.push(mk(0,1,450,250+i*60));
   Y.design.forEach(function(id,i){D.design.push({id:id,a:mk(0,1,450,390+i*60),p:tw(i)});});
@@ -2352,7 +2361,6 @@ function diffMap(old,nf){
   if(D.count.b!==nf.delivered.today)to(D.count,nf.delivered.today,700,delay);
   dotsSync(D.dots,nf.delivered.today,delay);
   if(anyDelivery)D.pulseAt=now+delay;
-  var cal=(nf.status==='idle')?1:0;if(D.note.b!==cal)to(D.note,cal,600,cal?600:0);
   var crn=(nf.created&&nf.created.today)||0;if(D.made.b!==crn)to(D.made,crn,700);dotsSync(D.madeDots,crn,0);
   syncPlan(false);
 }
@@ -2533,11 +2541,12 @@ function tipHTML(h){
     warn.map(function(x){return '<p class="tp-w">'+ICO.warn+'<span>'+esc(x)+'</span></p>';}).join('')+
     '<a class="tp-go" href="'+href(n[0])+'" target="_blank" rel="noopener noreferrer">'+T_('Abrir a issue no GitHub')+' ↗</a>';
 }
-function tipShow(h,pin){var html=tipHTML(h);if(!html){tipHide();return;}
+/* at: where to anchor it on the page (an element's box); without it, the train's place on the map */
+function tipShow(h,pin,at){var html=tipHTML(h);if(!html){tipHide();return;}
   if(tpop._h!==html){tpop._h=html;tpop.innerHTML=html;}
   tpop.classList.add('on');tpop.classList.toggle('pin',!!pin);
-  var q=cv.getBoundingClientRect(),mx=q.left+(h.x0+h.x1)/2,top=q.top+PY+h.y0-tpop.offsetHeight-10;
-  if(top<8)top=Math.min(window.innerHeight-tpop.offsetHeight-8,q.top+PY+h.y1+12);   /* no room above: below the train */
+  var q=cv.getBoundingClientRect(),bx=at||{left:q.left+h.x0,right:q.left+h.x1,top:q.top+PY+h.y0,bottom:q.top+PY+h.y1},mx=(bx.left+bx.right)/2,top=bx.top-tpop.offsetHeight-10;
+  if(top<8)top=Math.min(window.innerHeight-tpop.offsetHeight-8,bx.bottom+12);   /* no room above: below */
   tpop.style.left=Math.max(8,Math.min(window.innerWidth-tpop.offsetWidth-8,mx-tpop.offsetWidth/2))+'px';tpop.style.top=Math.max(8,top)+'px';}
 function tipHide(){tpPin=null;tpop.classList.remove('on','pin');}
 function hitAt(e){var q=cv.getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top-PY,h=null;
@@ -2546,6 +2555,11 @@ cv.addEventListener('mousemove',function(e){var h=hitAt(e);cv.style.cursor=h?'po
 cv.addEventListener('mouseleave',function(){cv.style.cursor='';if(!tpPin)tipHide();});
 cv.addEventListener('click',function(e){var h=hitAt(e);if(h){tpPin=h;tipShow(h,true);}else tipHide();});
 document.addEventListener('click',function(e){if(tpPin&&e.target!==cv&&!(e.target.closest&&e.target.closest('.tpop')))tipHide();});
+/* the same popover from the "Agora" cards: a click on the number of the issue a slot is running */
+$('f-now').addEventListener('click',function(e){var n=e.target.closest&&e.target.closest('.slotc .n');if(!n)return;
+  var i=[].indexOf.call($('f-now').querySelectorAll('.slotc'),n.closest('.slotc')),h={run:i};
+  if(i<0||FACTORY.release||isOff(FACTORY)||!(FACTORY.slots||[])[i])return;
+  e.preventDefault();e.stopPropagation();tpPin=h;tipShow(h,true,n.getBoundingClientRect());});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tpop.classList.contains('on'))tipHide();});
 window.addEventListener('scroll',function(){if(tpop.classList.contains('on'))tipHide();},{passive:true});
 /* a parked train: always the shape and the white rim of a train on the map (owner 2026-12-09). Its state is the
@@ -2559,6 +2573,9 @@ function lamp(x,y,c,sock){if(!c){circ(x,y,3.2,'rgba(230,232,238,.32)');return;}v
   if(sock)circ(x,y,5.4,'#161a23');
   ctx.save();ctx.globalAlpha*=0.28*p;circ(x,y,r0+2.6*p,c);ctx.restore();if(sock)circ(x,y,4.4,'#161a23');
   ctx.save();ctx.globalAlpha*=0.7+0.3*p;circ(x,y,sock?3.4:4,c);ctx.restore();}
+/* held: the train cannot leave on its own turn, it waits for another issue (the stage before, a blocker, a branch) or
+   for a manual release. That is what the yellow bar in front of it says. */
+function held(c){return !!c.gate||c.why==='gate'||c.why==='stage'||c.why==='dep'||c.why==='branch';}
 function parked(x,y,lit){var body=OFF?'#2b3142':GRAPH;
   if(!vert){rr(x-17,y-10,34,20,10,body,T.text,1.8);lamp(x+8,y,lit);}
   else{rr(x-10,y-16,20,32,10,body,T.text,1.8);lamp(x,y+7,lit);}
@@ -2599,7 +2616,7 @@ function depart(){
       if(x<XL+14){over[c.s]=(over[c.s]||0)+1;return;}
       ctx.globalAlpha=A*al;var isF=front[c.s]&&front[c.s].k===c.k,blocked=isF&&c.why&&c.why!=='now',fx=lastX[k2]!=null?lastX[k2]-17:X0;
       if(c.cplRun&&lastX[k2]==null)poly([[x+17,y],[X0-2,y]],T.text,1.5,[2,4],'butt');
-      if(c.gate)poly([[x+24,y-13],[x+24,y+13]],T.amber,3,null,'butt');
+      if(held(c))poly([[x+24,y-13],[x+24,y+13]],T.amber,3,null,'butt');
       if(c.cpl&&lastX[k2]!=null){poly([[x+17,y],[fx,y]],T.text,3,null,'butt');circ((x+17+fx)/2,y,3,T.text);}
       parked(x,y,blocked?OR:null);
       tx(c.n.join('+'),x,y-17,'600 10.5px '+MONO,T.text,'center','middle');
@@ -2628,7 +2645,7 @@ function depart(){
       if(y<YT+22){over2[c.s]=(over2[c.s]||0)+1;return;}
       ctx.globalAlpha=A*al;var isF=front[c.s]&&front[c.s].k===c.k,blocked=isF&&c.why&&c.why!=='now',fy=lastY[k2]!=null?lastY[k2]-16:Y0;
       if(c.cplRun&&lastY[k2]==null)poly([[x,y+16],[x,Y0-2]],T.text,1.5,[2,4],'butt');
-      if(c.gate)poly([[x-13,y+23],[x+13,y+23]],T.amber,3,null,'butt');
+      if(held(c))poly([[x-13,y+23],[x+13,y+23]],T.amber,3,null,'butt');
       if(c.cpl&&lastY[k2]!=null){poly([[x,y+16],[x,fy]],T.text,3,null,'butt');circ(x,(y+16+fy)/2,3,T.text);}
       parked(x,y,blocked?OR:null);
       tx(c.n.join('+'),x-16,y-6,'600 10.5px '+MONO,T.text,'right','middle');
@@ -2750,7 +2767,7 @@ function draw(){
   lastDraw=performance.now();
   ctx.setTransform(dpr,0,0,dpr,0,PY*dpr);ctx.clearRect(0,-PY,W,H+2*PY);ctx.globalAlpha=1;ctx.setLineDash([]);
   if(!D)return;
-  var m=M,mm=still()?0:(lastDraw-t0)/1000,i,l,p,F=MF,STN=F.stages.map(T_),idle=(F.status==='idle'),anyRun=D.slots.some(function(d){return d.id;});
+  var m=M,mm=still()?0:(lastDraw-t0)/1000,i,l,p,F=MF,STN=F.stages.map(T_),anyRun=D.slots.some(function(d){return d.id;});
   yard();
   var amax=m.As+(m.Ae-m.As)*val(D.line);
   D.slots.forEach(function(d){d.uv=val(d.u);d.av=m.A0+d.uv*m.cw;d.al=val(d.a);d.arr=!!d.id&&settled(d.u)&&settled(d.fix)&&d.al>0.9;});
@@ -2784,7 +2801,7 @@ function draw(){
     var slab=F.rel?'Release '+F.rel.version:'Slot '+(l+1);
     if(!vert){p=at(l,m.A0-30);tx(slab,p[0],p[1]+((l===N-1&&N>1)?19:-11),'600 11.5px '+SANS,lc,'right');}
     else{var ly=m.A0-58;p=at(l,ly);if(l===N-1&&N>1)tx(slab,p[0]+14,ly,'600 11.5px '+SANS,lc,'left','middle');else tx(slab,p[0]-14,ly,'600 11.5px '+SANS,lc,'right','middle');}
-    if(so<0.5&&!idle&&!OFF&&anyRun&&val(D.line)>0.95){ctx.globalAlpha=(1-so*2)*val(d.lab);p=pos(l,(m.ns-1)/2+0.5);var fw=tW(T_('slot livre'),'11.5px '+SANS);rr(p[0]-fw/2-7,p[1]-10,fw+14,20,5,T.bg);tx(T_('slot livre'),p[0],p[1]+0.5,'11.5px '+SANS,T.muted,'center','middle');}
+    if(so<0.5&&!OFF&&anyRun&&val(D.line)>0.95){ctx.globalAlpha=(1-so*2)*val(d.lab);p=pos(l,(m.ns-1)/2+0.5);var fw=tW(T_('slot livre'),'11.5px '+SANS);rr(p[0]-fw/2-7,p[1]-10,fw+14,20,5,T.bg);tx(T_('slot livre'),p[0],p[1]+0.5,'11.5px '+SANS,T.muted,'center','middle');}
     ctx.globalAlpha=1;
   }
   if(vert)STN.forEach(function(n,si){var a=val(D.caps[si]||{b:1});if(a<=0)return;ctx.globalAlpha=a;var y=m.A0+si*m.cw,on=here[si].length>0;
@@ -2823,14 +2840,13 @@ function draw(){
     var parts=[[d2.id,'600 12.5px '+MONO,c2]];if(F.rel)parts.push([' · '+F.rel.issues+T_(' entregas'),'12.5px '+SANS,T.text]);if(!vert&&d2.arr)parts.push(['  '+T_(d2.s),'12.5px '+SANS,F.rel?T.muted:T.text]);
     var pr=pill(p[0],p[1]+((F.rel&&!vert&&fxv>0.5)?35:-(vert?35:36)),parts,g2>0.5?T.amber:c2,d2.al);
     /* a running train, and its label, open the issue popover */
-    if(!F.rel&&!OFF&&d2.al>0.5){PHIT.push({x0:p[0]-19,x1:p[0]+19,y0:p[1]-18,y1:p[1]+18,run:l});if(pr)PHIT.push({x0:pr[0],x1:pr[0]+pr[2],y0:pr[1],y1:pr[1]+pr[3],run:l});}
+    if(!F.rel&&!OFF&&d2.al>0.5){PHIT.push({x0:p[0]-26,x1:p[0]+26,y0:p[1]-26,y1:p[1]+(vert?46:26),run:l});if(pr)PHIT.push({x0:pr[0],x1:pr[0]+pr[2],y0:pr[1],y1:pr[1]+pr[3],run:l});}
     if(d2.arr&&g2>0.01)pill(p[0],p[1]+37,[[T_(F.rel?'aguardando você':'aguardando uma pessoa'),'600 11.5px '+SANS,'#0e1014']],T.amber,d2.al*g2,T.amber);
     if(vert&&d2.arr&&g2<0.99){ctx.globalAlpha=1-g2;var sw=tW(T_(d2.s),'11px '+SANS),sx=Math.max(m.ox+6+sw/2,Math.min(m.ox+m.Wm-6-sw/2,p[0]));rr(sx-sw/2-5,p[1]+25,sw+10,17,4,T.bg);tx(T_(d2.s),sx,p[1]+37.5,'11px '+SANS,c2,'center');ctx.globalAlpha=1;}
   }
   terminus();
   var mid=vert?[m.cx,m.A0+(m.ns-1)/2*m.cw]:[(m.A0+m.A4)/2,m.cy],na=val(D.note);
-  if(OFF)notice(mid[0],mid[1],T_('Fábrica desligada'),T_('última atividade às ')+F.lastActivity,'#5a6276');
-  else if(na>0.01){ctx.globalAlpha=na;notice(mid[0],mid[1],T_('Sem trabalho na fila'),T_('a fábrica está ligada, esperando a próxima issue'));ctx.globalAlpha=1;}
+  if(OFF)notice(mid[0],mid[1],T_('Fábrica desligada'),T_('última atividade às ')+lastAct(F),'#5a6276');
 }
 function tick(){if(!running)return;draw();raf=requestAnimationFrame(tick);}
 /* watchdog: keeps the map advancing where rAF is throttled (background tab, headless capture) */
@@ -2849,13 +2865,13 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){runn
 
 /* ================= live state: apply a new FACTORY without re-rendering ================= */
 function applyState(nf){
-  var old=FACTORY,wasOff=old.status==='off',isOff=nf.status==='off';
+  var old=FACTORY,wasOff=isOff(old),nowOff=isOff(nf);
   FACTORY=nf;var mo=mapModel(old),mn=mapModel(nf);
   if(current==='roadmap'){renderRoadmap(false);return;}
   if(current==='history'){renderRelease();return;}
   if(current!=='overview')return;            /* another view is open: the overview picks the new state up when it is shown */
   renderPage(false);
-  if(wasOff!==isOff||mo.slots.length!==mn.slots.length||mo.stages.join()!==mn.stages.join()||!D){
+  if(wasOff!==nowOff||mo.slots.length!==mn.slots.length||mo.stages.join()!==mn.stages.join()||!D){
     /* the factory switched on or off (or changed shape): cross-fade the whole map, never a hard cut */
     cv.style.opacity=0;setTimeout(function(){start();cv.style.opacity='';},reduce?0:320);return;
   }
@@ -2871,9 +2887,12 @@ function normalize(j){
   f.yard.design=f.yard.design||[];f.yard.ready.chain=f.yard.ready.chain||[];f.yard.ready.free=f.yard.ready.free||[];f.delivered.list=f.delivered.list||[];f.yard.paused=f.yard.paused||[];f.created=f.created||null;f.titles=f.titles||{};f.main=f.main||null;f.kpis=f.kpis||FACTORY.kpis;f.packages=f.packages||FACTORY.packages;f.date=f.date||FACTORY.date;
   if(!isNaN(ts)){f.updated=hhmm(ts);
     var dd=new Date(ts);f.dateISO=dd.getFullYear()+'-'+('0'+(dd.getMonth()+1)).slice(-2)+'-'+('0'+dd.getDate()).slice(-2);
-    if(Date.now()-ts>STALE_MS){ /* no heartbeat for 10 minutes: show the factory as off, with when it was last seen */
-      f.status='off';f.lastActivity=f.lastActivity&&isNaN(Date.parse(f.lastActivity))?f.lastActivity:hhmm(ts);f.slots=f.slots.map(function(){return null;});}}
-  if(f.lastActivity&&!isNaN(Date.parse(f.lastActivity))&&/T/.test(f.lastActivity))f.lastActivity=hhmm(Date.parse(f.lastActivity));
+    if(Date.now()-ts>STALE_MS){ /* no fresh data for 20 minutes: show the factory as off */
+      f.status='off';f.release=null;f.slots=f.slots.map(function(){return null;});}}
+  if(f.status==='idle')f.status='off';   /* an older factory.json: "on with no work" no longer exists, no run = off */
+  /* when a run was last active (the generator sends it; an older one sends the time of the data) */
+  var la=f.lastActivity&&/T/.test(f.lastActivity)?Date.parse(f.lastActivity):NaN;if(isNaN(la)&&!isNaN(ts))la=ts;
+  if(!isNaN(la)){f.lastActivityTs=la;f.lastActivity=hhmm(la);}
   f.lastActivity=f.lastActivity||f.updated;
   return overlay(f);
 }
@@ -2990,7 +3009,7 @@ if(/[?&]demo=1/.test(location.search))setTimeout(demoStart,3500);   /* ?demo=1 s
         gate:{version:'1.10.0',from:'1.9.0',issues:40,stage:3,phase:'ship',label:'gate da release',round:2,gate:true,ok:false},
         ok:{version:'1.10.0',from:'1.9.0',issues:40,stage:4,phase:'ship',label:'publicada',round:2,gate:false,ok:true,publishedAt:hh}}[o.rel];}
     var anyRun=f.slots.some(Boolean)||!!(f.release&&!f.release.ok),anyGate=f.slots.some(function(s){return s&&s.gate;})||!!(f.release&&f.release.gate);
-    f.status=o.st==='off'?'off':anyRun?(anyGate?'gate':'running'):'idle';
+    f.status=o.st==='off'?'off':anyRun?(anyGate?'gate':'running'):'off';
     if(o.st==='off')f.slots=[null,null,null];
     return f;
   }
@@ -2999,7 +3018,7 @@ if(/[?&]demo=1/.test(location.search))setTimeout(demoStart,3500);   /* ?demo=1 s
      and the next one leaves the yard (checks that updates animate instead of flickering) ---- */
   function simStep(){
     var f=clone(FACTORY),S=f.slots,P=f.yard.plan,order=[0,1,2].filter(function(s){return S[s];});simI++;
-    if(f.release||f.status==='off'){simStop();return;}
+    if(f.release||O.st==='off'){simStop();return;}   /* "off" alone is just the moment between two runs */
     if(order.length){var s=order[simI%order.length],sl=S[s];
       if(sl.gate)delete sl.gate;
       else if(sl.stage<4){sl.stage++;sl.label=STG[sl.stage];if(sl.stage===3&&simI%3===0)sl.gate=true;}
@@ -3012,7 +3031,7 @@ if(/[?&]demo=1/.test(location.search))setTimeout(demoStart,3500);   /* ?demo=1 s
       P.cars.forEach(function(c){if(c.s===s&&c.cpl&&c.by&&c.by.indexOf(nx.k)>=0)c.cplRun=true;});
       P.run=(P.run||[]).filter(function(r){return r.s!==s;});P.run.push({k:nx.k,s:s,a:new Date().toISOString(),b:new Date(Date.now()+(nx.min||60)*6e4).toISOString(),over:false,est:!!nx.est,cx:nx.cx,imp:nx.imp,min:nx.min});});
     if(f.created&&simI%4===0)f.created.today++;
-    f.status=S.some(function(x){return x&&x.gate;})?'gate':S.some(Boolean)?'running':'idle';
+    f.status=S.some(function(x){return x&&x.gate;})?'gate':S.some(Boolean)?'running':'off';
     if(!S.some(Boolean)&&!(P&&P.cars.length)){applyState(f);simStop();return;}
     applyState(f);
   }

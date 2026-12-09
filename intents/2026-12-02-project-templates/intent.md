@@ -26,7 +26,7 @@ package: new-project
 value: 4
 effort: 5
 resolves: []
-related: []
+related: [2026-12-09-create-craftorio]   # the module rules as a package, the golden-path back-end and npm create craftorio
 ---
 
 # Intent: new projects from templates

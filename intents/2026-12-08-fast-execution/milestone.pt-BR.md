@@ -60,8 +60,7 @@ Cada um desses pontos tem o seu intent. Juntos, eles são um objetivo só: mais 
 1. **Agendamento** (a #381 está rodando): acaba com os conflitos entre runs em paralelo.
 2. **Testes novos já saem isolados** (#455): o test writer e o revisor garantem testes unitários com dependências mockadas e E2E por módulo, para nada piorar.
 3. **A aba Testes** (#454): a cobertura e depois a refatoração guiada dos testes existentes mantendo a cobertura, com os ganhos previstos.
-4. **Workers em outras máquinas** fazem parte do Craftorio Team / Enterprise.
-5. **Modelos de projeto** (#456).
+4. **Modelos de projeto** (#456).
 
 A refatoração em módulos (#172) corre em paralelo, como a aplicação no próprio Craftorio. A ordem é uma proposta para o dono confirmar.
 

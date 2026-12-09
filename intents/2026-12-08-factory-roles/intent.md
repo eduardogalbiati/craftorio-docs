@@ -95,7 +95,6 @@ The watch over the engine should not live in the engine, nor in the desktop app,
 - **Watches** the engine of its machine: is it answering, are its runs moving, how are memory, disk and the account's limit.
 - **Acts** on the mechanical part, by the policy: restarts a frozen engine (and WSL, when the engine lives there), lowers concurrency after an out-of-memory, updates the engine between runs and never in the middle of one, and rolls back if the new version does not start.
 - **Reports to the owner:** the machine's health, each incident and what it did about it, in the app and on the phone.
-- **Several machines and an administrator's console** (fleet view, costs per team) are part of Craftorio Team / Enterprise.
 
 ## Running on other computers
 

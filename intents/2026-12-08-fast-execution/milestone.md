@@ -67,8 +67,7 @@ Each of these has its own intent. Together they are one goal: more delivered iss
 1. **Scheduling** (#381 is running): stops conflicts between parallel runs.
 2. **New tests come out isolated** (#455): the test writer and the reviewer enforce unit tests with mocked dependencies and E2E by module, so nothing gets worse.
 3. **The Tests tab** (#454): coverage, then a guided refactor of the existing tests keeping coverage, with predicted gains.
-4. **Workers on other machines** are part of Craftorio Team / Enterprise.
-5. **Templates** (#456).
+4. **Templates** (#456).
 
 The module refactor (#172) runs alongside, as Craftorio's own application. The order is a proposal for the owner to confirm.
 

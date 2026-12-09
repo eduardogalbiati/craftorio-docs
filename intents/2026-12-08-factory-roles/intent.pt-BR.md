@@ -82,7 +82,6 @@ A vigilância do engine não deve morar no engine, nem no app desktop, que pode 
 - **Vigia** o engine da sua máquina: se responde, se as runs andam, como estão memória, disco e o limite da conta.
 - **Age** na parte mecânica, pela política: reinicia um engine travado (e o WSL, quando o engine mora nele), baixa a concorrência depois de falta de memória, atualiza o engine entre runs e nunca no meio de uma, e volta a versão se a nova não subir.
 - **Relata ao dono:** a saúde da máquina, cada incidente e o que fez a respeito, no app e no celular.
-- **Várias máquinas e um console do administrador** (visão da frota, custos por time) fazem parte do Craftorio Team / Enterprise.
 
 ## Rodar em outros computadores
 

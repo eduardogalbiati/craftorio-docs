@@ -1039,14 +1039,14 @@ button.lk:hover{border-color:var(--acc)}
 .fplay button svg{display:none}.fplay button[data-s="play"] .i-play,.fplay button[data-s="pause"] .i-pause,.fplay button[data-s="again"] .i-again{display:block}
 .fplay b{font:600 12.5px var(--mono);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 .fplay span{font-size:12.5px;color:var(--dim);white-space:nowrap}
-.fprog{position:absolute;z-index:3;left:0;right:0;top:41px;height:13px;display:none;cursor:pointer}
-.rp-on .fprog{display:block}
-.fprog::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line2);border-radius:1px}
-.fprog u{position:absolute;left:0;top:6px;height:2px;width:0;background:var(--acc);border-radius:1px}
-.fprog u::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
-.board-on .fmode,.board-on .fplay,.board-on .fprog{display:none}
-@media (max-width:1180px){.fmode{right:52px}.fplay{left:12px}.fprog{left:12px;right:12px;top:43px}}
-@media (max-width:760px){.fmode .l{display:none}.fmode .s{display:inline}.fplay span{display:none}}/* the issue popover: a click or a tap on a train, its number or its label pins it */
+.fplay .sp{font:600 12.5px var(--mono);color:var(--acc);white-space:nowrap}
+/* the camera timeline (owner 2026-12-09): under the map on desktop, a vertical strip on the phone's right edge that
+   follows the scroll; the hours of the days, the factory's activity, and a playhead that walks with the recording */
+.fcam{position:absolute;z-index:3;display:none;touch-action:none;cursor:pointer}
+.rp-on .fcam{display:block}.rp-on .tmico{display:none}
+.board-on .fmode,.board-on .fplay,.board-on .fcam{display:none}
+@media (max-width:1180px){.fmode{right:52px}.fplay{left:12px}}
+@media (max-width:760px){.fmode .l{display:none}.fmode .s{display:inline}.fplay #f-pl{display:none}}/* the issue popover: a click or a tap on a train, its number or its label pins it */
 .slotc:not(.free) .n{width:max-content;max-width:100%}.slotc:not(.free) .n:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .tpop{position:fixed;z-index:70;left:0;top:0;width:max-content;max-width:min(330px,calc(100vw - 16px));padding:12px 14px 11px;border-radius:8px;background:#1b1f29;border:1px solid var(--line2);box-shadow:0 12px 34px rgba(0,0,0,.5);color:var(--ink);font-size:12.5px;line-height:1.45;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
 .tpop.on{opacity:1;visibility:visible}.tpop.pin{pointer-events:auto;border-color:#4a5163}
@@ -1129,9 +1129,9 @@ html,body{overflow-x:clip}
     </div>
     <div class="fplay" id="f-play">
       <button type="button" id="f-pp" data-s="play"><svg class="i-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg><svg class="i-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3.5" width="2.8" height="9" rx="1" fill="currentColor"/><rect x="9.2" y="3.5" width="2.8" height="9" rx="1" fill="currentColor"/></svg><svg class="i-again" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M3 2.5v2.8h2.8"/></svg></button>
-      <b id="f-pc"></b><span id="f-pl"></span>
+      <b id="f-pc"></b><span class="sp" id="f-psp"></span><span id="f-pl"></span>
     </div>
-    <div class="fprog" id="f-prog" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><u id="f-pu"></u></div>
+    <canvas class="fcam" id="f-cam" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></canvas>
     <button type="button" class="tmico" id="f-tmico" tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h12M3 9h12M3 13h12"/><circle cx="6.5" cy="5" r="1.8" fill="#141821"/><circle cx="11.5" cy="9" r="1.8" fill="#141821"/><circle cx="8" cy="13" r="1.8" fill="#141821"/></svg></button>
   </div>
   <div class="legend">
@@ -1610,7 +1610,7 @@ var TR={'começa':'starts','O código do Craftorio em módulos com contrato, par
 'criadas':'created','entregues':'delivered','últimas 24 horas':'last 24 hours','entregues em 24 horas':'delivered in 24 hours','{0} em 24 h':'{0} in 24 h','entregue nas últimas 24 horas':'delivered in the last 24 hours','entregas em 24 horas':'deliveries in 24 hours','1 entrega em 24 horas':'1 delivery in 24 hours','{0} entregas em 24 horas':'{0} deliveries in 24 hours','Nada entregue nas últimas 24 horas.':'Nothing delivered in the last 24 hours.','Nenhuma entrega das últimas 24 horas pertence a uma iniciativa: são correções e polimento.':"None of the last 24 hours' deliveries belongs to an initiative: they are fixes and polish.",'Abrir quadro de partidas':'Open the departure board','Fechar quadro de partidas':'Close the departure board','farol amarelo: parado num gate, esperando uma pessoa':'yellow headlight: stopped at a gate, waiting for a person',
 'Quadro de partidas':'Departure board','Ao vivo':'Live','Últimas 48 h':'Last 48 h','Modo do mapa':'Map mode','Reproduzir':'Play','Pausar':'Pause','Reproduzir de novo':'Play again',
 'Momento da gravação':'Moment of the recording','gravação das últimas 48 horas':'recording of the last 48 hours','gravação das últimas {0} horas':'recording of the last {0} hours',
-'30 s':'30 s','gravação':'recording','a próxima issue de cada slot, quando sai e por quê':'the next issue for each slot, when it leaves and why','{0} desativada: liberação manual':'{0} disabled: released by hand','espera a etapa anterior: {0}':'waits for the previous stage: {0}','espera a etapa anterior':'waits for the previous stage','sozinha na branch: espera {0}':'alone on the branch: waits for {0}','divide a branch: espera {0}':'shares the branch: waits for {0}','espera um slot livre':'waits for a free slot','nada previsto depois de {0}':'nothing planned after {0}','nada previsto':'nothing planned','sai {0}':'leaves {0}','sem previsão de horário':'no time forecast',
+'em 30 s':'in 30 s','velocidade da reprodução':'playback speed','gravação':'recording','a próxima issue de cada slot, quando sai e por quê':'the next issue for each slot, when it leaves and why','{0} desativada: liberação manual':'{0} disabled: released by hand','espera a etapa anterior: {0}':'waits for the previous stage: {0}','espera a etapa anterior':'waits for the previous stage','sozinha na branch: espera {0}':'alone on the branch: waits for {0}','divide a branch: espera {0}':'shares the branch: waits for {0}','espera um slot livre':'waits for a free slot','nada previsto depois de {0}':'nothing planned after {0}','nada previsto':'nothing planned','sai {0}':'leaves {0}','sem previsão de horário':'no time forecast',
 'Fim previsto com fluxo contínuo {0}; com a regra de hoje, {1}. O fluxo contínuo é uma ideia: o engine ainda roda uma etapa por vez.':"Forecast end with continuous flow {0}; with today's rule, {1}. Continuous flow is an idea: the engine still runs one stage at a time.",'Fim previsto {0}. Com fluxo contínuo seria {1}.':'Forecast end {0}. With continuous flow it would be {1}.','Supõe que cada etapa desativada é liberada assim que chega a vez dela (barra âmbar).':'Assumes each disabled stage is released as soon as its turn comes (amber bar).','A posição de cada trem é a hora prevista de saída. Duração prevista: a mediana real por complexity ({0} runs); quando a complexity não tem histórico, é uma estimativa (o popover avisa).':"Each train sits at its predicted departure time. Predicted duration: the real median per complexity ({0} runs); for a complexity with no history it is an estimate (the popover says so).",'{0} já passou da mediana da sua complexity.':'{0} is already past the median for its complexity.','Fora da previsão: {0} aguarda {1}, que não está no roadmap.':'Not in the forecast: {0} waits for {1}, which is not on the roadmap.','Sem previsão de horário nestes dados: só a ordem.':'No time forecast in this data: the order only.',
 'Regra de despacho':'Dispatch rule','Hoje: uma etapa por vez':'Today: one stage at a time','Fluxo contínuo (ideia)':'Continuous flow (idea)','sai {0}, termina {1}':'leaves {0}, ends {1}','complexity sem histórico: a duração é uma estimativa':'complexity with no history: the duration is an estimate','depende de {0}':'depends on {0}','engatada no trem que está rodando: sai quando ele terminar':'coupled to the train running now: leaves when it ends','engatada no trem da frente: sai quando ele terminar':'coupled to the train ahead: leaves when it ends','fim {0}':'end {0}','livre: nada previsto':'free: nothing planned','nada na fila':'nothing in the queue',
 'Slot livre. A próxima dele é a {0}, {1}.':'Free slot. Its next one is {0}, {1}.','Slot livre. A próxima dele é a {0}.':'Free slot. Its next one is {0}.','Slot livre: nada previsto para ele.':'Free slot: nothing planned for it.',
@@ -2438,12 +2438,15 @@ function num(s,x,y,color,align,base,a){if(a!=null&&a<=0.01)return;ctx.globalAlph
 function check(x,y){circ(x,y,6,T.green,T.bg,1.5);ctx.beginPath();ctx.moveTo(x-2.6,y+0.2);ctx.lineTo(x-0.6,y+2.2);ctx.lineTo(x+2.8,y-2);ctx.strokeStyle='#0e1014';ctx.lineWidth=1.6;ctx.stroke();ctx.lineWidth=1;}
 
 /* the recording mode needs a row above the map on desktop (the phone has it already above the title) */
-function floorTop(){return RPL?(vert?12:52):0;}
+function floorTop(){return RPL&&!vert?46:0;}
+function floorBot(){return RPL&&!vert?62:0;}
+/* phone: the vertical timeline takes 56 px on the right; the map gives them up only where it has no margin of its own */
+function camRes(){return RPL&&W<632?56:0;}
 function layout(){
   W=wrap.clientWidth;if(!W)return false;
   vert=W<1180;var m=M={};
   if(!vert){
-    m.LS=80;m.yo=90;m.half=(N-1)/2*m.LS;m.gh=46+Math.max(N,1)*62;m.cy=Math.max(36+108+12,46+m.gh/2);
+    m.LS=80;m.yo=90;m.half=(N-1)/2*m.LS;m.gh=46+Math.max(N,3)*62;m.cy=Math.max(36+108+12,46+m.gh/2);
     /* symmetric (owner 2026-12-09): the origin on the left (issues created) mirrors the terminus on the right (delivered).
        Os: where the yard tracks fan out; TA: the width of the yard's time axis; xs: where the slot lines fan out */
     m.Os=182;m.xe=W-190;
@@ -2453,8 +2456,8 @@ function layout(){
     m.xs=Math.round((m.Os+m.xe)/2);m.A0=m.xs+m.LS+16;m.A4=m.xe-m.LS-16;m.As=m.xs;m.Ae=m.xe;m.fan=m.LS;
     H=Math.max(m.cy+m.yo+62,m.cy+m.gh/2+24);
   }else{
-    m.Wm=Math.min(W,520);m.ox=(W-m.Wm)/2;m.cx=W/2;m.LS=Math.min(120,(m.Wm-138)/2);m.half=(N-1)/2*m.LS;
-    m.fan=Math.max(m.half,N>1?0:24);
+    var RES=camRes();m.Wm=Math.min(W-RES,520);m.ox=(W-RES-m.Wm)/2;m.cx=m.ox+m.Wm/2;m.LS=Math.min(120,(m.Wm-138)/2);m.half=(N-1)/2*m.LS;
+    m.fan=m.LS;   /* the same with 3 lanes or the release's 1: the map keeps its height when the lanes merge (owner 2026-12-09) */
     /* Oy: where the yard tracks fan out, under the created count; then the time axis (200 px) and the 45 degree join */
     /* mirror (owner 2026-12-09): the yard (origin -> junction) is exactly as tall as the run lines (fan -> terminus) */
     m.ys=46;m.yc=m.ys+40;m.Oy=m.ys+116;m.As=m.Oy+(2*m.fan+88+4*76);m.A0=m.As+m.fan+44;m.A4=m.A0+4*76;m.Ae=m.A4+44+m.fan;
@@ -2462,13 +2465,16 @@ function layout(){
   }
   m.ns=MF.stages.length;m.cw=(m.A4-m.A0)/Math.max(m.ns-1,1);
   PY=window.innerWidth<=760?24:window.innerWidth<=1180?28:18;
-  var TOP=floorTop();wrap.style.paddingTop=TOP+'px';wrap.style.height=(H+2*PY+TOP)+'px';
+  var TOP=floorTop(),BOT=floorBot();wrap.style.paddingTop=TOP+'px';wrap.style.paddingBottom=BOT+'px';wrap.style.height=(H+2*PY+TOP+BOT)+'px';
   dpr=Math.min(window.devicePixelRatio||1,2.5);
   cv.width=Math.round(W*dpr);cv.height=Math.round((H+2*PY)*dpr);
   return true;
 }
 /* position on slot line l at main-axis coordinate a (Beck style: 45 degree fan, then parallel) */
-function offs(l){return (l-(N-1)/2)*M.LS;}
+/* LMs: how far apart the lanes are (1 apart, 0 merged on the middle one); it animates when 3 lanes become the
+   release's single line and back (owner 2026-12-09) */
+var LMs=tw(1);
+function offs(l){return (l-(N-1)/2)*M.LS*val(LMs);}
 function at(l,a){var m=M,o=offs(l),ao=Math.abs(o),f=ao?clamp(brOf(l)?(a-m.As)/ao:Math.min((a-m.As)/ao,(m.Ae-a)/ao)):0,off=o*f;return vert?[m.cx+off,a]:[a,m.cy+off];}
 function pos(l,u){return at(l,M.A0+u*M.cw);}
 function brOf(l){var s=(FACTORY.slots||[])[l];return s&&s.branch&&!MF.rel?s.branch:null;}
@@ -2665,7 +2671,7 @@ function depart(){
   if(!vert){
     /* no box: the tracks fan out of the origin and join the exit at 45 degrees (the angle of the slot fan); they sit on
        the y of the slot lines, so Slot 1 is level with the map's Slot 1 (owner 2026-12-09) */
-    var cy=m.cy,GAP=m.LS,OS=m.Os,hf=(n-1)/2*GAP,EX=m.xs-16,X0=EX-hf-10,XL=OS+hf+m.lead,
+    var cy=m.cy,GAP=m.LS*val(LMs),OS=m.Os,hf=(n-1)/2*GAP,EX=m.xs-16,X0=EX-hf-10,XL=OS+hf+m.lead,
       ty=function(r){return cy+(r-(n-1)/2)*GAP;},ax=function(t){return X0-(t-now)*(X0-XL)/hz;};
     /* the clock: full-height lines; each hour sits on its line, on a cut-out, at the height and in the size of the
        station names, and "agora" is drawn like the station that has a train (owner 2026-12-09) */
@@ -2681,7 +2687,7 @@ function depart(){
     for(i=0;i<n;i++){var y=ty(i),dy=Math.abs(y-cy),pts=[[OS,cy],[OS+dy,y],[EX-dy,y],[EX,cy]];
       /* same strokes as the map: an occupied track is a rail (7 px); a track with nothing planned is dashed and gray */
       if(onTrack[i])poly(pts,T.rail,7,null,'butt');else poly(pts,T.rail,3.5,OFF?null:[9,8],'butt');
-      if(hf)tx('Slot '+(i+1),XL-18,y+((i===n-1)?21:-13),'600 11px '+SANS,LC[i]||SLOTC[i],'right');else tx('Slot '+(i+1),OS+8,y-13,'600 11px '+SANS,LC[i]||SLOTC[i]);
+      ctx.globalAlpha=A*(n>1?val(LMs):1);if(hf)tx('Slot '+(i+1),XL-18,y+((i===n-1)?21:-13),'600 11px '+SANS,LC[i]||SLOTC[i],'right');else tx('Slot '+(i+1),OS+8,y-13,'600 11px '+SANS,LC[i]||SLOTC[i]);ctx.globalAlpha=A;
       if(!onTrack[i]&&total){var sl0=(F.slots||[])[i],fl=sl0&&sl0.n?F_('nada previsto depois de {0}',sl0.n):T_('livre: nada previsto'),fw=tW(fl,'11.5px '+SANS),fx=(XL+X0)/2;rr(fx-fw/2-6,y-9,fw+12,18,4,'#141821');tx(fl,fx,y+0.5,'11.5px '+SANS,T.muted,'center','middle');}}
     /* trains at least 40 px apart (34 px wide + room for a coupler); a time label that would touch the one before it
        drops to a second row, so the trains can stay at their real time (owner 2026-12-09) */
@@ -2706,7 +2712,7 @@ function depart(){
     if(!total){var nt=T_('nada na fila'),nw=tW(nt,'12.5px '+SANS);rr((XL+X0)/2-nw/2-8,cy-10,nw+16,20,4,'#141821');tx(nt,(XL+X0)/2,cy+0.5,'12.5px '+SANS,T.muted,'center','middle');}
   }else{
     /* phone: the same, top to bottom; the tracks sit on the x of the slot lines below */
-    var cx=m.cx,ox=m.ox,Wm=m.Wm,TS=m.LS,hv=(n-1)/2*TS,OY=m.Oy,YT=OY+hv+20,JY=m.As-14,Y0=JY-14-hv,
+    var cx=m.cx,ox=m.ox,Wm=m.Wm,TS=m.LS*val(LMs),hv=(n-1)/2*TS,OY=m.Oy,YT=OY+hv+20,JY=m.As-14,Y0=JY-14-hv,
       vx=function(r){return cx+(r-(n-1)/2)*TS;},ay=function(t){return Y0-(t-now)*(Y0-YT)/hz;};
     cap(T_('Próximas partidas'),String(total)+(endTxt?'  · '+endTxt:''),ox+8,m.ys-12);
     /* the clock, as on desktop (owner 2026-12-09): full-width lines; each hour sits on its line in the column, size and
@@ -2719,7 +2725,7 @@ function depart(){
       var vnw=tW(vnT,vnF);rr(vcol-vnw/2-6,Y0-10,vnw+12,20,4,'#141821');tx(vnT,vcol,Y0+0.5,vnF,T.text,'center','middle');}
     for(i=0;i<n;i++){var x=vx(i),dx=Math.abs(x-cx),pv=[[cx,OY],[x,OY+dx],[x,JY-dx],[cx,JY]];
       if(onTrack[i])poly(pv,T.rail,7,null,'butt');else poly(pv,T.rail,3.5,OFF?null:[9,8],'butt');
-      if(i===n-1&&n>1)tx('Slot '+(i+1),x+12,YT-14,'600 11px '+SANS,LC[i]||SLOTC[i],'left','middle');else tx('Slot '+(i+1),x-12,YT-14,'600 11px '+SANS,LC[i]||SLOTC[i],'right','middle');
+      ctx.globalAlpha=A*(n>1?val(LMs):1);if(i===n-1&&n>1)tx('Slot '+(i+1),x+12,YT-14,'600 11px '+SANS,LC[i]||SLOTC[i],'left','middle');else tx('Slot '+(i+1),x-12,YT-14,'600 11px '+SANS,LC[i]||SLOTC[i],'right','middle');ctx.globalAlpha=A;
       if(!onTrack[i]&&total){var sl1=(F.slots||[])[i],fl2=sl1&&sl1.n?T_('nada previsto'):T_('livre'),fw2=tW(fl2,'11px '+SANS),fy=(YT+Y0)/2;rr(x-fw2/2-5,fy-9,fw2+10,18,4,'#141821');tx(fl2,x,fy+0.5,'11px '+SANS,T.muted,'center','middle');}}
     poly([[cx,JY],[cx,m.As]],T.rail,7);
     var lastY={},over2={},SPV=46;
@@ -2777,7 +2783,11 @@ function branchExit(){
   on.forEach(function(l,k){var p=at(l,m.A4+46),name=brOf(l);
     /* a small pink receiver, same shape as main's: the lane ends here, its work merges into another branch */
     if(!vert){circ(p[0]+4,p[1],9,T.bg,PK,3);circ(p[0]+4,p[1],3.5,PK);
-      if(k===0){var cen=Math.abs(offs(l))<1&&N>1;tx(name,p[0]+20,p[1]+(cen?-24:-2),'600 11.5px '+MONO,PK,'left','middle');if(sub)tx(sub,p[0]+20,p[1]+(cen?17:13),'11px '+SANS,T.muted,'left','middle');}}
+      /* the middle lane ends next to the terminus: its name goes on the left of the receiver, above the trains' numbers, so it
+         never runs over the delivered count nor over a train (owner 2026-12-09) */
+      if(k===0){var cen=Math.abs(offs(l))<1&&N>1;
+        if(cen){tx(name,p[0]-12,p[1]-33,'600 11.5px '+MONO,PK,'right','middle');if(sub){var sw2=tW(sub,'11px '+SANS);rr(p[0]+4-sw2/2-3,p[1]+15,sw2+6,14,3,'#141821');tx(sub,p[0]+4,p[1]+22,'11px '+SANS,T.muted,'center','middle');}}
+        else{tx(name,p[0]+20,p[1]-2,'600 11.5px '+MONO,PK,'left','middle');if(sub)tx(sub,p[0]+20,p[1]+13,'11px '+SANS,T.muted,'left','middle');}}}
     else{circ(p[0],p[1]+4,9,T.bg,PK,3);circ(p[0],p[1]+4,3.5,PK);
       if(k===on.length-1){tx(name,p[0],p[1]+28,'600 11px '+MONO,PK,'center','middle');if(sub)tx(sub,p[0],p[1]+43,'11px '+SANS,T.muted,'center','middle');}}
   });
@@ -2891,7 +2901,7 @@ function draw(){
         if(amax>from+8&&!reduce){path(l,from,amax);ctx.lineCap='butt';ctx.setLineDash([2,13]);ctx.lineDashOffset=-mm*22*(1-gt);ctx.strokeStyle='rgba(230,232,238,'+(0.55-0.25*gt)+')';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;}}
       ctx.globalAlpha=1;ctx.lineWidth=1;ctx.lineCap='butt';}
     STN.forEach(function(s,si){if(m.A0+si*m.cw>amax)return;p=pos(l,si);var done=(d.id&&si<d.st&&d.uv>si)||(d.id&&d.uv>si+0.02&&si<d.uv);circ(p[0],p[1],6,done?col:T.bg,done?T.text:(so>0.5?'#6b7388':'#4a5163'),1.8);});
-    ctx.globalAlpha=val(d.lab);
+    ctx.globalAlpha=val(d.lab)*(N>1?val(LMs):1);   /* the names of lanes that merge fade with them */
     var lc=so>0.5?col:T.muted;
     /* the slot label stays clear of a train at the first station and of its label (owner 2026-12-09):
        desktop: it ends before the train's ring; phone: it sits above the train's label, just before the fan straightens */
@@ -2954,8 +2964,39 @@ function draw(){
   terminus();
   var mid=vert?[m.cx,m.A0+(m.ns-1)/2*m.cw]:[(m.A0+m.A4)/2,m.cy],na=val(D.note);
   if(OFF)notice(mid[0],mid[1],T_('Fábrica desligada'),T_('última atividade às ')+lastAct(F),'#5a6276');
+  snapDraw();
 }
-function tick(){if(!running)return;draw();raf=requestAnimationFrame(tick);}
+function tick(){if(!running)return;draw();if(still()&&!SNAP&&!MORPH){running=false;return;}raf=requestAnimationFrame(tick);}
+function kick(){if(!running&&current==='overview'){running=true;tick();}}
+/* no change of the map's look is a cut (owner 2026-12-09): the last frame is kept and fades out over the new one */
+var SNAP=null,MORPH=null,MERGE_MS=750,XFADE_MS=420;
+function snap(){try{var c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);
+  SNAP={img:c,a:{a:1,b:0,t0:performance.now(),d:reduce?1:XFADE_MS}};}catch(e){SNAP=null;}}
+function snapDraw(){if(!SNAP)return;var a=val(SNAP.a);if(a<=0.01&&settled(SNAP.a)){SNAP=null;return;}
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=a;ctx.drawImage(SNAP.img,0,0);ctx.restore();}
+/* a display model for the new state with nothing left to animate in: no intro, the lines already drawn */
+function settleAll(o,seen){if(!o||typeof o!=='object')return;if('a' in o&&'b' in o&&'t0' in o&&'d' in o){o.a=o.b;o.d=0;return;}
+  for(var k in o)if(o.hasOwnProperty(k)&&k!=='img')settleAll(o[k]);}
+function rebuild(){palette();layout();buildD();settleAll(D);if(MORPH)MORPH.base=FACTORY;}   /* the state the display model now shows */
+/* the map changes shape (3 lanes to the release's 1, or back): the lanes slide together (or apart) at 45 degrees and the
+   names and colours cross-fade; the canvas is never cleared. The state that arrives meanwhile waits for the end. */
+function morphShape(nf,toOne){var now=performance.now(),dur=reduce?1:MERGE_MS;MORPH={base:nf};
+  var slide=function(v){LMs.a=val(LMs);LMs.b=v;LMs.t0=performance.now();LMs.d=dur;};
+  /* the new model is drawn at once: the canvas never shows a frame without the map */
+  if(toOne){slide(0);kick();MORPH.t=setTimeout(function(){snap();rebuild();LMs=tw(1);draw();kick();morphEnd();},dur+20);}
+  else{snap();rebuild();LMs=tw(0);slide(1);draw();kick();MORPH.t=setTimeout(morphEnd,dur+20);}}
+function morphEnd(){var b=MORPH&&MORPH.base;MORPH=null;if(b&&FACTORY!==b)mapUpdate(b,FACTORY);}
+/* on or off: same shape, another look; a cross-fade, no intro */
+function swapLook(){snap();rebuild();draw();kick();}
+/* the map's part of a new state: retarget the display model, or change its shape without a cut */
+function mapUpdate(old,nf){
+  if(!D){start();return;}
+  if(MORPH)return;
+  var mo=mapModel(old),mn=mapModel(nf);
+  if(mo.slots.length!==mn.slots.length||mo.stages.join()!==mn.stages.join()){morphShape(nf,mn.slots.length<mo.slots.length);return;}
+  if(isOff(old)!==isOff(nf)){swapLook();return;}
+  MF=mn;diffMap(old,nf);
+  if(still())draw();}
 /* watchdog: keeps the map advancing where rAF is throttled (background tab, headless capture) */
 setInterval(function(){if(running&&performance.now()-lastDraw>150)draw();},160);
 function start(){
@@ -2978,12 +3019,7 @@ function applyState(nf){
   if(current==='history'){renderRelease();return;}
   if(current!=='overview')return;            /* another view is open: the overview picks the new state up when it is shown */
   renderPage(false);
-  if(wasOff!==nowOff||mo.slots.length!==mn.slots.length||mo.stages.join()!==mn.stages.join()||!D){
-    /* the factory switched on or off (or changed shape): cross-fade the whole map, never a hard cut */
-    cv.style.opacity=0;setTimeout(function(){start();cv.style.opacity='';},reduce?0:320);return;
-  }
-  MF=mn;diffMap(old,nf);
-  if(still())draw();
+  mapUpdate(old,nf);
 }
 /* polling: the real site publishes factory.json; ?t= avoids the CDN cache. A failed fetch keeps the last state. */
 var LIVE_URL='https://raw.githubusercontent.com/eduardogalbiati/craftorio-docs/live/factory.json',LIVE_EVERY=25000,STALE_MS=20*60*1000,lastRaw=null;
@@ -3020,15 +3056,17 @@ setInterval(poll,LIVE_EVERY);setTimeout(poll,200);
    then only the top-level keys that changed. "Últimas 48 h" loads it and stops at its first moment; play runs it in
    30 seconds with its own clock (the map's "now"), the timeline seeks, "Ao vivo" brings the live data back.
    The switch only shows when the file exists. */
-var RPL_MS=30000,fmode=$('f-mode'),fpp=$('f-pp'),fprog=$('f-prog'),tmi=$('f-tmico');
+var RPL_MS=30000,fmode=$('f-mode'),fpp=$('f-pp'),fcam=$('f-cam'),tmi=$('f-tmico');
 function histUrl(){return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||!/^https?:/.test(LIVE_URL)?'factory-48h.test.json':LIVE_URL.replace(/factory\.json$/,'factory-48h.json');}
 function recHours(){return RPL?Math.max(1,Math.round((RPL.t1-RPL.t0)/3600e3)):48;}
 function recLabels(){if(!fmode)return;
   $('f-ml').textContent=T_('Ao vivo');$('f-mr').textContent=T_('Últimas 48 h');$('f-mrs').textContent='48 h';
   fmode.setAttribute('aria-label',T_('Modo do mapa'));
   var st=fpp.getAttribute('data-s'),lab=T_(st==='pause'?'Pausar':st==='again'?'Reproduzir de novo':'Reproduzir');fpp.setAttribute('aria-label',lab);fpp.title=lab;
-  fprog.setAttribute('aria-label',T_('Momento da gravação'));
-  if(RPL){var h=recHours();$('f-pl').textContent=(h>=47?T_('gravação das últimas 48 horas'):F_('gravação das últimas {0} horas',h))+' · '+T_('30 s');}
+  fcam.setAttribute('aria-label',T_('Momento da gravação'));
+  /* the speed: the recorded time over the 30 seconds it plays in (48 hours: 5.760 times) */
+  if(RPL){var h=recHours();$('f-pl').textContent=(h>=47?T_('gravação das últimas 48 horas'):F_('gravação das últimas {0} horas',h))+' '+T_('em 30 s');
+    $('f-psp').textContent=fmt((RPL.t1-RPL.t0)/RPL_MS)+'×';$('f-psp').title=T_('velocidade da reprodução');}
   placeTm();}
 /* the hidden test icon stays just left of the switch */
 function placeTm(){if(!tmi||!fmode)return;if(fmode.hidden){tmi.style.right='';return;}tmi.style.right=(parseFloat(getComputedStyle(fmode).right)+fmode.offsetWidth+6)+'px';}
@@ -3037,14 +3075,18 @@ function recCheck(){if(!fmode||!window.fetch)return;
 function recClock(t){var d=new Date(t),loc=LANG==='pt'?'pt-BR':'en-US',wd='';try{wd=d.toLocaleDateString(loc,{weekday:'short'}).replace('.','');}catch(e){}
   return wd+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
 function modeUI(){var rec=!!RPL;fmode.querySelectorAll('button').forEach(function(b){var on=(b.dataset.m==='rec')===rec;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');});
-  document.documentElement.classList.toggle('rp-on',rec);var TOP=floorTop();wrap.style.paddingTop=TOP+'px';wrap.style.height=(H+2*PY+TOP)+'px';recLabels();}
+  document.documentElement.classList.toggle('rp-on',rec);
+  if(vert){/* the phone's map makes room for the vertical timeline: the same map, laid out again under a cross-fade */
+    if(D){snap();layout();kick();draw();}}
+  else{var TOP=floorTop(),BOT=floorBot();wrap.style.paddingTop=TOP+'px';wrap.style.paddingBottom=BOT+'px';wrap.style.height=(H+2*PY+TOP+BOT)+'px';}
+  recLabels();camLayout();}
 function recEnter(){
   if(RPL)return;var b=fmode.querySelector('[data-m="rec"]');if(b.classList.contains('wait'))return;b.classList.add('wait');
   fetch(histUrl()+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(h){
     b.classList.remove('wait');var fr=h&&h.frames;if(!fr||fr.length<2)return;
     var t1=h.to||fr[fr.length-1].t,t0=Math.max(fr[0].t,t1-48*3600e3);
     RPL={fr:fr,i:-1,st:{},t0:t0,t1:t1,T:t0,pos:0,play:false,s0:0,p0:0,live:FACTORY,prev:PREVIEW,uptime:FACTORY.uptime};
-    PREVIEW=true;TSCALE=0.25;fpp.setAttribute('data-s','play');modeUI();recAt(0);RPL.timer=setInterval(recTick,60);
+    PREVIEW=true;TSCALE=0.25;fpp.setAttribute('data-s','play');camBuild();modeUI();recAt(0);RPL.timer=setInterval(recTick,60);
   }).catch(function(){b.classList.remove('wait');});
 }
 /* the state at a moment of the recording: frames are applied forward; going back starts again from the first */
@@ -3053,13 +3095,58 @@ function recAt(pos){var R=RPL;R.pos=Math.max(0,Math.min(1,pos));R.T=R.t0+(R.t1-R
   var i=R.i,ch=false;while(i+1<R.fr.length&&R.fr[i+1].t<=R.T){i++;for(var k in R.fr[i].d)R.st[k]=R.fr[i].d[k];ch=true;}R.i=i;
   if(ch&&i>=0){var j=JSON.parse(JSON.stringify(R.st));j.updatedAt=new Date(R.fr[i].t).toISOString();j.dateISO=j.updatedAt;j.uptime=R.uptime;
     var f=normalize(j);if(f)applyState(f);}
-  $('f-pc').textContent=recClock(R.T);$('f-pu').style.width=(R.pos*100).toFixed(2)+'%';fprog.setAttribute('aria-valuenow',Math.round(R.pos*100));}
+  $('f-pc').textContent=recClock(R.T);fcam.setAttribute('aria-valuenow',Math.round(R.pos*100));camDraw();}
 function recTick(){var R=RPL;if(!R||!R.play)return;var pos=R.p0+(performance.now()-R.s0)/RPL_MS;
   if(pos>=1){pos=1;R.play=false;fpp.setAttribute('data-s','again');recLabels();}recAt(pos);}
 function recPlay(){var R=RPL;if(!R)return;
   if(R.play){R.play=false;fpp.setAttribute('data-s','play');recLabels();return;}
   if(R.pos>=1)recAt(0);R.play=true;R.s0=performance.now();R.p0=R.pos;fpp.setAttribute('data-s','pause');recLabels();}
 function recSeek(pos){var R=RPL;if(!R)return;recAt(pos);if(R.play){R.s0=performance.now();R.p0=R.pos;}else fpp.setAttribute('data-s',R.pos>=1?'again':'play');recLabels();}
+/* ---- the camera timeline ----
+   built once from the frames: per state, how many slots run, a gate, a release; and the moments an issue was delivered */
+function camBuild(){var R=RPL,st={},segs=[],dl=[],seen={},first=true;
+  R.fr.forEach(function(f){for(var k in f.d)st[k]=f.d[k];
+    var sl=(st.slots||[]).filter(Boolean),rel=!!(st.release&&!st.release.ok),off=st.status==='off'||st.status==='idle';
+    segs.push({t:f.t,n:off?0:sl.length,g:!off&&(st.status==='gate'||sl.some(function(x){return x.gate;})||(rel&&st.release.gate)),r:rel});
+    ((st.delivered&&st.delivered.list)||[]).forEach(function(d){var n=d&&d.n||d;if(!seen[n]){seen[n]=1;if(!first)dl.push(f.t);}});first=false;});
+  R.segs=segs;R.dl=dl;}
+/* the time axis of the timeline: [start, end] in its own pixels */
+function camAxis(w,h,v){return v?[12,h-12]:[16,w-16];}
+function camLayout(){if(!fcam)return;fcam.classList.toggle('v',vert);if(!RPL)return;
+  if(!vert){fcam.style.cssText='left:0;right:0;bottom:0;height:'+floorBot()+'px';}
+  else{/* phone: as tall as the screen allows, kept in view while the map scrolls under it */
+    var fr=wrap.getBoundingClientRect(),bar=document.querySelector('.bar'),hd=bar?bar.offsetHeight:56,nav=window.innerWidth<=760?58:0,
+      ch=Math.max(180,Math.min(window.innerHeight-hd-nav-24,wrap.clientHeight-64)),top=Math.max(52,Math.min(hd+12-fr.top,wrap.clientHeight-ch-8));
+    fcam.style.cssText='right:0;width:56px;top:'+Math.round(top)+'px;height:'+Math.round(ch)+'px';}
+  camDraw();}
+function camDraw(){
+  if(!RPL||!fcam||!fcam.clientWidth)return;var R=RPL,v=fcam.classList.contains('v'),w=fcam.clientWidth,h=fcam.clientHeight,d=Math.min(window.devicePixelRatio||1,2.5);
+  if(fcam.width!==Math.round(w*d)||fcam.height!==Math.round(h*d)){fcam.width=Math.round(w*d);fcam.height=Math.round(h*d);}
+  var g=fcam.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.fillStyle='#141821';g.fillRect(0,0,w,h);
+  var A=camAxis(w,h,v),span=Math.max(1,R.t1-R.t0),at=function(t){return A[0]+(t-R.t0)/span*(A[1]-A[0]);},ph=at(R.T),
+    B=v?15:26,GREEN='#4ade80',AMB='#facc15';
+  /* the activity: one bar per state, its length the slots running; a gate is amber, a release purple; past the playhead dimmer */
+  R.segs.forEach(function(s,i){var nx=R.segs[i+1],t1=nx?Math.min(nx.t,s.t+20*60e3):Math.min(R.t1,s.t+3*60e3),a=at(Math.max(s.t,R.t0)),b=at(Math.min(t1,R.t1));
+    if(b<=A[0]||a>=A[1]||(!s.n&&!s.r))return;var L=s.g?14:s.r?11:3+s.n*4,col=s.g?AMB:s.r?RELC:GREEN;
+    g.globalAlpha=s.t<=R.T?0.95:0.32;g.fillStyle=col;
+    if(v)g.fillRect(B-L,a,L,Math.max(1,b-a));else g.fillRect(a,B-L,Math.max(1,b-a),L);});
+  /* deliveries: a small green dot each */
+  R.dl.forEach(function(t){if(t<R.t0||t>R.t1)return;var q=at(t);g.globalAlpha=t<=R.T?1:0.35;g.fillStyle=GREEN;g.beginPath();if(v)g.arc(3.5,q,2,0,7);else g.arc(q,4.5,2,0,7);g.fill();});
+  g.globalAlpha=1;g.fillStyle='#323848';if(v)g.fillRect(B,A[0],1,A[1]-A[0]);else g.fillRect(A[0],B,A[1]-A[0],1);
+  /* the hours: a tick each hour; a label every 1, 2, 3, 6 or 12 hours, as room allows; midnight names the day */
+  var pxh=(A[1]-A[0])/(span/3600e3),Ls=[1,2,3,6,12],L=12;for(var i=0;i<Ls.length;i++)if(pxh*Ls[i]>=(v?26:44)){L=Ls[i];break;}
+  var h0=new Date(R.t0);h0.setMinutes(0,0,0);var t=h0.getTime()+3600e3,loc=LANG==='pt'?'pt-BR':'en-US';
+  g.textBaseline='middle';
+  for(;t<=R.t1;t+=3600e3){var q=at(t),hh=new Date(t).getHours(),lab=hh%L===0||hh===0,mid=hh===0;
+    g.fillStyle=mid?'#8a91a3':'#3e4556';var tl=lab?(mid?7:5):3;if(v)g.fillRect(B,q,tl,1);else g.fillRect(q,B,1,tl);
+    if(!lab||Math.abs(q-ph)<(v?11:30))continue;
+    var txt=mid?(function(){var dd=new Date(t),wd='';try{wd=dd.toLocaleDateString(loc,{weekday:'short'}).replace('.','');}catch(e){}return wd+' '+dd.getDate();})():('0'+hh).slice(-2)+'h';
+    g.font=(mid?'600 ':'')+(v?'9.5px ':'11px ')+SANS;g.fillStyle=mid?'#e6e8ee':'#8a91a3';
+    if(v){g.textAlign='left';g.fillText(txt,B+8,q);}else{g.textAlign='center';g.fillText(txt,q,B+19);}}
+  /* the playhead, with the time on the phone (the player row may have scrolled away) */
+  g.fillStyle='#e6e8ee';if(v)g.fillRect(0,ph-0.75,w,1.5);else g.fillRect(ph-0.75,0,1.5,B+6);
+  g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--acc')||'#7c9cff';g.beginPath();if(v)g.arc(B,ph,4.5,0,7);else g.arc(ph,B,4.5,0,7);g.fill();
+  if(v){var tt=recClock(R.T).split(' ').pop();g.font='600 9.5px '+MONO;var tw=g.measureText(tt).width;g.fillStyle='#141821';g.fillRect(B+6,ph-8,tw+4,16);g.fillStyle='#e6e8ee';g.textAlign='left';g.fillText(tt,B+8,ph+0.5);}}
 function recExit(){
   if(!RPL)return;var R=RPL;clearInterval(R.timer);RPL=null;TSCALE=1;PREVIEW=R.prev;modeUI();
   applyState(R.live);if(!PREVIEW){lastRaw=null;poll();}
@@ -3067,12 +3154,13 @@ function recExit(){
 if(fmode){
   fmode.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.m==='rec')recEnter();else recExit();});
   fpp.addEventListener('click',recPlay);
-  var seekAt=function(e){var r=fprog.getBoundingClientRect();recSeek((e.clientX-r.left)/r.width);};
-  fprog.addEventListener('pointerdown',function(e){if(!RPL)return;seekAt(e);fprog.setPointerCapture(e.pointerId);fprog._drag=true;});
-  fprog.addEventListener('pointermove',function(e){if(fprog._drag)seekAt(e);});
-  fprog.addEventListener('pointerup',function(){fprog._drag=false;});
-  fprog.addEventListener('keydown',function(e){if(!RPL)return;if(e.key==='ArrowRight'){recSeek(RPL.pos+0.02);e.preventDefault();}else if(e.key==='ArrowLeft'){recSeek(RPL.pos-0.02);e.preventDefault();}});
-  window.addEventListener('resize',placeTm);
+  var seekAt=function(e){var r=fcam.getBoundingClientRect(),v=fcam.classList.contains('v'),A=camAxis(r.width,r.height,v);recSeek(((v?e.clientY-r.top:e.clientX-r.left)-A[0])/(A[1]-A[0]));};
+  fcam.addEventListener('pointerdown',function(e){if(!RPL)return;seekAt(e);fcam.setPointerCapture(e.pointerId);fcam._drag=true;});
+  fcam.addEventListener('pointermove',function(e){if(fcam._drag)seekAt(e);});
+  fcam.addEventListener('pointerup',function(){fcam._drag=false;});
+  fcam.addEventListener('keydown',function(e){if(!RPL)return;var f=/Arrow(Right|Down)/.test(e.key)?1:/Arrow(Left|Up)/.test(e.key)?-1:0;if(f){recSeek(RPL.pos+0.02*f);e.preventDefault();}});
+  window.addEventListener('resize',function(){placeTm();camLayout();});
+  window.addEventListener('scroll',function(){if(RPL&&vert&&!fcam._raf){fcam._raf=requestAnimationFrame(function(){fcam._raf=0;camLayout();});}},{passive:true});
   recLabels();setTimeout(recCheck,1500);}
 
 /* ---------- PREVIEW ONLY: scenario bar and a simulated live sequence. Remove this block and #preview for production. ---------- */

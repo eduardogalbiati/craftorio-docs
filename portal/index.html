@@ -1042,9 +1042,10 @@ button.lk:hover{border-color:var(--acc)}
 .fplay .sp{font:600 12.5px var(--mono);color:var(--acc);white-space:nowrap}
 /* the camera timeline (owner 2026-12-09): under the map on desktop, a vertical strip on the phone's right edge that
    follows the scroll; the hours of the days, the factory's activity, and a playhead that walks with the recording */
-.fcam{position:absolute;z-index:3;display:none;touch-action:none;cursor:pointer}
-.rp-on .fcam{display:block}.rp-on .tmico{display:none}
-.board-on .fmode,.board-on .fplay,.board-on .fcam{display:none}
+/* .floor canvas.fcam: stronger than ".floor canvas" (display:block, 100% size), which matches this canvas too */
+.floor canvas.fcam{position:absolute;z-index:3;display:none;width:auto;height:auto;touch-action:none;cursor:pointer}
+.rp-on .floor canvas.fcam{display:block}.rp-on .tmico{display:none}
+.board-on .fmode,.board-on .fplay,.rp-on .floor.board-on canvas.fcam{display:none}
 @media (max-width:1180px){.fmode{right:52px}.fplay{left:12px}}
 @media (max-width:760px){.fmode .l{display:none}.fmode .s{display:inline}.fplay #f-pl{display:none}}/* the issue popover: a click or a tap on a train, its number or its label pins it */
 .slotc:not(.free) .n{width:max-content;max-width:100%}.slotc:not(.free) .n:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
@@ -3113,11 +3114,13 @@ function camBuild(){var R=RPL,st={},segs=[],dl=[],seen={},first=true;
 /* the time axis of the timeline: [start, end] in its own pixels */
 function camAxis(w,h,v){return v?[12,h-12]:[16,w-16];}
 function camLayout(){if(!fcam)return;fcam.classList.toggle('v',vert);if(!RPL)return;
-  if(!vert){fcam.style.cssText='left:0;right:0;bottom:0;height:'+floorBot()+'px';}
-  else{/* phone: as tall as the screen allows, kept in view while the map scrolls under it */
+  if(!vert){fcam.style.cssText='left:0;bottom:0;width:100%;height:'+floorBot()+'px';}   /* a canvas does not stretch between left and right: its width is set */
+  else{/* phone: the part of the map on screen, from under the player row (or the header) to above the bottom bar,
+       so the whole recording is always in view; it follows the scroll (owner 2026-12-09) */
     var fr=wrap.getBoundingClientRect(),bar=document.querySelector('.bar'),hd=bar?bar.offsetHeight:56,nav=window.innerWidth<=760?58:0,
-      ch=Math.max(180,Math.min(window.innerHeight-hd-nav-24,wrap.clientHeight-64)),top=Math.max(52,Math.min(hd+12-fr.top,wrap.clientHeight-ch-8));
-    fcam.style.cssText='right:0;width:56px;top:'+Math.round(top)+'px;height:'+Math.round(ch)+'px';}
+      vt=Math.max(fr.top+52,hd+8),vb=Math.min(fr.bottom-8,window.innerHeight-nav-8),ch=vb-vt;
+    if(ch<120){fcam.style.visibility='hidden';return;}
+    fcam.style.cssText='right:0;width:56px;top:'+Math.round(vt-fr.top)+'px;height:'+Math.round(ch)+'px';}
   camDraw();}
 function camDraw(){
   if(!RPL||!fcam||!fcam.clientWidth)return;var R=RPL,v=fcam.classList.contains('v'),w=fcam.clientWidth,h=fcam.clientHeight,d=Math.min(window.devicePixelRatio||1,2.5);
@@ -3148,7 +3151,8 @@ function camDraw(){
   g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--acc')||'#7c9cff';g.beginPath();if(v)g.arc(B,ph,4.5,0,7);else g.arc(ph,B,4.5,0,7);g.fill();
   if(v){var tt=recClock(R.T).split(' ').pop();g.font='600 9.5px '+MONO;var tw=g.measureText(tt).width;g.fillStyle='#141821';g.fillRect(B+6,ph-8,tw+4,16);g.fillStyle='#e6e8ee';g.textAlign='left';g.fillText(tt,B+8,ph+0.5);}}
 function recExit(){
-  if(!RPL)return;var R=RPL;clearInterval(R.timer);RPL=null;TSCALE=1;PREVIEW=R.prev;modeUI();
+  if(!RPL)return;var R=RPL;clearInterval(R.timer);RPL=null;TSCALE=1;PREVIEW=R.prev;
+  fcam.style.cssText='';fcam.width=0;fcam.height=0;modeUI();
   applyState(R.live);if(!PREVIEW){lastRaw=null;poll();}
 }
 if(fmode){
@@ -3312,7 +3316,7 @@ if(/[?&]demo=1/.test(location.search))setTimeout(demoStart,3500);   /* ?demo=1 s
   function url(){var q=new URLSearchParams(location.search);q.delete('v');q.delete('live');q.delete('cenario');
     if(MODE==='gen')q.set('live','test');if(MODE==='mock')q.set('v',ROWS.map(function(r){return O[r[0]];}).join('.'));
     var s=q.toString();try{history.replaceState(null,'',location.pathname+(s?'?'+s:'')+(location.hash||'#overview'));}catch(e){}}
-  function setMode(mo){MODE=mo;
+  function setMode(mo){if(RPL)recExit();MODE=mo;
     if(mo==='mock'){PREVIEW=true;show(true);applyState(overlay(build(O)));}
     else{clearInterval(simT);simT=0;PREVIEW=false;LIVE_URL=mo==='gen'?'factory.test.json':REAL_URL;lastRaw=null;poll();}
     url();paint();}
@@ -3360,6 +3364,7 @@ function stagger(v){
 var current='overview', VIEWS=['overview','initiatives','roadmap','history','how'], first=true, swapT, endT, setT;
 var shut=$('shut'), shutB=shut.querySelector('b');
 function activate(v){
+  if(v!=='overview'&&RPL)recExit();   /* the recording belongs to the map: leaving the overview goes back to the live data */
   current=v;
   html.classList.remove('settled');
   document.querySelectorAll('.view').forEach(function(e){e.classList.toggle('on',e.id==='v-'+v);});

@@ -7,7 +7,7 @@ author: Claude (Code session), from the owner's request and the study of 2026-11
 approver: Eduardo Galbiati (product owner)
 date: 2026-11-29
 translation: intent.pt-BR.md
-stage: plan            # initiative: study | intent | spec | plan | building | released
+stage: building        # initiative: study | intent | spec | plan | building | released
 stage_guess: false
 visibility: public
 kind: feature
@@ -21,20 +21,22 @@ issues:
   - eduardogalbiati/craftorio#178
   - eduardogalbiati/craftorio#179
   - eduardogalbiati/craftorio#180
-  - eduardogalbiati/craftorio#239
-  - eduardogalbiati/craftorio#240
-  - eduardogalbiati/craftorio#241
-  - eduardogalbiati/craftorio#242
-  - eduardogalbiati/craftorio#243
-  - eduardogalbiati/craftorio#244
-  - eduardogalbiati/craftorio#245
-  - eduardogalbiati/craftorio#246
-  - eduardogalbiati/craftorio#247
-  - eduardogalbiati/craftorio#248
+  - eduardogalbiati/craftorio#495
+  - eduardogalbiati/craftorio#498
+  - eduardogalbiati/craftorio#499
+  - eduardogalbiati/craftorio#507
+  - eduardogalbiati/craftorio#508
+  - eduardogalbiati/craftorio#520
+  - eduardogalbiati/craftorio#521
+  - eduardogalbiati/craftorio#522
+  - eduardogalbiati/craftorio#523
+  - eduardogalbiati/craftorio#528
+  - eduardogalbiati/craftorio#536
+  - eduardogalbiati/craftorio#537
 prs: []
 release: null
 roadmap: null            # unknown at migration
-state_note: "plan accepted; every sub-issue open, no step started"
+state_note: "Done on refactor/frontend, not released yet (2026-12-09): every issue of the epic #172 closed (#173-#180, #495, #498, #499, #507, #508, #520-#523, #528, #536, #537); what #179 left (four modules over 150 test files) is technical debt in the refactor trail (#14). The engine cycle between domains is frozen (#536). Ships with the frontend refactor (#482, intent 2026-12-02-frontend-modules) in one release."
 type: refactor
 area: [engine]
 package: refactor

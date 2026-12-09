@@ -78,6 +78,26 @@ A tela de Mockups (Planejar & Projetar › Mockups) é onde a pessoa vê e ajust
 > [!TIP]
 > Construído na #503, último passo do refactor do frontend (#482).
 
-## Questões em aberto
+### D3 · Como a pessoa monta um fluxo (#347)
+- [ ] **A · À mão, como no Figma: arrastar de um botão para outra tela**
+  - **+** Conhecido de quem desenha.
+  - **−** Lento com muitas telas.
+- [x] **B com A · O designer gera um fluxo por jornada do spec vinculado; a pessoa ajusta à mão** · decidido pelo dono (09/12)
+  - **+** A apresentação mostra as jornadas que o spec promete.
+  - **+** O revisor de UI confere se cada jornada tem o seu fluxo.
+  - **−** Um mockup sem spec monta os fluxos só à mão.
+- [ ] **C · Uma lista de telas em ordem, sem áreas clicáveis**
+  - **+** O mais barato.
+  - **−** Vira um passador de slides, não uma interação.
 
-1. **Fluxos.** Como a pessoa cria um fluxo, antes de a #347 ser construída.
+> [!TIP]
+> Registrado na #347, que continua fora do roadmap.
+
+### D4 · De onde vem um mockup novo, e o vínculo com o spec
+- [x] **Três cards grandes ao criar: mockup livre, a partir de um documento do SDLC (intent ou spec, já nasce vinculado) ou um texto importado; o vínculo aparece no mockup e no spec, e o spec ganha um botão "Criar mockup"** · decidido pelo dono (09/12)
+  - **+** O vínculo é escolhido no começo, não escondido num menu depois.
+  - **+** O mesmo modelo dos assistentes de configuração e de adicionar projeto.
+  - **−** Um passo a mais antes da descrição.
+
+> [!TIP]
+> Construído na #504.

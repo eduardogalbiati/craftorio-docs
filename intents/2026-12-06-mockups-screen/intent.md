@@ -105,6 +105,26 @@ The Mockups screen (Plan & Design › Mockups) is where a person sees and shapes
 > [!TIP]
 > Built in #503, last step of the frontend refactor (#482).
 
-## Open questions
+### D3 · How a person authors a flow (#347)
+- [ ] **A · By hand, like Figma: drag from a button to another screen**
+  - **+** Familiar to designers.
+  - **−** Slow with many screens.
+- [x] **B with A · The designer generates one flow per journey of the linked spec; the person adjusts by hand** · decided by the owner (2026-12-09)
+  - **+** The presentation shows the journeys the spec promises.
+  - **+** The UI Reviewer can check that each journey has its flow.
+  - **−** A mockup with no spec authors its flows by hand only.
+- [ ] **C · An ordered list of screens, no hotspots**
+  - **+** Cheapest.
+  - **−** A slide show, not an interaction.
 
-1. **Flows.** How a person authors a flow, before #347 is built.
+> [!TIP]
+> Recorded on #347, still off the roadmap.
+
+### D4 · Where a new mockup comes from, and the link to its spec
+- [x] **Three large cards when creating: free mockup, from an SDLC document (intent or spec, born linked), or an imported text; the link shows on the mockup and on the spec, and a spec has a "Create mockup" button** · decided by the owner (2026-12-09)
+  - **+** The link is chosen at the start, not hidden in a menu afterwards.
+  - **+** Same model as the setup and add-project wizards.
+  - **−** One more step before the description.
+
+> [!TIP]
+> Built in #504.

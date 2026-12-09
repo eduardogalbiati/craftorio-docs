@@ -1,6 +1,6 @@
 ---
 item: 2026-11-29-modular-monolith
-issue: "#172 (sub-issues #173 a #180, mais o sub-épico #482 com as 10 fases de front-end #239 a #248)"
+issue: "#172 (sub-issues #173 a #180 e as continuações #498, #499, #507, #508, #520 a #523, #528; o frontend tem o próprio épico #482 desde 09/12)"
 doc_stage: build
 status: accepted          # aceito pelo dono (engenheiro / tech lead) em 29/11/2026
 spec: spec.md (signed off)

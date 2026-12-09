@@ -1611,7 +1611,7 @@ var TR={'começa':'starts','O código do Craftorio em módulos com contrato, par
 'criadas':'created','entregues':'delivered','últimas 24 horas':'last 24 hours','entregues em 24 horas':'delivered in 24 hours','{0} em 24 h':'{0} in 24 h','entregue nas últimas 24 horas':'delivered in the last 24 hours','entregas em 24 horas':'deliveries in 24 hours','1 entrega em 24 horas':'1 delivery in 24 hours','{0} entregas em 24 horas':'{0} deliveries in 24 hours','Nada entregue nas últimas 24 horas.':'Nothing delivered in the last 24 hours.','Nenhuma entrega das últimas 24 horas pertence a uma iniciativa: são correções e polimento.':"None of the last 24 hours' deliveries belongs to an initiative: they are fixes and polish.",'Abrir quadro de partidas':'Open the departure board','Fechar quadro de partidas':'Close the departure board','farol amarelo: parado num gate, esperando uma pessoa':'yellow headlight: stopped at a gate, waiting for a person',
 'Quadro de partidas':'Departure board','Ao vivo':'Live','Últimas 48 h':'Last 48 h','Modo do mapa':'Map mode','Reproduzir':'Play','Pausar':'Pause','Reproduzir de novo':'Play again',
 'Momento da gravação':'Moment of the recording','gravação das últimas 48 horas':'recording of the last 48 hours','gravação das últimas {0} horas':'recording of the last {0} hours',
-'em 30 s':'in 30 s','velocidade da reprodução':'playback speed','gravação':'recording','a próxima issue de cada slot, quando sai e por quê':'the next issue for each slot, when it leaves and why','{0} desativada: liberação manual':'{0} disabled: released by hand','espera a etapa anterior: {0}':'waits for the previous stage: {0}','espera a etapa anterior':'waits for the previous stage','sozinha na branch: espera {0}':'alone on the branch: waits for {0}','divide a branch: espera {0}':'shares the branch: waits for {0}','espera um slot livre':'waits for a free slot','nada previsto depois de {0}':'nothing planned after {0}','nada previsto':'nothing planned','sai {0}':'leaves {0}','sem previsão de horário':'no time forecast',
+'em {0} s':'in {0} s','velocidade da reprodução':'playback speed','gravação':'recording','a próxima issue de cada slot, quando sai e por quê':'the next issue for each slot, when it leaves and why','{0} desativada: liberação manual':'{0} disabled: released by hand','espera a etapa anterior: {0}':'waits for the previous stage: {0}','espera a etapa anterior':'waits for the previous stage','sozinha na branch: espera {0}':'alone on the branch: waits for {0}','divide a branch: espera {0}':'shares the branch: waits for {0}','espera um slot livre':'waits for a free slot','nada previsto depois de {0}':'nothing planned after {0}','nada previsto':'nothing planned','sai {0}':'leaves {0}','sem previsão de horário':'no time forecast',
 'Fim previsto com fluxo contínuo {0}; com a regra de hoje, {1}. O fluxo contínuo é uma ideia: o engine ainda roda uma etapa por vez.':"Forecast end with continuous flow {0}; with today's rule, {1}. Continuous flow is an idea: the engine still runs one stage at a time.",'Fim previsto {0}. Com fluxo contínuo seria {1}.':'Forecast end {0}. With continuous flow it would be {1}.','Supõe que cada etapa desativada é liberada assim que chega a vez dela (barra âmbar).':'Assumes each disabled stage is released as soon as its turn comes (amber bar).','A posição de cada trem é a hora prevista de saída. Duração prevista: a mediana real por complexity ({0} runs); quando a complexity não tem histórico, é uma estimativa (o popover avisa).':"Each train sits at its predicted departure time. Predicted duration: the real median per complexity ({0} runs); for a complexity with no history it is an estimate (the popover says so).",'{0} já passou da mediana da sua complexity.':'{0} is already past the median for its complexity.','Fora da previsão: {0} aguarda {1}, que não está no roadmap.':'Not in the forecast: {0} waits for {1}, which is not on the roadmap.','Sem previsão de horário nestes dados: só a ordem.':'No time forecast in this data: the order only.',
 'Regra de despacho':'Dispatch rule','Hoje: uma etapa por vez':'Today: one stage at a time','Fluxo contínuo (ideia)':'Continuous flow (idea)','sai {0}, termina {1}':'leaves {0}, ends {1}','complexity sem histórico: a duração é uma estimativa':'complexity with no history: the duration is an estimate','depende de {0}':'depends on {0}','engatada no trem que está rodando: sai quando ele terminar':'coupled to the train running now: leaves when it ends','engatada no trem da frente: sai quando ele terminar':'coupled to the train ahead: leaves when it ends','fim {0}':'end {0}','livre: nada previsto':'free: nothing planned','nada na fila':'nothing in the queue',
 'Slot livre. A próxima dele é a {0}, {1}.':'Free slot. Its next one is {0}, {1}.','Slot livre. A próxima dele é a {0}.':'Free slot. Its next one is {0}.','Slot livre: nada previsto para ele.':'Free slot: nothing planned for it.',
@@ -2330,7 +2330,7 @@ function palette(){
   N=MF.slots.length;
 }
 function still(){return reduce||OFF;}
-/* while a replay plays, "now" for the map is the replayed time and every animation runs 4 times faster (owner 2026-12-09) */
+/* while a replay plays, "now" for the map is the replayed time and every animation runs about 3 times faster (owner 2026-12-09) */
 var RPL=null,TSCALE=1;function NOWMS(){return RPL?RPL.T:Date.now();}
 
 /* ---- tweens: every animated quantity on the map is one of these. A new state only retargets them. ---- */
@@ -2392,13 +2392,24 @@ function diffMap(old,nf){
   syncList(D.free,Y.ready.free,function(i){return i;});
   if(D.unl.id!==Y.ready.unlocked){if(Y.ready.unlocked){D.unl.id=Y.ready.unlocked;to(D.unl.a,1,450);}else to(D.unl.a,0,450);}
   var anyDelivery=false,wasDelivered=function(id){return nf.delivered.list.some(function(x){return x.n===id;})&&!old.delivered.list.some(function(x){return x.n===id;});};
+  /* an issue that is on another line now (a new run of it took another line): its train slides across, it never
+     vanishes from one line to appear on the other (owner 2026-12-09) */
+  var oldAt={},newAt={},relined={},id0;D.slots.forEach(function(d,l){if(d.id)oldAt[d.id]=l;});nf.slots.forEach(function(x,l){if(x)newAt[x.n]=l;});
+  for(id0 in oldAt)if(newAt[id0]!=null&&newAt[id0]!==oldAt[id0]){var od=D.slots[oldAt[id0]];relined[id0]={from:oldAt[id0],u:val(od.u),a:val(od.a)};}
   nf.slots.forEach(function(ns,l){var d=D.slots[l],nid=ns?ns.n:null,wait=0;if(!d)return;
-    if(d.id&&d.id!==nid){ /* the train on this line left: delivered (runs to the terminus) or removed (fades) */
-      var g={n:d.id,u:tw(val(d.u)),a:tw(val(d.a)),ok:wasDelivered(d.id)||nf.delivered.today>old.delivered.today};
-      if(g.ok){to(g.u,uT(),1900);to(g.a,0,260,1700);anyDelivery=true;wait=900;}else to(g.a,0,500);
-      d.ghosts.push(g);d.id=null;to(d.a,0,1);to(d.gate,0,300);}
-    if(!d.id&&nid){ /* a new run enters its line from the yard */
-      d.id=nid;d.s=ns.label;d.st=ns.stage;d.u=tw(uS());to(d.u,ns.stage,1300+350*ns.stage,wait+250);d.a=tw(0);to(d.a,1,300,wait+250);to(d.solid,1,700,wait);
+    if(d.id&&d.id!==nid){
+      if(relined[d.id]){d.id=null;to(d.a,0,1);to(d.gate,0,300);}   /* it goes on, on its new line */
+      else{ /* the train on this line left: delivered (runs to the terminus) or stopped (fades where it was) */
+        var g={n:d.id,u:tw(val(d.u)),a:tw(val(d.a)),ok:wasDelivered(d.id)||nf.delivered.today>old.delivered.today};
+        if(g.ok){to(g.u,uT(),1900);to(g.a,0,260,1700);anyDelivery=true;wait=900;}else to(g.a,0,900);
+        d.ghosts.push(g);d.id=null;to(d.a,0,1);to(d.gate,0,300);}}
+    if(!d.id&&nid&&relined[nid]){var mv=relined[nid];
+      d.id=nid;d.s=ns.label;d.st=ns.stage;d.u=tw(mv.u);if(Math.abs(mv.u-ns.stage)>0.01)to(d.u,ns.stage,1700,600);d.a=tw(mv.a);
+      d.mv={from:mv.from,k:tw(0)};to(d.mv.k,1,700);to(d.solid,1,500);to(d.gate,ns.gate?1:0,500,700);}
+    else if(!d.id&&nid){ /* a new run enters its line: a wagon of the yard drives along its track to the junction first */
+      var yw=null,k0;for(k0 in D.pl){var e0=D.pl[k0];if(!e0.gone&&!e0.dep&&e0.c&&e0.c.n.indexOf(nid)>=0){yw=e0;break;}}
+      if(yw){yw.dep={l:l,p:tw(0)};to(yw.dep.p,1,DEP_MS,wait);wait+=DEP_MS;}
+      d.id=nid;d.s=ns.label;d.st=ns.stage;d.u=tw(uS());to(d.u,ns.stage,1300+350*ns.stage,wait+(yw?0:250));d.a=tw(0);to(d.a,1,yw?1:300,wait+(yw?0:250));to(d.solid,1,700,wait);
       to(d.gate,ns.gate?1:0,500,wait+1600);}
     else if(d.id&&nid){ /* same run: glide to the new station, turn the gate on or off */
       var moved=ns.stage!==d.st;if(moved){to(d.u,ns.stage,1700);d.st=ns.stage;}
@@ -2513,7 +2524,7 @@ function syncPlan(intro){
     if(!e||e.gone){e=D.pl[c.k]={a:tw(a),b:tw(b),s:tw(c.s),al:tw(0)};to(e.al,1,500,intro?650+i*70:150);}
     else{if(e.a.b!==a)to(e.a,a,800);if(e.b.b!==b)to(e.b,b,800);if(e.s.b!==c.s)to(e.s,c.s,800);}
     e.c=c;});
-  Object.keys(D.pl).forEach(function(k){var e=D.pl[k];if(!ids[k]&&!e.gone){e.gone=true;to(e.al,0,450);}});
+  Object.keys(D.pl).forEach(function(k){var e=D.pl[k];if(!ids[k]&&!e.gone){e.gone=true;if(!e.dep)to(e.al,0,450);}});   /* a departing wagon fades at the junction */
   var hz=planHorizon(PL);if(!D.plH)D.plH=tw(hz);else if(D.plH.b!==hz)to(D.plH,hz,900);
   boardKey='';
 }
@@ -2655,9 +2666,20 @@ function parked(x,y,lit){var body=OFF?'#2b3142':GRAPH;
   if(!vert){rr(x-17,y-10,34,20,10,body,T.text,1.8);lamp(x+8,y,lit);}
   else{rr(x-10,y-16,20,32,10,body,T.text,1.8);lamp(x,y+7,lit);}
 }
+/* a wagon leaving the yard for its line (owner 2026-12-09): along the polyline pts by its progress, its headlight green
+   (it runs now), round on the diagonal like a train on a fan; it fades in the last stretch, where the train takes over */
+var DEP_MS=1100;
+function depDraw(e,pts,A){var P=val(e.dep.p),L=[],tot=0,i;for(i=1;i<pts.length;i++){var sl=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);L.push(sl);tot+=sl;}
+  var want=P*tot,q=pts[0],diag=false;for(i=1;i<pts.length;i++){if(want<=L[i-1]||i===pts.length-1){var f=L[i-1]?Math.min(1,want/L[i-1]):1;q=[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f];
+    diag=Math.abs(pts[i][0]-pts[i-1][0])>1&&Math.abs(pts[i][1]-pts[i-1][1])>1;break;}want-=L[i-1];}
+  var a=A*(P>0.9?Math.max(0,(1-P)/0.1):1);if(a<=0.01)return;
+  train(0,q,GRAPH,a,diag,T.green);if(!diag){ctx.globalAlpha=a;if(vert)tx(e.c.n.join('+'),q[0]-16,q[1]-6,'600 10.5px '+MONO,T.text,'right','middle');else trainNum(e.c.n.join('+'),q[0],q[1]-17,T.text);}
+  ctx.globalAlpha=A;}
 function depart(){
   var m=M,F=FACTORY,PL=D.plInfo||planOf(F),now=NOWMS()/EPM,n=Math.max(N,1),hz=D.plH?val(D.plH):planHorizon(PL),A=val(D.yA[2]),k,i,OR=LAMP;
-  var list=[];for(k in D.pl){var e=D.pl[k];if(e.gone&&settled(e.al)){delete D.pl[k];continue;}list.push(e);}
+  var list=[],deps=[];for(k in D.pl){var e=D.pl[k];
+    if(e.dep){if(settled(e.dep.p)&&val(e.dep.p)>=1){delete D.pl[k];continue;}deps.push(e);continue;}
+    if(e.gone&&settled(e.al)){delete D.pl[k];continue;}list.push(e);}
   list.sort(function(p,q){return val(p.a)-val(q.a);});
   var front={};PL.cars.forEach(function(c){var f=front[c.s];if(!f||c.a<f.a)front[c.s]=c;});
   var onTrack=[];for(i=0;i<n;i++)onTrack.push(PL.cars.some(function(c){return c.s===i;}));
@@ -2700,13 +2722,16 @@ function depart(){
       if(c.cplRun&&lastX[k2]==null)poly([[x+17,y],[X0-2,y]],T.text,1.5,[2,4],'butt');
       if(held(c))poly([[x+24,y-13],[x+24,y+13]],T.amber,3,null,'butt');
       if(c.cpl&&lastX[k2]!=null){poly([[x+17,y],[fx,y]],T.text,3,null,'butt');circ((x+17+fx)/2,y,3,T.text);}
-      parked(x,y,blocked?OR:null);
+      parked(x,y,blocked?OR:null);e.lx=x;e.ly=y;
       trainNum(c.n.join('+'),x,y-17,T.text);
       if(PL.timed){var tl=val(e.a)<=now+1?(LANG==='en'?'now':'agora'):hm10(val(e.a)*EPM),hw=tW(tl,'10.5px '+MONO)/2+3;
         if(row1[k2]==null||x+hw<=row1[k2]){tx(tl,x,y+22,'10.5px '+MONO,T.muted,'center','middle');row1[k2]=x-hw;}
         else if(row2[k2]==null||x+hw<=row2[k2]){tx(tl,x,y+35,'10.5px '+MONO,T.muted,'center','middle');row2[k2]=x-hw;}}
       lastX[k2]=x;
       PHIT.push({x0:x-19,x1:x+19,y0:y-25,y1:y+11,c:c});});
+    ctx.globalAlpha=A;
+    deps.forEach(function(e){var sx=e.lx!=null?e.lx:X0-18,sy=e.ly!=null?e.ly:ty(e.c.s),dy=Math.abs(sy-cy);
+      depDraw(e,[[sx,sy],[Math.max(sx,EX-dy),sy],[EX,cy],[m.xs,cy]],A);});
     ctx.globalAlpha=A;
     /* more trains than fit: a count on the track, before the first one drawn */
     for(k in over){var oy=ty(+k),ot='+'+over[k],ow=tW(ot,'600 11px '+SANS)+12;rr(XL-14-ow/2,oy-8,ow,16,8,'#141821',T.line2,1);tx(ot,XL-14,oy+0.5,'600 11px '+SANS,T.muted,'center','middle');}
@@ -2737,13 +2762,16 @@ function depart(){
       if(c.cplRun&&lastY[k2]==null)poly([[x,y+16],[x,Y0-2]],T.text,1.5,[2,4],'butt');
       if(held(c))poly([[x-13,y+23],[x+13,y+23]],T.amber,3,null,'butt');
       if(c.cpl&&lastY[k2]!=null){poly([[x,y+16],[x,fy]],T.text,3,null,'butt');circ(x,(y+16+fy)/2,3,T.text);}
-      parked(x,y,blocked?OR:null);
+      parked(x,y,blocked?OR:null);e.lx=x;e.ly=y;
       /* number and time on the side of the track away from the hours' column */
       var sd=x<vcol?-1:1,lx=x+16*sd,la=sd<0?'right':'left';
       tx(c.n.join('+'),lx,y-6,'600 10.5px '+MONO,T.text,la,'middle');
       if(PL.timed)tx(val(e.a)<=now+1?(LANG==='en'?'now':'agora'):hm10(val(e.a)*EPM),lx,y+8,'10.5px '+MONO,T.muted,la,'middle');
       lastY[k2]=y;
       PHIT.push({x0:sd<0?x-62:x-11,x1:sd<0?x+11:x+62,y0:y-17,y1:y+17,c:c});});
+    ctx.globalAlpha=A;
+    deps.forEach(function(e){var sx=e.lx!=null?e.lx:vx(e.c.s),sy=e.ly!=null?e.ly:Y0-18,dx=Math.abs(sx-cx);
+      depDraw(e,[[sx,sy],[sx,Math.max(sy,JY-dx)],[cx,JY],[cx,m.As]],A);});
     ctx.globalAlpha=A;
     for(k in over2){var qx=vx(+k),qt='+'+over2[k],qw=tW(qt,'600 11px '+SANS)+12;rr(qx-qw/2,YT-14,qw,16,8,'#141821',T.line2,1);tx(qt,qx,YT-5.5,'600 11px '+SANS,T.muted,'center','middle');}
     if(!total){var nt2=T_('nada na fila'),nw2=tW(nt2,'12.5px '+SANS),ny=(YT+Y0)/2;rr(cx-nw2/2-8,ny-10,nw2+16,20,4,'#141821');tx(nt2,cx,ny+0.5,'12.5px '+SANS,T.muted,'center','middle');}
@@ -2936,6 +2964,7 @@ function draw(){
       if(F.rel)pill(p[0],p[1]-(vert?35:36),[[gh.n,'600 12.5px '+MONO,gh.ok?T.green:c2]],gh.ok?rgba(T.green,0.6):c2,ga);
       else{ctx.globalAlpha=ga;trainNum(gh.n,p[0],p[1]-(vert?25:17),gh.ok?T.green:T.text);ctx.globalAlpha=1;}}
     if(!d2.id||d2.al<=0.01)continue;p=at(l,d2.av);
+    if(d2.mv){var mk2=val(d2.mv.k);if(mk2<1){var pa=at(d2.mv.from,d2.av);p=[pa[0]+(p[0]-pa[0])*mk2,pa[1]+(p[1]-pa[1])*mk2];}else d2.mv=null;}
     var fxv=F.rel?val(d2.fix):0;
     if(F.rel){cars(d2,fxv);if(fxv>0.001){var LG2=loopGeo();p=[p[0]+(LG2.L[0]-p[0])*fxv,p[1]+(LG2.L[1]-p[1])*fxv];}}
     var onDiag=(d2.av<m.As+Math.abs(offs(l))-1);
@@ -3057,7 +3086,7 @@ setInterval(poll,LIVE_EVERY);setTimeout(poll,200);
    then only the top-level keys that changed. "Últimas 48 h" loads it and stops at its first moment; play runs it in
    30 seconds with its own clock (the map's "now"), the timeline seeks, "Ao vivo" brings the live data back.
    The switch only shows when the file exists. */
-var RPL_MS=30000,fmode=$('f-mode'),fpp=$('f-pp'),fcam=$('f-cam'),tmi=$('f-tmico');
+var RPL_MS=60000,fmode=$('f-mode'),fpp=$('f-pp'),fcam=$('f-cam'),tmi=$('f-tmico');
 function histUrl(){return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||!/^https?:/.test(LIVE_URL)?'factory-48h.test.json':LIVE_URL.replace(/factory\.json$/,'factory-48h.json');}
 function recHours(){return RPL?Math.max(1,Math.round((RPL.t1-RPL.t0)/3600e3)):48;}
 function recLabels(){if(!fmode)return;
@@ -3065,8 +3094,8 @@ function recLabels(){if(!fmode)return;
   fmode.setAttribute('aria-label',T_('Modo do mapa'));
   var st=fpp.getAttribute('data-s'),lab=T_(st==='pause'?'Pausar':st==='again'?'Reproduzir de novo':'Reproduzir');fpp.setAttribute('aria-label',lab);fpp.title=lab;
   fcam.setAttribute('aria-label',T_('Momento da gravação'));
-  /* the speed: the recorded time over the 30 seconds it plays in (48 hours: 5.760 times) */
-  if(RPL){var h=recHours();$('f-pl').textContent=(h>=47?T_('gravação das últimas 48 horas'):F_('gravação das últimas {0} horas',h))+' '+T_('em 30 s');
+  /* the speed: the recorded time over the 60 seconds it plays in (48 hours: 2.880 times) */
+  if(RPL){var h=recHours();$('f-pl').textContent=(h>=47?T_('gravação das últimas 48 horas'):F_('gravação das últimas {0} horas',h))+' '+F_('em {0} s',RPL_MS/1000);
     $('f-psp').textContent=fmt((RPL.t1-RPL.t0)/RPL_MS)+'×';$('f-psp').title=T_('velocidade da reprodução');}
   placeTm();}
 /* the hidden test icon stays just left of the switch */
@@ -3087,7 +3116,7 @@ function recEnter(){
     b.classList.remove('wait');var fr=h&&h.frames;if(!fr||fr.length<2)return;
     var t1=h.to||fr[fr.length-1].t,t0=Math.max(fr[0].t,t1-48*3600e3);
     RPL={fr:fr,i:-1,st:{},t0:t0,t1:t1,T:t0,pos:0,play:false,s0:0,p0:0,live:FACTORY,prev:PREVIEW,uptime:FACTORY.uptime};
-    PREVIEW=true;TSCALE=0.25;fpp.setAttribute('data-s','play');camBuild();modeUI();recAt(0);RPL.timer=setInterval(recTick,60);
+    PREVIEW=true;TSCALE=0.35;fpp.setAttribute('data-s','play');camBuild();modeUI();recAt(0);RPL.timer=setInterval(recTick,60);
   }).catch(function(){b.classList.remove('wait');});
 }
 /* the state at a moment of the recording: frames are applied forward; going back starts again from the first */

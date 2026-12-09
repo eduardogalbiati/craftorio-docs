@@ -1,7 +1,7 @@
 ---
 item: 2026-12-08-fast-execution
 title: Execução rápida e escalável
-summary: "Mais issues entregues por hora e por dólar: testes, módulos, workers, agendamento, custo por passo, modelos."
+summary: "Mais issues entregues por hora e por dólar: testes, módulos, agendamento, custo por passo, modelos."
 issue: "eduardogalbiati/craftorio#457"
 doc_stage: plan
 status: proposed
@@ -12,7 +12,6 @@ source: milestone.md (English)
 depends_on:
   - 2026-12-08-tests-tab
   - 2026-11-29-modular-monolith
-  - 2026-12-06-horizontal-scaling
   - 2026-12-02-project-templates
 stage: intent
 stage_guess: false
@@ -21,7 +20,6 @@ kind: milestone
 issues:
   - eduardogalbiati/craftorio#457
   - eduardogalbiati/craftorio#454
-  - eduardogalbiati/craftorio#373
   - eduardogalbiati/craftorio#172
   - eduardogalbiati/craftorio#450
   - eduardogalbiati/craftorio#456
@@ -53,8 +51,7 @@ Cada um desses pontos tem o seu intent. Juntos, eles são um objetivo só: mais 
 |---|---|---|
 | **Ver e melhorar os testes** | Uma aba Testes com a cobertura e um passo a passo para refatorar e organizar os testes, um agente que propõe melhorias com os ganhos, testes novos isolados por regra | [Aba Testes](../2026-12-08-tests-tab/intent.pt-BR.md) · #454, #455 |
 | **Módulos com contrato** | O Craftorio em módulos, testes por módulo; o formato que os modelos de projeto seguem | [Monólito modular](../2026-11-29-modular-monolith/intent.md) · #172 |
-| **Workers** | Passos determinísticos em outras máquinas, com os agentes locais | [Escala horizontal](../2026-12-06-horizontal-scaling/intent.md) · #373, #380 |
-| **Agendamento sem conflito** | Links de dependência, nada de runs em paralelo nos mesmos arquivos, todas as vagas ocupadas | #381, #379 (dentro da #373); [Fluxo contínuo](../2026-12-08-continuous-flow/intent.pt-BR.md) · #464 |
+| **Agendamento sem conflito** | Links de dependência, nada de runs em paralelo nos mesmos arquivos, todas as vagas ocupadas | #381, #379; [Fluxo contínuo](../2026-12-08-continuous-flow/intent.pt-BR.md) · #464 |
 | **Custo por passo** | O modelo de melhor custo por passo, medido; o desenvolvimento no Opus | #450 |
 | **Projetos novos já otimizados** | Modelos com módulos, testes prontos para rodar em paralelo e a aba Testes funcionando | [Modelos de projeto](../2026-12-02-project-templates/intent.md) · #456 |
 
@@ -63,7 +60,7 @@ Cada um desses pontos tem o seu intent. Juntos, eles são um objetivo só: mais 
 1. **Agendamento** (a #381 está rodando): acaba com os conflitos entre runs em paralelo.
 2. **Testes novos já saem isolados** (#455): o test writer e o revisor garantem testes unitários com dependências mockadas e E2E por módulo, para nada piorar.
 3. **A aba Testes** (#454): a cobertura e depois a refatoração guiada dos testes existentes mantendo a cobertura, com os ganhos previstos.
-4. **Workers para os passos determinísticos** (#380, depois a #373).
+4. **Workers em outras máquinas** fazem parte do Craftorio Team / Enterprise.
 5. **Modelos de projeto** (#456).
 
 A refatoração em módulos (#172) corre em paralelo, como a aplicação no próprio Craftorio. A ordem é uma proposta para o dono confirmar.

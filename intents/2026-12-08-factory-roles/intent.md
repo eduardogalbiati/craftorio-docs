@@ -38,7 +38,7 @@ Craftorio already has three agents that could own them: the **Oracle** (the mast
 | **Product Owner** | what runs and when: backlog, dependencies, priority, filling slots, replanning on a schedule | order and dispatch inside the policy | scheduling an epic the owner left off; a bug that jumps the queue; a priority conflict |
 | **Supervisor** | how each run goes: failures, gates, stuck runs, resume or retry | recovering a run; answering a test-failure gate with continue | a workflow that is wrong for the issue; a bug in Craftorio itself; anything that changes the roadmap |
 | **Engine** (no AI) | the mechanical part of a run: push the destination branch, close the issues, publish the status | everything, deterministically | when it fails, it tells the Oracle |
-| **Machine daemon** (no AI) | the machine: the engine's health, restarts, updates, memory, and the report to the system administrator | everything, deterministically, by the policy | reports every incident to the admin and to the Oracle |
+| **Machine daemon** (no AI) | the machine: the engine's health, restarts, updates, memory, and the report to the owner | everything, deterministically, by the policy | reports every incident to the owner and to the Oracle |
 
 - The PO and the Supervisor may call the Oracle, the same way the Oracle calls them (`request_agent`). The Oracle still never changes anything itself: it routes each change to its owner.
 - **A bug in the project vs a bug in Craftorio.** A bug in the project the factory works on (an imported project, or Craftorio when it works on itself) that blocks the roadmap jumps the queue; any other bug goes to its epic, off the roadmap. That call is the PO's. A bug in Craftorio found while working on someone's project is not that project's: it becomes an issue for Craftorio (or a notice to whoever maintains it), and the project goes on with a workaround. That call is the Supervisor's, decided with the Oracle.
@@ -94,8 +94,8 @@ The watch over the engine should not live in the engine, nor in the desktop app,
 
 - **Watches** the engine of its machine: is it answering, are its runs moving, how are memory, disk and the account's limit.
 - **Acts** on the mechanical part, by the policy: restarts a frozen engine (and WSL, when the engine lives there), lowers concurrency after an out-of-memory, updates the engine between runs and never in the middle of one, and rolls back if the new version does not start.
-- **Reports to a system administrator:** the machine's health, each incident and what it did about it, on a status channel the admin follows (a screen in the app, the phone, an e-mail or a webhook). The admin may be the owner on one computer, or someone looking after several machines of a team.
-- **Several machines:** with workers on other machines (2026-12-06-horizontal-scaling), each machine runs its daemon, and the admin sees them all in one place. The Oracle reads the daemons' reports, but the daemon does not depend on the Oracle or on AI: it keeps working when the engine or the account is down.
+- **Reports to the owner:** the machine's health, each incident and what it did about it, in the app and on the phone.
+- **Several machines and an administrator's console** (fleet view, costs per team) are part of Craftorio Team / Enterprise.
 
 ## Running on other computers
 

@@ -25,7 +25,7 @@ O Craftorio já tem três agentes que poderiam ser donos delas: o **Oracle** (o 
 | **Product Owner** | o que roda e quando: backlog, dependências, prioridade, preencher slots, replanejar de tempos em tempos | ordem e despacho dentro da política | agendar um épico que o dono deixou fora; bug que fura a fila; conflito de prioridade |
 | **Supervisor** | como cada run anda: falhas, gates, runs paradas, retomar ou refazer | recuperar a run; responder gate de falha de teste com continuar | workflow errado para a issue; bug do próprio Craftorio; algo que mude o roadmap |
 | **Engine** (sem IA) | a parte mecânica de uma run: enviar a branch de destino, fechar as issues, publicar o status | tudo, de forma determinística | quando falhar, avisa o Oracle |
-| **Daemon da máquina** (sem IA) | a máquina: a saúde do engine, reinícios, atualizações, memória, e o relato ao administrador do sistema | tudo, de forma determinística, pela política | relata cada incidente ao administrador e ao Oracle |
+| **Daemon da máquina** (sem IA) | a máquina: a saúde do engine, reinícios, atualizações, memória, e o relato ao dono | tudo, de forma determinística, pela política | relata cada incidente ao dono e ao Oracle |
 
 - O PO e o Supervisor podem acionar o Oracle, do mesmo jeito que o Oracle aciona os dois (`request_agent`). O Oracle continua sem mudar nada sozinho: encaminha cada mudança ao dono dela.
 - **Bug do projeto ou bug do Craftorio.** Um bug do projeto em que a fábrica trabalha (um projeto importado, ou o Craftorio quando trabalha em si mesmo) que trava o roadmap fura a fila; os demais vão para o épico deles, fora do roadmap. Essa decisão é do PO. Um bug do Craftorio encontrado enquanto ele trabalha no projeto de alguém não é desse projeto: vira uma issue para o Craftorio (ou um aviso a quem o mantém), e o projeto segue com um contorno. Essa decisão é do Supervisor, junto com o Oracle.
@@ -81,15 +81,15 @@ A vigilância do engine não deve morar no engine, nem no app desktop, que pode 
 
 - **Vigia** o engine da sua máquina: se responde, se as runs andam, como estão memória, disco e o limite da conta.
 - **Age** na parte mecânica, pela política: reinicia um engine travado (e o WSL, quando o engine mora nele), baixa a concorrência depois de falta de memória, atualiza o engine entre runs e nunca no meio de uma, e volta a versão se a nova não subir.
-- **Relata a um administrador do sistema:** a saúde da máquina, cada incidente e o que fez a respeito, num canal que o administrador acompanha (uma tela no app, o celular, um e-mail ou um webhook). O administrador pode ser o dono num computador só, ou alguém cuidando de várias máquinas de um time.
-- **Várias máquinas:** com workers em outras máquinas (2026-12-06-horizontal-scaling), cada máquina roda o seu daemon, e o administrador vê todas num lugar só. O Oracle lê os relatos dos daemons, mas o daemon não depende do Oracle nem de IA: continua funcionando quando o engine ou a conta caem.
+- **Relata ao dono:** a saúde da máquina, cada incidente e o que fez a respeito, no app e no celular.
+- **Várias máquinas e um console do administrador** (visão da frota, custos por time) fazem parte do Craftorio Team / Enterprise.
 
 ## Rodar em outros computadores
 
 - **Nada de WSL nem de shell no produto.** O vigia de hoje é `wsl --shutdown` mais uma tarefa agendada do Windows, e os ajudantes são scripts bash. No produto, o daemon é Node e se instala como serviço do próprio sistema: uma unidade de usuário do systemd no Linux, um agente do launchd no macOS, um serviço ou tarefa agendada no Windows. Reiniciar o WSL é um adaptador entre outros.
 - **O app desktop** mostra o estado do daemon e pode instalar ou consertar, mas a fábrica não precisa do app aberto.
 - **Política e registro de decisões** ficam na pasta do workspace, então vão junto com ela e são iguais em qualquer sistema.
-- **Notificações** passam pelos canais do próprio Craftorio (notificação do desktop, os gates do celular, o canal do administrador), não por uma ferramenta do sistema.
+- **Notificações** passam pelos canais do próprio Craftorio (notificação do desktop, os gates do celular), não por uma ferramenta do sistema.
 
 ## Fora do escopo
 

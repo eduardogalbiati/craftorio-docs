@@ -9,7 +9,6 @@ date: 2026-12-08
 translation: intent.pt-BR.md
 depends_on:
   - 2026-12-08-fast-execution       # the initiative this belongs to (#457)
-  - 2026-12-06-horizontal-scaling   # more slots once workers exist
 stage: intent
 stage_guess: false
 visibility: public

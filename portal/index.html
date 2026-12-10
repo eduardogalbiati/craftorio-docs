@@ -1236,8 +1236,8 @@ html,body{overflow-x:clip}
   <div class="lanes">
     <div class="lcol"><div class="lhd"><i style="border:1.5px dashed #8a91a3"></i><b id="r-ndesign"></b><span>aguardando design</span></div>
       <div class="card lane"><p>entram quando os mockups forem aprovados</p><div id="r-design"></div></div></div>
-    <div class="lcol"><div class="lhd"><i style="background:repeating-linear-gradient(135deg,var(--warn) 0 3px,#6b5a12 3px 6px)"></i><b id="r-npaused"></b><span>pausadas</span></div>
-      <div class="card lane"><p>fora do roadmap por enquanto</p><div id="r-paused"></div></div></div>
+    <div class="lcol"><div class="lhd"><i style="background:repeating-linear-gradient(135deg,#8a91a3 0 3px,#3b404c 3px 6px)"></i><b id="r-npaused"></b><span>aguardando</span></div>
+      <div class="card lane"><p>no roadmap, depois da release</p><div id="r-paused"></div></div></div>
     <div class="lcol"><div class="lhd"><i style="background:#7f879b"></i><b id="r-ready"></b><span>na fila</span><small id="r-eta-card" hidden><b id="r-eta"></b> para esvaziar</small></div>
       <div class="card lane"><p>entram quando um slot abre</p><div id="r-queue"></div></div></div>
     <div class="lcol"><div class="lhd"><i style="background:var(--acc)"></i><b id="r-slots"></b><span>rodando</span><div class="sq" id="r-sq"></div></div>
@@ -1527,7 +1527,7 @@ var TR={'começa':'starts','O código do Craftorio em módulos com contrato, par
 'Na fila':'In the queue','entram quando um slot abre':'enter when a slot opens','Conflito de teste vai ao test writer':'Test conflicts go to the test writer','depois da #370, entregue':'after #370, delivered',
 'Limite de contexto como proteção':'Context limit as a safeguard','depois da #252':'after #252','Fila de runs na tela Runs':'Run queue on the Runs screen','Textos sem cara de IA':'Text that does not read as AI','depois da #309':'after #309',
 'Aguardando design':'Waiting for design','entram quando os mockups forem aprovados':'enter once the mockups are approved','Autor responde revisões sozinho':'Author answers reviews by itself','Revisar PRs de colegas':'Review colleagues\' PRs',
-'depois da #435':'after #435','Seção Pull requests':'Pull requests section','depois da #434':'after #434','Pausado':'Paused','fora do roadmap por enquanto':'off the roadmap for now',
+'depois da #435':'after #435','Seção Pull requests':'Pull requests section','depois da #434':'after #434','Pausado':'Paused','no roadmap, depois da release':'on the roadmap, after the release',
 'Congelar mockups na aprovação do plano':'Freeze mockups when the plan is approved','Validar telas contra os mockups':'Validate screens against the mockups','Mockups: ajustes de layout':'Mockups: layout adjustments','da etapa Mockups':'from the Mockups stage',
 'Cadeia de dependências da fila':'Dependency chain of the queue','cada uma espera a anterior':'each one waits for the previous','rebase quando a main anda':'rebase when main moves','conflito de teste':'test conflict',
 'próxima a entrar':'next to enter','limite de contexto':'context limit','textos sem cara de IA':'text that does not read as AI',
@@ -1652,7 +1652,7 @@ var TR={'começa':'starts','O código do Craftorio em módulos com contrato, par
 'O fechamento garantido':'The close is guaranteed','Conectores e o atualizador do tracker':'Connectors and the tracker updater','Linear e fallback por MCP':'Linear and an MCP fallback','O assistente de configuração':'The configuration assistant',
 'issues de fora chegam às runs como spec':'outside issues reach runs as a spec','limpeza do histórico no fim da run':'history cleanup at the end of the run','revisão de PRs de pessoas':'review of people\'s PRs','épico de melhorias de workflows':'workflow improvements epic',
 /* roadmap, rendered from the data */
-'{0} de {1}':'{0} of {1}','pausadas':'paused','na fila':'in the queue','para esvaziar':'to empty','~{0} h':'~{0} h','~{0} dias':'~{0} days','Nenhuma run agora':'No run right now','Fila vazia':'Empty queue','Nada aguardando design':'Nothing waiting for design','Nada pausado':'Nothing paused',
+'{0} de {1}':'{0} of {1}','aguardando':'on hold','na fila':'in the queue','para esvaziar':'to empty','~{0} h':'~{0} h','~{0} dias':'~{0} days','Nenhuma run agora':'No run right now','Fila vazia':'Empty queue','Nada aguardando design':'Nothing waiting for design','Nada aguardando':'Nothing on hold',
 'depois da {0}':'after {0}','depois da {0}, entregue':'after {0}, delivered','entregue':'delivered','Release {0} · {1} entregas':'Release {0} · {1} deliveries',
 'Tudo o que foi entregue desde a última release.':'Everything delivered since the last release.',
 /* data-driven Iniciativas, Histórico and item page */
@@ -1887,7 +1887,7 @@ function renderRoadmap(inst){
   Y.ready.free.forEach(function(n){items.push({id:n,h:rcHTML(n,titleOf(n),'')});});
   syncRows($('r-queue'),items,'rc',T_('Fila vazia'),inst);
   syncRows($('r-design'),Y.design.slice().reverse().map(function(n){return {id:n,h:rcHTML(n,titleOf(n),'')};}),'rc',T_('Nada aguardando design'),inst);
-  syncRows($('r-paused'),(Y.paused||[]).map(function(n){return {id:n,h:rcHTML(n,titleOf(n),'')};}),'rc',T_('Nada pausado'),inst);
+  syncRows($('r-paused'),(Y.paused||[]).map(function(n){return {id:n,h:rcHTML(n,titleOf(n),'')};}),'rc',T_('Nada aguardando'),inst);
   /* dependency chain: hidden when there is none */
   $('r-chain-sec').hidden=!ch.length;
   items=[];if(Y.ready.unlocked&&ch.length)items.push({id:Y.ready.unlocked,cls:'ok',h:'<em>'+esc(Y.ready.unlocked)+'</em><span>'+esc(titleOf(Y.ready.unlocked))+'</span><small>'+T_('entregue')+'</small>'});

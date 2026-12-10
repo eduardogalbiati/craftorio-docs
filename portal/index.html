@@ -3055,10 +3055,17 @@ function normalize(j){
   f.lastActivity=f.lastActivity||f.updated;
   return overlay(f);
 }
+/* the CDN may keep a copy up to 5 minutes old whatever the query says: past 2 minutes the file is read once from the GitHub
+   API (no cache, 60 reads an hour without a login, so at most one every 2 minutes); any failure keeps the CDN's copy */
+var API_URL='https://api.github.com/repos/eduardogalbiati/craftorio-docs/contents/factory.json?ref=live',lastApi=0;
+function fresher(j){
+  if(document.hidden||NOWMS()-Date.parse(j.updatedAt)<120000||NOWMS()-lastApi<120000)return j;lastApi=NOWMS();
+  return fetch(API_URL,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(k){return Date.parse(k.updatedAt)>Date.parse(j.updatedAt)?k:j;}).catch(function(){return j;});
+}
 function poll(){
   if(PREVIEW||!window.fetch)return;
-  fetch(LIVE_URL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
-    if(PREVIEW)return;var f=normalize(j);if(!f)return;lastRaw=j;
+  fetch(LIVE_URL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(fresher).then(function(j){
+    if(PREVIEW)return;var f=normalize(j);if(!f)return;if(lastRaw&&Date.parse(j.updatedAt)<Date.parse(lastRaw.updatedAt))return;lastRaw=j;
     if(JSON.stringify(f)!==JSON.stringify(FACTORY))applyState(f);
   }).catch(function(){
     /* keep the last state silently; only re-check whether it has gone stale */

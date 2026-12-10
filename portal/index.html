@@ -2170,7 +2170,7 @@ function renderInitiatives(){
 function renderStage(its){
   var board=$('board'),by={},rh=document.querySelectorAll('#v-initiatives .rail .rh b');
   COLS.forEach(function(c){by[c[0]]=[];});its.forEach(function(o){by[o.stage].push(o);});
-  COLS.forEach(function(c){by[c[0]].sort(function(a,b){return a.docDate<b.docDate?1:a.docDate>b.docDate?-1:0;});});
+  COLS.forEach(function(c){by[c[0]].sort(function(a,b){return (a.onHold?1:0)-(b.onHold?1:0)||(a.docDate<b.docDate?1:a.docDate>b.docDate?-1:0);});}); /* owner 2026-12-09: paused ones go to the bottom */
   board.innerHTML=COLS.map(function(c,ci){var list=by[c[0]],max=c[0]==='released'?5:99;
     if(rh[ci]){clearTimeout(rh[ci]._t);rh[ci].dataset.n=list.length;rh[ci].textContent=list.length;}
     return '<div class="col"><h3 class="colh"><b>'+list.length+'</b>'+T_(c[1])+'</h3>'+list.map(function(o,i){

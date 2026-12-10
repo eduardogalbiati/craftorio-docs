@@ -10,6 +10,7 @@ translation: intent.pt-BR.md
 stage: building          # initiative: study | intent | spec | plan | building | released
 stage_guess: false
 visibility: public
+on_hold: true            # owner 2026-12-09: paused, off the roadmap for now
 kind: feature
 issues:
   - eduardogalbiati/craftorio#260

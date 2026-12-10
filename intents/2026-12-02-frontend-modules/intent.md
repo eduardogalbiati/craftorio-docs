@@ -7,7 +7,7 @@ author: Claude (Code session), from the owner's request and the study of 2026-12
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-02
 translation: intent.pt-BR.md
-stage: plan            # initiative: study | intent | spec | plan | building | released
+stage: building        # initiative: study | intent | spec | plan | building | released
 stage_guess: false
 visibility: public
 kind: feature
@@ -26,7 +26,7 @@ issues:
 prs: []
 release: null
 roadmap: null            # unknown at migration
-state_note: "plan approved; every sub-issue open, no step started"
+state_note: "building on the branch refactor/frontend since 2026-12-09 (F1 #505, F2 #239, F3 #240, F4 #242 done; F5 #245 running); not merged into main nor released yet"
 type: refactor
 area: [app]
 package: refactor

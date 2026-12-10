@@ -26,7 +26,7 @@ issues:
 prs: []
 release: null
 roadmap: null            # unknown at migration
-state_note: "building on the branch refactor/frontend since 2026-12-09 (F1 #505, F2 #239, F3 #240, F4 #242 done; F5 #245 running); not merged into main nor released yet"
+state_note: "done: every sub-issue closed and merged into main on 2026-12-10; not released yet"
 type: refactor
 area: [app]
 package: refactor

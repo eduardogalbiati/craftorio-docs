@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Craftorio · Documentos: um fluxo só, da ideia ao Roadmap</title>
+<style>
+/* tokens de wt/packages/ui-kit/style.css */
+:root {
+  --bg: #0e1014; --panel: #151820; --panel-2: #1b1f29; --border: #262b37; --text: #e6e8ee; --muted: #8a91a3;
+  --accent: #7c9cff; --green: #4ade80; --yellow: #facc15; --red: #f87171; --amber: #d9a441;
+  --radius: 10px; --mono: "Cascadia Code", Consolas, "SF Mono", monospace; --focus-ring: 2px solid var(--accent);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.45 "Segoe UI", system-ui, sans-serif; }
+svg.ui-icon { fill: none; stroke: currentColor; flex: none; vertical-align: -3px; }
+button { font: inherit; color: inherit; }
+* { scrollbar-width: thin; scrollbar-color: rgba(138,145,163,.3) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: rgba(138,145,163,.3); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; } ::-webkit-scrollbar-track { background: transparent; }
+:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.muted { color: var(--muted); } .small { font-size: 12px; } .mono { font-family: var(--mono); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.btn { border: 1px solid var(--border); background: var(--panel-2); color: var(--text); padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.btn:hover { border-color: #3a4152; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #0b0d12; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; }
+.btn.sm { padding: 4px 9px; font-size: 12px; }
+.btn.quiet { background: transparent; border-color: transparent; color: var(--muted); padding: 4px 6px; font-weight: 500; }
+.btn.quiet:hover { color: var(--text); border-color: var(--border); }
+.btn.big { padding: 9px 18px; font-size: 14px; }
+.link { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--border); background: var(--panel-2); color: var(--muted); white-space: nowrap; }
+.badge.rec { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.badge.imp { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 45%, transparent); }
+.badge.ok { color: var(--green); border-color: color-mix(in srgb, var(--green) 35%, transparent); }
+
+/* ---------- a página ---------- */
+.wrap { max-width: 1280px; margin: 0 auto; padding: 22px 24px 60px; }
+.page-top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.page-top .kicker { font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 24px; margin: 4px 0 8px; letter-spacing: -.01em; }
+h2.sec { scroll-margin-top: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 34px 0 10px; font-weight: 600; }
+.lead { font-size: 15px; line-height: 1.55; max-width: 880px; margin: 0 0 16px; color: #cfd3dd; }
+.lead b { color: var(--text); }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 14px; }
+.num { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.num .v { font-size: 22px; font-weight: 700; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.num .v .de { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--red) 70%, transparent); font-weight: 600; }
+.num .v .para { color: var(--green); }
+.num .v .ui-icon { color: var(--muted); align-self: center; }
+.num p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.path { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.path h3 { margin: 0 0 2px; font-size: 14px; }
+.path > p { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+.path ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: st; }
+.path li { counter-increment: st; border-left: 2px solid var(--border); padding: 1px 0 1px 12px; position: relative; }
+.path li b::before { content: counter(st) ". "; color: var(--muted); font-weight: 600; }
+.path.novo li { border-left-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 2px; }
+.chip { font-size: 11px; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--border); color: #b9bfcd; background: var(--panel-2); white-space: nowrap; }
+.chip.main { background: var(--accent); border-color: var(--accent); color: #0b0d12; font-weight: 600; }
+.chip.off { opacity: .55; border-style: dashed; }
+.trava { color: #f2a9a9; font-size: 12px; margin: 2px 0 0; display: flex; gap: 6px; }
+.trava .ui-icon { color: var(--red); margin-top: 2px; }
+.livre { color: var(--muted); font-size: 12px; margin: 2px 0 0; }
+.fonte { color: var(--muted); font-size: 12px; margin: 12px 0 0; max-width: 880px; }
+code { font-family: var(--mono); font-size: 11.5px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+
+/* ---------- as cenas (controle do mockup, fora do app) ---------- */
+.cenas { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.cenas .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 8px; padding: 2px; background: var(--panel-2); gap: 2px; }
+.cenas .seg button { border: 0; background: none; color: var(--muted); font-weight: 600; font-size: 12px; padding: 4px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+.cenas .seg button:hover { color: var(--text); }
+.cenas .seg button[aria-pressed="true"] { background: var(--panel); color: var(--text); box-shadow: 0 0 0 1px var(--border); }
+
+/* ---------- o app ---------- */
+.app { border: 1px solid var(--border); border-radius: 14px; background: var(--bg); display: flex; flex-direction: column; height: clamp(560px, calc(100vh - 104px), 780px); overflow: hidden; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.app-head { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--panel); flex: none; }
+.app-head .title { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-head .title span { color: var(--muted); font-weight: 500; }
+.app-head .sp { flex: 1; }
+.icon-btn { width: 30px; height: 30px; display: inline-grid; place-items: center; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); cursor: pointer; }
+.icon-btn:hover { border-color: #3a4152; }
+.menu-wrap { position: relative; }
+.menu { position: absolute; right: 0; top: 36px; z-index: 30; width: 300px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 5px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+.menu button { width: 100%; display: flex; gap: 9px; align-items: flex-start; text-align: left; background: none; border: 0; border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+.menu button:hover, .menu button:focus-visible { background: var(--panel); outline-offset: -2px; }
+.menu button .ui-icon { color: var(--muted); margin-top: 2px; }
+.menu button small { display: block; color: var(--muted); font-size: 11px; }
+.menu hr { border: 0; border-top: 1px solid var(--border); margin: 4px 0; }
+
+.steps { list-style: none; margin: 0; padding: 10px 12px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; flex: none; }
+.step { width: 100%; display: flex; align-items: center; gap: 9px; text-align: left; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: transparent; color: var(--muted); cursor: pointer; min-width: 0; }
+.step[disabled] { cursor: default; opacity: .75; }
+.step:not([disabled]):hover { border-color: #3a4152; }
+.step .n { width: 22px; height: 22px; border-radius: 99px; border: 1.5px solid currentColor; display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none; }
+.step .tx { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.step .tx b { color: var(--text); font-size: 13px; }
+.step .tx span { font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.step.done { color: var(--green); }
+.step.done .n { background: color-mix(in srgb, var(--green) 16%, transparent); }
+.step.here { border-color: var(--accent); background: var(--panel); color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.step.looking { border-style: dashed; border-color: var(--accent); }
+.step.todo .tx b { color: var(--muted); }
+
+.onde { margin: 10px 12px 0; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); flex: none; display: flex; flex-direction: column; gap: 3px; }
+.onde h3 { margin: 0; font-size: 14px; font-weight: 600; display: flex; gap: 8px; align-items: flex-start; }
+.onde h3 .ui-icon { margin-top: 3px; color: var(--accent); }
+.onde h3:focus-visible { outline-offset: 4px; border-radius: 4px; }
+.onde.ok h3 .ui-icon { color: var(--green); }
+.onde.ruim h3 .ui-icon { color: var(--red); }
+.nota { margin: 0; color: var(--muted); font-size: 12.5px; padding-left: 24px; }
+.nota b { color: var(--text); }
+.nota .pt { display: inline-block; width: 8px; height: 8px; border-radius: 99px; margin-right: 6px; background: var(--accent); }
+.nota .pt.boa { background: var(--green); } .nota .pt.fraca { background: var(--red); }
+.nota .quando { display: block; margin-top: 4px; color: #cfd3dd; max-width: 860px; }
+.faixa-ok { margin: 10px 12px 0; padding: 7px 12px; border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--green) 35%, transparent); background: color-mix(in srgb, var(--green) 10%, var(--panel)); color: #c9f3d6; display: flex; gap: 8px; align-items: center; flex: none; }
+.faixa-ok .ui-icon { color: var(--green); }
+
+.body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 10px; padding: 10px 12px; }
+.body.um { grid-template-columns: minmax(0, 1fr); }
+.pane { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); min-height: 0; overflow: auto; }
+.doc { padding: 16px 22px 24px; }
+.doc .kicker { font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.doc h4 { font-size: 20px; margin: 0 0 4px; }
+.doc h5 { font-size: 14px; margin: 18px 0 6px; }
+.doc p, .doc li { font-size: 13.5px; line-height: 1.6; margin: 0 0 8px; max-width: 720px; }
+.doc ol { padding-left: 20px; margin: 0; }
+.doc .alvo { text-decoration: underline wavy var(--amber); text-decoration-thickness: 1.5px; text-underline-offset: 3px; background: rgba(217,164,65,.10); border-radius: 2px; }
+.doc .mudou { border-left: 3px solid var(--green); margin-left: -12px; padding: 3px 6px 3px 9px; background: rgba(74,222,128,.07); border-radius: 0 4px 4px 0; }
+.doc .tag { font: 10.5px var(--mono); color: var(--green); margin-left: 6px; white-space: nowrap; }
+.doc .mk { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--border); background: var(--panel-2); border-radius: 8px; padding: 6px 10px; margin: 2px 0 8px; }
+.skel { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.skel i { display: block; height: 11px; border-radius: 6px; background: linear-gradient(90deg, var(--panel-2) 0%, #252b38 50%, var(--panel-2) 100%); background-size: 200% 100%; animation: sk 1.4s linear infinite; }
+@keyframes sk { to { background-position: -200% 0; } }
+
+.side { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.side-head { display: flex; align-items: baseline; gap: 8px; }
+.side-head h4 { margin: 0; font-size: 13px; }
+.side-head .falta { margin-left: auto; font-weight: 700; color: var(--text); font-size: 12.5px; }
+.bar-prog { height: 4px; border-radius: 4px; background: var(--panel-2); overflow: hidden; }
+.bar-prog i { display: block; height: 100%; background: var(--green); border-radius: 4px; transition: width .25s; }
+.q { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel-2); padding: 10px 11px; display: flex; flex-direction: column; gap: 7px; }
+.q.imp { border-left: 3px solid var(--amber); }
+.q .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+.q blockquote { margin: 0; padding: 0 0 0 8px; border-left: 2px solid var(--border); color: var(--muted); font-size: 12px; }
+.q .txt { margin: 0; font-size: 13px; line-height: 1.5; }
+.q .acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.q .acts .btn { flex: 1 1 auto; justify-content: center; }
+.q .acts .btn.rec { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.q .hint { font-size: 11.5px; color: var(--muted); margin: 0; }
+.q.feito { background: transparent; padding: 7px 6px 7px 10px; flex-direction: row; align-items: flex-start; gap: 8px; }
+.q.feito > .ui-icon { margin-top: 2px; }
+.q.feito .res { flex: 1; min-width: 0; font-size: 12.5px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.q.feito .ui-icon { color: var(--green); }
+.q.feito.deixada .ui-icon { color: var(--muted); }
+.q .antes-depois { font-size: 12px; margin: 0; color: var(--muted); }
+.spin { width: 14px; height: 14px; border-radius: 99px; border: 2px solid var(--border); border-top-color: var(--accent); animation: sp .8s linear infinite; flex: none; display: inline-block; vertical-align: -2px; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.vazio { text-align: center; color: var(--muted); padding: 14px 8px; border: 1px dashed var(--border); border-radius: var(--radius); }
+.vazio .ui-icon { color: var(--green); width: 22px; height: 22px; }
+.issues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.issues li { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; background: var(--panel-2); font-size: 12.5px; }
+.issues li .ui-icon { color: var(--muted); margin-top: 2px; }
+.issues li small { display: block; color: var(--muted); }
+.radio { display: flex; gap: 9px; align-items: flex-start; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel-2); padding: 9px 11px; cursor: pointer; }
+.radio:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.radio:has(input:focus-visible) { outline: var(--focus-ring); outline-offset: 2px; }
+.radio input { accent-color: var(--accent); margin-top: 3px; }
+.radio small { display: block; color: var(--muted); }
+
+.novo-item { max-width: 760px; margin: 0 auto; padding: 22px 24px; }
+.novo-item h4 { font-size: 20px; margin: 0 0 4px; }
+.novo-item label { display: block; font-weight: 600; margin: 14px 0 5px; }
+.novo-item textarea, .novo-item input[type=text], .pedir textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font: inherit; font-size: 13.5px; resize: vertical; }
+.novo-item textarea:focus-visible, .novo-item input:focus-visible, .pedir textarea:focus-visible { outline: var(--focus-ring); outline-offset: 0; }
+.novo-item details { margin-top: 16px; color: var(--muted); }
+.novo-item summary { cursor: pointer; width: fit-content; border-radius: 4px; }
+.novo-item details ul { margin: 8px 0 0; padding-left: 18px; }
+.erro { color: var(--red); min-height: 18px; margin: 4px 0 0; font-size: 12px; }
+.fim { max-width: 640px; margin: 0 auto; padding: 36px 24px; text-align: center; }
+.fim .ui-icon.g { width: 40px; height: 40px; color: var(--green); }
+.fim h4 { font-size: 20px; margin: 10px 0 6px; }
+.resumo-docs { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.resumo-docs li { display: flex; gap: 8px; align-items: center; border: 1px solid var(--border); background: var(--panel-2); border-radius: 8px; padding: 7px 10px; }
+.resumo-docs li .ui-icon { color: var(--green); }
+.resumo-docs li span { margin-left: auto; color: var(--muted); font-size: 12px; }
+
+.bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-top: 1px solid var(--border); background: var(--panel); }
+.bar .st { flex: 1; min-width: 0; margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.35; text-align: right; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.bar .st.aviso { color: var(--amber); }
+.espera { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; border: 1px dashed var(--border); color: var(--text); font-weight: 600; white-space: nowrap; }
+.pedir { position: absolute; left: 12px; right: 12px; bottom: 58px; z-index: 20; background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; box-shadow: 0 -10px 40px rgba(0,0,0,.5); max-width: 640px; }
+.pedir h4 { margin: 0 0 2px; font-size: 13px; display: flex; align-items: center; }
+.pedir h4 .icon-btn { margin-left: auto; width: 26px; height: 26px; }
+.pedir .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.pedir .row .sp { flex: 1; }
+.pedidos { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
+.pedidos li { display: flex; gap: 8px; align-items: center; font-size: 12.5px; border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; }
+.pedidos li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast { position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%); z-index: 40; background: #232836; border: 1px solid #3a4152; border-radius: 10px; padding: 8px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.5); max-width: 80%; font-size: 12.5px; }
+
+/* ---------- tabelas ---------- */
+table.map { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+table.map th, table.map td { text-align: left; vertical-align: top; padding: 7px 12px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+table.map th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; background: var(--panel-2); }
+table.map tr:last-child td { border-bottom: 0; }
+table.map td:first-child { width: 34%; }
+table.map td:nth-child(2) { width: 14%; white-space: nowrap; }
+.dest { font-weight: 700; font-size: 11px; }
+.dest.d-fica { color: var(--green); } .dest.d-muda { color: var(--accent); } .dest.d-menu { color: var(--amber); } .dest.d-sai { color: var(--red); }
+.vars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.var { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.var h3 { margin: 0 0 8px; font-size: 14px; }
+.var dl { margin: 0; display: grid; gap: 8px; }
+.var dt { font-weight: 700; display: flex; gap: 6px; align-items: center; }
+.var dd { margin: 2px 0 0; color: #cfd3dd; }
+
+@media (max-width: 1100px) {
+  .wrap { padding: 18px 16px 48px; }
+  .nums { grid-template-columns: repeat(2, 1fr); }
+  .vars { grid-template-columns: 1fr; }
+  .body { grid-template-columns: minmax(0, 1fr) 322px; }
+  .step .tx span { white-space: normal; }
+}
+@media (max-width: 860px) {
+  .paths { grid-template-columns: 1fr; }
+  .app { height: auto; min-height: 640px; }
+  .body { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .bar { flex-wrap: wrap; } .bar .st { white-space: normal; text-align: left; flex-basis: 100%; order: 3; }
+}
+@media (prefers-reduced-motion: reduce) { .skel i, .spin { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="page-top"><span class="kicker">Craftorio · Documentos · proposta de fluxo · 10/12/2026</span></div>
+  <h1>Um fluxo só, da ideia ao Roadmap</h1>
+  <p class="lead">Hoje a pessoa precisa adivinhar qual dos botões leva adiante, e o mesmo ato tem cinco nomes. A proposta: <b>um botão principal por momento</b>, que diz o que acontece em seguida; <b>uma palavra por ato</b> (escrever, revisar, aplicar, aprovar); e a revisão vira <b>perguntas com duas respostas</b>, com um contador do que falta. Igual para Intenção, Spec e Plano.</p>
+
+  <div class="nums" id="nums"></div>
+
+  <div class="paths">
+    <section class="path hoje" aria-labelledby="h-hoje">
+      <h3 id="h-hoje">Hoje: por documento, 7 estados e até 26 controles na tela</h3>
+      <p>Lido no código (<code>views/docs/</code>). Em azul, o botão preenchido; tracejado, o que aparece desligado.</p>
+      <ol id="path-hoje"></ol>
+    </section>
+    <section class="path novo" aria-labelledby="h-novo">
+      <h3 id="h-novo">Novo: 5 estados, 1 botão principal em cada</h3>
+      <p>Os mesmos cinco estados nos três documentos. Quando a máquina trabalha, não há o que clicar.</p>
+      <ol id="path-novo"></ol>
+    </section>
+  </div>
+  <p class="fonte">Os números vêm da leitura do código e das duas capturas em <code>shots/</code>, no cenário do protótipo abaixo (intenção com 3 notas e 1 pergunta, spec com 2 notas, plano sem notas). Não foram medidos com pessoas.</p>
+
+  <h2 class="sec" id="prototipo">O fluxo clicável · item “Exportar execuções em CSV”</h2>
+  <div class="cenas" role="group" aria-label="Cenas do mockup (controle da apresentação, não faz parte do app)">
+    <span class="muted small" style="white-space:nowrap" title="As esperas duram ~3 s aqui; no app, o tempo real aparece no lugar do botão.">Pular para:</span>
+    <div class="seg" id="cenas"></div>
+  </div>
+  <div class="app" id="app" role="region" aria-label="Protótipo: Documentos do item Exportar execuções em CSV"></div>
+
+  <h2 class="sec">Onde foi parar cada botão de hoje</h2>
+  <table class="map" id="mapa"><thead><tr><th>Hoje</th><th>Destino</th><th>No fluxo novo</th></tr></thead><tbody></tbody></table>
+
+  <h2 class="sec">Três escolhas de verdade · duas variantes cada, uma recomendada</h2>
+  <div class="vars" id="vars"></div>
+</div>
+
+<script>
+'use strict';
+const ICONS = {"arrow-left":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m8 12.667-4.667-4.667 4.667-4.667\"/><path d=\"M12.667 8H3.333\"/></svg>","arrow-right":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.333 8h9.333\"/><path d=\"m8 3.333 4.667 4.667-4.667 4.667\"/></svg>","check":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M13.333 4 6 11.333l-3.333-3.333\"/></svg>","more":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"0.667\"/><circle cx=\"12.667\" cy=\"8\" r=\"0.667\"/><circle cx=\"3.333\" cy=\"8\" r=\"0.667\"/></svg>","close":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 4 4 12\"/><path d=\"m4 4 8 8\"/></svg>","chat":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M14 10a1.333 1.333 0 0 1-1.333 1.333H4.667l-2.667 2.667V3.333a1.333 1.333 0 0 1 1.333-1.333h9.333a1.333 1.333 0 0 1 1.333 1.333z\"/></svg>","document":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 1.333H4a1.333 1.333 0 0 0-1.333 1.333v10.667a1.333 1.333 0 0 0 1.333 1.333h8a1.333 1.333 0 0 0 1.333-1.333V4.667Z\"/><path d=\"M9.333 1.333v2.667a1.333 1.333 0 0 0 1.333 1.333h2.667\"/><path d=\"M6.667 6H5.333\"/><path d=\"M10.667 8.667H5.333\"/><path d=\"M10.667 11.333H5.333\"/></svg>","pencil":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M14.116 4.541a0.667 0.667 0 0 0-2.657-2.658L2.561 10.783a1.333 1.333 0 0 0-0.333 0.553l-0.881 2.901a0.333 0.333 0 0 0 0.415 0.415l2.902-0.88a1.333 1.333 0 0 0 0.553-0.331z\"/><path d=\"m10 3.333 2.667 2.667\"/></svg>","alert":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m14.487 12-5.333-9.333a1.333 1.333 0 0 0-2.32 0l-5.333 9.333A1.333 1.333 0 0 0 2.667 14h10.667a1.333 1.333 0 0 0 1.153-2\"/><path d=\"M8 6v2.667\"/><path d=\"M8 11.333h0.007\"/></svg>","refresh":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 8a6 6 0 0 1 6-6 6.5 6.5 0 0 1 4.493 1.827L14 5.333\"/><path d=\"M14 2v3.333h-3.333\"/><path d=\"M14 8a6 6 0 0 1-6 6 6.5 6.5 0 0 1-4.493-1.827L2 10.667\"/><path d=\"M5.333 10.667H2v3.333\"/></svg>","history":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 8a6 6 0 1 0 6-6 6.5 6.5 0 0 0-4.493 1.827L2 5.333\"/><path d=\"M2 2v3.333h3.333\"/><path d=\"M8 4.667v3.333l2.667 1.333\"/></svg>","clock":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><polyline points=\"8 4 8 8 10.667 9.333\"/></svg>","eye":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1.375 8.232a0.667 0.667 0 0 1 0-0.464 7.167 7.167 0 0 1 13.251 0 0.667 0.667 0 0 1 0 0.464 7.167 7.167 0 0 1-13.251 0\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/></svg>","undo":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9.333 2.667 6l3.333-3.333\"/><path d=\"M2.667 6h7a3.667 3.667 0 0 1 3.667 3.667a3.667 3.667 0 0 1-3.667 3.667H7.333\"/></svg>","pause":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"9.333\" y=\"2.667\" width=\"2.667\" height=\"10.667\" rx=\"0.667\"/><rect x=\"4\" y=\"2.667\" width=\"2.667\" height=\"10.667\" rx=\"0.667\"/></svg>","info":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"M8 10.667v-2.667\"/><path d=\"M8 5.333h0.007\"/></svg>","route":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"4\" cy=\"12.667\" r=\"2\"/><path d=\"M6 12.667h5.667a2.333 2.333 0 0 0 0-4.667h-7.333a2.333 2.333 0 0 1 0-4.667H10\"/><circle cx=\"12\" cy=\"3.333\" r=\"2\"/></svg>","issues":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><circle cx=\"8\" cy=\"8\" r=\"0.667\"/></svg>","paperclip":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m14.293 7.367-6.127 6.127a4 4 0 0 1-5.66-5.66l5.713-5.713A2.667 2.667 0 1 1 12 5.893l-5.727 5.713a1.333 1.333 0 0 1-1.887-1.887l5.66-5.653\"/></svg>","code":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><polyline points=\"10.667 12 14.667 8 10.667 4\"/><polyline points=\"5.333 4 1.333 8 5.333 12\"/></svg>","circle-check":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"m6 8 1.333 1.333 2.667-2.667\"/></svg>","circle-alert":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><line x1=\"8\" x2=\"8\" y1=\"5.333\" y2=\"8\"/><line x1=\"8\" x2=\"8.007\" y1=\"10.667\" y2=\"10.667\"/></svg>","chevron-down":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4 6 4 4 4-4\"/></svg>","list":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 8h0.007\"/><path d=\"M2 12h0.007\"/><path d=\"M2 4h0.007\"/><path d=\"M5.333 8h8.667\"/><path d=\"M5.333 12h8.667\"/><path d=\"M5.333 4h8.667\"/></svg>","bot":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 5.333V2.667H5.333\"/><rect width=\"10.667\" height=\"8\" x=\"2.667\" y=\"5.333\" rx=\"1.333\"/><path d=\"M1.333 9.333h1.333\"/><path d=\"M13.333 9.333h1.333\"/><path d=\"M10 8.667v1.333\"/><path d=\"M6 8.667v1.333\"/></svg>","map":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9.404 3.702a1.333 1.333 0 0 0 1.192 0l2.439-1.22A0.667 0.667 0 0 1 14 3.079v8.509a0.667 0.667 0 0 1-0.369 0.596l-3.035 1.518a1.333 1.333 0 0 1-1.192 0l-2.808-1.404a1.333 1.333 0 0 0-1.192 0l-2.439 1.22A0.667 0.667 0 0 1 2 12.921V4.412a0.667 0.667 0 0 1 0.369-0.596l3.035-1.518a1.333 1.333 0 0 1 1.192 0z\"/><path d=\"M10 3.843v10\"/><path d=\"M6 2.157v10\"/></svg>","lock":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"12\" height=\"7.333\" x=\"2\" y=\"7.333\" rx=\"1.333\" ry=\"1.333\"/><path d=\"M4.667 7.333V4.667a3.333 3.333 0 0 1 6.667 0v2.667\"/></svg>","play":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><polygon points=\"4 2 13.333 8 4 14 4 2\"/></svg>","minus":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.333 8h9.333\"/></svg>"};
+const ic = (n, cls = '') => (ICONS[n] || '').replace('class="ui-icon"', `class="ui-icon${cls ? ' ' + cls : ''}"`);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const $ = (s, r = document) => r.querySelector(s);
+const num = (n) => String(n).replace('.', ',');
+
+/* ================= texto de cima ================= */
+$('#nums').innerHTML = [
+  ['15', '6', 'cliques da ideia até “Pronto para o Roadmap” (mais 1 para escolher a etapa)'],
+  ['5', '1', 'nomes para o mesmo ato: aceitar, assinar, aprovar, sign-off, “ir para” → aprovar'],
+  ['26', '11', 'controles na tela na hora das notas; preenchido, só 1'],
+  ['36', '10', 'rótulos de ação no editor; o resto fica atrás do “⋯” ou sai'],
+].map(([a, b, p]) => `<div class="num"><div class="v"><span class="de">${a}</span>${ic('arrow-right')}<span class="para">${b}</span></div><p>${p}</p></div>`).join('');
+
+const chip = (c) => { const m = /^([*~]?)(.*)$/.exec(c); return `<span class="chip${m[1] === '*' ? ' main' : m[1] === '~' ? ' off' : ''}">${esc(m[2])}</span>`; };
+const HOJE = [
+  ['Novo item', ['*Escrever o intent', 'Por onde começar ×3', 'Como começar ×2', 'Vários writers', '~+ Tela de referência', 'Criar outro'], ''],
+  ['Writer escrevendo, depois revisor lendo', ['~Ir para a Spec', 'Pedir ao writer', '~Aplicar agora', 'Fila'], 'O botão principal aparece desligado com o nome do passo seguinte. Durante a revisão, “Aplicar agora” pausa e só “Fila” funciona.'],
+  ['Revisado, com notas', ['~Ir para a Spec', 'Aplicar 3 notas', 'Voltar à edição', 'Parar', 'Detalhes', 'Pedir ao writer', 'Aplicar', 'Editar', 'Descartar'], '“5,5 / 10 · Precisa de ajustes” em vermelho, sem dizer o que fazer. Aprovar fica desligado (“3 notas em aberto”) e nenhuma nota diz se vale aplicar ou descartar. “Voltar à edição” só abre a gaveta do writer.'],
+  ['Decisões em aberto', ['Opção A', 'Opção B', 'Outro', 'Aceitar todas as recomendações', 'Gravar 1 decisão', 'Próxima: D2'], '“Aceitar todas” só marca: “nada é gravado ainda”. Falta “Gravar”.'],
+  ['Mudanças do writer a revisar', ['*Está bom', 'Desfazer', 'Pedir ajuste', 'Comparar versões (vista git)', '~Ir para a Spec'], 'Segunda rodada: cada nota aplicada vira uma mudança para conferir. Aprovar segue desligado: “Revise as 2 mudanças primeiro”.'],
+  ['Texto mudou depois da revisão', ['*Ir para a Spec', 'Revisar de novo', 'Voltar à edição', 'Parar'], 'A nota passa a dizer “antes das suas mudanças”. Revisar de novo ou seguir? Revisar pode trazer notas novas e recomeçar o passo 3.'],
+  ['Aceito', ['~Escrever a spec', '*Escrever a spec'], '“Ir para a Spec” não vai para a spec: aceita a intenção. Depois do merge é preciso mais um clique em “Escrever a spec”. No plano, a língua (2) e a etapa (3) mudam o nome do botão: “Aceitar o plano, criar 4 issues e colocar no roadmap”.'],
+];
+$('#path-hoje').innerHTML = HOJE.map(([t, chips, trava]) => `<li><b>${esc(t)}</b><div class="chips">${chips.map(chip).join('')}</div>${trava ? `<p class="trava">${ic('circle-alert')}<span>${esc(trava)}</span></p>` : ''}</li>`).join('');
+const NOVO = [
+  ['Escrevendo', [], 'Sem botão: “O writer está escrevendo a intenção · ~2 min”. A revisão começa sozinha; ninguém “envia para revisão”.'],
+  ['Sendo revisado', [], 'Sem botão: “O revisor está lendo · ~30 s”. O rascunho já pode ser lido.'],
+  ['Notas para resolver', ['*Aplicar as 3 recomendadas', 'Aplicar', 'Deixar como está'], 'Cada nota é uma pergunta com duas respostas; a tela diz “Faltam 4”. A nota do revisor vem explicada em uma linha e não trava nada.'],
+  ['Pronto para aprovar', ['*Aprovar a intenção e escrever a spec'], 'Um clique aprova e já manda escrever o próximo documento.'],
+  ['Aprovado', [], 'O passo fica verde em “Intenção · Spec · Plano · Roadmap” e o próximo documento já está no estado 1. Dá para voltar e olhar sem perder nada.'],
+];
+$('#path-novo').innerHTML = NOVO.map(([t, chips, txt]) => `<li><b>${esc(t)}</b>${chips.length ? `<div class="chips">${chips.map(chip).join('')}</div>` : ''}<p class="livre">${esc(txt)}</p></li>`).join('') + `<li><b>Em qualquer estado, quietos</b><div class="chips"><span class="chip">Pedir uma mudança</span><span class="chip">⋯ Mais opções</span><span class="chip">Desfazer</span><span class="chip">Revisar de novo</span></div><p class="livre">Se a revisão falha, o botão principal é “Revisar de novo” e “Seguir sem revisão” fica ao lado, quieto.</p></li>`;
+
+/* ================= onde foi parar cada botão ================= */
+const MAPA = [
+  ['Aceitar intenção · Assinar spec · Aprovar a spec · Aceitar plano · sign-off', 'muda', 'Um verbo: <b>Aprovar</b>. “Aprovar a intenção e escrever a spec”, “Aprovar a spec e escrever o plano”, “Aprovar o plano e criar 4 issues”.'],
+  ['Ir para a Spec · Ir para o Plano', 'muda', 'O mesmo botão Aprovar, que agora diz as duas coisas que faz.'],
+  ['Escrever a spec · Escrever o plano · Criar as issues', 'muda', 'Dentro do Aprovar. Só vira botão principal se a pessoa escolheu “Aprovar sem escrever agora” no ⋯.'],
+  ['Aceitar o plano, criar N issues e colocar no roadmap · Etapa do roadmap (3 opções) · Colocar no roadmap', 'muda', 'Dois momentos: “Aprovar o plano e criar N issues”, depois o passo <b>Roadmap</b> com “Colocar na etapa 3 do Roadmap”.'],
+  ['Língua das issues (Português · Inglês)', 'menu', '⋯ › Detalhes da aprovação. O padrão vem do projeto.'],
+  ['Aplicar (nota)', 'fica', '<b>Aplicar</b>, uma das duas respostas da nota.'],
+  ['Descartar (nota)', 'muda', '<b>Deixar como está</b>, com Desfazer no cartão.'],
+  ['Editar (nota)', 'menu', '“Aplicar com outras palavras” em Pedir uma mudança, já com o texto da nota.'],
+  ['Aplicar N notas · Aceitar todas as recomendações', 'muda', 'Botão principal: <b>Aplicar as N recomendadas</b> (notas importantes e a opção recomendada de cada pergunta do writer).'],
+  ['Gravar N decisões · Próxima: D2 · Ocultar / Mostrar notas', 'sai', 'Cada resposta grava na hora; notas e perguntas ficam numa lista só, com o contador “Faltam N”.'],
+  ['Outro (resposta livre da decisão)', 'fica', '“Outra resposta” no cartão da pergunta, quieto.'],
+  ['Está bom · Revisar a próxima mudança · Marcar revisada', 'sai', 'A mudança aparece no próprio cartão (antes → depois) e no texto. Aprovar é a conferência; quem não gostou usa Desfazer.'],
+  ['Desfazer · Desfazer esta mudança', 'fica', '<b>Desfazer</b> em cada cartão respondido e em ⋯ › Histórico de mudanças.'],
+  ['Pedir ao writer · Editar com o writer · Pedir ajuste', 'muda', '<b>Pedir uma mudança</b>, quieto, à esquerda do botão principal.'],
+  ['Aplicar agora · Fila · Aplicar a fila · Tirar da fila · Editar (fila) · Fila vazia', 'sai', 'Um só “Pedir”. Se o writer ou o revisor está ocupado, o pedido espera sozinho e aparece em “Seus pedidos”.'],
+  ['Enviar · Anexar imagem', 'fica', 'Dentro de Pedir uma mudança: “Pedir” e “Anexar imagem”.'],
+  ['Revisar de novo', 'fica', 'Link quieto na linha da nota quando o texto mudou; botão principal só quando a revisão falhou.'],
+  ['Voltar à edição', 'sai', 'Não existe mais um “modo de aprovação”: a pessoa está sempre no documento.'],
+  ['Parar · Parar como falha', 'menu', '⋯ › <b>Pausar este documento</b> (nada se perde; “Retomar” volta ao mesmo estado).'],
+  ['Tentar o merge de novo', 'muda', '“Tentar de novo”, botão principal só quando salvar a aprovação falha, com o motivo em uma linha.'],
+  ['Detalhes (status, aprovador, data) · confirmação “Grava status: …”', 'menu', '⋯ › Detalhes da aprovação. A confirmação sai: o botão já diz o que acontece.'],
+  ['Uma por vez · Documento inteiro', 'menu', 'O documento aparece inteiro; ⋯ › Ler seção por seção.'],
+  ['Comparar versões · Comparar versões (vista git)', 'menu', '⋯ › Histórico de mudanças.'],
+  ['Fonte em Markdown · Mais › Ver no original (inglês)', 'menu', '⋯ › Ver o Markdown · Ver o original em inglês.'],
+  ['“5,5 / 10 · Precisa de ajustes” · “antes das suas mudanças”', 'muda', 'Uma linha: a nota, o que ela quer dizer, o que fazer, e que não impede aprovar.'],
+  ['Passos Construção · Entregue · Manter no topo do editor', 'muda', 'O topo mostra Intenção · Spec · Plano · Roadmap. Os outros três continuam no cartão do item e no Roadmap.'],
+  ['Novo item: Por onde começar · Como começar · Vários writers · + Tela de referência · Criar outro', 'menu', '“Mais opções”, fechado. O botão é “Escrever a intenção”.'],
+  ['Abrir o Roadmap · Ver mockup', 'fica', 'Abrir o Roadmap é o botão principal no fim. O mockup congelado aparece na Spec e na issue que o usa.'],
+];
+const DEST = { fica: 'FICA', muda: 'MUDA DE NOME', menu: 'VAI PARA O ⋯', sai: 'SAI' };
+$('#mapa tbody').innerHTML = MAPA.map(([a, d, b]) => `<tr><td>${esc(a)}</td><td><span class="dest d-${d}">${DEST[d]}</span></td><td>${b}</td></tr>`).join('');
+
+const VARS = [
+  ['Depois de aprovar', 'A · Aprovar já escreve o próximo', 'Um clique: “Aprovar a intenção e escrever a spec”. Quem quiser parar ali usa ⋯ › Aprovar sem escrever agora.', 'B · Dois passos', '“Aprovar a intenção”, depois “Escrever a spec”. Mais controle, mais um clique por documento e mais um momento de “e agora?”.'],
+  ['Depois de aplicar notas', 'A · A revisão não se repete sozinha', 'A linha da nota diz “de antes das suas mudanças” e oferece “Revisar de novo”, quieto. Sem laço, sem custo escondido.', 'B · Revisa de novo sempre', 'Nota sempre atual, mas cada rodada leva ~30 s, custa e pode trazer notas novas: é o laço de hoje (“Revisar de novo” ao lado de aprovar).'],
+  ['Notas opcionais', 'A · Só as importantes pedem resposta', 'Nota opcional sem resposta fica como está, e a tela diz isso antes de aprovar.', 'B · Toda nota pede resposta', 'Nada passa sem ser visto, mas o botão Aprovar volta a ficar preso por detalhe de gosto.'],
+];
+$('#vars').innerHTML = VARS.map(([t, a, at, b, bt]) => `<div class="var"><h3>${esc(t)}</h3><dl><div><dt>${esc(a)} <span class="badge rec">Recomendada</span></dt><dd>${esc(at)}</dd></div><div><dt class="muted">${esc(b)}</dt><dd class="muted">${esc(bt)}</dd></div></dl></div>`).join('');
+
+/* ================= o protótipo ================= */
+const ORDEM = ['intent', 'spec', 'plan', 'roadmap'];
+const D = {
+  intent: {
+    nome: 'Intenção', a: 'a intenção', A: 'A intenção', escrita: '~2 min', prox: 'spec', nota: 5.5, nota2: 8.8,
+    aprovar: 'Aprovar a intenção e escrever a spec', aprovarSo: 'Aprovar a intenção sem escrever a spec agora',
+    kicker: 'Intenção · o quê e por quê', resumoNota: 'faltam duas coisas importantes: quais execuções entram e como saber que deu certo',
+    secs: [
+      ['Problema', [['i1', 'Quem acompanha a fábrica precisa levar as execuções para uma planilha: custo por workflow, duração, falhas da semana. Hoje copia linha por linha da tela Execuções, e o número nunca bate com o do mês.']]],
+      ['Resultado esperado', [['i2', 'Um botão exporta as execuções em CSV.']]],
+      ['Quem é afetado', [['i3', 'Donos de projeto e quem fecha o custo do mês. Ninguém precisa instalar nada.']]],
+      ['Fora do escopo', [['i4', 'Exportar em Excel (.xlsx), agendar exportações e exportar os logs de cada execução.']]],
+    ],
+    qs: [
+      { id: 'n1', tipo: 'nota', imp: true, sec: 'Resultado esperado', alvo: 'i2', trecho: 'Um botão exporta as execuções em CSV.', txt: 'Não diz quais execuções entram no arquivo: todas, ou só as que o filtro da tela mostra?', depois: 'Na tela Execuções, um botão exporta em CSV exatamente as execuções que o filtro mostra (período, workflow e status).' },
+      { id: 'n2', tipo: 'nota', imp: true, sec: 'Quem é afetado', alvo: 'i3', txt: 'Falta dizer como se sabe que deu certo.', novo: true, depois: 'Como saber que deu certo: o arquivo abre no Excel e no Google Planilhas sem ajuste, e a soma do custo é igual à da tela.' },
+      { id: 'p1', tipo: 'pergunta', imp: true, sec: 'Fora do escopo', alvo: 'i4', txt: 'Qual separador o arquivo usa?', ops: ['Ponto e vírgula', 'Vírgula'], porque: 'Ponto e vírgula abre direto no Excel em português.', novo: true, depois: ['Separador: ponto e vírgula, que abre direto no Excel em português.', 'Separador: vírgula, o padrão internacional.'] },
+      { id: 'n3', tipo: 'nota', imp: false, sec: 'Problema', alvo: null, txt: 'O texto alterna “execuções” e “runs” em outros documentos. Questão de gosto; aqui está coerente.', depois: '' },
+    ],
+  },
+  spec: {
+    nome: 'Spec', a: 'a spec', A: 'A spec', escrita: '~3 min', prox: 'plan', nota: 7.8, nota2: 9.1,
+    aprovar: 'Aprovar a spec e escrever o plano', aprovarSo: 'Aprovar a spec sem escrever o plano agora',
+    kicker: 'Spec · o que exatamente', resumoNota: 'está boa; dois requisitos ainda deixam margem para dúvida',
+    secs: [
+      ['Requisitos', [
+        ['s1', 'R1. A tela Execuções tem o botão “Exportar CSV”, que exporta o que o filtro mostra.'],
+        ['s2', 'R2. Colunas, nesta ordem: id, workflow, início, duração (s), status, custo (USD).'],
+        ['s3', 'R3. Exportações grandes podem demorar.'],
+        ['s4', 'R4. Datas no formato local.'],
+      ]],
+      ['Telas e mockups', [['s5', '@mockup']]],
+      ['Fora do escopo', [['s6', 'Excel (.xlsx), agendamento e logs, como na intenção.']]],
+    ],
+    qs: [
+      { id: 'n1', tipo: 'nota', imp: true, sec: 'Requisitos · R3', alvo: 's3', trecho: 'Exportações grandes podem demorar.', txt: 'R3 não tem limite nem diz o que a pessoa vê enquanto espera.', depois: 'R3. Até 50.000 execuções por arquivo; acima disso, o botão pede para estreitar o filtro. Durante a exportação o botão mostra o progresso e pode ser cancelado.' },
+      { id: 'n2', tipo: 'nota', imp: true, sec: 'Requisitos · R4', alvo: 's4', trecho: 'Datas no formato local.', txt: 'Data local quebra a soma entre fusos. Use ISO 8601 em UTC.', depois: 'R4. Datas em ISO 8601, em UTC (ex.: 2026-12-07T14:03:00Z).' },
+    ],
+  },
+  plan: {
+    nome: 'Plano', a: 'o plano', A: 'O plano', escrita: '~3 min', prox: 'roadmap', nota: 9.2, nota2: 9.2,
+    aprovar: 'Aprovar o plano e criar 4 issues', aprovarSo: '',
+    kicker: 'Plano · como, em issues', resumoNota: 'o revisor não deixou notas',
+    secs: [
+      ['Ordem do trabalho', [
+        ['p1', '1. Gerador de CSV no engine (R2, R4): colunas, separador e datas em UTC.'],
+        ['p2', '2. Canal de exportação com limite de 50.000 e progresso (R3).'],
+        ['p3', '3. Botão e progresso na tela Execuções (R1), como no mockup v2.'],
+        ['p4', '4. Teste de ponta a ponta: o arquivo abre no Excel e no Google Planilhas e a soma bate.'],
+      ]],
+      ['Como provar', [['p5', 'Um teste por requisito; o passo 4 roda com 3 filtros diferentes.']]],
+    ],
+    qs: [],
+  },
+};
+const ISSUES = ['Gerador de CSV', 'Canal de exportação com limite e progresso', 'Botão e progresso na tela Execuções', 'Teste de ponta a ponta'];
+const T = { escrever: 3200, revisar: 2800, aplicar: 800, aprovar: 900 };
+const IDEIA = 'Quero baixar as execuções em CSV para abrir numa planilha e fechar o custo do mês por workflow.';
+
+let S; let vez = 0; let toastTimer = null;
+const novoDoc = () => ({ fase: 'nada', q: {}, op: {}, velha: false, revisoes: 0, falhar: false, semRevisao: false, deixouImp: false });
+function zero() {
+  vez += 1;
+  S = { at: 'novo', ver: 'novo', ideia: IDEIA, titulo: 'Exportar execuções em CSV', erro: '', docs: { intent: novoDoc(), spec: novoDoc(), plan: novoDoc() },
+    roadmap: { fase: 'escolher', etapa: 'prox' }, quando: false, pedidos: [], menu: false, pedir: false, pedirTxt: '', aprovou: null, toast: '', cena: 'nova' };
+}
+const depois = (ms, fn) => { const v = vez; setTimeout(() => { if (v === vez) fn(); }, ms); };
+
+const doc = (k) => S.docs[k];
+const abertas = (k) => D[k].qs.filter((q) => (doc(k).q[q.id] || 'aberta') === 'aberta');
+const recAbertas = (k) => abertas(k).filter((q) => q.imp);
+const respondidas = (k) => D[k].qs.length - abertas(k).length - D[k].qs.filter((q) => doc(k).q[q.id] === 'aplicando').length;
+const aplicando = (k) => D[k].qs.some((q) => doc(k).q[q.id] === 'aplicando');
+
+/* ---- ações ---- */
+function escrever(k) {
+  const d = doc(k);
+  d.fase = 'escrevendo'; S.at = k; S.ver = k; desenhar();
+  depois(T.escrever, () => { d.fase = 'revisando'; desenhar(); depois(T.revisar, () => fimRevisao(k)); });
+}
+function fimRevisao(k) {
+  const d = doc(k);
+  if (d.falhar) { d.falhar = false; d.fase = 'falhou'; desenhar(); return; }
+  if (d.semRevisao) { d.q = {}; d.op = {}; }
+  d.fase = 'revisado'; d.revisoes += 1; d.velha = false; d.semRevisao = false;
+  desenhar();
+}
+function revisarDeNovo(k) { const d = doc(k); d.fase = 'revisando'; desenhar(); depois(T.revisar, () => fimRevisao(k)); }
+function aplicar(k, id, op = 0, fim = null) {
+  const d = doc(k);
+  d.q[id] = 'aplicando'; d.op[id] = op; desenhar();
+  depois(T.aplicar, () => { d.q[id] = 'aplicada'; d.velha = true; desenhar(); if (fim) fim(); });
+}
+function aplicarRecomendadas(k) {
+  const fila = recAbertas(k).map((q) => q.id);
+  const passo = () => { const id = fila.shift(); if (id) aplicar(k, id, 0, passo); };
+  passo();
+}
+function deixar(k, id) { const q = D[k].qs.find((x) => x.id === id); doc(k).q[id] = 'deixada'; if (q.imp) doc(k).deixouImp = true; desenhar(); }
+function desfazer(k, id) { doc(k).q[id] = 'aberta'; doc(k).deixouImp = D[k].qs.some((q) => q.imp && doc(k).q[q.id] === 'deixada'); desenhar(); }
+function aprovar(k, seguir = true) {
+  const d = doc(k);
+  d.fase = 'aprovando'; desenhar();
+  depois(T.aprovar, () => {
+    d.fase = 'aprovada'; S.aprovou = k;
+    const p = D[k].prox;
+    if (p === 'roadmap') { S.at = 'roadmap'; S.ver = 'roadmap'; desenhar(); } else if (seguir) escrever(p); else { S.at = p; S.ver = p; desenhar(); }
+  });
+}
+function pedir() {
+  const txt = S.pedirTxt.trim();
+  if (!txt) { $('#pedir-txt')?.focus(); return; }
+  const k = S.ver; const ocupado = ['escrevendo', 'revisando'].includes(doc(k)?.fase);
+  const p = { txt, st: ocupado ? 'espera' : 'aplicando' };
+  S.pedidos.push(p); S.pedirTxt = ''; S.pedir = false; desenhar();
+  if (!ocupado) depois(1200, () => { p.st = 'aplicado'; if (doc(k)) doc(k).velha = true; desenhar(); });
+}
+function toast(msg) { S.toast = msg; desenhar(); clearTimeout(toastTimer); toastTimer = setTimeout(() => { S.toast = ''; desenhar(); }, 3800); }
+
+/* ---- cenas ---- */
+const CENAS = [['nova', 'Nova ideia'], ['escrevendo', 'Escrevendo'], ['revisando', 'Sendo revisado'], ['notas', 'Notas'], ['pronto', 'Pronto para aprovar'], ['aprovado', 'Aprovado'], ['spec', 'Spec'], ['plano', 'Plano'], ['roadmap', 'Roadmap'], ['falhou', 'Revisão falhou']];
+function aprovado(k) { const d = doc(k); d.fase = 'aprovada'; d.revisoes = 1; D[k].qs.forEach((q) => { d.q[q.id] = q.imp ? 'aplicada' : 'deixada'; d.op[q.id] = 0; }); d.velha = D[k].qs.length > 0; }
+function cena(c) {
+  zero(); S.cena = c;
+  const i = doc('intent');
+  if (c === 'escrevendo') { escrever('intent'); return; }
+  if (c === 'revisando') { i.fase = 'revisando'; S.at = S.ver = 'intent'; depois(T.revisar, () => fimRevisao('intent')); }
+  if (c === 'notas') { i.fase = 'revisado'; i.revisoes = 1; S.at = S.ver = 'intent'; }
+  if (c === 'pronto') { aprovado('intent'); i.fase = 'revisado'; i.q.n3 = 'aberta'; S.at = S.ver = 'intent'; }
+  if (c === 'aprovado') { aprovado('intent'); S.aprovou = 'intent'; escrever('spec'); return; }
+  if (c === 'spec') { aprovado('intent'); doc('spec').fase = 'revisado'; doc('spec').revisoes = 1; S.at = S.ver = 'spec'; }
+  if (c === 'plano') { aprovado('intent'); aprovado('spec'); doc('plan').fase = 'revisado'; doc('plan').revisoes = 1; S.at = S.ver = 'plan'; }
+  if (c === 'roadmap') { aprovado('intent'); aprovado('spec'); aprovado('plan'); S.at = S.ver = 'roadmap'; }
+  if (c === 'falhou') { aprovado('intent'); doc('spec').fase = 'falhou'; S.at = S.ver = 'spec'; }
+  desenhar();
+}
+
+/* ---- desenho ---- */
+function passoSub(k) {
+  if (k === 'roadmap') return S.roadmap.fase === 'colocado' ? 'na etapa escolhida' : S.at === 'roadmap' ? 'escolher a etapa' : 'depois do plano';
+  const d = doc(k); const n = abertas(k).length;
+  return { nada: S.at === k || k === 'intent' ? 'a escrever' : `depois d${ORDEM.indexOf(k) === 1 ? 'a intenção' : 'a spec'}`, escrevendo: 'escrevendo…', revisando: 'sendo revisado…', falhou: 'a revisão falhou', aprovando: 'aprovando…', aprovada: k === 'plan' ? 'aprovado' : 'aprovada',
+    revisado: recAbertas(k).length ? `${n === 1 ? 'falta' : 'faltam'} ${n} ${n === 1 ? 'resposta' : 'respostas'}` : k === 'plan' ? 'pronto para aprovar' : 'pronta para aprovar' }[d.fase];
+}
+function passos() {
+  const nomes = { intent: 'Intenção', spec: 'Spec', plan: 'Plano', roadmap: 'Roadmap' };
+  const at = ORDEM.indexOf(S.at);
+  return `<ol class="steps" aria-label="Onde você está">${ORDEM.map((k, n) => {
+    const feito = k === 'roadmap' ? S.roadmap.fase === 'colocado' : doc(k).fase === 'aprovada';
+    const aqui = S.ver === k; const alcanca = n <= at;
+    const cls = `${feito ? 'done' : alcanca ? '' : 'todo'}${aqui ? (S.ver === S.at ? ' here' : ' here looking') : ''}`;
+    const sub = aqui && S.ver !== S.at ? `${passoSub(k)} · só olhando` : passoSub(k);
+    return `<li><button type="button" class="step ${cls}" data-k="passo-${k}" data-act="ver" data-arg="${k}"${alcanca ? '' : ' disabled'}${aqui ? ' aria-current="step"' : ''}><span class="n">${feito ? ic('check') : n + 1}</span><span class="tx"><b>${nomes[k]}</b><span>${esc(sub)}</span></span></button></li>`;
+  }).join('')}</ol>`;
+}
+const palavra = (n) => (n >= 9 ? ['boa', 'pronto'] : n >= 7 ? ['', 'bom, com ressalvas'] : ['fraca', 'precisa de ajustes']);
+function linhaNota(k) {
+  const d = doc(k); const m = D[k];
+  if (d.semRevisao) return `<p class="nota"><span class="pt"></span><b>Sem nota:</b> este documento não foi revisado. Você pode aprovar assim, ou <button type="button" class="link" data-k="rev" data-act="revisar">revisar de novo</button>.</p>`;
+  if (!d.revisoes) return '';
+  const n = d.revisoes > 1 ? m.nota2 : m.nota; const [cor, pal] = palavra(n);
+  if (d.fase === 'aprovada') return `<p class="nota"><span class="pt ${cor}"></span><b>Nota do revisor: ${num(n)} de 10</b>${d.velha && d.revisoes < 2 ? ', dada antes das mudanças que você aplicou' : ''}. Para mudar um documento aprovado, peça a mudança no documento seguinte ou reabra este em ⋯.</p>`;
+  const quando = `<button type="button" class="link" data-k="quando" data-act="quando" aria-expanded="${!!S.quando}">Quando a nota importa?</button>${S.quando ? '<span class="quando">Só em um caso: se ela fica abaixo de 7 e você deixa uma nota importante como está, o botão Aprovar avisa em uma linha que o próximo documento será escrito em cima deste. É um aviso, não uma trava: quem decide é você.</span>' : ''}`;
+  let frase;
+  if (d.revisoes > 1) frase = `${pal}: o revisor leu de novo e não deixou nota nova.`;
+  else if (d.velha) return `<p class="nota"><span class="pt ${cor}"></span><b>Nota do revisor: ${num(n)} de 10</b>, de antes das suas mudanças. Ela não impede aprovar. <button type="button" class="link" data-k="rev" data-act="revisar">Revisar de novo</button> (~30 s). ${quando}</p>`;
+  else frase = `${pal}: ${m.resumoNota}.${abertas(k).length ? ' Responda ao lado.' : ''}`;
+  return `<p class="nota"><span class="pt ${cor}"></span><b>Nota do revisor: ${num(n)} de 10</b> · ${esc(frase)} Ela não impede aprovar. ${quando}</p>`;
+}
+function onde() {
+  const k = S.ver;
+  let cls = ''; let icone = 'info'; let frase; let extra = '';
+  if (k === 'novo') frase = 'Comece pela ideia. O writer escreve a intenção e o revisor lê em seguida, sozinho.';
+  else if (k === 'roadmap') {
+    if (S.roadmap.fase === 'colocado') { cls = 'ok'; icone = 'circle-check'; frase = 'Pronto. O item está no Roadmap e nada começa sozinho.'; } else frase = 'Os três documentos estão aprovados e as 4 issues foram criadas. Falta escolher quando isso entra.';
+  } else {
+    const d = doc(k); const m = D[k]; const n = abertas(k).length; const notas = m.qs.filter((q) => q.tipo === 'nota').length; const pergs = m.qs.length - notas;
+    if (S.ver !== S.at) { cls = 'ok'; icone = 'eye'; frase = `${m.A} foi ${k === 'plan' ? 'aprovado' : 'aprovada'} por você hoje. Você está só olhando; nada do que está em andamento se perde.`; } else if (d.fase === 'nada') frase = `${ORDEM.indexOf(k) === 1 ? 'A intenção está aprovada' : 'A spec está aprovada'}. ${m.A} ainda não foi ${k === 'plan' ? 'escrito' : 'escrita'}.`;
+    else if (d.fase === 'escrevendo') { icone = 'pencil'; frase = `O writer está escrevendo ${m.a} · costuma levar ${m.escrita}. Não há nada a fazer agora.`; } else if (d.fase === 'revisando') { icone = 'eye'; frase = `O revisor está lendo ${m.a} · ~30 s. Você já pode ler o rascunho.`; } else if (d.fase === 'falhou') { cls = 'ruim'; icone = 'circle-alert'; frase = 'A revisão não terminou: o revisor ficou 20 min sem responder. O rascunho está inteiro, nada se perdeu.'; } else if (d.fase === 'aprovando') { icone = 'check'; frase = `Salvando a aprovação d${m.a}…`; } else if (aplicando(k)) { icone = 'pencil'; frase = `O writer está aplicando as respostas · ${respondidas(k) + 1} de ${m.qs.length}.`; } else if (recAbertas(k).length) frase = `O revisor leu ${m.a} e deixou ${notas} ${notas === 1 ? 'nota' : 'notas'}${pergs ? `; o writer tem ${pergs} pergunta` : ''}. ${n === 1 ? 'Falta 1 resposta' : `Faltam ${n} respostas`}.`;
+    else if (d.semRevisao) { icone = 'info'; frase = `${m.A} segue sem revisão. Se o texto está bom para você, aprove.`; } else { cls = 'ok'; icone = 'circle-check'; frase = m.qs.length ? `Tudo o que era importante foi respondido. Se o texto está bom para você, aprove.` : `O revisor leu ${m.a} e não deixou notas. Se o texto está bom para você, aprove.`; }
+    if (S.ver !== S.at || ['revisado', 'aprovando', 'aprovada'].includes(d.fase)) extra = linhaNota(k);
+  }
+  return `<div class="onde ${cls}"><h3 id="onde" tabindex="-1" data-k="onde">${ic(icone)}<span>${esc(frase)}</span></h3>${extra}</div>`;
+}
+function faixa() {
+  if (!S.aprovou || S.ver !== S.at) return '';
+  const k = S.aprovou; const p = D[k].prox;
+  if (p === 'roadmap' || !['escrevendo', 'revisando'].includes(doc(p).fase)) return '';
+  return `<div class="faixa-ok" role="status">${ic('circle-check')}<span><b>${D[k].nome} ${k === 'plan' ? 'aprovado' : 'aprovada'}.</b> ${D[p].A} já está sendo ${p === 'plan' ? 'escrito' : 'escrita'} a partir dela. Para olhar ${D[k].a} de novo, clique no passo ${ORDEM.indexOf(k) + 1} acima.</span></div>`;
+}
+function textoDoc(k) {
+  const d = doc(k); const m = D[k];
+  if (d.fase === 'escrevendo' || d.fase === 'nada') return `<div class="doc"><p class="kicker">${esc(m.kicker)}</p><h4>${esc(S.titulo)}</h4><p class="muted">${d.fase === 'nada' ? 'Este documento ainda não foi escrito.' : 'O texto aparece aqui quando o rascunho chegar.'}</p>${d.fase === 'escrevendo' ? `<div class="skel" aria-hidden="true">${[92, 78, 85, 40, 0, 88, 70, 55].map((w) => (w ? `<i style="width:${w}%"></i>` : '<span style="height:8px"></span>')).join('')}</div>` : ''}</div>`;
+  const porAlvo = {}; m.qs.forEach((q) => { if (q.alvo) (porAlvo[q.alvo] = porAlvo[q.alvo] || []).push(q); });
+  const par = ([id, x]) => {
+    if (x === '@mockup') return `<p>Execuções · barra de filtros com o botão “Exportar CSV”.</p><p class="mk">${ic('lock')}<span>Mockup <b>v2 congelado</b> · a issue da tela leva esta versão</span></p>`;
+    let html = ''; let base = esc(x); let cls = ''; let tag = '';
+    const extras = [];
+    for (const q of porAlvo[id] || []) {
+      const st = d.q[q.id] || 'aberta'; const novoTxt = Array.isArray(q.depois) ? q.depois[d.op[q.id] || 0] : q.depois;
+      if (st === 'aplicada' && q.novo) extras.push(`<p class="mudou">${esc(novoTxt)}<span class="tag">mudou</span></p>`);
+      else if (st === 'aplicada') { base = esc(novoTxt); cls = 'mudou'; tag = '<span class="tag">mudou</span>'; } else if ((st === 'aberta' || st === 'aplicando') && !q.novo && d.revisoes > 0 && !d.semRevisao && d.fase !== 'falhou') cls = 'alvo-p';
+    }
+    html = cls === 'alvo-p' ? `<p><span class="alvo">${base}</span></p>` : `<p${cls ? ` class="${cls}"` : ''}>${base}${tag}</p>`;
+    return html + extras.join('');
+  };
+  return `<div class="doc"><p class="kicker">${esc(m.kicker)}</p><h4>${esc(S.titulo)}</h4>${m.secs.map(([t, ps]) => `<h5>${esc(t)}</h5>${ps.map(par).join('')}`).join('')}</div>`;
+}
+function cartao(k, q, trancado) {
+  const d = doc(k); const st = d.q[q.id] || 'aberta';
+  const quem = q.tipo === 'nota' ? 'O revisor sugere' : 'O writer pergunta';
+  if (st === 'aplicada' || st === 'deixada') {
+    const res = q.tipo === 'pergunta' && st === 'aplicada' ? `Respondida: ${q.ops[d.op[q.id] || 0]}` : st === 'aplicada' ? 'Aplicada' : 'Deixada como está';
+    return `<li class="q feito ${st}">${ic(st === 'aplicada' ? 'check' : 'minus')}<span class="res"><b>${res}</b> · <span class="muted">${esc(q.sec)}: ${esc(q.txt)}</span></span>${trancado ? '' : `<button type="button" class="btn quiet sm" data-k="des-${q.id}" data-act="desfazer" data-arg="${q.id}" aria-label="Desfazer: ${esc(q.txt)}">${ic('undo')}Desfazer</button>`}</li>`;
+  }
+  const selo = q.imp ? '<span class="badge imp">Importante</span>' : '<span class="badge">Opcional</span>';
+  const cab = `<div class="meta">${selo}<span>${quem} · ${esc(q.sec)}</span></div>${q.trecho ? `<blockquote>“${esc(q.trecho)}”</blockquote>` : ''}<p class="txt" id="qt-${q.id}">${esc(q.txt)}</p>`;
+  if (st === 'aplicando') return `<li class="q${q.imp ? ' imp' : ''}">${cab}<p class="hint"><span class="spin"></span> O writer está aplicando · no app, ~1 min</p></li>`;
+  const outros = aplicando(k) ? ' disabled' : '';
+  if (q.tipo === 'pergunta') return `<li class="q imp">${cab}<div class="acts" role="group" aria-labelledby="qt-${q.id}"><button type="button" class="btn sm rec" data-k="a-${q.id}" data-act="aplicar" data-arg="${q.id}" data-op="0"${outros}>${esc(q.ops[0])}</button><button type="button" class="btn sm ghost" data-k="b-${q.id}" data-act="aplicar" data-arg="${q.id}" data-op="1"${outros}>${esc(q.ops[1])}</button></div><p class="hint"><span class="badge rec">Recomendado</span> ${esc(q.ops[0])}: ${esc(q.porque)} <button type="button" class="link" data-k="o-${q.id}" data-act="outra">Outra resposta</button></p></li>`;
+  return `<li class="q${q.imp ? ' imp' : ''}">${cab}<div class="acts" role="group" aria-labelledby="qt-${q.id}"><button type="button" class="btn sm${q.imp ? ' rec' : ' ghost'}" data-k="a-${q.id}" data-act="aplicar" data-arg="${q.id}"${outros}>Aplicar</button><button type="button" class="btn sm ghost" data-k="b-${q.id}" data-act="deixar" data-arg="${q.id}"${outros}>Deixar como está</button></div><p class="hint">${q.imp ? '<span class="badge rec">Recomendado</span> aplicar' : 'Sem recomendação: é questão de gosto. Sem resposta, fica como está.'}</p></li>`;
+}
+function pedidosHtml() {
+  if (!S.pedidos.length) return '';
+  const st = { espera: 'espera o writer ficar livre', aplicando: '<span class="spin"></span> aplicando', aplicado: 'aplicado' };
+  return `<div class="side-head"><h4>Seus pedidos</h4></div><ul class="pedidos">${S.pedidos.map((p) => `<li>${ic(p.st === 'aplicado' ? 'check' : 'clock')}<span title="${esc(p.txt)}">${esc(p.txt)}</span><small class="muted">${st[p.st]}</small></li>`).join('')}</ul>`;
+}
+function lado(k) {
+  const d = doc(k); const m = D[k];
+  if (d.fase === 'escrevendo' || d.fase === 'nada') return `<div class="side"><div class="side-head"><h4>Para você responder</h4></div><div class="vazio">Nada por enquanto. As notas do revisor aparecem aqui, uma pergunta por vez.</div>${pedidosHtml()}</div>`;
+  if (d.fase === 'revisando') return `<div class="side"><div class="side-head"><h4>Para você responder</h4></div><div class="vazio"><span class="spin"></span> O revisor está lendo. As notas chegam aqui em ~30 s.</div>${pedidosHtml()}</div>`;
+  if (d.fase === 'falhou') return `<div class="side"><div class="side-head"><h4>Para você responder</h4></div><div class="vazio">Sem notas: a revisão não terminou.<br>O botão abaixo tenta de novo. Se preferir, <button type="button" class="link" data-k="semrev" data-act="semrevisao">siga sem revisão</button>: aprovar continua sendo decisão sua.</div>${pedidosHtml()}</div>`;
+  const trancado = d.fase === 'aprovada' || d.fase === 'aprovando';
+  const qs = d.semRevisao ? [] : m.qs;
+  const total = qs.length; const falta = abertas(k).length; const feitas = total - falta;
+  const lista = total ? `<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">${[...qs].sort((a, b) => Number((d.q[a.id] || 'aberta') !== 'aberta' && d.q[a.id] !== 'aplicando') - Number((d.q[b.id] || 'aberta') !== 'aberta' && d.q[b.id] !== 'aplicando')).map((q) => cartao(k, q, trancado)).join('')}</ul>` : '';
+  const cab = total
+    ? `<div class="side-head"><h4>${trancado ? 'O que você respondeu' : 'Para você responder'}</h4><span class="falta" aria-live="polite">${falta ? `${falta === 1 ? 'Falta' : 'Faltam'} ${falta} de ${total}` : `${total} de ${total} respondidas`}</span></div><div class="bar-prog" aria-hidden="true"><i style="width:${Math.round((feitas / total) * 100)}%"></i></div>`
+    : `<div class="side-head"><h4>Para você responder</h4><span class="falta">Nada</span></div><div class="vazio">${d.semRevisao ? 'Este documento segue sem revisão.' : `${ic('circle-check')}<br>O revisor não deixou notas.`}</div>`;
+  const issues = k === 'plan' ? `<div class="side-head" style="margin-top:4px"><h4>${trancado ? 'Issues criadas' : 'Ao aprovar, estas 4 issues serão criadas'}</h4></div><ul class="issues">${ISSUES.map((t, n) => `<li>${ic('issues')}<span>${trancado ? `#${812 + n} · ` : ''}${esc(S.titulo)}: ${esc(t)}<small>${n === 2 ? 'leva o mockup v2 congelado · ' : ''}${trancado ? 'criada' : 'será criada'}</small></span></li>`).join('')}</ul><p class="hint muted small" style="margin:0">Em português, no épico novo “${esc(S.titulo)}”. Para mudar: ⋯ › Detalhes da aprovação.</p>` : '';
+  return `<div class="side">${cab}${lista}${issues}${pedidosHtml()}</div>`;
+}
+function corpo() {
+  const k = S.ver;
+  if (k === 'novo') return `<div class="body um"><div class="pane"><div class="novo-item">
+    <h4>Qual é a ideia?</h4><p class="muted" style="margin:0">Escreva como você falaria. O writer lê o código antes de escrever.</p>
+    <label for="ideia">A ideia</label><textarea id="ideia" data-k="ideia" rows="3" aria-describedby="ideia-erro">${esc(S.ideia)}</textarea>
+    <p class="erro" id="ideia-erro" role="alert">${esc(S.erro)}</p>
+    <label for="titulo" style="margin-top:6px">Título <span class="muted" style="font-weight:500">· sugerido</span></label><input type="text" id="titulo" data-k="titulo" value="${esc(S.titulo)}">
+    <p class="muted small" style="margin:10px 0 0">${ic('clock')} ≈ 2 a 4 min para o rascunho já revisado. Depois: Intenção → Spec → Plano → Roadmap, com você aprovando cada um.</p>
+    <details><summary data-k="mais-op">Mais opções</summary><ul><li>Começar direto pela spec ou pelo plano (pula documentos)</li><li>Começar com uma entrevista de 4 a 6 perguntas</li><li>Vários writers · Tela de referência · Criar outro em seguida</li></ul></details>
+  </div></div></div>`;
+  if (k === 'roadmap') {
+    const docs = `<ul class="resumo-docs">${['intent', 'spec', 'plan'].map((x) => `<li>${ic('circle-check')}<b>${D[x].nome}</b> ${x === 'plan' ? 'aprovado' : 'aprovada'}<span>${x === 'plan' ? '4 issues criadas · #812 a #815' : 'hoje, por você'}</span></li>`).join('')}</ul>`;
+    if (S.roadmap.fase === 'colocado') {
+      const onde = { prox: 'na etapa 3 do Roadmap', nova: 'na etapa 5 do Roadmap, criada agora', fora: 'fora do Roadmap por enquanto' }[S.roadmap.etapa];
+      return `<div class="body um"><div class="pane"><div class="fim">${ic('circle-check', 'g')}<h4>${S.roadmap.etapa === 'fora' ? 'Pronto para o Roadmap' : 'No Roadmap'}</h4><p class="muted" style="margin:0">“${esc(S.titulo)}” está ${onde}. Nada começa sozinho: a construção parte do Roadmap, quando você mandar.</p>${docs}</div></div></div>`;
+    }
+    const op = (id, t, s) => `<label class="radio"><input type="radio" name="etapa" value="${id}" data-k="et-${id}"${S.roadmap.etapa === id ? ' checked' : ''}><span><b>${t}</b>${id === 'prox' ? ' <span class="badge rec">Recomendado</span>' : ''}<small>${s}</small></span></label>`;
+    return `<div class="body"><div class="pane"><div class="fim" style="padding-top:26px">${ic('map', 'g')}<h4>Tudo aprovado</h4><p class="muted" style="margin:0">As issues existem e estão ligadas ao épico. Nada começa sozinho.</p>${docs}</div></div>
+      <div class="pane"><div class="side"><div class="side-head"><h4 id="et-h">Em que etapa do Roadmap isso entra?</h4></div><div role="radiogroup" aria-labelledby="et-h" style="display:flex;flex-direction:column;gap:8px">${op('prox', 'Etapa 3 · a próxima aberta', 'Entra na fila depois do que já está lá.')}${op('nova', 'Etapa 5 · nova', 'Cria uma etapa só para este item, no fim.')}${op('fora', 'Agora não', 'Fica “Pronto para o Roadmap”; você coloca depois.')}</div></div></div></div>`;
+  }
+  return `<div class="body"><div class="pane" tabindex="0" aria-label="O documento">${textoDoc(k)}</div><div class="pane" aria-label="Notas e perguntas">${lado(k)}</div></div>`;
+}
+function principal() {
+  const k = S.ver;
+  const btn = (act, rotulo, arg = '') => `<button type="button" id="principal" class="btn primary big" data-k="principal" data-act="${act}" data-arg="${arg}">${esc(rotulo)}</button>`;
+  const espera = (txt) => `<span class="espera" role="status"><span class="spin"></span>${esc(txt)}</span><button type="button" class="btn quiet sm" data-k="pular" data-act="pular" title="Só no mockup: pula a espera">avançar ›</button>`;
+  if (k === 'novo') return { st: 'O revisor lê em seguida, sozinho.', html: btn('comecar', 'Escrever a intenção') };
+  if (k === 'roadmap') {
+    if (S.roadmap.fase === 'colocado') return { st: '', html: btn('abrir-roadmap', 'Abrir o Roadmap') };
+    const r = { prox: 'Colocar na etapa 3 do Roadmap', nova: 'Criar a etapa 5 e colocar lá', fora: 'Deixar pronto, fora do Roadmap' }[S.roadmap.etapa];
+    return { st: 'Nada começa sozinho.', html: btn('colocar', r) };
+  }
+  const d = doc(k); const m = D[k];
+  if (S.ver !== S.at) return { st: 'Você está só olhando.', html: btn('ver', `Voltar para ${S.at === 'roadmap' ? 'o Roadmap' : D[S.at].a}`, S.at) };
+  if (d.fase === 'nada') return { st: '', html: btn('escrever', `Escrever ${m.a}`) };
+  if (d.fase === 'escrevendo') return { st: 'A revisão começa sozinha em seguida.', html: espera(`Escrevendo · ${m.escrita}`) };
+  if (d.fase === 'revisando') return { st: 'Você já pode ler.', html: espera('Sendo revisado · ~30 s') };
+  if (d.fase === 'aprovando') return { st: '', html: `<span class="espera" role="status"><span class="spin"></span>Aprovando…</span>` };
+  if (d.fase === 'falhou') return { st: 'O rascunho está inteiro.', html: btn('revisar', 'Revisar de novo') };
+  if (aplicando(k)) return { st: 'Cada resposta vira uma mudança no texto.', html: `<span class="espera" role="status"><span class="spin"></span>Aplicando ${respondidas(k) + 1} de ${m.qs.length}…</span>` };
+  const rec = recAbertas(k).length; const falta = abertas(k).length;
+  if (rec) return { st: `${falta === 1 ? 'Falta 1 resposta' : `Faltam ${falta} respostas`} · ou responda uma a uma, ao lado.`, html: btn('aplicar-rec', rec === 1 ? 'Aplicar a recomendada' : `Aplicar as ${rec} recomendadas`) };
+  const n = d.revisoes > 1 ? m.nota2 : m.nota;
+  let st = falta ? `${falta} nota opcional sem resposta fica como está.` : ''; let aviso = false;
+  if (d.deixouImp && n < 7 && d.revisoes < 2) { st = `Aviso: nota ${num(n)} e nota importante deixada como está; ${D[m.prox]?.a || 'o próximo passo'} será ${m.prox === 'plan' ? 'escrito' : 'escrita'} assim.`; aviso = true; }
+  return { st, aviso, html: btn('aprovar', m.aprovar) };
+}
+function menuHtml() {
+  const k = S.ver; const m = D[k];
+  const it = (act, icone, t, s) => `<button type="button" role="menuitem" data-act="${act}">${ic(icone)}<span>${t}<small>${s}</small></span></button>`;
+  const emDoc = !!m && S.ver === S.at && doc(k).fase === 'revisado';
+  return `<div class="menu" role="menu" aria-label="Mais opções">
+    ${emDoc ? it('revisar', 'refresh', 'Revisar de novo', 'O revisor lê o texto de agora · ~30 s') : ''}
+    ${emDoc && m.aprovarSo ? it('aprovar-so', 'check', m.aprovarSo, 'Aprova e para aqui; você escreve o próximo depois') : ''}
+    ${it('m-hist', 'history', 'Histórico de mudanças', 'Compara versões e desfaz qualquer mudança')}
+    ${it('m-secao', 'list', 'Ler seção por seção', 'Em vez do documento inteiro')}
+    ${it('m-md', 'code', 'Ver o Markdown · Ver o original em inglês', 'Só leitura')}
+    ${it('m-det', 'info', 'Detalhes da aprovação', 'Status, aprovador, data, língua das issues')}
+    <hr>
+    ${S.ver !== S.at ? it('m-reabrir', 'undo', 'Reabrir este documento', 'Volta para “pronto para aprovar”; os seguintes avisam que mudou') : it('m-pausa', 'pause', 'Pausar este documento', 'Nada se perde; “Retomar” volta a este estado')}
+  </div>`;
+}
+function desenhar() {
+  const app = $('#app');
+  const ativo = document.activeElement; const dentro = app.contains(ativo); const chave = dentro ? ativo.dataset?.k : null;
+  const rol = [...app.querySelectorAll('.pane')].map((p) => p.scrollTop);
+  const p = principal();
+  const temDoc = !!D[S.ver];
+  app.innerHTML = `
+    <div class="app-head">
+      <button type="button" class="icon-btn" data-k="voltar" data-act="m-lista" aria-label="Voltar à lista de itens" title="Voltar à lista de itens">${ic('arrow-left')}</button>
+      <div class="title">Documentos <span>· ${esc(S.titulo)}</span></div><span class="sp"></span>
+      ${temDoc ? `<div class="menu-wrap"><button type="button" class="icon-btn" id="menu-btn" data-k="menu" data-act="menu" aria-haspopup="menu" aria-expanded="${S.menu}" aria-label="Mais opções" title="Mais opções">${ic('more')}</button>${S.menu ? menuHtml() : ''}</div>` : ''}
+    </div>
+    ${passos()}${faixa()}${onde()}${corpo()}
+    ${S.pedir ? `<div class="pedir" role="dialog" aria-labelledby="pedir-h"><h4 id="pedir-h">Pedir uma mudança ao writer<button type="button" class="icon-btn" data-k="pedir-x" data-act="pedir-fechar" aria-label="Fechar (Esc)">${ic('close')}</button></h4><p class="muted small" style="margin:0 0 8px">Diga o que mudar, com as suas palavras. Se o writer estiver ocupado, o pedido espera sozinho.</p><label class="sr" for="pedir-txt">O que mudar</label><textarea id="pedir-txt" data-k="pedir-txt" rows="3" placeholder="Ex.: inclua a coluna “projeto” no arquivo.">${esc(S.pedirTxt)}</textarea><div class="row"><button type="button" class="btn quiet sm" data-k="anexo" data-act="m-anexo">${ic('paperclip')}Anexar imagem</button><span class="sp"></span><span class="muted small">Ctrl+Enter</span><button type="button" class="btn sm primary" data-k="pedir-ok" data-act="pedir-ok">Pedir</button></div></div>` : ''}
+    ${S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : ''}
+    <div class="bar">
+      ${temDoc && S.ver === S.at ? `<button type="button" class="btn ghost" data-k="pedir" data-act="pedir" aria-expanded="${S.pedir}">${ic('chat')}Pedir uma mudança</button>` : ''}
+      <p class="st${p.aviso ? ' aviso' : ''}" role="status" aria-live="polite">${esc(p.st || '')}</p>
+      ${p.html}
+    </div>`;
+  [...app.querySelectorAll('.pane')].forEach((el, n) => { if (rol[n]) el.scrollTop = rol[n]; });
+  if (dentro) {
+    const alvo = (chave && chave !== 'onde' && app.querySelector(`[data-k="${chave}"]:not([disabled])`)) || $('#principal') || $('#onde');
+    alvo?.focus({ preventScroll: true });
+    if (alvo?.tagName === 'TEXTAREA') alvo.setSelectionRange(alvo.value.length, alvo.value.length);
+  }
+  document.querySelectorAll('#cenas button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cena === S.cena)));
+}
+
+/* ---- eventos ---- */
+const NO_APP = {
+  'm-hist': 'No app: abre o histórico, com as versões lado a lado e Desfazer em cada mudança.',
+  'm-secao': 'No app: mostra uma seção por vez, com anterior e próxima.',
+  'm-md': 'No app: mostra o arquivo .md, ou o original em inglês, só para leitura.',
+  'm-det': 'No app: status rascunho → aprovada, aprovador (seu nome no git), data, e a língua das issues.',
+  'm-pausa': 'No app: pausa o documento. O item aparece na lista como “Pausado”, com o botão Retomar.',
+  'm-reabrir': 'No app: o documento volta para “pronto para aprovar” e os documentos seguintes avisam que foram escritos a partir da versão anterior.',
+  'm-lista': 'No app: volta à lista de itens. O documento continua de onde parou.',
+  'm-anexo': 'No app: anexa uma captura de tela ao pedido.',
+  'abrir-roadmap': 'Fim do mockup. No app, este botão abre o Roadmap.',
+  outra: 'No app: abre “Pedir uma mudança” com a pergunta, para você responder com as suas palavras.',
+};
+function agir(act, arg, el) {
+  const k = S.ver;
+  if (act !== 'menu') S.menu = false;
+  S.cena = '';
+  if (NO_APP[act]) return toast(NO_APP[act]);
+  if (act === 'menu') { S.menu = !S.menu; desenhar(); if (S.menu) $('#app .menu button')?.focus(); return undefined; }
+  if (act === 'ver') { S.ver = arg; S.pedir = false; return desenhar(); }
+  if (act === 'comecar') {
+    if (!S.ideia.trim()) { S.erro = 'Escreva a ideia primeiro: uma frase basta.'; desenhar(); $('#ideia')?.focus(); return undefined; }
+    S.erro = ''; if (!S.titulo.trim()) S.titulo = 'Exportar execuções em CSV';
+    return escrever('intent');
+  }
+  if (act === 'escrever') return escrever(k);
+  if (act === 'pular') { const d = doc(k); vez += 1; if (d.fase === 'escrevendo') { d.fase = 'revisando'; desenhar(); depois(T.revisar, () => fimRevisao(k)); } else fimRevisao(k); return undefined; }
+  if (act === 'aplicar') return aplicar(k, arg, Number(el?.dataset.op || 0));
+  if (act === 'deixar') return deixar(k, arg);
+  if (act === 'desfazer') return desfazer(k, arg);
+  if (act === 'aplicar-rec') return aplicarRecomendadas(k);
+  if (act === 'aprovar') return aprovar(k, true);
+  if (act === 'aprovar-so') return aprovar(k, false);
+  if (act === 'revisar') return revisarDeNovo(k);
+  if (act === 'semrevisao') { const d = doc(k); d.fase = 'revisado'; d.semRevisao = true; D[k].qs.forEach((q) => { d.q[q.id] = 'deixada'; }); return desenhar(); }
+  if (act === 'quando') { S.quando = !S.quando; return desenhar(); }
+  if (act === 'colocar') { S.roadmap.fase = 'colocado'; return desenhar(); }
+  if (act === 'pedir') { S.pedir = !S.pedir; desenhar(); if (S.pedir) $('#pedir-txt')?.focus(); return undefined; }
+  if (act === 'pedir-fechar') { S.pedir = false; desenhar(); $('[data-k="pedir"]')?.focus(); return undefined; }
+  if (act === 'pedir-ok') return pedir();
+  return undefined;
+}
+const app = $('#app');
+app.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el || el.disabled) { if (S.menu && !e.target.closest('.menu')) { S.menu = false; desenhar(); } return; }
+  agir(el.dataset.act, el.dataset.arg, el);
+});
+app.addEventListener('input', (e) => {
+  if (e.target.id === 'ideia') S.ideia = e.target.value;
+  if (e.target.id === 'titulo') S.titulo = e.target.value;
+  if (e.target.id === 'pedir-txt') S.pedirTxt = e.target.value;
+});
+app.addEventListener('change', (e) => { if (e.target.name === 'etapa') { S.roadmap.etapa = e.target.value; S.cena = ''; desenhar(); } });
+app.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (S.menu) { S.menu = false; desenhar(); $('#menu-btn')?.focus(); e.preventDefault(); } else if (S.pedir) { agir('pedir-fechar'); e.preventDefault(); }
+    return;
+  }
+  if (S.menu && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+    const its = [...app.querySelectorAll('.menu button')]; const i = its.indexOf(document.activeElement);
+    const n = e.key === 'Home' ? 0 : e.key === 'End' ? its.length - 1 : (i + (e.key === 'ArrowDown' ? 1 : -1) + its.length) % its.length;
+    its[n]?.focus(); e.preventDefault();
+  }
+  if (S.menu && e.key === 'Tab') { S.menu = false; desenhar(); }
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.id === 'pedir-txt') { pedir(); e.preventDefault(); }
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.id === 'ideia') { agir('comecar'); e.preventDefault(); }
+});
+document.addEventListener('click', (e) => { if (S.menu && !e.composedPath().includes(app)) { S.menu = false; desenhar(); } });
+
+$('#cenas').innerHTML = CENAS.map(([id, t]) => `<button type="button" data-cena="${id}" aria-pressed="false">${t}</button>`).join('');
+$('#cenas').addEventListener('click', (e) => { const b = e.target.closest('[data-cena]'); if (b) cena(b.dataset.cena); });
+window.mock = { cena, estado: () => S, tempos: T };
+const inicial = /cena=([a-z]+)/.exec(location.hash);
+cena(inicial && CENAS.some(([id]) => id === inicial[1]) ? inicial[1] : 'nova');
+</script>
+</body>
+</html>

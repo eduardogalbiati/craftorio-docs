@@ -31,6 +31,8 @@ release: null            # e.g. v1.6.0
 roadmap: null            # the roadmap item, once its id is decided
 ```
 
+Work that is done and on `main` but in no release yet keeps `stage: building` (the release marks it `released`) and starts its `state_note` with `Done:` (`Pronto:` in pt-BR): the portal then shows it as "Ready · ships in the next release", apart from what is being built.
+
 The per-document stage of the product repository's conventions is `doc_stage:` here.
 
 ## Building the portal

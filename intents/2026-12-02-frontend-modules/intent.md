@@ -12,6 +12,7 @@ stage_guess: false
 visibility: public
 kind: feature
 issues:
+  - eduardogalbiati/craftorio#482
   - eduardogalbiati/craftorio#172
   - eduardogalbiati/craftorio#239
   - eduardogalbiati/craftorio#240
@@ -23,10 +24,14 @@ issues:
   - eduardogalbiati/craftorio#246
   - eduardogalbiati/craftorio#247
   - eduardogalbiati/craftorio#248
+  - eduardogalbiati/craftorio#503
+  - eduardogalbiati/craftorio#505
+  - eduardogalbiati/craftorio#506
+  - eduardogalbiati/craftorio#558
 prs: []
 release: null
 roadmap: null            # unknown at migration
-state_note: "done: every sub-issue closed and merged into main on 2026-12-10; not released yet"
+state_note: "Done: every sub-issue of the epic #482 closed and merged into main on 2026-12-10; not in v1.11.1, it ships in the next release together with the engine modules (#172)."
 type: refactor
 area: [app]
 package: refactor

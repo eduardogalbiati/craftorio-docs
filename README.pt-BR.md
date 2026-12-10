@@ -31,6 +31,8 @@ release: null            # ex.: v1.6.0
 roadmap: null            # o item do roadmap, quando o id for decidido
 ```
 
+Um trabalho pronto e na `main`, mas ainda em nenhuma release, mantém `stage: building` (a release o marca `released`) e começa o `state_note` com `Done:` (`Pronto:` em pt-BR): o portal o mostra como "Pronto · sai na próxima release", separado do que está em construção.
+
 O estágio de cada documento, das convenções do repositório do produto, aqui é `doc_stage:`.
 
 ## Gerar o portal

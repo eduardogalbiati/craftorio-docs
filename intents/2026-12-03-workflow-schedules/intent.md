@@ -11,11 +11,12 @@ stage: intent          # initiative: study | intent | spec | plan | building | r
 stage_guess: false
 visibility: public
 kind: feature
-issues: []
+issues:
+  - eduardogalbiati/craftorio#484
 prs: []
 release: null
 roadmap: null            # unknown at migration
-state_note: "intent accepted, no spec yet, no issue filed. Migrated from the unpushed branch docs/workflow-schedules, re-synced at its tip 0383ebe2 (Q5: a failed run is never retried)"
+state_note: "intent accepted, no spec yet; the epic #484 is open, next on the owner's plan (2026-12-10). Migrated from the unpushed branch docs/workflow-schedules, re-synced at its tip 0383ebe2 (Q5: a failed run is never retried)"
 type: feature
 area: [engine, workflows, app]
 package: autonomy

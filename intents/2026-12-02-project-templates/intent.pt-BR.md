@@ -11,6 +11,8 @@ depends_on:
   - 2026-10-31-project-mockups            # o kit que um template semeia
   - 2026-11-29-modular-monolith           # o layout de módulos com contrato que os boilerplates usam
 source: intent.md (English)
+stage: plan
+state_note: "plano aceito; a issue #456 está aberta e fora do roadmap. Migrado do branch não publicado docs/project-templates"
 ---
 
 # Intenção: projetos novos a partir de templates

@@ -2,7 +2,7 @@
 item: 2026-12-06-mockups-screen
 source: intent.md (English)
 stage: building
-state_note: "Proposta C aprovada pelo dono (06/12/2026) e dividida nas issues #343 a #347; a #343 a #346 vão ao lado das etapas K a N do editor; os fluxos de interação (#347) esperam. Design congelado em assets/issues/mockups-redesign/."
+state_note: "Em construção. Saiu na v1.10.0: canvas primeiro, a gaveta do designer, o UI kit dentro da tela, congelar e vincular a uma spec (#343 a #346). Agora (dono, 10/12/2026): um mockup novo começa de uma issue ou de uma spec (#504) e o UI kit vem antes (#502). Fora do roadmap: fluxos de interação (#347), congelar na aprovação do plano (#349), os ajustes de layout (#368, #375). Design congelado em assets/issues/mockups-redesign/."
 ---
 
 # Intent: a tela de Mockups, com o mockup em primeiro lugar

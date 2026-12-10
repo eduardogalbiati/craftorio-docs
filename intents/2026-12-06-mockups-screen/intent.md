@@ -8,7 +8,6 @@ approver: Eduardo Galbiati (product owner)
 date: 2026-12-06
 translation: intent.pt-BR.md
 stage: building          # initiative: study | intent | spec | plan | building | released
-on_hold: true            # owner 2026-12-08: off the roadmap for now
 stage_guess: false
 visibility: public
 kind: feature
@@ -19,10 +18,12 @@ issues:
   - eduardogalbiati/craftorio#345
   - eduardogalbiati/craftorio#346
   - eduardogalbiati/craftorio#347
+  - eduardogalbiati/craftorio#502
+  - eduardogalbiati/craftorio#504
 prs: []
 release: null
 roadmap: "craftorio stages K–N, beside the editor (2026-12-06)"
-state_note: "Proposal C approved by the owner (2026-12-06) and split into #343–#347; #343–#346 ride beside the editor's stages K–N; interaction flows (#347) wait. Design frozen in assets/issues/mockups-redesign/."
+state_note: "Building. Shipped in v1.10.0: canvas first, the designer drawer, the UI kit inside the screen, freeze and link to a spec (#343–#346). Now (owner, 2026-12-10): a new mockup starts from an issue or a spec (#504) and the UI kit comes first (#502). Not scheduled: interaction flows (#347), freezing at the plan's sign-off (#349), the layout follow-ups (#368, #375). Design frozen in assets/issues/mockups-redesign/."
 type: screen
 area: [app]
 package: planning

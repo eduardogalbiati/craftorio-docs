@@ -10,7 +10,6 @@ translation: intent.pt-BR.md
 stage: building        # initiative: study | intent | spec | plan | building | released
 stage_guess: false
 visibility: public
-on_hold: true            # owner 2026-12-09: paused, off the roadmap for now
 kind: feature
 issues:
   - eduardogalbiati/craftorio#292
@@ -23,7 +22,7 @@ issues:
 prs: []
 release: null
 roadmap: null
-state_note: "2026-12-08: built in part through other issues, on main and in no release yet: the intent interview (#333), freezing and linking a mockup to a spec screen (#346), mockups read from the documents' location (#303, #308) and frozen frames reviewed side by side (#361), plan sign-off (#331, #376). Not built: the spec interview and its checklist (R1–R2), the spec proposing mockups (#334), the run's mockup input (#349), the coded prototype (#296), readiness (#298), the written flow (#297). The spec stays a draft; Q1/D5 still open. See Delivered through."
+state_note: "Built in part through other issues, shipped in v1.9.0 and v1.10.0: the intent interview (#333), freezing and linking a mockup to a spec screen (#346), mockups read from the documents' location (#303, #308) and frozen frames reviewed side by side (#361), plan sign-off (#331, #376). Not built: the spec interview and its checklist (R1–R2), the spec proposing mockups (#334), the run's mockup input (#349), the coded prototype (#296), readiness (#298), the written flow (#297). Next on the owner's plan (2026-12-10): the spec interview (#293), waiting for design; #296–#298 are not scheduled. The spec stays a draft; Q1/D5 still open. See Delivered through."
 type: feature
 area: [workflows, app]
 package: planning

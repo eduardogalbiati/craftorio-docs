@@ -7,6 +7,8 @@ author: Claude (sessão do Code), a partir do pedido do dono de 03/12/2026
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-03
 source: intent.md (English)
+stage: intent
+state_note: "intent aceito, ainda sem spec; o épico #484 está aberto, próximo no plano do dono (10/12/2026). Migrado do branch não publicado docs/workflow-schedules, sincronizado no commit 0383ebe2 (Q5: uma run que falhou nunca é repetida)"
 ---
 
 # Intent: rotinas agendadas de workflows

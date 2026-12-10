@@ -27,10 +27,13 @@ issues:
   - eduardogalbiati/craftorio#332
   - eduardogalbiati/craftorio#333
   - eduardogalbiati/craftorio#334
+  - eduardogalbiati/craftorio#566
+  - eduardogalbiati/craftorio#567
+  - eduardogalbiati/craftorio#568
 prs: []
 release: null
 roadmap: "craftorio stages J–R (2026-12-06)"
-state_note: "The Documents list (#319) shipped (2026-12-06). The editor's model C (C1–C8) was approved by the owner and split into #325–#334; #325 is being built (stage J) and #326–#334 follow in stages K–R, all but the history timeline (#330, later). Design frozen in assets/issues/editor-redesign/."
+state_note: "Building. Shipped in v1.10.0: the Documents list (#319) and the editor's model C (#325–#329, #331–#333). Now (owner, 2026-12-10): the simple flow from the idea to the Roadmap, #566, #567 and #568. Still open and not scheduled: #262, #265, #320–#322, the history timeline (#330), the spec proposing mockups (#334) and #350. Design frozen in assets/issues/editor-redesign/."
 type: screen
 area: [app]
 package: planning

@@ -15,11 +15,12 @@ stage: plan            # initiative: study | intent | spec | plan | building | r
 stage_guess: false
 visibility: public
 kind: feature
-issues: []
+issues:
+  - eduardogalbiati/craftorio#456
 prs: []
 release: null
 roadmap: null            # unknown at migration
-state_note: "plan accepted; no issue filed yet. Migrated from the unpushed branch docs/project-templates (the loose copy in the Windows folder is an older draft)"
+state_note: "plan accepted; the issue #456 is open and not scheduled. Migrated from the unpushed branch docs/project-templates"
 type: feature
 area: [app, engine, workflows]
 package: new-project

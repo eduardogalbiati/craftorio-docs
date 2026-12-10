@@ -19,7 +19,6 @@ issues:
   - eduardogalbiati/craftorio#176
   - eduardogalbiati/craftorio#177
   - eduardogalbiati/craftorio#178
-  - eduardogalbiati/craftorio#179
   - eduardogalbiati/craftorio#180
   - eduardogalbiati/craftorio#495
   - eduardogalbiati/craftorio#498
@@ -36,14 +35,14 @@ issues:
 prs: []
 release: null
 roadmap: null            # unknown at migration
-state_note: "Done on refactor/frontend, not released yet (2026-12-09): every issue of the epic #172 closed (#173-#180, #495, #498, #499, #507, #508, #520-#523, #528, #536, #537); what #179 left (four modules over 150 test files) is technical debt in the refactor trail (#14). The engine cycle between domains is frozen (#536). Ships with the frontend refactor (#482, intent 2026-12-02-frontend-modules) in one release."
+state_note: "Done: every issue of the epic #172 closed and refactor/modules merged into main on 2026-12-09 (ddd74dc0); not in v1.11.1, it ships in the next release together with the frontend modules (#482). What #179 left (four modules over 150 test files) is technical debt outside the epic, so it is no longer listed here; the engine cycle between domains is frozen (#536)."
 type: refactor
 area: [engine]
 package: refactor
 value: 3
 effort: 5
 resolves: []
-related: []
+related: [179]
 ---
 
 # Intent: the engine as a modular monolith

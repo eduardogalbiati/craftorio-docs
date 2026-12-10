@@ -12,7 +12,9 @@ stage_guess: false
 visibility: public
 kind: feature
 issues:
-  - eduardogalbiati/craftorio#292
+  - eduardogalbiati/craftorio#483
+  - eduardogalbiati/craftorio#311
+  - eduardogalbiati/craftorio#312
 prs: []
 release: null
 roadmap: null
@@ -23,7 +25,7 @@ package: planning
 value: 4
 effort: 4
 resolves: []
-related: []
+related: [292]
 ---
 
 # Intent: the Inbox, where work starts

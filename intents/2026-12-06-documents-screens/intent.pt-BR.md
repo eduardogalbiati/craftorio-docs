@@ -2,7 +2,7 @@
 item: 2026-12-06-documents-screens
 source: intent.md (English)
 stage: building
-state_note: "A lista de Documentos (#319) foi entregue (06/12/2026). O modelo C do editor (C1–C8) foi aprovado pelo dono e dividido nas issues #325 a #334; a #325 está em construção (etapa J) e a #326 a #334 seguem nas etapas K a R, todas menos a linha do tempo do histórico (#330, depois). Design congelado em assets/issues/editor-redesign/."
+state_note: "Em construção. Saiu na v1.10.0: a lista de Documentos (#319) e o modelo C do editor (#325 a #329, #331 a #333). Agora (dono, 10/12/2026): o fluxo simples da ideia ao Roadmap, #566, #567 e #568. Ainda abertas e fora do roadmap: #262, #265, #320 a #322, a linha do tempo do histórico (#330), a spec propondo mockups (#334) e a #350. Design congelado em assets/issues/editor-redesign/."
 ---
 
 # Intent: as telas de Documentos, da lista ao editor

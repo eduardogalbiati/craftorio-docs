@@ -7,6 +7,8 @@ author: Claude (sessão do Code), a partir do pedido do dono e do estudo de 29/1
 approver: Eduardo Galbiati (product owner)
 date: 2026-11-29
 source: intent.md (English)
+stage: building
+state_note: "Pronto: todas as issues do épico #172 fechadas e refactor/modules integrado à main em 09/12/2026 (ddd74dc0); não está na v1.11.1, sai na próxima release junto com o frontend em módulos (#482). O que a #179 deixou (quatro módulos com mais de 150 arquivos de teste) é dívida técnica fora do épico, por isso não está mais na lista; o ciclo do engine entre domínios está congelado (#536)."
 ---
 
 # Intent: o engine como monólito modular

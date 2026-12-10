@@ -7,6 +7,8 @@ author: Claude (sessão do Code), a partir do pedido do dono e do estudo de 2026
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-02
 translation: intent.md
+stage: building
+state_note: "Pronto: todas as sub-issues do épico #482 fechadas e integradas à main em 10/12/2026; não está na v1.11.1, sai na próxima release junto com o engine em módulos (#172)."
 ---
 
 # Intenção: o frontend em módulos

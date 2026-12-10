@@ -204,6 +204,11 @@ a.card:hover{border-color:var(--line2);transform:translateY(-2px)}
 .ic .m em{font:12px var(--mono);font-style:normal;color:var(--soft)}
 .prog{height:4px;background:#262b37;margin-top:10px;overflow:hidden;border-radius:1px}.prog i{display:block;height:100%;background:var(--acc)}
 .ic.hold .prog i{background:var(--warn)}
+/* done and on main, not in a release yet (isReady) */
+.badge.ready{color:#0e1014;background:#34d399;font-weight:600}
+.rready{margin:14px 0 8px;padding-top:10px;border-top:1px dashed var(--line2);font-size:12px;color:#34d399}
+.pk.s-pronto .chip{border-color:#34d399;color:#34d399}
+.pk.s-pronto .pkstop i{border-color:#34d399}
 .ic.dim{opacity:.22}
 .ic.more b{font-weight:400;color:var(--soft)}
 
@@ -1183,6 +1188,7 @@ html,body{overflow-x:clip}
   <div class="filters" id="ifilters">
     <button class="on" data-f="all">Todas<em>24</em></button>
     <button data-f="build">Em construção<em>1</em></button>
+    <button data-f="ready">Prontas<em>0</em></button>
     <button data-f="plan">Planejadas<em>13</em></button>
     <button data-f="done">Entregues<em>8</em></button>
     <button data-f="hold">Pausadas<em>1</em></button>
@@ -1233,9 +1239,17 @@ html,body{overflow-x:clip}
     <h1>Três runs por vez.<br>Nada fura a fila.</h1>
     <p class="lede">O que a fábrica vai executar, em ordem. Três runs por vez; uma issue só entra quando o que ela depende já foi entregue.</p>
   </div></div>
+  <section class="sec" id="r-plan" style="margin-top:28px">
+    <div class="sh"><h2>O plano</h2><span class="r">do dono, 10 dez</span></div>
+    <div class="cols2">
+      <div class="card"><h3>Agora</h3><ul><li>Documentos simples, da ideia ao Roadmap (#566, #567, #568)</li><li>Mockups que começam de uma issue ou de uma spec (#504, #502)</li><li>O Oracle revisa cada run terminada (#560), com treinos (#535)</li><li>O trabalho de quem contribui de fora</li></ul></div>
+      <div class="card"><h3>Depois</h3><ul><li>Autoaperfeiçoamento: o Oracle aprende com cada run (#559)</li><li>Relatório da manhã (#449)</li><li>Rotinas agendadas (#484)</li><li>A tela de Run como uma conversa (#564), esperando design</li><li>A entrevista antes da spec (#293), esperando design</li></ul></div>
+    </div>
+    <p class="lede" style="margin-top:14px">Pronto, sai na próxima release: o engine e o frontend em módulos (#172, #482). Sem data: os fundamentos técnicos do engine (#539 a #544).</p>
+  </section>
   <div class="lanes">
     <div class="lcol"><div class="lhd"><i style="border:1.5px dashed #8a91a3"></i><b id="r-ndesign"></b><span>aguardando design</span></div>
-      <div class="card lane"><p>entram quando os mockups forem aprovados</p><div id="r-design"></div></div></div>
+      <div class="card lane"><p>entram quando o design for aprovado</p><div id="r-design"></div></div></div>
     <div class="lcol"><div class="lhd"><i style="background:repeating-linear-gradient(135deg,#8a91a3 0 3px,#3b404c 3px 6px)"></i><b id="r-npaused"></b><span>aguardando</span></div>
       <div class="card lane"><p>no roadmap, depois da release</p><div id="r-paused"></div></div></div>
     <div class="lcol"><div class="lhd"><i style="background:#7f879b"></i><b id="r-ready"></b><span>na fila</span><small id="r-eta-card" hidden><b id="r-eta"></b> para esvaziar</small></div>
@@ -1386,39 +1400,43 @@ var FACTORY={
      phase: 'regression' | 'fix' | 'ship' ('fix' = the loop back to the suites); gate: stopped at the release gate; ok: published. */
   release:null,
   /* "A seguir": packages of features, macro level, no issue numbers.
-     stage: 'andamento' | 'proxima' | 'depois' | 'porvir' */
+     stage: 'pronto' (done and on main, not released) | 'andamento' | 'proxima' | 'depois' | 'porvir' (no date) */
   /* items: the initiatives (intents) inside the package.
-     item.stage: 'intent' | 'spec' | 'plan' | 'building' | 'delivered'; folder = the item's document folder (item.html?item=<folder>).
+     item.stage: 'intent' | 'spec' | 'plan' | 'building' | 'delivered'; ready: true = done and on main (used until the site's data says it); folder = the item's document folder (item.html?item=<folder>).
      An item without folder is a plain line (no SDLC track, no document button). */
   packages:[
-    {id:'refactor',when:'Esta semana',stage:'andamento',name:'Refatoração em módulos',promise:'O código do Craftorio em módulos com contrato, para crescer sem virar bagunça.',
+    {id:'refactor',when:'Na main',stage:'pronto',name:'Refatoração em módulos',promise:'O código do Craftorio em módulos com contrato, para crescer sem virar bagunça.',
      outcomes:['O engine em módulos, sem ciclo entre pastas','O frontend em módulos','Testes por módulo e suíte mais rápida','Regra de camadas checada a cada mudança'],
      items:[
-       {folder:'2026-11-29-modular-monolith',title:'O engine como monólito modular',stage:'plan'},
-       {folder:'2026-12-02-frontend-modules',title:'O frontend em módulos',stage:'building'}
+       {folder:'2026-11-29-modular-monolith',title:'O engine como monólito modular',stage:'building',ready:true},
+       {folder:'2026-12-02-frontend-modules',title:'O frontend em módulos',stage:'building',ready:true}
      ]},
-    {id:'code-build',when:'Próximas semanas',stage:'proxima',name:'Code & Build redondo',promise:'Para quem já usa o Craftorio no dia a dia.',
-     outcomes:['Runs que terminam sozinhas','Issues que fecham sozinhas no GitHub','Documentos fora do repositório da pessoa','A fila de runs visível','Revisão de PRs: dos colegas e respondendo às revisões'],
-     items:[]},
-    {id:'planning',when:'Próximas semanas',stage:'depois',name:'Planejamento',promise:'Da ideia ao plano aprovado.',
-     outcomes:['Telas de Documentos','Mockups','Entrevista e protótipo antes das issues'],
+    {id:'planning',when:'Esta semana',stage:'andamento',name:'Documentos simples',promise:'Da ideia ao Roadmap, um passo claro por vez.',
+     outcomes:['Um botão principal por estado, uma palavra por ato','Cada nota do revisor é uma pergunta com duas respostas','Aprovar abre o próximo documento; o plano vai ao Roadmap num passo','Mockups que começam de uma issue ou de uma spec, com o UI kit primeiro'],
      items:[
        {folder:'2026-12-06-documents-screens',title:'As telas de Documentos',stage:'building'},
-       {folder:'2026-12-06-mockups-screen',title:'A tela de Mockups',stage:'building',paused:true},
-       {folder:'2026-12-05-sdlc-design-flow',title:'Fluxo de design no SDLC',stage:'spec'},
-       {folder:'2026-12-06-inbox',title:'Inbox, onde o trabalho começa',stage:'intent'}
+       {folder:'2026-12-06-mockups-screen',title:'A tela de Mockups',stage:'building'}
      ]},
-    {id:'distributed',when:'Próximas semanas',stage:'depois',name:'Execução rápida',promise:'Mais trabalho por run, mais rápido e mais barato.',
-     outcomes:['Testes mais rápidos','Issues encadeadas'],
+    {id:'oracle',when:'Esta semana',stage:'andamento',name:'O Oracle revisa cada run',promise:'Toda run que termina é conferida contra a lista de tarefas da sua issue.',
+     outcomes:['O Oracle revisa cada run terminada','Treinos num projeto descartável medem o que o Oracle faz'],
+     items:[]},
+    {id:'contrib',when:'Esta semana',stage:'andamento',name:'Contribuições de fora',promise:'O trabalho de quem contribui com o Craftorio é revisado e integrado.',
+     outcomes:['PRs de fora revisados e integrados','Respostas a quem contribui'],
+     items:[]},
+    {id:'autonomy',when:'Próximas semanas',stage:'proxima',name:'Fábrica sem supervisão',promise:'A fábrica trabalha sozinha, se corrige e conta de manhã o que fez.',
+     outcomes:['O Oracle acompanha cada run, conserta e aprende com ela','Relatório da manhã','Rotinas agendadas de workflows'],
      items:[
-       {folder:'2026-12-08-fast-execution',title:'Execução rápida',note:'meta',stage:'intent'},
-       {folder:'2026-12-08-tests-tab',title:'Testes dos projetos importados',stage:'intent'}
+       {folder:'2026-12-08-night-report',title:'Relatório da manhã',stage:'intent'},
+       {folder:'2026-12-03-workflow-schedules',title:'Rotinas agendadas de workflows',stage:'intent'}
      ]},
-    {id:'new-project',when:'Por vir',stage:'porvir',name:'Novo projeto',promise:'Projetos novos já nascem prontos para agentes.',
-     outcomes:['Modelos de projeto com módulos e testes prontos'],
+    {id:'design',when:'Próximas semanas',stage:'depois',name:'Esperando design',promise:'Entram no roadmap quando o design for aprovado.',
+     outcomes:['A tela de Run como uma conversa, com o que cada passo entregou','A entrevista antes da spec'],
      items:[
-       {folder:'2026-12-02-project-templates',title:'Projetos novos a partir de modelos',stage:'plan'}
-     ]}
+       {folder:'2026-12-05-sdlc-design-flow',title:'Fluxo de design no SDLC',stage:'building'}
+     ]},
+    {id:'later',when:'Sem data',stage:'porvir',name:'Fora do roadmap por enquanto',promise:'Registrado, sem data.',
+     outcomes:['Fundamentos técnicos do engine: erros, logs, estado e timeouts','Execução rápida e testes dos projetos importados','Projetos novos a partir de modelos','Pull requests com o Craftorio'],
+     items:[]}
   ]
 };
 
@@ -1480,6 +1498,28 @@ var SLOTC=['#7c9cff','#c084fc','#7dd3fc','#f0abfc'];
    unless it happens to be listed here.
    ===================================================================== */
 var TR={'começa':'starts','O código do Craftorio em módulos com contrato, para crescer sem virar bagunça.':"Craftorio's code in modules with contracts, so it can grow without turning into a mess.",'O engine em módulos, sem ciclo entre pastas':'The engine in modules, no cycle between folders','Testes por módulo e suíte mais rápida':'Tests per module and a faster suite','Regra de camadas checada a cada mudança':'Layer rule checked on every change','Fábrica sem supervisão':'Unattended factory',
+/* --- ready: done and on main, not in a release yet; the plan of 2026-12-10 --- */
+'Pronto · sai na próxima release':'Ready · ships in the next release','Refatoração em módulos':'Refactor into modules','pronto':'ready','Prontas':'Ready','Na main':'On main','na main, ainda sem release':'on main, not released yet','Sem data':'No date',
+'Documentos simples':'Simple Documents','Da ideia ao Roadmap, um passo claro por vez.':'From the idea to the Roadmap, one clear step at a time.',
+'Um botão principal por estado, uma palavra por ato':'One main button per state, one word per act','Cada nota do revisor é uma pergunta com duas respostas':"Each reviewer's note is a question with two answers",
+'Aprovar abre o próximo documento; o plano vai ao Roadmap num passo':'Approving opens the next document; the plan goes to the Roadmap in one step','Mockups que começam de uma issue ou de uma spec, com o UI kit primeiro':'Mockups that start from an issue or a spec, with the UI kit first',
+'O Oracle revisa cada run':'The Oracle reviews every run','Toda run que termina é conferida contra a lista de tarefas da sua issue.':"Every run that finishes is checked against its issue's task list.",
+'O Oracle revisa cada run terminada':'The Oracle reviews every finished run','Treinos num projeto descartável medem o que o Oracle faz':'Drills on a throwaway project score what the Oracle does',
+'Contribuições de fora':'Outside contributions','O trabalho de quem contribui com o Craftorio é revisado e integrado.':"The work of people who contribute to Craftorio is reviewed and merged.",
+'PRs de fora revisados e integrados':'Outside PRs reviewed and merged','Respostas a quem contribui':'Answers to contributors',
+'A fábrica trabalha sozinha, se corrige e conta de manhã o que fez.':'The factory works alone, fixes itself and tells in the morning what it did.',
+'O Oracle acompanha cada run, conserta e aprende com ela':'The Oracle follows every run, repairs it and learns from it',
+'Esperando design':'Waiting for design','Entram no roadmap quando o design for aprovado.':'They go on the roadmap once the design is approved.',
+'A tela de Run como uma conversa, com o que cada passo entregou':'The Run screen as a conversation, with what each step delivered','A entrevista antes da spec':'The interview before the spec',
+'Fora do roadmap por enquanto':'Off the roadmap for now','Registrado, sem data.':'Registered, no date.',
+'Fundamentos técnicos do engine: erros, logs, estado e timeouts':"The engine's technical fundamentals: errors, logs, state and timeouts",'Execução rápida e testes dos projetos importados':'Fast execution and tests of imported projects','Pull requests com o Craftorio':'Pull requests with Craftorio',
+'O plano':'The plan','do dono, 10 dez':"the owner's, Dec 10",'Depois':'Next',
+'Documentos simples, da ideia ao Roadmap (#566, #567, #568)':'Simple Documents, from the idea to the Roadmap (#566, #567, #568)','Mockups que começam de uma issue ou de uma spec (#504, #502)':'Mockups that start from an issue or a spec (#504, #502)',
+'O Oracle revisa cada run terminada (#560), com treinos (#535)':'The Oracle reviews every finished run (#560), with drills (#535)','O trabalho de quem contribui de fora':'The work of outside contributors',
+'Autoaperfeiçoamento: o Oracle aprende com cada run (#559)':'Self-improvement: the Oracle learns from every run (#559)','Relatório da manhã (#449)':'Morning report (#449)','Rotinas agendadas (#484)':'Scheduled routines (#484)',
+'A tela de Run como uma conversa (#564), esperando design':'The Run screen as a conversation (#564), waiting for design','A entrevista antes da spec (#293), esperando design':'The interview before the spec (#293), waiting for design',
+'Pronto, sai na próxima release: o engine e o frontend em módulos (#172, #482). Sem data: os fundamentos técnicos do engine (#539 a #544).':"Ready, ships in the next release: the engine and the frontend in modules (#172, #482). No date: the engine's technical fundamentals (#539 to #544).",
+'entram quando o design for aprovado':'enter once the design is approved',
 /* --- chrome --- */
 'Craftorio · construído em público':'Craftorio · built in public',
 'construído em público':'built in public',
@@ -1727,7 +1767,7 @@ document.querySelectorAll('.langsw button').forEach(function(b){b.addEventListen
 
 /* ================= page text rendered from FACTORY ================= */
 var NUMW={1:'Uma issue',2:'Duas issues',3:'Três issues',4:'Quatro issues'}, FREEW={1:'um slot livre',2:'dois slots livres',3:'três slots livres'};
-var CHIP={andamento:'em andamento',proxima:'próxima',depois:'depois',porvir:'por vir'};
+var CHIP={pronto:'pronto',andamento:'em andamento',proxima:'próxima',depois:'depois',porvir:'por vir'};
 var SDLC=['intent','spec','plan','building','delivered'],SDLCN=['Intent','Spec','Plano','Construção','Entregue'];
 function stats(F){var occ=0,run=0,gate=0;F.slots.forEach(function(s){if(s){occ++;if(s.gate)gate++;else run++;}});return {occ:occ,run:run,gate:gate,free:F.slots.length-occ,n:F.slots.length,ready:F.yard.ready.chain.length+F.yard.ready.free.length};}
 /* weekday and date in the chosen language, from dateISO (or from the ISO timestamp of the live JSON) */
@@ -1740,10 +1780,10 @@ function dateParts(F){
 function todayTitle(F){var p=dateParts(F);return (p.wd?F_('Hoje, {0}',esc(p.wd)):T_('Hoje'))+(p.dm?' <small>'+esc(p.dm)+'</small>':'');}
 function itemRow(it){
   if(!it.folder)return '<div class="pit plain"><b>'+esc(T_(it.title))+'</b><p>'+esc(T_(it.text||''))+'</p></div>';
-  var k=SDLC.indexOf(it.stage),dots='';
-  SDLC.forEach(function(x,j){dots+='<i'+(j<k?' class="d"':j===k?' class="c"':'')+'></i>';});
+  var o=(SITE.items||[]).filter(function(x){return x.name===it.folder;})[0],rd=o?isReady(o):!!it.ready,k=rd?SDLC.length-1:SDLC.indexOf(it.stage),dots='';
+  SDLC.forEach(function(x,j){dots+='<i'+(j<k?' class="d"':j===k&&!rd?' class="c"':'')+'></i>';});
   return '<div class="pit'+(it.paused?' hold':'')+'"><b>'+esc(T_(it.title))+(it.note?' <span class="pnote">'+esc(T_(it.note))+'</span>':'')+'</b>'+
-    '<div class="prow"><div class="ptrk"><span class="mini" title="'+SDLCN.map(T_).join(', ')+'">'+dots+'</span><em>'+T_(SDLCN[k])+(it.paused?T_(' · pausado'):'')+'</em></div>'+
+    '<div class="prow"><div class="ptrk"><span class="mini" title="'+SDLCN.map(T_).join(', ')+'">'+dots+'</span><em>'+(rd?T_('Pronto · sai na próxima release'):T_(SDLCN[k]))+(it.paused?T_(' · pausado'):'')+'</em></div>'+
     '<a class="doc" href="item.html?item='+encodeURIComponent(it.folder)+'">'+T_(it.stage==='intent'?'Abrir intent':'Ver documentação')+'</a></div></div>';
 }
 function pkCard(p,showWhen,showItems,sub){var top=-1;(p.items||[]).forEach(function(it){var k=SDLC.indexOf(it.stage);if(it.folder&&k>top)top=k;});
@@ -1788,12 +1828,14 @@ function packagesHTML(F,TD){
     ((!TD.touched.length&&!rel)?'<div class="pit plain"><p>'+(F.delivered.today?(SITE.items?T_('Nenhuma entrega das últimas 24 horas pertence a uma iniciativa: são correções e polimento.'):T_('Correções e polimento, sem iniciativa ligada.')):T_('Nada entregue nas últimas 24 horas.'))+'</p></div>':'');
   var r0='<article class="pk s-hoje"><div class="pkstop"><i></i><span>'+T_('Estamos aqui')+'</span></div><div class="pkbody"><div class="pkh"><span class="pstage">'+lead+'</span><span class="live" id="hs-live"><i></i><span></span></span></div><div class="hcols"><div><h3>'+name+'</h3>'+
     '<div class="hstats"><div><b id="hs-del"></b><span>'+T_(rel?'entregas na release':'entregas em 24 horas')+'</span></div><div><b id="hs-run"></b><span>'+T_('em andamento agora')+'</span></div></div>'+
-    '<div class="trs" id="hs-trs"></div></div><div class="pits"><h4>'+T_(TD.touched.length?'Em andamento hoje':'O que saiu hoje')+'</h4>'+items+'</div></div></div></article>',r1='',r2='',rw='',prevWhen='';
-  pk.forEach(function(p){var nw=p.when==='Esta semana',nx=p.when==='Próxima semana';var c=pkCard(p,p.when!==prevWhen,true,nw?T_(p.note||'rodando agora'):nx?T_(p.note||(p.stage==='andamento'?'terminando':'começa')):'');prevWhen=p.when;if(nw)rw+=c;else if(nx)r1+=c;else r2+=c;});
+    '<div class="trs" id="hs-trs"></div></div><div class="pits"><h4>'+T_(TD.touched.length?'Em andamento hoje':'O que saiu hoje')+'</h4>'+items+'</div></div></div></article>',r1='',r2='',rw='',rm='',r3='',prevWhen='';
+  pk.forEach(function(p){var nm=p.stage==='pronto',nw=p.when==='Esta semana',nx=p.when==='Próxima semana',nd=p.stage==='porvir';var c=pkCard(p,p.when!==prevWhen,true,nm?T_(p.note||'na main, ainda sem release'):nw?T_(p.note||'rodando agora'):nx?T_(p.note||(p.stage==='andamento'?'terminando':'começa')):T_(p.note||''));prevWhen=p.when;if(nm)rm+=c;else if(nw)rw+=c;else if(nx)r1+=c;else if(nd)r3+=c;else r2+=c;});
   return '<div class="route r0">'+r0+'</div>'+
+    (rm?'<div class="pdiv"><span>'+T_('Pronto · sai na próxima release')+'</span></div><div class="route r1">'+rm+'</div>':'')+
     (rw?'<div class="pdiv"><span>'+T_('Em andamento esta semana')+'</span></div><div class="route r1">'+rw+'</div>':'')+
     (r1?'<div class="pdiv"><span>'+T_('Planejamento da próxima semana')+'</span></div><div class="route r1">'+r1+'</div>':'')+
-    (r2?'<div class="pdiv"><span>'+T_('Planejamento das próximas semanas')+'</span></div><div class="route r2">'+r2+'</div>':'');
+    (r2?'<div class="pdiv"><span>'+T_('Planejamento das próximas semanas')+'</span></div><div class="route r2">'+r2+'</div>':'')+
+    (r3?'<div class="pdiv"><span>'+T_('Sem data')+'</span></div><div class="route r2">'+r3+'</div>':'');
 }
 /* a published release hands off to the Histórico: its card appears at the top of both release lists */
 document.querySelectorAll('.rel.main').forEach(function(e){e._p=e.querySelector('p').innerHTML;e._c=e.querySelector('.cnt').innerHTML;});
@@ -2013,6 +2055,9 @@ function dateShort(s){var d=isoDate(s);if(!d)return String(s||'');try{return d.t
 function daysAgo(s){var d=isoDate(s);if(!d)return null;var n=new Date();return Math.max(0,Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate(),12)-d)/86400000));}
 function ageText(s){var n=daysAgo(s);return n==null?'':n===0?T_('hoje'):n===1?T_('1 dia'):F_('{0} dias',n);}
 var STAGES=['study','intent','spec','plan','building','released'];
+/* done and on main but in no release yet: stage building and a state_note that starts with "Done:" ("Pronto:" in pt-BR).
+   The release moves it to released (README, Initiative state); until then it is shown apart from what is being built. */
+function isReady(o){var n=o&&o.note||{},re=/^\s*(done|pronto)\b/i;return !!o&&o.stage==='building'&&!o.onHold&&(re.test(n.en||'')||re.test(n.pt||''));}
 /* sub-issue progress of an item's issue, from github.json */
 function ghProgress(gh,num){var i=gh&&gh.issues&&gh.issues[num];if(!i||!i.children||!i.children.length)return null;var flat=[];
   (function walk(a){a.forEach(function(c){flat.push(c);if(c.children&&c.children.length)walk(c.children);});})(i.children);
@@ -2127,11 +2172,11 @@ var IMODE=(function(){var m=/[?&]modo=(etapa|prioridade|matriz)\b/.exec(location
 var IFIL={type:'',area:'',pkg:'',done:false};
 /* the SDLC trail of one initiative: Intent, Spec, Plano, Construção, Entregue */
 function trailHTML(o,cls){
-  var k=STAGES.indexOf(o.stage)-1,draft=String(o.fm.status||'')==='draft',h='<span class="mini '+(cls||'s')+(o.onHold?' hold':'')+'" title="'+['Intent','Spec','Plano','Construção','Entregue'].map(T_).join(' → ')+'">';
-  for(var j=0;j<5;j++)h+='<i'+(j<k?' class="d"':j===k?(draft?' class="c dr"':' class="c"'):'')+'></i>';
+  var rd=isReady(o),k=STAGES.indexOf(o.stage)-1+(rd?1:0),draft=String(o.fm.status||'')==='draft',h='<span class="mini '+(cls||'s')+(o.onHold?' hold':'')+'" title="'+['Intent','Spec','Plano','Construção','Entregue'].map(T_).join(' → ')+'">';
+  for(var j=0;j<5;j++)h+='<i'+(j<k?' class="d"':j===k&&!rd?(draft?' class="c dr"':' class="c"'):'')+'></i>';
   return h+'</span>';
 }
-function stageName(o){for(var i=0;i<COLS.length;i++)if(COLS[i][0]===o.stage)return T_(COLS[i][1]);return o.stage;}
+function stageName(o){if(isReady(o))return T_('Pronto · sai na próxima release');for(var i=0;i<COLS.length;i++)if(COLS[i][0]===o.stage)return T_(COLS[i][1]);return o.stage;}
 function resolvesText(n){return n===1?T_('+1 issue resolvida'):F_('+{0} issues resolvidas',n);}
 function score(m){return m.value&&m.effort?m.value/m.effort:0;}
 function iniFiltered(){
@@ -2151,8 +2196,8 @@ function renderInitiatives(){
   if(!SITE.items){
     if(SITE.itemsFail&&!DEMO){failNote(board,T_('Não foi possível carregar as iniciativas agora.'));var rl=document.querySelector('#v-initiatives .rail');if(rl)rl.hidden=true;$('ifilters').hidden=true;}
     var msg='<p class="sitefail">'+T_('Disponível quando o site publica os dados das iniciativas.')+'</p>';$('iprio').innerHTML=msg;$('imatrix').innerHTML=msg;return;}
-  var its=SITE.items,cnt={all:its.length,build:0,plan:0,done:0,hold:0},anySample=false;
-  its.forEach(function(o){o.s=o.onHold?'hold':o.stage==='released'?'done':o.stage==='building'?'build':'plan';cnt[o.s]++;if(metaOf(o).sample)anySample=true;});
+  var its=SITE.items,cnt={all:its.length,build:0,ready:0,plan:0,done:0,hold:0},anySample=false;
+  its.forEach(function(o){o.s=o.onHold?'hold':o.stage==='released'?'done':isReady(o)?'ready':o.stage==='building'?'build':'plan';cnt[o.s]++;if(metaOf(o).sample)anySample=true;});
   var eb=document.querySelector('#v-initiatives .eyebrow');if(eb)eb.innerHTML='<b>'+T_('Iniciativas')+'</b> '+F_('· {0} no total',its.length);
   var sup=document.querySelector('.nav a[data-v="initiatives"] sup');if(sup)sup.textContent=its.length;
   var sn=$('isample');if(sn){sn.hidden=!anySample;sn.textContent=T_('Valor, esforço e rótulos são valores de exemplo enquanto os documentos não trazem esses campos.');}
@@ -2170,17 +2215,18 @@ function renderInitiatives(){
 function renderStage(its){
   var board=$('board'),by={},rh=document.querySelectorAll('#v-initiatives .rail .rh b');
   COLS.forEach(function(c){by[c[0]]=[];});its.forEach(function(o){by[o.stage].push(o);});
-  COLS.forEach(function(c){by[c[0]].sort(function(a,b){return (a.onHold?1:0)-(b.onHold?1:0)||(a.docDate<b.docDate?1:a.docDate>b.docDate?-1:0);});}); /* owner 2026-12-09: paused ones go to the bottom */
+  COLS.forEach(function(c){by[c[0]].sort(function(a,b){var w=function(o){return o.onHold?2:isReady(o)?1:0;};return w(a)-w(b)||(a.docDate<b.docDate?1:a.docDate>b.docDate?-1:0);});}); /* owner 2026-12-09: paused ones go to the bottom */
   board.innerHTML=COLS.map(function(c,ci){var list=by[c[0]],max=c[0]==='released'?5:99;
     if(rh[ci]){clearTimeout(rh[ci]._t);rh[ci].dataset.n=list.length;rh[ci].textContent=list.length;}
+    var firstReady=-1;list.forEach(function(o,i){if(firstReady<0&&isReady(o))firstReady=i;});
     return '<div class="col"><h3 class="colh"><b>'+list.length+'</b>'+T_(c[1])+'</h3>'+list.map(function(o,i){
-      var m=metaOf(o),pr=o.issue?ghProgress(SITE.gh,o.issue):null,meta=o.onHold?'<span class="badge hold">'+T_('pausado')+'</span>':o.stage==='released'?'<span>'+esc(o.release||dateShort(o.docDate))+'</span>':pr?'<span>'+F_('{0} de {1}',pr.done,pr.total)+'</span>':'<span>'+ageText(o.docDate)+'</span>';
-      return '<a class="card ic'+(o.onHold?' hold':'')+(i>=max?' xtra':'')+'" data-s="'+o.s+'" href="item.html?item='+encodeURIComponent(o.name)+'"><b>'+esc(itemTitle(o))+'</b>'+
+      var rd=isReady(o),m=metaOf(o),pr=o.issue?ghProgress(SITE.gh,o.issue):null,meta=o.onHold?'<span class="badge hold">'+T_('pausado')+'</span>':rd?'<span class="badge ready">'+T_('pronto')+'</span>':o.stage==='released'?'<span>'+esc(o.release||dateShort(o.docDate))+'</span>':pr?'<span>'+F_('{0} de {1}',pr.done,pr.total)+'</span>':'<span>'+ageText(o.docDate)+'</span>';
+      return (i===firstReady?'<p class="rready">'+T_('Pronto · sai na próxima release')+'</p>':'')+'<a class="card ic'+(o.onHold?' hold':'')+(i>=max?' xtra':'')+'" data-s="'+o.s+'" href="item.html?item='+encodeURIComponent(o.name)+'"><b>'+esc(itemTitle(o))+'</b>'+
         trailHTML(o)+'<div class="chs">'+metaChips(o)+'</div>'+
         ((m.value||m.effort)?'<div class="ve2"><span>'+T_('valor')+meter(m.value,'v')+'</span><span>'+T_('esforço')+meter(m.effort,'e')+'</span></div>':'')+
         (m.resolves.length?'<div class="rsv">'+resolvesText(m.resolves.length)+'</div>':'')+
         '<div class="m">'+meta+(o.issue?'<em>#'+o.issue+'</em>':'')+'</div>'+
-        (pr&&o.stage!=='released'?'<div class="prog"><i style="width:'+Math.round(pr.done/pr.total*100)+'%"></i></div>':'')+'</a>';}).join('')+
+        (pr&&o.stage!=='released'&&!rd?'<div class="prog"><i style="width:'+Math.round(pr.done/pr.total*100)+'%"></i></div>':'')+'</a>';}).join('')+
       (list.length>max?'<button type="button" class="card ic more" data-more>'+F_('+ {0} outras',list.length-max)+'</button>':'')+
       (!list.length?'<p class="rempty">—</p>':'')+'</div>';}).join('');
   if(typeof applyF==='function')applyF();

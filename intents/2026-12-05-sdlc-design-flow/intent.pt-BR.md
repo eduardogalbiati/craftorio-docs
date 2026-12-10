@@ -7,6 +7,8 @@ author: Claude (sessão do Code), a partir dos pedidos do dono de 05/12/2026
 approver: Eduardo Galbiati (product owner)
 date: 2026-12-05
 source: intent.md (English)
+stage: building
+state_note: "Construído em parte por outras issues, que saíram na v1.9.0 e na v1.10.0: a entrevista do intent (#333), congelar e vincular um mockup a uma tela da spec (#346), mockups lidos do lugar dos documentos (#303, #308), quadros congelados lado a lado (#361) e a aprovação do plano (#331, #376). Próximo no plano do dono (10/12/2026): a entrevista da spec (#293), esperando design; #296 a #298 estão fora do roadmap. A spec continua rascunho; Q1/D5 seguem abertas."
 ---
 
 # Intent: o fluxo de design do SDLC

@@ -1,0 +1,73 @@
+# What the screens promise and the engine does not do today
+
+Part of the intent `intent.md`. Read against `eduardogalbiati/craftorio` at `f7fd61ff5` (2026-12-10 18:05); paths are from the repository root. "Issue" is the open issue that covers the gap; **none** means no issue was found (the twelve issues named in the intent were read, and the open issues were searched by keyword). "Until then" is what the screen shows while the gap is open, so that it never promises what does not happen.
+
+Rule for every "until then": a screen shows a choice only if the engine does what it says, or says plainly that it is not done yet. Nothing is shown as done that is not. The "until then" column is a proposal of this document, except 3.4 and 3.5, which come from the order of work of the menu study (`~/menu-study/ordem.md`); the owner has not decided them yet (open question in `intent.md`).
+
+## 1. Reading the project (the facts of `rules.md`)
+
+| # | The screen promises | Today | Issue | Until then |
+|---|---|---|---|---|
+| 1.1 | A `develop` that receives the changes is recognised, and the base of the work is `develop` | only the list of local branches and a default branch from `origin`/`main`/`master`: `packages/engine/domains/project/project-inputs.js` l. 34-42 | #581 (task "Where work starts and where a version goes") | the card "Em time, com `develop` e `main`" is not pre-chosen from the history; the reason never says "as mudanças entram pela `develop`" unless it was read |
+| 1.2 | Squash merges are pull requests; a team is never read as alone | `landingOf` in `packages/engine/service/areas/workflow-interview.js` l. 91 counts merge commits only | #581 | when the platform shows pull requests and the history has none, "Como vocês trabalham" recommends nothing from the history and says so |
+| 1.3 | Robots do not count as people; one person with two names counts once | `peopleOf`, same file, l. 72 | #581 | the number "Vi {n} pessoas" is shown only when no known robot is among the authors |
+| 1.4 | "Vai direto para os clientes" is recognised from any deploy, with the file as the reason | `PUBLISH` in `packages/engine/domains/releases/release-analysis.js` l. 40 knows only `npm/pnpm/yarn publish`, `gh release create`, `git tag`, changesets and semantic-release; `mainPublish` l. 54-65 and l. 77 | #581 (task "What happens on the main branch") | the question "O que acontece quando algo entra na `main`?" comes with "Nada" marked only when the reason is honest: "Não achei nada no projeto que publique sozinho" (the person corrects it) |
+| 1.5 | "Vai para um ambiente de teste" is recognised (staging, preview) | not read anywhere | **none** (#581 counts deploys as "clients", not test environments) | the option is shown, never pre-marked |
+| 1.6 | "Poucos testes" (fewer than 10 test files) | `hasTestFiles` (`packages/engine/engine/test-paths.js` l. 79) answers yes/no only; a runner that passes with no test counts as tested | #578 (no test ran is "not run"), #575 (all commands, subfolders) | "tem testes" is said only with a number of test files; with none read, the safer rules for "no tests" apply |
+| 1.7 | The test command of every part of the project (Python with React, Go and React in subfolders, PHP) | `detectTestCommand`, `packages/engine/engine/suite-step.js` l. 148, the first one at the root | #575 | "Foi isto que entendi" says which part has no command found, and the question left over asks it |
+| 1.8 | The language is the project's, not JavaScript by default; pages made on the server are screens | `language` falls back to `js` (`workflows/*.yaml`); `UI_FILE` in `packages/shared/ui-files.js` l. 15 | #577, #576 | "Foi isto que entendi" names the language read; an unknown one is said as unknown |
+| 1.9 | The project's own main branch and platform everywhere (`master`, `trunk`, GitLab) | fallbacks to `'main'` in the roadmap, transitions, resume and releases | #579 | the screens always print the branch read (`{main}`), never "main" by habit |
+| 1.10 | A Bitbucket (or other server) project is read: its CI, its tag, a team on it | `ciKindOf` (`packages/engine/engine/ci-triggers.js` l. 188) reads GitHub and GitLab only; the rule "another server → alone" | **none** (contradiction, see `intent.md`) | the rule of `regras.json` stands: alone, team cards hidden, with its reason |
+| 1.11 | Permission to send, also without network and for a folder | `readPush` in `packages/engine/service/areas/project-onboarding.js` l. 570 is skipped for a folder (`p.source`); the push test l. 872 too | #581 (fork task) | with the permission unknown, Fork is not recommended; the reason says it could not be read |
+| 1.12 | Delicate parts found by folder name (payments, login, migrations, infrastructure) | not read | **none** | the screen "Onde a IA não mexe" does not appear; "Tudo certo?" says nothing was found and opens it to add a folder |
+| 1.13 | The README, CONTRIBUTING, useful `.md`, AI instruction files and tools' folders are read; "what it is for"; contradictions told; orders never obeyed | only `CLAUDE.md` / `AGENTS.md` are composed into the runs (`packages/engine/engine/project-instructions.js` l. 20); nothing is read before the person answers | #582 | "Foi isto que entendi" has no "para que serve" line and no contradiction; the line about an AI says only whether `AGENTS.md` / `CLAUDE.md` exist |
+| 1.14 | CODEOWNERS (who approves), Docker, `.env`, where the tasks live | not read | #582 (the `.github/` part names CODEOWNERS); **none** for Docker, `.env` and the tasks' place | those lines are not shown |
+
+## 2. What the answers turn into
+
+| # | The screen promises | Today | Issue | Until then |
+|---|---|---|---|---|
+| 2.1 | "Quando fica pronta": "Fica no meu computador" / "Vai sozinha para o GitHub", one choice for the project | Feature pushes after the local merge by default (`workflows/feature.yaml` l. 263-269, `push_after_merge` default `"yes"`); fix, chore, deps, security, style, revert and sync-fork push on their own `push_main` | #573 (off by default, one choice for every workflow); the screen's place is this intent | the question is shown only when #573 is in; before it, the line in "Tudo certo?" says the truth of today for the workflow used |
+| 2.2 | No tests: the AI asks before merging | `no_tests` default `continue` (`workflows/feature.yaml` l. 530-533) | #573 | "Me mostra antes de juntar" is recommended whenever there are no tests (already the rule) |
+| 2.3 | "Só me chama na dúvida" differs from "Segue sozinha" | only `auto_merge` on or off: `packages/engine/domains/project/project-manifest.js` l. 38-46, 148-151, 388 | **none** | the two options are both shown only when the difference exists; until then "Só me chama na dúvida" is the one shown, said as "a IA junta o que passar nos testes" |
+| 2.4 | "Onde a IA não mexe sem falar com vocês": the AI stops and asks before touching a marked folder | only `protect_files` per workflow step, which refuses an edit: `packages/engine/engine/run/sessions.js` l. 100, 260-278 | **none** | the screen is not shown (see 1.12); a folder the person adds is saved and said as "guardado, a IA ainda não para ali" |
+| 2.5 | Alone with `develop` and `main`: the version is `develop` going up to `main`, with no release branch | `workflows/release.yaml` has one `base_branch` (l. 132-137); Ship merges, pushes and tags on that same base (l. 855-878, `ship: &ship` l. 861); `packages/engine/domains/releases/releases.js` (`shipRelease`, header l. 12) pushes the base and tags it | #588 (opened 2026-12-10 21:52: two fixed branches, for one person and a team) | the version's path line is shown, and the version is made by hand; the screen does not say the AI will take it to `main` |
+| 2.6 | Team with `develop` and `main` (Git Flow): `release/x.y.z` from `develop`, tested there, into `main`, corrections back to `develop` | no `release/x.y.z` branch (the branch is `release-fix-<run id>`, `workflows/release.yaml` l. 379 and 395); no entry into `main` by pull request; no return to `develop` | **none**: #588 leaves full Git Flow to a later issue (#581 only reads the way of working) | as 2.5 |
+| 2.7 | An urgent correction starts from `main` and enters both | `hotfix` "guides the agents only: the run still starts from the base": `workflows/fix.yaml` l. 143-148; the worktree starts from the base, l. 245 | #588 (task "an urgent fix") | the line about the urgent correction is shown as how the team works, not as something the AI does by itself |
+| 2.8 | Test version before the final (`-rc.N`) | only in the composed workflow: `packages/engine/domains/workflow/workflow-compose.js` l. 41 and 386; history of candidates in `releases.js` l. 20-21 | **none** | the switch is shown off unless the project already has `-rc.N` tags |
+| 2.9 | "Em data fixa": the version goes out on the day | `train` is a label (`workflow-compose.js` l. 385); nothing starts a release on the day | **none** | choosing it shows the day and says that the version is prepared on that day for the person's click |
+| 2.10 | "Quando um conjunto de tarefas fecha": the version goes out when the last task closes | `milestone` exists as a style (`workflow-compose.js` l. 41); nothing was found that starts a release when the last task of a milestone closes | **none** (to be confirmed in the code) | as 2.9 |
+| 2.11 | A folder that lives on GitHub, "Usar o repositório": the work reaches GitHub | a folder is the clone's `source` (`packages/engine/domains/project/projects.js` l. 28, 213-231) and runs push to the folder (`project-onboarding.js` l. 569-570 comment; `workflows/feature.yaml` l. 260); the branch does not reach GitHub (read, not executed) | **none** | the screen recommends cloning the repository from the platform; "Usar só esta pasta" says that nothing goes to the platform |
+| 2.12 | Tests before or after the code | exists (today's wizard tiles; `onboarding-model.js`) | #323 (the wizard suggests tests first on a project with unit tests and no E2E) | the rule of `regras.json` (before only with end-to-end tests) |
+| 2.13 | Leave and come back where it stopped; "Falta configurar" with "Continuar" | exists: `fronts/build/views/projects/project-wizard-resume.js` (`onboarding { step, picks, finished }`) | none needed | as designed |
+| 2.14 | The project's settings show the same choices, same lines and reasons ("Como funciona") | the settings show workflow parameters, not these choices | **none** (piece 9 of the menu study's order) | the import's answers are saved; the settings keep today's screen |
+
+## 3. After "Ativar projeto"
+
+| # | The screen promises | Today | Issue | Until then |
+|---|---|---|---|---|
+| 3.1 | A deep analysis in the background: security, quality, the city | the import's jobs are `clone`, `facts`, `profile`, `projectMap` (`project-onboarding.js` l. 97-98); security runs only from its tab's button | **none** | the card says "Lendo o código a fundo" only for what really runs |
+| 3.2 | The analyses run ahead while the person answers; if not finished, the wait says what is missing (owner, 14:58) | the import's jobs run during the wizard; security and quality do not | **none** | the wait names only the jobs that run |
+| 3.3 | A clear notice: "Terminei de ler o loja-web. Achei três coisas que pedem atenção." with "Ver agora" | the end of the analysis is a toast, and only for who left before the end | **none** | the bell keeps the notice until clicked, as today's toast allows |
+| 3.4 | "O que importa": security first, then quality with the refactors, each with its button; the Oracle's two or three sentences in addition | nobody picks the three things | **none** | the three most serious findings with the title they already have (short form of the menu study's order) |
+| 3.5 | "Arrumar agora": creates the issue, puts it first and starts the run, in one click | the parts exist (`createIssue` with priority, `planSecurityIssue`, the backlog's `runNow`), not as one click | **none** | "Criar tarefa e pôr em primeiro" (exists), the start by hand |
+| 3.6 | A first run does not fail for a usage limit that resets within the hour | one account with nothing registered fails: `recoverTurn` in `packages/engine/engine/run/accounts.js` | #584 | nothing on the import's screens |
+| 3.7 | "Atividade" in "Entender": pull requests waiting, opened and closed, comments, how long one stays open, merges into `main` and who does them; the team only | does not exist | #583 | not shown |
+| 3.8 | Tests in "Entender" (coverage, weak safety net) | does not exist | #454 | not shown |
+
+## 4. The Oracle in the import
+
+| # | The screen promises | Today | Issue | Until then |
+|---|---|---|---|---|
+| 4.1 | A short direct model call per typed question, no tools, the screen's data only, 1 to 3 s (estimate) | the Oracle talks through a CLI session with tools (`packages/engine/service/areas/oracle.js`) | **none** | ready questions and their written answers work (no model); the line to type says it needs an AI connected |
+| 4.2 | The figure "Só o visor" everywhere, named "Oráculo" | the catalog names it "Oracle" (`oracle.*`) and draws a blue and gold robot with an eye on its chest (`packages/ui-kit/robots.js` l. 239) | **none** | today's figure |
+| 4.3 | From the second import on, the introduction shrinks to one sentence | does not exist | **none** | the whole introduction, which a click shows at once |
+| 4.4 | Each question to the Oracle is recorded (screen, text, ready or typed, choice before and after, offer accepted, "não sei", time on screen; no project name, no repository text) | does not exist | **none** | nothing recorded |
+
+## Issues read and what they cover here
+
+- #574 (epic: projects unlike Craftorio work from the first run): parent of #573, #575 to #579, #581, #582, #584.
+- #581 reading the team; #582 reading what the project says; #573 push off and asking with no tests; #575 tests in every language and folder; #576 server-made screens; #577 language and tools; #578 "passed" means tests ran; #579 the project's own branch and platform; #584 the usage limit.
+- #583 activity; #454 tests tab. #323 (found by search) tests first or code first.
+- #588 (opened after this document was first written): two fixed branches, the version going up from the test branch, the urgent fix, production changed by hand (2.5, 2.7; use cases UC-03, UC-04, UC-11 to UC-13, UC-15, UC-29).
+- **No issue yet**: 1.5, 1.10, 1.12, 1.14 (part), 2.3, 2.4, 2.6, 2.8 to 2.11, 2.14, 3.1 to 3.5, 4.1 to 4.4. The biggest are full Git Flow (2.6), reading a test environment or a preview (1.5) and the whole first experience after "Ativar projeto" (3.1 to 3.5). Which use case waits for which gap: `use-cases.md`, the state of each card.

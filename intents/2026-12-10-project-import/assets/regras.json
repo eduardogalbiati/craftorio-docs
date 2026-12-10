@@ -1,0 +1,214 @@
+{
+  "versao": 1,
+  "sobre": "As regras da importação de um projeto. Cada pergunta tem as suas regras em ordem: a primeira cujo `se` vale ganha, e a última não tem `se`. Um `se` junta condições com E; cada condição aceita qualquer valor da lista. Chave simples = um fato lido do projeto; chave com @ = a resposta de uma pergunta anterior (a dada pela pessoa, ou a recomendada quando ela só confirma). `aparece` diz quando uma pergunta ou opção é mostrada; uma pergunta que não aparece fica preenchida com a recomendação. Nenhuma regra chama um modelo. Textos: {main}, {develop}, {repo}, {plataforma}, {n}, {arquivo}, {dia}, {ci}, {prox} vêm do projeto; [singular|plural] segue o número de pessoas.",
+  "fatos": [
+    { "id": "pasta", "nome": "De onde veio", "valores": [{ "id": "nao", "nome": "Repositório ou link" }, { "id": "com-remoto", "nome": "Pasta que está no GitHub" }, { "id": "sem-remoto", "nome": "Pasta só deste computador" }],
+      "lido": "A escolha da pessoa; numa pasta, `git remote get-url origin` (folderRemote em packages/engine/domains/project/projects.js, l. 212-220; inspectFolder em folder-import.js)." },
+    { "id": "remoto", "nome": "Onde o projeto vive", "valores": [{ "id": "plataforma", "nome": "GitHub ou GitLab" }, { "id": "outro", "nome": "Outro servidor git" }, { "id": "nenhum", "nome": "Só neste computador" }],
+      "lido": "O endereço do repositório (Platforms.platformOfRepoUrl, packages/shared/platforms)." },
+    { "id": "podeEnviar", "nome": "Permissão de enviar", "valores": [{ "id": "sim", "nome": "Pode enviar" }, { "id": "nao", "nome": "Só leitura" }],
+      "lido": "`gh api repos/<dono>/<repo>` (permissions.push) ou `glab api projects/<caminho>` (readPush em packages/engine/service/areas/project-onboarding.js, l. 579-590)." },
+    { "id": "historico", "nome": "Histórico", "valores": [{ "id": "tem", "nome": "Tem histórico" }, { "id": "vazio", "nome": "Vazio" }],
+      "lido": "`git rev-list --count HEAD`: vazio com nenhum commit ou só o primeiro (workflow-interview.js, simulatedProfile)." },
+    { "id": "pessoas", "nome": "Quem mexe", "valores": [{ "id": "uma", "nome": "Uma pessoa" }, { "id": "varias", "nome": "Várias pessoas" }],
+      "lido": "`git shortlog -sne HEAD`; identidades com o mesmo nome ou e-mail contam como uma pessoa (peopleOf em workflow-interview.js)." },
+    { "id": "entrada", "nome": "Como as mudanças entram", "valores": [{ "id": "direto", "nome": "Direto na branch" }, { "id": "revisada", "nome": "Revisadas antes" }],
+      "lido": "`git rev-list --merges --count HEAD` contra os commits diretos de quem faz os merges (landingOf em workflow-interview.js)." },
+    { "id": "develop", "nome": "Branch develop", "valores": [{ "id": "nao", "nome": "Não tem" }, { "id": "sim", "nome": "Tem, e recebe as mudanças" }],
+      "lido": "Novo: `git for-each-ref refs/remotes` acha `develop` ou `dev` e os merges recentes caem nela. Hoje só a lista de branches é lida (domains/project/project-inputs.js, l. 34-42)." },
+    { "id": "testes", "nome": "Testes", "valores": [{ "id": "nenhum", "nome": "Nenhum" }, { "id": "poucos", "nome": "Poucos" }, { "id": "tem", "nome": "Tem" }, { "id": "tem-e2e", "nome": "Tem, e de ponta a ponta" }],
+      "lido": "detectTestCommand (engine/suite-step.js), hasTestFiles (engine/test-paths.js) e detectE2eCommand (domains/project/project-run-defaults.js). Novo: `poucos` = menos de 10 arquivos de teste." },
+    { "id": "ci", "nome": "Automação (CI)", "valores": [{ "id": "nenhum", "nome": "Nenhuma" }, { "id": "versao", "nome": "Só nas versões" }, { "id": "pr", "nome": "Em cada mudança" }],
+      "lido": "Os gatilhos de `.github/workflows` e `.gitlab-ci.yml` (ciKindOf em engine/ci-triggers.js: none, release, pr+release)." },
+    { "id": "publica", "nome": "O que a main publica", "valores": [{ "id": "nada", "nome": "Nada" }, { "id": "teste", "nome": "Um ambiente de teste" }, { "id": "clientes", "nome": "Os clientes" }],
+      "lido": "Um job que publica a cada push na main (mainPublish em domains/releases/release-analysis.js, l. 58-65). Novo: `teste` quando o job publica num ambiente staging ou preview." },
+    { "id": "versoes", "nome": "Versões já publicadas", "valores": [{ "id": "nenhuma", "nome": "Nenhuma" }, { "id": "avulsas", "nome": "De vez em quando" }, { "id": "marcos", "nome": "Por marco" }, { "id": "cada-mudanca", "nome": "A cada mudança" }, { "id": "data-fixa", "nome": "Em data fixa" }],
+      "lido": "As tags e a automação (detectedFlow em release-analysis.js, l. 170-177: manual, milestone, per-merge, train)." },
+    { "id": "rc", "nome": "Versões de teste", "valores": [{ "id": "nao", "nome": "Não usa" }, { "id": "sim", "nome": "Já usa" }],
+      "lido": "Tags que terminam em `-rc.N` (RC_TAG em release-analysis.js, l. 39)." },
+    { "id": "publicaNaTag", "nome": "Quem publica a versão", "valores": [{ "id": "nao", "nome": "Ninguém, sozinho" }, { "id": "sim", "nome": "A automação, na tag" }],
+      "lido": "Um job que roda quando uma tag é criada (ciOnTag em release-analysis.js, l. 148)." },
+    { "id": "delicadas", "nome": "Partes delicadas", "valores": [{ "id": "nada", "nome": "Não achei" }, { "id": "achou", "nome": "Achei" }],
+      "lido": "Novo: pastas cujo nome diz pagamentos, login, migrações do banco ou infraestrutura (`git ls-files`)." }
+  ],
+  "impossivel": [
+    { "se": { "pasta": ["com-remoto"], "remoto": ["nenhum"] }, "porque": "uma pasta que está no GitHub tem onde viver" },
+    { "se": { "pasta": ["sem-remoto"], "remoto": ["plataforma", "outro"] }, "porque": "uma pasta só deste computador não está em servidor nenhum" },
+    { "se": { "remoto": ["outro", "nenhum"], "podeEnviar": ["nao"] }, "porque": "a permissão só é lida no GitHub e no GitLab" },
+    { "se": { "historico": ["vazio"], "pessoas": ["varias"] }, "porque": "sem histórico não há como ver várias pessoas" },
+    { "se": { "historico": ["vazio"], "entrada": ["revisada"] }, "porque": "sem histórico não há mudança revisada" },
+    { "se": { "historico": ["vazio"], "versoes": ["avulsas", "marcos", "cada-mudanca", "data-fixa"] }, "porque": "sem histórico não há versão publicada" },
+    { "se": { "versoes": ["nenhuma"], "rc": ["sim"] }, "porque": "versão de teste é uma versão" },
+    { "se": { "ci": ["nenhum"], "publica": ["teste", "clientes"] }, "porque": "quem publica é a automação" },
+    { "se": { "ci": ["nenhum"], "publicaNaTag": ["sim"] }, "porque": "quem publica é a automação" },
+    { "se": { "ci": ["nenhum"], "versoes": ["marcos", "cada-mudanca", "data-fixa"] }, "porque": "esses ritmos são lidos da automação" }
+  ],
+  "perguntas": [
+    { "id": "fonte", "tipo": "escolha", "titulo": "Esta pasta é do repositório {repo}, no {plataforma}", "curto": "De onde vem",
+      "aparece": { "pasta": ["com-remoto"] },
+      "opcoes": [
+        { "id": "repositorio", "titulo": "Usar o {repo}, do {plataforma}", "icone": "mark-github", "linha": "As tarefas e as aprovações ficam lá, e o que a IA fizer chega lá.", "valor": "Do {plataforma}", "agora": "o projeto vem do {plataforma}" },
+        { "id": "pasta", "titulo": "Usar só esta pasta", "icone": "folder", "linha": "Nada vai para o {plataforma}. As tarefas ficam aqui no Craftorio.", "valor": "Só a pasta", "agora": "você usa só a pasta" }
+      ],
+      "regras": [
+        { "se": { "pasta": ["com-remoto"] }, "recomenda": "repositorio", "porque": "Porque a pasta é uma cópia dele, e é lá que o projeto vive." },
+        { "se": { "pasta": ["sem-remoto"] }, "recomenda": "pasta", "porque": "Esta pasta só existe neste computador." },
+        { "recomenda": "repositorio", "porque": "Você escolheu o repositório." }
+      ] },
+    { "id": "tarefas", "tipo": "confirma", "titulo": "Onde ficam as tarefas", "curto": "As tarefas",
+      "aparece": {},
+      "opcoes": [
+        { "id": "plataforma", "titulo": "As tarefas ficam nas issues do {plataforma}.", "valor": "Nas issues do {plataforma}" },
+        { "id": "local", "titulo": "As tarefas ficam aqui no Craftorio, só neste computador.", "valor": "Aqui no Craftorio" }
+      ],
+      "regras": [
+        { "se": { "remoto": ["plataforma"], "@fonte": ["repositorio"] }, "recomenda": "plataforma", "porque": "O projeto vive no {plataforma}." },
+        { "recomenda": "local", "porque": "Sem GitHub nem GitLab, não há onde criar issues." }
+      ] },
+    { "id": "como", "tipo": "escolha", "titulo": "Como [você trabalha|vocês trabalham] neste projeto?", "curto": "Como [você trabalha|vocês trabalham]",
+      "aparece": {},
+      "opcoes": [
+        { "id": "sozinho", "titulo": "Trabalho sozinho", "icone": "user", "linha": "Tudo vai direto para a `{main}`.", "valor": "Sozinho, direto na `{main}`", "agora": "você trabalha sozinho",
+          "como": ["Cada mudança pronta entra na `{main}`, sem esperar ninguém.", "É o mais simples. Quem confere é você, e os testes."], "desenho": "sozinho" },
+        { "id": "sozinho-develop", "varianteDe": "sozinho", "aparece": { "develop": ["sim"] }, "titulo": "Trabalho sozinho", "icone": "user", "linha": "Tudo vai direto para a `{develop}`. A versão leva para a `{main}`.", "valor": "Sozinho, com `{develop}` e `{main}`", "agora": "você trabalha sozinho, com `{develop}`",
+          "como": ["As mudanças se juntam na `{develop}`. A `{main}` só muda quando sai uma versão."], "desenho": "time-develop" },
+        { "id": "time-main", "titulo": "Em time, com a `{main}`", "nome": "GitHub Flow", "icone": "pull-request", "linha": "Cada mudança vira um pull request: alguém olha e aprova antes de entrar na `{main}`.", "valor": "Em time, com a `{main}`", "agora": "vocês trabalham em time, com a `{main}`",
+          "como": ["Cada mudança nasce numa branch curta, só dela.", "A IA abre o pedido, os testes rodam e uma pessoa aprova.", "Aprovada, entra na `{main}`."], "desenho": "time-main" },
+        { "id": "time-develop", "titulo": "Em time, com `{develop}` e `{main}`", "nome": "Git Flow", "icone": "branch", "linha": "As mudanças aprovadas entram na `{develop}`. A versão leva para a `{main}`.", "valor": "Em time, com `{develop}` e `{main}`", "agora": "vocês trabalham com `{develop}`",
+          "como": ["A versão nasce numa branch `release/{prox}`, é testada ali e entra na `{main}`.", "Correção comum nasce da `{develop}`. Só a correção urgente nasce da `{main}` e entra nas duas."], "desenho": "time-develop" },
+        { "id": "fork", "aparece": { "podeEnviar": ["nao"] }, "titulo": "Contribuo com um projeto que não é meu", "nome": "Fork", "icone": "route", "linha": "A IA trabalha numa cópia sua do projeto e propõe cada mudança a quem cuida dele.", "valor": "De fora, por uma cópia sua", "agora": "você contribui de fora",
+          "como": ["O Craftorio cria uma cópia do projeto na sua conta.", "Cada mudança sai dela como um pedido ao projeto original.", "Quem cuida do projeto decide se entra."], "desenho": "fork" }
+      ],
+      "regras": [
+        { "se": { "remoto": ["plataforma"], "podeEnviar": ["nao"], "@fonte": ["repositorio"] }, "recomenda": "fork", "esconde": ["time-main", "time-develop", "sozinho-develop"], "porque": "Você não pode enviar para o {repo}." },
+        { "se": { "pasta": ["com-remoto"], "@fonte": ["pasta"] }, "recomenda": "sozinho", "esconde": ["time-main", "time-develop", "fork"], "porque": "Porque você escolheu usar só a pasta: sem o {plataforma}, não há onde alguém aprovar." },
+        { "se": { "remoto": ["nenhum"] }, "recomenda": "sozinho", "esconde": ["time-main", "time-develop", "fork"], "porque": "O projeto só existe neste computador, e ali não há onde alguém aprovar." },
+        { "se": { "remoto": ["outro"] }, "recomenda": "sozinho", "esconde": ["time-main", "time-develop", "fork"], "porque": "Fora do GitHub e do GitLab, não há onde alguém aprovar." },
+        { "se": { "historico": ["vazio"] }, "recomenda": "sozinho", "porque": "O projeto ainda não tem histórico. Comece simples; dá para mudar depois." },
+        { "se": { "pessoas": ["varias"], "develop": ["sim"] }, "recomenda": "time-develop", "porque": "Vi {n} pessoas, e as mudanças entram pela `{develop}`." },
+        { "se": { "pessoas": ["varias"], "entrada": ["revisada"] }, "recomenda": "time-main", "porque": "Vi {n} pessoas, e cada mudança é aprovada antes de entrar na `{main}`." },
+        { "se": { "pessoas": ["varias"] }, "recomenda": "time-main", "porque": "Vi {n} pessoas enviando direto para a `{main}`. Com a IA, vale alguém aprovar antes." },
+        { "se": { "develop": ["sim"] }, "recomenda": "sozinho-develop", "porque": "Só vi você, e as mudanças passam pela `{develop}`." },
+        { "recomenda": "sozinho", "porque": "Não vi mais ninguém mexendo neste projeto." }
+      ] },
+    { "id": "main", "tipo": "escolha", "titulo": "O que acontece quando algo entra na `{main}`?", "curto": "Quando algo entra na `{main}`",
+      "aparece": { "@como": ["sozinho", "sozinho-develop", "time-main", "time-develop"] },
+      "opcoes": [
+        { "id": "nada", "titulo": "Nada", "icone": "minus", "linha": "A `{main}` só guarda o código. Publicar é outro passo.", "valor": "Nada acontece", "agora": "nada acontece quando algo entra na `{main}`" },
+        { "id": "teste", "titulo": "Vai para um ambiente de teste", "icone": "server", "linha": "Uma cópia do projeto se atualiza para o time experimentar.", "valor": "Vai para um ambiente de teste", "agora": "a `{main}` vai para um ambiente de teste" },
+        { "id": "clientes", "titulo": "Vai direto para os clientes", "icone": "users", "linha": "Quem usa o projeto recebe a mudança em seguida.", "valor": "Vai direto para os clientes", "agora": "a `{main}` vai direto para os clientes" }
+      ],
+      "regras": [
+        { "se": { "publica": ["clientes"] }, "recomenda": "clientes", "porque": "Vi em `{arquivo}`." },
+        { "se": { "publica": ["teste"] }, "recomenda": "teste", "porque": "Vi em `{arquivo}`." },
+        { "recomenda": "nada", "porque": "Não achei nada no projeto que publique sozinho." }
+      ] },
+    { "id": "quando", "tipo": "escolha", "titulo": "Quando sai uma versão?", "curto": "Quando sai uma versão",
+      "aparece": { "@como": ["sozinho", "sozinho-develop", "time-main", "time-develop"] },
+      "opcoes": [
+        { "id": "decidir", "titulo": "Quando eu decidir", "nome": "sob demanda", "icone": "tag", "linha": "As mudanças se acumulam. A versão sai quando você pede.", "valor": "Quando você decidir", "agora": "a versão sai quando você decide",
+          "como": ["As mudanças prontas ficam esperando.", "Quando você pede, a IA junta tudo, escreve as notas e marca a versão."], "desenho": "decidir" },
+        { "id": "marco", "titulo": "Quando um conjunto de tarefas fecha", "nome": "milestone", "icone": "list-checks", "linha": "Você agrupa as tarefas de uma versão. Fechou a última, a versão sai.", "valor": "Quando um conjunto de tarefas fecha", "agora": "a versão sai quando um conjunto de tarefas fecha",
+          "como": ["Cada versão tem a sua lista de tarefas, combinada antes.", "Quando a última fecha, a IA marca a versão com tudo o que entrou."], "desenho": "marco" },
+        { "id": "cada", "aparece": { "@como": ["sozinho", "time-main"] }, "titulo": "A cada mudança que entra", "nome": "entrega contínua", "icone": "git-merge", "linha": "Toda mudança que entra na `{main}` já vira uma versão.", "valor": "A cada mudança que entra", "agora": "cada mudança vira uma versão",
+          "como": ["Não há espera: entrou na `{main}`, saiu a versão.", "Pede bons testes, porque ninguém confere o conjunto antes."], "desenho": "cada" },
+        { "id": "data", "titulo": "Em data fixa", "nome": "release train", "icone": "calendar", "linha": "No dia marcado sai a versão, com o que estiver pronto.", "valor": "Toda {dia}", "agora": "a versão sai em data fixa",
+          "como": ["O trem parte no dia certo: o que estiver pronto embarca.", "O que não ficou pronto espera a próxima data."], "desenho": "data" }
+      ],
+      "regras": [
+        { "se": { "versoes": ["cada-mudanca"], "testes": ["nenhum"] }, "recomenda": "decidir", "porque": "O projeto publica a cada mudança, mas não tem testes." },
+        { "se": { "versoes": ["cada-mudanca"], "@como": ["sozinho-develop", "time-develop"] }, "recomenda": "decidir", "porque": "Porque [você trabalha|vocês trabalham] com `{develop}`." },
+        { "se": { "versoes": ["cada-mudanca"] }, "recomenda": "cada", "porque": "É como o projeto já faz." },
+        { "se": { "versoes": ["data-fixa"] }, "recomenda": "data", "porque": "As últimas versões saíram sempre na {dia}." },
+        { "se": { "versoes": ["marcos"] }, "recomenda": "marco", "porque": "O projeto já faz assim." },
+        { "se": { "@main": ["clientes"] }, "recomenda": "decidir", "porque": "Porque o que entra na `{main}` vai direto para os clientes." },
+        { "recomenda": "decidir", "porque": "Nada sai sem você pedir." }
+      ] },
+    { "id": "rc", "tipo": "chave", "titulo": "Publicar uma versão de teste antes da final", "nome": "release candidate", "curto": "Versão de teste antes",
+      "aparece": { "@como": ["sozinho", "sozinho-develop", "time-main", "time-develop"], "@quando": ["decidir", "marco", "data"] },
+      "opcoes": [
+        { "id": "ligada", "titulo": "Sim", "valor": "com versão de teste antes", "agora": "sai uma versão de teste antes da final",
+          "como": ["Primeiro sai a `{prox}-rc.1`, para quem quiser experimentar.", "Se estiver tudo bem, a mesma versão sai como `{prox}`."], "desenho": "rc" },
+        { "id": "desligada", "titulo": "Não", "valor": "", "agora": "a versão sai direto" }
+      ],
+      "regras": [
+        { "se": { "@quando": ["cada"] }, "recomenda": "desligada", "porque": "Cada mudança já é uma versão." },
+        { "se": { "rc": ["sim"] }, "recomenda": "ligada", "porque": "O projeto já publica versões de teste antes da final." },
+        { "se": { "@main": ["clientes"] }, "recomenda": "ligada", "porque": "Porque a `{main}` vai direto para os clientes." },
+        { "recomenda": "desligada", "porque": "Para a maioria dos projetos, a versão final basta." }
+      ] },
+    { "id": "publicador", "tipo": "confirma", "titulo": "Quem publica a versão", "curto": "Quem publica",
+      "aparece": { "publicaNaTag": ["sim"], "@como": ["sozinho", "sozinho-develop", "time-main", "time-develop"] },
+      "opcoes": [
+        { "id": "automacao", "titulo": "O {ci} de vocês publica quando a tag é criada.", "valor": "O {ci}, na tag" },
+        { "id": "ia", "titulo": "A IA marca a versão e escreve as notas.", "valor": "A IA" }
+      ],
+      "regras": [
+        { "se": { "publicaNaTag": ["sim"] }, "recomenda": "automacao", "porque": "Achei a automação que roda quando uma tag é criada." },
+        { "recomenda": "ia", "porque": "Não achei nada que publique uma versão sozinho." }
+      ] },
+    { "id": "ordem", "tipo": "escolha", "titulo": "Os testes vêm antes ou depois do código?", "curto": "Os testes",
+      "aparece": {},
+      "opcoes": [
+        { "id": "antes", "titulo": "Antes do código", "nome": "test-first (TDD)", "icone": "circle-check", "linha": "A IA escreve o teste a partir da tarefa, e só então o código, até passar.", "valor": "Antes do código", "agora": "os testes vêm antes do código",
+          "como": ["O teste diz o que a tarefa pede, antes de existir código.", "Dá mais certeza de que foi feito o que se pediu. Leva um pouco mais."], "desenho": "antes" },
+        { "id": "depois", "titulo": "Depois do código", "nome": "code-first", "icone": "code", "linha": "A IA escreve o código e, junto, os testes dele.", "valor": "Depois do código", "agora": "os testes vêm depois do código",
+          "como": ["O código vem primeiro; os testes conferem o que ele faz.", "É mais rápido. O teste segue o código, não a tarefa."], "desenho": "depois" },
+        { "id": "sem", "aparece": { "testes": ["nenhum"] }, "titulo": "Sem testes por enquanto", "icone": "ban", "linha": "A IA só muda o código. Quem confere cada mudança é você.", "valor": "Sem testes por enquanto", "agora": "o trabalho é sem testes" }
+      ],
+      "regras": [
+        { "se": { "testes": ["tem-e2e"] }, "recomenda": "antes", "porque": "O projeto tem testes que o usam como uma pessoa usaria." },
+        { "se": { "testes": ["nenhum"] }, "recomenda": "depois", "porque": "Não achei testes. Assim eles começam a existir, com cada mudança." },
+        { "se": { "testes": ["poucos"] }, "recomenda": "depois", "porque": "O projeto tem poucos testes. Assim cada mudança traz os seus." },
+        { "recomenda": "depois", "porque": "É o mais rápido, e os testes acompanham cada mudança." }
+      ] },
+    { "id": "cuidado", "tipo": "marcar", "titulo": "Onde a IA não mexe sem falar com [você|vocês]?", "curto": "Onde a IA pergunta antes",
+      "aparece": { "delicadas": ["achou"] },
+      "opcoes": [
+        { "id": "marcadas", "titulo": "As partes achadas, todas marcadas", "valor": "Nas partes achadas" },
+        { "id": "nenhuma", "titulo": "Nenhuma parte marcada", "valor": "Em nenhuma parte" }
+      ],
+      "regras": [
+        { "se": { "delicadas": ["achou"] }, "recomenda": "marcadas", "porque": "Achei estas partes no código." },
+        { "recomenda": "nenhuma", "porque": "Não achei pagamentos, login nem banco neste projeto." }
+      ] },
+    { "id": "decide", "tipo": "escolha", "titulo": "Quanto a IA decide sozinha?", "curto": "Quanto a IA decide sozinha",
+      "aparece": {},
+      "opcoes": [
+        { "id": "mostra", "titulo": "Me mostra antes de juntar", "icone": "eye", "linha": "A IA mostra a mudança pronta e espera [o seu sim|o sim de alguém do time].", "valor": "Espera aprovação", "agora": "a IA mostra antes de juntar" },
+        { "id": "duvida", "aparece": { "@como": ["sozinho", "sozinho-develop", "time-main", "time-develop"] }, "titulo": "Só me chama na dúvida", "icone": "help", "linha": "[Se os testes passam|Depois de aprovada por alguém do time], a IA junta. Na dúvida, pergunta.", "valor": "Só chama na dúvida", "agora": "a IA só chama na dúvida" },
+        { "id": "segue", "aparece": { "@como": ["sozinho", "sozinho-develop", "time-main", "time-develop"] }, "titulo": "Segue sozinha", "icone": "play", "linha": "[Se os testes passam|Depois de aprovada por alguém do time], a IA junta, sem perguntar.", "valor": "Segue sozinha", "agora": "a IA segue sozinha" }
+      ],
+      "regras": [
+        { "se": { "@como": ["fork"] }, "recomenda": "mostra", "porque": "Porque você contribui de fora: quem junta é quem cuida do projeto." },
+        { "se": { "testes": ["nenhum"] }, "recomenda": "mostra", "porque": "Porque o projeto não tem testes: só [você confere|vocês conferem] cada mudança." },
+        { "se": { "@main": ["clientes"] }, "recomenda": "mostra", "porque": "Porque o que entra na `{main}` vai direto para os clientes." },
+        { "se": { "testes": ["poucos"] }, "recomenda": "mostra", "porque": "Porque o projeto tem poucos testes: vale olhar antes." },
+        { "se": { "@como": ["time-main", "time-develop"], "ci": ["pr"], "testes": ["tem", "tem-e2e"] }, "recomenda": "duvida", "porque": "Porque há testes, a automação confere cada mudança e alguém do time aprova." },
+        { "recomenda": "mostra", "porque": "Para começar. Dá para soltar mais depois." }
+      ] }
+  ],
+  "seguro": {
+    "sobre": "O que a conferência (tools/confere-regras.js) proíbe: sem teste nenhum no projeto, ou com a resposta `sem testes`, nenhuma combinação recomenda publicar sozinha (quando = cada) nem juntar sozinha (decide = duvida ou segue).",
+    "semTestes": [{ "testes": ["nenhum"] }, { "@ordem": ["sem"] }],
+    "proibido": { "quando": ["cada"], "decide": ["duvida", "segue"] }
+  },
+  "exemplos": [
+    { "id": "sozinho", "nome": "Sozinho, sem testes",
+      "fatos": { "pasta": "nao", "remoto": "plataforma", "podeEnviar": "sim", "historico": "tem", "pessoas": "uma", "entrada": "direto", "develop": "nao", "testes": "nenhum", "ci": "nenhum", "publica": "nada", "versoes": "nenhuma", "rc": "nao", "publicaNaTag": "nao", "delicadas": "nada" },
+      "dados": { "repo": "voce/meu-site", "n": 1 } },
+    { "id": "time-main", "nome": "Time na main, com CI",
+      "fatos": { "pasta": "nao", "remoto": "plataforma", "podeEnviar": "sim", "historico": "tem", "pessoas": "varias", "entrada": "revisada", "develop": "nao", "testes": "tem", "ci": "pr", "publica": "nada", "versoes": "avulsas", "rc": "nao", "publicaNaTag": "sim", "delicadas": "nada" },
+      "dados": { "repo": "acme/api-pedidos", "n": 6 } },
+    { "id": "git-flow", "nome": "Git Flow, site publicado da main",
+      "fatos": { "pasta": "nao", "remoto": "plataforma", "podeEnviar": "sim", "historico": "tem", "pessoas": "varias", "entrada": "revisada", "develop": "sim", "testes": "tem", "ci": "pr", "publica": "clientes", "versoes": "avulsas", "rc": "nao", "publicaNaTag": "sim", "delicadas": "achou" },
+      "dados": { "repo": "acme/loja-web", "n": 4, "sobra": true } },
+    { "id": "fork", "nome": "Código aberto, com fork",
+      "fatos": { "pasta": "nao", "remoto": "plataforma", "podeEnviar": "nao", "historico": "tem", "pessoas": "varias", "entrada": "revisada", "develop": "nao", "testes": "tem-e2e", "ci": "pr", "publica": "nada", "versoes": "marcos", "rc": "sim", "publicaNaTag": "sim", "delicadas": "nada" },
+      "dados": { "repo": "vitejs/vite", "n": 900 } },
+    { "id": "vazio", "nome": "Repositório sem histórico",
+      "fatos": { "pasta": "nao", "remoto": "plataforma", "podeEnviar": "sim", "historico": "vazio", "pessoas": "uma", "entrada": "direto", "develop": "nao", "testes": "nenhum", "ci": "nenhum", "publica": "nada", "versoes": "nenhuma", "rc": "nao", "publicaNaTag": "nao", "delicadas": "nada" },
+      "dados": { "repo": "voce/ideia-nova", "n": 1 } }
+  ],
+  "dadosPadrao": { "main": "main", "develop": "develop", "repo": "acme/projeto", "plataforma": "GitHub", "n": 4, "arquivo": ".github/workflows/deploy.yml", "dia": "sexta-feira", "ci": "GitHub Actions", "prox": "1.4.0" }
+}

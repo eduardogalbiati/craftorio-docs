@@ -1,0 +1,5248 @@
+{
+ "versao": 1,
+ "sobre": {
+  "pt": "Os casos de uso da importação de um projeto. Cada caso tem um número que nunca muda. Os documentos use-cases.md e use-cases.pt-BR.md são escritos daqui por `node casos.js escrever`; a conferência é `node casos.js conferir`. Os fatos são os de regras.json (v1) e, em `novos`, os que as regras novas vão precisar. As respostas são as das quatro perguntas do dono (19:15).",
+  "en": "The use cases of importing a project. Each case has a number that never changes. The documents use-cases.md and use-cases.pt-BR.md are written from here by `node casos.js escrever`; the check is `node casos.js conferir`. The facts are those of regras.json (v1) and, in `novos`, the ones the new rules will need. The answers are those of the owner’s four questions (19:15)."
+ },
+ "perguntas": [
+  {
+   "id": "time",
+   "titulo": {
+    "pt": "Você trabalha sozinho ou em time?",
+    "en": "Do you work alone or in a team?"
+   },
+   "curto": {
+    "pt": "Sozinho ou time",
+    "en": "Alone or team"
+   },
+   "opcoes": [
+    {
+     "id": "sozinho",
+     "pt": "Sozinho",
+     "en": "Alone"
+    },
+    {
+     "id": "time",
+     "pt": "Em time",
+     "en": "In a team"
+    }
+   ],
+   "vazia": {
+    "pt": "não perguntada: contribui de fora",
+    "en": "not asked: contributes from outside"
+   }
+  },
+  {
+   "id": "ambiente",
+   "titulo": {
+    "pt": "Vocês têm um ambiente de teste?",
+    "en": "Do you have a test environment?"
+   },
+   "curto": {
+    "pt": "Ambiente de teste",
+    "en": "Test environment"
+   },
+   "opcoes": [
+    {
+     "id": "branch",
+     "pt": "Sim, atualiza a partir da `{teste}`",
+     "en": "Yes, it updates from `{teste}`"
+    },
+    {
+     "id": "por-pr",
+     "pt": "Sim, um para cada pull request",
+     "en": "Yes, one for each pull request"
+    },
+    {
+     "id": "local",
+     "pt": "Não, testo no meu computador",
+     "en": "No, I test on my computer"
+    },
+    {
+     "id": "direto",
+     "pt": "Não, o que fica pronto já vai para os clientes",
+     "en": "No, what is ready goes to the customers"
+    }
+   ],
+   "vazia": {
+    "pt": "não perguntada",
+    "en": "not asked"
+   }
+  },
+  {
+   "id": "publica",
+   "titulo": {
+    "pt": "Quando vocês publicam?",
+    "en": "When do you publish?"
+   },
+   "curto": {
+    "pt": "Quando publica",
+    "en": "When it publishes"
+   },
+   "comAmbiente": [
+    "branch",
+    "por-pr"
+   ],
+   "tituloComAmbiente": {
+    "pt": "Quando o que está no teste vai para os clientes?",
+    "en": "When does what is on test go to the customers?"
+   },
+   "opcoes": [
+    {
+     "id": "alguem-decide",
+     "comAmbiente": true,
+     "pt": "Quando alguém decidir",
+     "en": "When someone decides"
+    },
+    {
+     "id": "semana",
+     "comAmbiente": true,
+     "pt": "Toda semana",
+     "en": "Every week"
+    },
+    {
+     "id": "aprovado",
+     "comAmbiente": true,
+     "pt": "Assim que aprovado",
+     "en": "As soon as approved"
+    },
+    {
+     "id": "decidir",
+     "comAmbiente": false,
+     "pt": "Quando eu decidir",
+     "en": "When I decide"
+    },
+    {
+     "id": "marco",
+     "comAmbiente": false,
+     "pt": "Quando um conjunto de tarefas fecha (milestone)",
+     "en": "When a set of tasks closes (milestone)"
+    },
+    {
+     "id": "cada",
+     "comAmbiente": false,
+     "pt": "A cada mudança",
+     "en": "On each change"
+    },
+    {
+     "id": "data",
+     "comAmbiente": false,
+     "pt": "Em data fixa (release train)",
+     "en": "On a fixed date (release train)"
+    }
+   ],
+   "vazia": {
+    "pt": "não perguntada: nada publicado ainda",
+    "en": "not asked: nothing published yet"
+   }
+  },
+  {
+   "id": "juntar",
+   "titulo": {
+    "pt": "A IA pode juntar o código sozinha?",
+    "en": "May the AI merge the code by itself?"
+   },
+   "curto": {
+    "pt": "Junta sozinha",
+    "en": "Merges alone"
+   },
+   "opcoes": [
+    {
+     "id": "nao",
+     "pt": "Não, me mostra antes",
+     "en": "No, show me first"
+    },
+    {
+     "id": "sim",
+     "pt": "Sim",
+     "en": "Yes"
+    }
+   ],
+   "vazia": {
+    "pt": "não perguntada: quem cuida do projeto junta",
+    "en": "not asked: who looks after the project merges"
+   }
+  }
+ ],
+ "preenchidos": [
+  {
+   "id": "envio",
+   "nome": {
+    "pt": "Quando fica pronta",
+    "en": "When it is ready"
+   },
+   "valores": {
+    "fica": {
+     "pt": "Fica no meu computador",
+     "en": "Stays on my computer"
+    },
+    "vai": {
+     "pt": "Vai sozinha para o {plataforma}",
+     "en": "Goes to {plataforma} by itself"
+    },
+    "pr": {
+     "pt": "O pull request leva",
+     "en": "The pull request takes it"
+    },
+    "nenhum": {
+     "pt": "Não há para onde enviar",
+     "en": "There is nowhere to send"
+    }
+   }
+  },
+  {
+   "id": "ordem",
+   "nome": {
+    "pt": "Testes antes ou depois",
+    "en": "Tests before or after"
+   },
+   "valores": {
+    "antes": {
+     "pt": "Antes do código",
+     "en": "Before the code"
+    },
+    "depois": {
+     "pt": "Depois do código",
+     "en": "After the code"
+    },
+    "sem": {
+     "pt": "Sem testes por enquanto",
+     "en": "No tests for now"
+    }
+   }
+  },
+  {
+   "id": "cuidado",
+   "nome": {
+    "pt": "Onde a IA não mexe",
+    "en": "Where the AI does not touch"
+   },
+   "valores": {
+    "nenhuma": {
+     "pt": "Nenhuma parte achada",
+     "en": "No part found"
+    },
+    "marcadas": {
+     "pt": "As partes achadas, marcadas",
+     "en": "The parts found, marked"
+    }
+   }
+  },
+  {
+   "id": "rc",
+   "nome": {
+    "pt": "Versão de teste antes da final",
+    "en": "Test version before the final"
+   },
+   "valores": {
+    "ligada": {
+     "pt": "Sim",
+     "en": "Yes"
+    },
+    "desligada": {
+     "pt": "Não",
+     "en": "No"
+    }
+   }
+  },
+  {
+   "id": "publicador",
+   "nome": {
+    "pt": "Quem publica",
+    "en": "Who publishes"
+   },
+   "valores": {
+    "automacao": {
+     "pt": "A automação do projeto, na tag",
+     "en": "The project’s automation, on the tag"
+    },
+    "ia": {
+     "pt": "A IA marca a versão e escreve as notas",
+     "en": "The AI tags the version and writes the notes"
+    }
+   }
+  }
+ ],
+ "passos": {
+  "nasce": {
+   "pt": "a branch da tarefa nasce da `{b}`",
+   "en": "the task’s branch starts from `{b}`",
+   "c": {
+    "pt": "de `{b}`",
+    "en": "from `{b}`"
+   }
+  },
+  "mostra": {
+   "pt": "a IA mostra a mudança pronta e espera o seu sim",
+   "en": "the AI shows the finished change and waits for your yes",
+   "c": {
+    "pt": "seu sim",
+    "en": "your yes"
+   }
+  },
+  "junta-local": {
+   "pt": "a IA junta na `{b}`, neste computador",
+   "en": "the AI merges into `{b}`, on this computer",
+   "c": {
+    "pt": "junta na `{b}` (aqui)",
+    "en": "merged on `{b}` (here)"
+   }
+  },
+  "fica": {
+   "pt": "fica no computador até você enviar",
+   "en": "it stays on the computer until you send it",
+   "c": {
+    "pt": "fica aqui",
+    "en": "stays here"
+   }
+  },
+  "envia": {
+   "pt": "a `{b}` vai sozinha para o {plataforma}",
+   "en": "`{b}` goes to {plataforma} by itself",
+   "c": {
+    "pt": "vai para o {plataforma}",
+    "en": "goes to {plataforma}"
+   }
+  },
+  "voce-envia": {
+   "pt": "você envia quando quiser",
+   "en": "you send it when you choose",
+   "c": {
+    "pt": "você envia",
+    "en": "you send"
+   }
+  },
+  "oferece-enviar": {
+   "pt": "a IA oferece enviar já",
+   "en": "the AI offers to send it now",
+   "c": {
+    "pt": "oferece enviar",
+    "en": "offers to send"
+   }
+  },
+  "clientes": {
+   "pt": "o que entra na `{b}` chega aos clientes",
+   "en": "what lands on `{b}` reaches the customers",
+   "c": {
+    "pt": "clientes",
+    "en": "customers"
+   }
+  },
+  "pr": {
+   "pt": "abre um pull request para a `{b}`",
+   "en": "a pull request to `{b}` is opened",
+   "c": {
+    "pt": "PR → `{b}`",
+    "en": "PR → `{b}`"
+   }
+  },
+  "mr": {
+   "pt": "abre um merge request para a `{b}`",
+   "en": "a merge request to `{b}` is opened",
+   "c": {
+    "pt": "MR → `{b}`",
+    "en": "MR → `{b}`"
+   }
+  },
+  "envia-branch": {
+   "pt": "a branch da tarefa vai para o {plataforma}",
+   "en": "the task’s branch goes to {plataforma}",
+   "c": {
+    "pt": "branch no {plataforma}",
+    "en": "branch on {plataforma}"
+   }
+  },
+  "voce-abre-pr": {
+   "pt": "você abre o pull request para a `{b}` no {plataforma}",
+   "en": "you open the pull request to `{b}` on {plataforma}",
+   "c": {
+    "pt": "você abre o PR → `{b}`",
+    "en": "you open the PR → `{b}`"
+   }
+  },
+  "ci": {
+   "pt": "a automação do projeto confere",
+   "en": "the project’s automation checks it",
+   "c": {
+    "pt": "automação",
+    "en": "automation"
+   }
+  },
+  "aprova": {
+   "pt": "alguém do time aprova",
+   "en": "someone in the team approves",
+   "c": {
+    "pt": "aprovação",
+    "en": "approval"
+   }
+  },
+  "junta": {
+   "pt": "entra na `{b}`",
+   "en": "it lands on `{b}`",
+   "c": {
+    "pt": "`{b}`",
+    "en": "`{b}`"
+   }
+  },
+  "ambiente": {
+   "pt": "o ambiente de teste atualiza a partir da `{b}`",
+   "en": "the test environment updates from `{b}`",
+   "c": {
+    "pt": "teste",
+    "en": "test env."
+   }
+  },
+  "previa": {
+   "pt": "abre uma prévia só desse pull request, com link",
+   "en": "a preview of that pull request alone opens, with a link",
+   "c": {
+    "pt": "prévia",
+    "en": "preview"
+   }
+  },
+  "pronto-na": {
+   "pt": "as mudanças prontas se acumulam na `{b}`",
+   "en": "finished changes pile up on `{b}`",
+   "c": {
+    "pt": "acumula na `{b}`",
+    "en": "piles up on `{b}`"
+   }
+  },
+  "testa-local": {
+   "pt": "você testa a `{b}` no seu computador (“Testar no meu computador”)",
+   "en": "you test `{b}` on your computer (“Testar no meu computador”)",
+   "c": {
+    "pt": "testa aqui",
+    "en": "test here"
+   }
+  },
+  "voce-decide": {
+   "pt": "quando você decide (“Publicar”)",
+   "en": "when you decide (“Publicar”)",
+   "c": {
+    "pt": "você decide",
+    "en": "you decide"
+   }
+  },
+  "alguem-decide": {
+   "pt": "quando alguém do time decide",
+   "en": "when someone in the team decides",
+   "c": {
+    "pt": "alguém decide",
+    "en": "someone decides"
+   }
+  },
+  "toda-semana": {
+   "pt": "toda semana, no dia marcado",
+   "en": "every week, on the set day",
+   "c": {
+    "pt": "toda semana",
+    "en": "weekly"
+   }
+  },
+  "no-dia": {
+   "pt": "no dia marcado",
+   "en": "on the set day",
+   "c": {
+    "pt": "no dia",
+    "en": "on the day"
+   }
+  },
+  "cada-aprovado": {
+   "pt": "assim que a mudança é aprovada",
+   "en": "as soon as the change is approved",
+   "c": {
+    "pt": "ao aprovar",
+    "en": "on approval"
+   }
+  },
+  "marco-fecha": {
+   "pt": "quando a última tarefa do conjunto fecha",
+   "en": "when the last task of the set closes",
+   "c": {
+    "pt": "conjunto fecha",
+    "en": "set closes"
+   }
+  },
+  "a-cada": {
+   "pt": "cada mudança que entra na `{b}` vira uma versão, pela automação do projeto",
+   "en": "each change landing on `{b}` becomes a version, by the project’s automation",
+   "c": {
+    "pt": "cada mudança é versão",
+    "en": "each change is a version"
+   }
+  },
+  "sem-versao": {
+   "pt": "não há versão à parte: o que entra já está no ar",
+   "en": "there is no separate version: what lands is already live",
+   "c": {
+    "pt": "sem versão à parte",
+    "en": "no separate version"
+   }
+  },
+  "promove": {
+   "pt": "o que está na `{de}` sobe para a `{para}`, como o projeto já faz (pull request ou merge)",
+   "en": "what is on `{de}` goes up to `{para}`, as the project already does (pull request or merge)",
+   "c": {
+    "pt": "`{de}` → `{para}`",
+    "en": "`{de}` → `{para}`"
+   }
+  },
+  "traz": {
+   "pt": "antes, o que a `{de}` tem e a `{para}` não tem é mostrado, e a IA oferece trazer",
+   "en": "first, what `{de}` has and `{para}` lacks is shown, and the AI offers to bring it",
+   "c": {
+    "pt": "traz a `{de}` antes",
+    "en": "brings `{de}` first"
+   }
+  },
+  "tag": {
+   "pt": "a versão {prox} é marcada na `{b}`",
+   "en": "version {prox} is tagged on `{b}`",
+   "c": {
+    "pt": "tag na `{b}`",
+    "en": "tag on `{b}`"
+   }
+  },
+  "tag-rc": {
+   "pt": "sai antes a {prox}-rc.1 na `{b}`; conferida, sai a {prox}",
+   "en": "{prox}-rc.1 goes out first on `{b}`; once checked, {prox}",
+   "c": {
+    "pt": "rc, depois tag",
+    "en": "rc, then tag"
+   }
+  },
+  "publica-tag": {
+   "pt": "a automação do projeto publica quando a tag é criada",
+   "en": "the project’s automation publishes when the tag is created",
+   "c": {
+    "pt": "a tag publica",
+    "en": "the tag publishes"
+   }
+  },
+  "release": {
+   "pt": "nasce a `release/{prox}` da `{b}`",
+   "en": "`release/{prox}` starts from `{b}`",
+   "c": {
+    "pt": "`release/x` da `{b}`",
+    "en": "`release/x` from `{b}`"
+   }
+  },
+  "testa-release": {
+   "pt": "ela é testada e corrigida ali",
+   "en": "it is tested and fixed there",
+   "c": {
+    "pt": "testada ali",
+    "en": "tested there"
+   }
+  },
+  "volta": {
+   "pt": "o que foi consertado volta também para a `{b}`",
+   "en": "the fix is brought to `{b}` too",
+   "c": {
+    "pt": "volta à `{b}`",
+    "en": "back to `{b}`"
+   }
+  },
+  "primeiro": {
+   "pt": "“Está quebrado para os clientes agora?” Sim: passa na frente de tudo",
+   "en": "“Está quebrado para os clientes agora?” Yes: it goes ahead of everything",
+   "c": {
+    "pt": "urgente",
+    "en": "urgent"
+   }
+  },
+  "como-mudanca": {
+   "pt": "o mesmo caminho de uma mudança comum; “Está quebrado para os clientes agora?” só muda a ordem da fila",
+   "en": "the same path as a common change; “Está quebrado para os clientes agora?” only changes the order of the queue",
+   "c": {
+    "pt": "como uma mudança",
+    "en": "as a change"
+   }
+  },
+  "na-copia": {
+   "pt": "a IA trabalha na sua cópia (fork)",
+   "en": "the AI works on your copy (fork)",
+   "c": {
+    "pt": "na sua cópia",
+    "en": "on your copy"
+   }
+  },
+  "pedido-original": {
+   "pt": "a mudança vira um pull request para o projeto original",
+   "en": "the change becomes a pull request to the original project",
+   "c": {
+    "pt": "PR ao original",
+    "en": "PR to the original"
+   }
+  },
+  "quem-cuida-junta": {
+   "pt": "quem cuida do projeto revisa e decide juntar",
+   "en": "who looks after the project reviews and decides to merge",
+   "c": {
+    "pt": "eles juntam",
+    "en": "they merge"
+   }
+  },
+  "nao-se-aplica": {
+   "pt": "não é com você: quem cuida do projeto publica",
+   "en": "not yours: who looks after the project publishes",
+   "c": {
+    "pt": "não é sua",
+    "en": "not yours"
+   }
+  },
+  "so-aqui": {
+   "pt": "tudo fica neste computador; não há para onde enviar",
+   "en": "everything stays on this computer; there is nowhere to send",
+   "c": {
+    "pt": "só aqui",
+    "en": "only here"
+   }
+  },
+  "pede-acesso": {
+   "pt": "o Oráculo diz que não há permissão de enviar, e como pedir",
+   "en": "the Oracle says there is no permission to send, and how to ask for it",
+   "c": {
+    "pt": "pedir acesso",
+    "en": "ask for access"
+   }
+  },
+  "pacotes": {
+   "pt": "cada pacote que mudou ganha a sua própria versão",
+   "en": "each changed package gets its own version",
+   "c": {
+    "pt": "versão por pacote",
+    "en": "version per package"
+   }
+  },
+  "linha-antiga": {
+   "pt": "a versão antiga continua viva na `{b}`",
+   "en": "the old version stays alive on `{b}`",
+   "c": {
+    "pt": "`{b}` viva",
+    "en": "`{b}` alive"
+   }
+  },
+  "porta": {
+   "pt": "o conserto também vai para a `{b}`, se ela ainda é mantida",
+   "en": "the fix also goes to `{b}`, if it is still maintained",
+   "c": {
+    "pt": "também na `{b}`",
+    "en": "also on `{b}`"
+   }
+  }
+ },
+ "grupos": [
+  {
+   "id": "sozinho",
+   "pt": "Sozinho",
+   "en": "Alone"
+  },
+  {
+   "id": "time-uma-branch",
+   "pt": "Em time, com uma branch",
+   "en": "A team with one branch"
+  },
+  {
+   "id": "time-ambiente",
+   "pt": "Em time, com um ambiente de teste",
+   "en": "A team with a test environment"
+  },
+  {
+   "id": "time-versoes",
+   "pt": "Em time, com versões",
+   "en": "A team with releases"
+  },
+  {
+   "id": "contribuir",
+   "pt": "Contribuindo com o projeto de outros",
+   "en": "Contributing to somebody else’s project"
+  },
+  {
+   "id": "do-zero",
+   "pt": "Começando do nada",
+   "en": "Starting from nothing"
+  },
+  {
+   "id": "dificeis",
+   "pt": "Casos difíceis",
+   "en": "Hard cases"
+  }
+ ],
+ "estados": {
+  "funciona-hoje": {
+   "pt": "funciona hoje",
+   "en": "works today",
+   "regra": {
+    "pt": "O motor de hoje faz os três caminhos como o cartão diz, e a leitura de hoje acha os fatos de que o caso depende (engine-gaps.md). Quanto ela acerta nos repositórios de teste, diz o `conferir.js` deles.",
+    "en": "Today’s engine does the three paths as the card says, and today’s reading finds the facts the case depends on (engine-gaps.md). How often it is right on the test repositories is told by their `conferir.js`."
+   }
+  },
+  "desenhado": {
+   "pt": "desenhado",
+   "en": "drawn",
+   "regra": {
+    "pt": "O motor faz os caminhos, mas só as telas novas (desenhadas) chegam às respostas certas.",
+    "en": "The engine does the paths, but only the new (drawn) screens reach the right answers."
+   }
+  },
+  "falta-no-motor": {
+   "pt": "falta no motor",
+   "en": "missing in the engine",
+   "regra": {
+    "pt": "Algum passo dos caminhos, ou a leitura que leva à recomendação, o motor não faz: diz a issue, ou “sem issue”.",
+    "en": "Some step of the paths, or the reading that leads to the recommendation, the engine does not do: the issue is named, or “no issue”."
+   }
+  }
+ },
+ "comum": {
+  "alta": {
+   "pt": "muito comum",
+   "en": "very common"
+  },
+  "media": {
+   "pt": "comum",
+   "en": "common"
+  },
+  "baixa": {
+   "pt": "pouco comum",
+   "en": "uncommon"
+  }
+ },
+ "traducaoV1": {
+  "sobre": {
+   "pt": "Como as respostas de regras.json v1 (perguntas antigas) viram as das quatro perguntas, para a conferência comparar enquanto regras.json não muda.",
+   "en": "How the answers of regras.json v1 (old questions) become those of the four questions, so the check can compare while regras.json does not change."
+  },
+  "time": {
+   "sozinho": "sozinho",
+   "sozinho-develop": "sozinho",
+   "time-main": "time",
+   "time-develop": "time",
+   "fork": null
+  },
+  "juntar": {
+   "mostra": "nao",
+   "duvida": "sim",
+   "segue": "sim"
+  },
+  "publicaComAmbiente": {
+   "decidir": "alguem-decide",
+   "marco": "alguem-decide",
+   "cada": "aprovado",
+   "data": "semana"
+  }
+ },
+ "explicacoes": [
+  {
+   "campo": "ambiente",
+   "espera": "branch",
+   "v1": "local",
+   "se": {
+    "testeAmbiente": true
+   },
+   "pt": "A v1 não lê se a branch de teste atualiza um ambiente (fato novo `testeAmbiente`).",
+   "en": "v1 does not read whether the test branch updates an environment (new fact `testeAmbiente`)."
+  },
+  {
+   "campo": "ambiente",
+   "espera": "por-pr",
+   "pt": "A v1 não lê prévias por pull request (fato novo `previa`).",
+   "en": "v1 does not read per-pull-request previews (new fact `previa`)."
+  },
+  {
+   "campo": "publica",
+   "espera": null,
+   "pt": "Nas perguntas novas, “Quando vocês publicam?” não é feita quando nada foi publicado; a v1 sempre pergunta “Quando sai uma versão?”.",
+   "en": "In the new questions, “Quando vocês publicam?” is not asked when nothing was published; v1 always asks “Quando sai uma versão?”."
+  },
+  {
+   "campo": "publica",
+   "espera": "aprovado",
+   "v1": "alguem-decide",
+   "se": {
+    "previa": true
+   },
+   "pt": "Com prévia em cada pull request, o que é aprovado já vai para os clientes; a v1 não conhece prévias.",
+   "en": "With a preview on each pull request, what is approved goes to the customers; v1 does not know previews."
+  },
+  {
+   "campo": "publica",
+   "espera": "aprovado",
+   "v1": "alguem-decide",
+   "pt": "A v1 tira “a cada mudança” de quem trabalha com `develop`; com ambiente de teste, a pergunta nova tem “Assim que aprovado”.",
+   "en": "v1 removes “on each change” for who works with `develop`; with a test environment, the new question has “As soon as approved”."
+  },
+  {
+   "campo": "juntar",
+   "espera": "sim",
+   "v1": "nao",
+   "se": {
+    "testeDefinido": true
+   },
+   "pt": "A v1 olha a `main` (vai para os clientes → me mostra antes); a regra nova olha a branch onde a mudança cai (dono, 18:50), que aqui é a de teste.",
+   "en": "v1 looks at `main` (goes to the customers → show me first); the new rule looks at the branch where the change lands (owner, 18:50), here the test branch."
+  },
+  {
+   "campo": "juntar",
+   "espera": "nao",
+   "v1": "sim",
+   "se": {
+    "suiteVermelha": true
+   },
+   "pt": "A v1 não sabe que a suíte já falha (#578): com ela vermelha, “passou” não diz nada.",
+   "en": "v1 does not know the suite already fails (#578): with it red, “passed” says nothing."
+  },
+  {
+   "campo": "juntar",
+   "espera": "nao",
+   "v1": "sim",
+   "se": {
+    "plataforma": "Bitbucket"
+   },
+   "pt": "Com o Bitbucket, a v1 recomendaria “sozinho”; e a automação do Bitbucket não é lida, então nada confere a mudança.",
+   "en": "With Bitbucket, v1 would recommend “alone”; and Bitbucket’s automation is not read, so nothing checks the change."
+  },
+  {
+   "campo": "time",
+   "espera": "time",
+   "v1": "sozinho",
+   "se": {
+    "remoto": "outro"
+   },
+   "pt": "Regra v1 “outro servidor → sozinho”: contradição em aberto (Bitbucket).",
+   "en": "v1 rule “another server → alone”: open contradiction (Bitbucket)."
+  },
+  {
+   "campo": "time",
+   "espera": "time",
+   "v1": "sozinho",
+   "se": {
+    "revisor": true
+   },
+   "pt": "A v1 conta só quem escreve commits; quem só aprova não aparece (fato novo `revisor`).",
+   "en": "v1 counts only who writes commits; who only approves does not show (new fact `revisor`)."
+  },
+  {
+   "campo": "rc",
+   "espera": "desligada",
+   "v1": "ligada",
+   "pt": "A v1 liga a versão de teste quando a `main` vai para os clientes; o catálogo a espera ligada só quando o projeto já usa versões de teste (pergunta ao dono).",
+   "en": "v1 turns the test version on when `main` goes to the customers; the catalogue expects it on only when the project already uses test versions (question to the owner)."
+  },
+  {
+   "campo": "envio",
+   "pt": "A v1 não tem “Quando fica pronta” (dono, 18:50).",
+   "en": "v1 has no “Quando fica pronta” (owner, 18:50)."
+  }
+ ],
+ "pesos": {
+  "sobre": {
+   "pt": "Quão provável é cada resposta, para ordenar as combinações que nenhum caso cobre. Juízo do assistente, não medido.",
+   "en": "How likely each answer is, to order the combinations no case covers. The assistant’s judgement, not measured."
+  },
+  "time": {
+   "sozinho": 0.5,
+   "time": 0.5
+  },
+  "ambiente": {
+   "local": 0.35,
+   "direto": 0.3,
+   "branch": 0.2,
+   "por-pr": 0.15
+  },
+  "publica": {
+   "alguem-decide": 0.55,
+   "semana": 0.15,
+   "aprovado": 0.3,
+   "decidir": 0.45,
+   "marco": 0.1,
+   "cada": 0.12,
+   "data": 0.08,
+   "": 0.25
+  },
+  "juntar": {
+   "nao": 0.65,
+   "sim": 0.35
+  }
+ },
+ "casos": [
+  {
+   "id": "UC-01",
+   "grupo": "sozinho",
+   "proposto": false,
+   "comum": "alta",
+   "top": 6,
+   "nome": {
+    "pt": "Sozinho, nada no ar",
+    "en": "Alone, nothing live"
+   },
+   "quem": {
+    "pt": "Uma pessoa. Um site pessoal, um projeto de estudo ou um protótipo. Ninguém usa ainda, ou ela publica à mão quando quer.",
+    "en": "One person. A personal site, a study project or a prototype. Nobody uses it yet, or they publish it by hand when they want."
+   },
+   "achado": {
+    "pt": "Só a `main`; um autor; poucos testes; nenhuma automação; nenhuma versão publicada.",
+    "en": "Only `main`; one author; few tests; no automation; no version published."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "uma",
+    "entrada": "direto",
+    "develop": "nao",
+    "testes": "poucos",
+    "ci": "nenhum",
+    "publica": "nada",
+    "versoes": "nenhuma",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "sozinho",
+    "ambiente": "local",
+    "publica": null,
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "fica",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": "decidir"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "mostra",
+     "junta-local:main",
+     "fica"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main"
+    ],
+    "urgente": [
+     "como-mudanca"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 2: “Recomendo “Não, testo no meu computador”: não achei nada no projeto que publique sozinho.” No “Tudo certo?”: “Com poucos testes, a mudança fica no seu computador até você enviar.”",
+    "en": "On question 2: “I recommend “No, I test on my computer”: I found nothing in the project that publishes by itself.” On “Tudo certo?”: “With few tests, the change stays on your computer until you send it.”"
+   },
+   "nunca": {
+    "pt": [
+     "enviar para o GitHub sem a pessoa pedir, com poucos testes",
+     "perguntar “Quando vocês publicam?” (nada foi publicado)",
+     "falar em pull request"
+    ],
+    "en": [
+     "send to GitHub without being asked, with few tests",
+     "ask “Quando vocês publicam?” (nothing was published)",
+     "talk about pull requests"
+    ]
+   },
+   "prova": {
+    "repositorio": "django-sozinho-links-simbolicos",
+    "tela": "mockup.html, projeto meu-site",
+    "motor": null,
+    "issue": "#573",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#573",
+    "pt": "Hoje a feature envia depois de juntar (`push_after_merge` = yes).",
+    "en": "Today the feature workflow pushes after merging (`push_after_merge` = yes)."
+   }
+  },
+  {
+   "id": "UC-02",
+   "grupo": "sozinho",
+   "proposto": false,
+   "comum": "alta",
+   "top": 5,
+   "nome": {
+    "pt": "Sozinho, a main vai para os clientes",
+    "en": "Alone, main goes to the customers"
+   },
+   "quem": {
+    "pt": "Uma pessoa. Um site, uma loja pequena ou um SaaS de um freelancer, no ar pela Vercel, Netlify, GitHub Pages ou um servidor. Clientes usam.",
+    "en": "One person. A site, a small shop or a freelancer’s SaaS, live through Vercel, Netlify, GitHub Pages or a server. Customers use it."
+   },
+   "achado": {
+    "pt": "Só a `main`; um autor; testes; uma automação que publica a cada envio na `main`; nenhuma tag de versão.",
+    "en": "Only `main`; one author; tests; an automation that publishes on every push to `main`; no version tag."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "uma",
+    "entrada": "direto",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "nenhuma",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "sozinho",
+    "ambiente": "direto",
+    "publica": null,
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "fica",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": "decidir"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "mostra",
+     "junta-local:main",
+     "fica",
+     "voce-envia",
+     "clientes:main"
+    ],
+    "versao": [
+     "sem-versao"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "mostra",
+     "junta-local:main",
+     "oferece-enviar",
+     "clientes:main"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 2: “Marquei “Não. O que fica pronto já vai para os clientes”: vi em `.github/workflows/deploy.yml`.” No “Tudo certo?”: “Por isso a mudança fica no seu computador até você enviar.”",
+    "en": "On question 2: “I marked “No. What is ready goes to the customers”: I saw it in `.github/workflows/deploy.yml`.” On “Tudo certo?”: “That is why the change stays on your computer until you send it.”"
+   },
+   "nunca": {
+    "pt": [
+     "a IA enviar a `main` sozinha (enviar é publicar)",
+     "juntar sem mostrar antes",
+     "ligar a versão de teste antes da final (não há versões)"
+    ],
+    "en": [
+     "the AI pushing `main` by itself (pushing is publishing)",
+     "merging without showing first",
+     "turning on a test version before the final (there are no versions)"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": "#573",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#573",
+    "pt": "Hoje a mudança seria enviada depois de juntar, e chegaria aos clientes.",
+    "en": "Today the change would be pushed after merging, and reach the customers."
+   }
+  },
+  {
+   "id": "UC-03",
+   "grupo": "sozinho",
+   "proposto": false,
+   "comum": "alta",
+   "top": 2,
+   "nome": {
+    "pt": "Sozinho, develop para testar no computador",
+    "en": "Alone, develop to test on the computer"
+   },
+   "quem": {
+    "pt": "Uma pessoa que junta o trabalho na `develop`, testa no próprio computador e, quando está bom, sobe tudo para a `main`, que está no ar. Clientes usam. É o jeito que o dono descreveu (18:50).",
+    "en": "One person who gathers the work on `develop`, tests it on their own computer and, when it is good, takes everything up to `main`, which is live. Customers use it. The way the owner described (18:50)."
+   },
+   "achado": {
+    "pt": "`develop` recebe as mudanças; `main` só recebe a `develop`; um autor; testes; a `main` publica; nenhuma branch `release/`.",
+    "en": "`develop` receives the changes; `main` only receives `develop`; one author; tests; `main` publishes; no `release/` branch."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "uma",
+    "entrada": "direto",
+    "develop": "sim",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": "develop",
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "sozinho",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "vai",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": null,
+    "teste": "develop"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:develop",
+     "mostra",
+     "junta-local:develop",
+     "envia:develop"
+    ],
+    "versao": [
+     "pronto-na:develop",
+     "testa-local:develop",
+     "voce-decide",
+     "promove:develop>main",
+     "tag:main",
+     "clientes:main"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "mostra",
+     "junta-local:main",
+     "oferece-enviar",
+     "clientes:main",
+     "volta:develop"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 2: “Recomendo “Não, testo no meu computador”: as mudanças se juntam na `develop` e nada a publica.” Depois, no projeto: “3 mudanças prontas na `develop`”, com “Testar no meu computador” e “Publicar”.",
+    "en": "On question 2: “I recommend “No, I test on my computer”: the changes gather on `develop` and nothing publishes it.” Later, on the project: “3 mudanças prontas na `develop`”, with “Testar no meu computador” and “Publicar”."
+   },
+   "nunca": {
+    "pt": [
+     "a tag cair na `develop`",
+     "uma mudança comum entrar na `main`",
+     "aparecer uma branch `release/`",
+     "o conserto urgente não voltar para a `develop`"
+    ],
+    "en": [
+     "the tag landing on `develop`",
+     "a common change landing on `main`",
+     "a `release/` branch appearing",
+     "the urgent fix not coming back to `develop`"
+    ]
+   },
+   "prova": {
+    "repositorio": "django-sozinho-develop-marcos-gitlab",
+    "tela": "mockup.html de agora desenha este caso com o caminho do Git Flow; o caminho simples está na rodada de 18:50 (prompt 9), em andamento",
+    "motor": null,
+    "issue": "#588",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#588",
+    "pt": "Hoje a release junta, envia e marca a tag na mesma branch base.",
+    "en": "Today the release merges, pushes and tags on the same base branch."
+   }
+  },
+  {
+   "id": "UC-04",
+   "grupo": "sozinho",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Sozinho, develop atualiza um ambiente de teste",
+    "en": "Alone, develop updates a test environment"
+   },
+   "quem": {
+    "pt": "Uma pessoa com um site ou app no ar e uma cópia de teste que se atualiza sozinha a partir da `develop`. Clientes usam a da `main`.",
+    "en": "One person with a live site or app and a test copy that updates itself from `develop`. Customers use the one from `main`."
+   },
+   "achado": {
+    "pt": "Como no UC-03, e uma automação que publica a `develop` num endereço de teste.",
+    "en": "As in UC-03, plus an automation that publishes `develop` to a test address."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "uma",
+    "entrada": "direto",
+    "develop": "sim",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": "develop",
+    "trabalho": null,
+    "testeAmbiente": true,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "sozinho",
+    "ambiente": "branch",
+    "publica": "alguem-decide",
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "vai",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": null,
+    "teste": "develop"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:develop",
+     "mostra",
+     "junta-local:develop",
+     "envia:develop",
+     "ambiente:develop"
+    ],
+    "versao": [
+     "voce-decide",
+     "promove:develop>main",
+     "tag:main",
+     "clientes:main"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "mostra",
+     "junta-local:main",
+     "oferece-enviar",
+     "clientes:main",
+     "volta:develop"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 2: “Marquei “Sim. Ele atualiza a partir da `develop`”: vi em `.github/workflows/staging.yml`.” No “Tudo certo?”: “A mudança vai sozinha para a `develop`, que é só de teste.”",
+    "en": "On question 2: “I marked “Yes. It updates from `develop`”: I saw it in `.github/workflows/staging.yml`.” On “Tudo certo?”: “The change goes by itself to `develop`, which is only for testing.”"
+   },
+   "nunca": {
+    "pt": [
+     "a mudança comum ir para a `main`",
+     "a `main` subir sem a pessoa decidir"
+    ],
+    "en": [
+     "a common change going to `main`",
+     "`main` going up without the person deciding"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": "#588",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#588",
+    "pt": "Também ninguém lê hoje um ambiente de teste (sem issue).",
+    "en": "Nobody reads a test environment today either (no issue)."
+   }
+  },
+  {
+   "id": "UC-05",
+   "grupo": "sozinho",
+   "proposto": true,
+   "comum": "alta",
+   "top": null,
+   "nome": {
+    "pt": "Sozinho, uma biblioteca que a tag publica",
+    "en": "Alone, a library the tag publishes"
+   },
+   "quem": {
+    "pt": "Uma pessoa que mantém uma biblioteca ou ferramenta (npm, PyPI, crates, uma app de loja): quem usa é outro programador. A `main` não está “no ar”; a versão sai quando ela marca a tag.",
+    "en": "One person who maintains a library or tool (npm, PyPI, crates, a store app): who uses it is another developer. `main` is not “live”; the version goes out when they tag it."
+   },
+   "achado": {
+    "pt": "Só a `main`; um autor; testes; automação nos pull requests e na tag; tags de versão.",
+    "en": "Only `main`; one author; tests; automation on pull requests and on the tag; version tags."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "uma",
+    "entrada": "direto",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "sim",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "sozinho",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "vai",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "automacao",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "mostra",
+     "junta-local:main",
+     "envia:main",
+     "ci"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main",
+     "publica-tag"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "mostra",
+     "junta-local:main",
+     "envia:main",
+     "tag:main",
+     "publica-tag"
+    ]
+   },
+   "oraculo": {
+    "pt": "Em “Quem publica”, no “Tudo certo?”: “O GitHub Actions de vocês publica quando a tag é criada.”",
+    "en": "On “Quem publica”, in “Tudo certo?”: “Your GitHub Actions publishes when the tag is created.”"
+   },
+   "nunca": {
+    "pt": [
+     "publicar de novo o que a automação já publica",
+     "a 2 obrigar a escolher “clientes” para um projeto que não está no ar"
+    ],
+    "en": [
+     "publishing again what the automation already publishes",
+     "question 2 forcing “customers” on a project that is not live"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": "Nenhum repositório de teste é uma biblioteca de uma pessoa, com testes, publicada pela tag; ver pedido-5.md."
+   },
+   "estado": {
+    "id": "funciona-hoje",
+    "issue": null,
+    "pt": "Junta na `main`, envia (o padrão de hoje), marca a tag; a leitura da automação na tag existe.",
+    "en": "Merges on `main`, pushes (today’s default), tags; reading the automation on the tag exists."
+   },
+   "nota": {
+    "pt": "A 2 não tem opção para quem não está “no ar”: “Não, testo no meu computador” é a mais próxima (pergunta ao dono).",
+    "en": "Question 2 has no option for a project that is not “live”: “No, I test on my computer” is the closest (question to the owner)."
+   }
+  },
+  {
+   "id": "UC-06",
+   "grupo": "sozinho",
+   "proposto": true,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Uma pessoa programa, outra aprova",
+    "en": "One person codes, another approves"
+   },
+   "quem": {
+    "pt": "Um freelancer no repositório do cliente, ou alguém cujo chefe ou pessoa de produto aprova cada pull request. Só um autor no histórico, mas nada entra sem aprovação.",
+    "en": "A freelancer in the customer’s repository, or someone whose manager or product person approves each pull request. One author in the history, but nothing lands without approval."
+   },
+   "achado": {
+    "pt": "Um autor; pull requests juntados por outra pessoa; a `main` vai para os clientes.",
+    "en": "One author; pull requests merged by someone else; `main` goes to the customers."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "uma",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "nenhuma",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": true,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "direto",
+    "publica": null,
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": "decidir"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "clientes:main"
+    ],
+    "versao": [
+     "sem-versao"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "clientes:main"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 1: “Recomendo “Em time”: só você escreve, mas cada mudança é aprovada por outra pessoa antes de entrar.”",
+    "en": "On question 1: “I recommend “In a team”: only you write, but each change is approved by someone else before it lands.”"
+   },
+   "nunca": {
+    "pt": [
+     "recomendar “Sozinho” e juntar sem a aprovação de quem aprova hoje"
+    ],
+    "en": [
+     "recommending “Alone” and merging without the approval of who approves today"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": "#581",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#581",
+    "pt": "A leitura conta só quem escreve commits.",
+    "en": "The reading counts only who writes commits."
+   },
+   "variacaoDe": "UC-08"
+  },
+  {
+   "id": "UC-07",
+   "grupo": "time-uma-branch",
+   "proposto": false,
+   "comum": "alta",
+   "top": 4,
+   "nome": {
+    "pt": "Time, pull request na main, nada vai sozinho para o ar",
+    "en": "Team, pull requests on main, nothing goes live by itself"
+   },
+   "quem": {
+    "pt": "Um time pequeno ou médio com uma API, um serviço interno ou um produto que se publica pela tag. Clientes usam a versão publicada.",
+    "en": "A small or medium team with an API, an internal service or a product published by the tag. Customers use the published version."
+   },
+   "achado": {
+    "pt": "Várias pessoas; cada mudança entra por pull request; automação em cada pull request; a tag publica; a `main` não publica sozinha.",
+    "en": "Several people; each change lands by pull request; automation on each pull request; the tag publishes; `main` does not publish by itself."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "sim",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "automacao",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main",
+     "publica-tag"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "tag:main",
+     "publica-tag"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 4: “Recomendo “Sim”: há testes, a automação confere cada mudança e alguém do time aprova.”",
+    "en": "On question 4: “I recommend “Yes”: there are tests, the automation checks each change and someone in the team approves.”"
+   },
+   "nunca": {
+    "pt": [
+     "juntar antes da aprovação",
+     "enviar direto para a `main`"
+    ],
+    "en": [
+     "merging before approval",
+     "pushing straight to `main`"
+    ]
+   },
+   "prova": {
+    "repositorio": "go-squash-readme-teste-errado",
+    "tela": "regras.json, exemplo “Time na main, com CI”",
+    "motor": null,
+    "issue": null,
+    "semProva": null
+   },
+   "estado": {
+    "id": "funciona-hoje",
+    "issue": null,
+    "pt": "Pull request, junta sozinha com a automação, versão pela tag: existem hoje.",
+    "en": "Pull request, merging alone with the automation, version by tag: they exist today."
+   }
+  },
+  {
+   "id": "UC-08",
+   "grupo": "time-uma-branch",
+   "proposto": false,
+   "comum": "alta",
+   "top": 3,
+   "nome": {
+    "pt": "Time, a main vai para os clientes a cada merge",
+    "en": "Team, main goes to the customers on every merge"
+   },
+   "quem": {
+    "pt": "Um time com um produto web (SaaS, loja, sistema interno) em entrega contínua: o que entra na `main` está no ar minutos depois. Clientes usam.",
+    "en": "A team with a web product (SaaS, shop, internal system) in continuous delivery: what lands on `main` is live minutes later. Customers use it."
+   },
+   "achado": {
+    "pt": "Várias pessoas; pull requests; automação nos pull requests e um deploy a cada push na `main`; nenhuma tag.",
+    "en": "Several people; pull requests; automation on pull requests and a deploy on each push to `main`; no tag."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "nenhuma",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "direto",
+    "publica": null,
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": "decidir"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "clientes:main"
+    ],
+    "versao": [
+     "sem-versao"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "clientes:main"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 2: “Marquei “Não. O que fica pronto já vai para os clientes”: vi em `.github/workflows/deploy.yml`.” Na 4: “Recomendo “Não, me mostra antes”: o que entra na `main` vai direto para os clientes.”",
+    "en": "On question 2: “I marked “No. What is ready goes to the customers”: I saw it in `.github/workflows/deploy.yml`.” On question 4: “I recommend “No, show me first”: what lands on `main` goes straight to the customers.”"
+   },
+   "nunca": {
+    "pt": [
+     "juntar sem mostrar",
+     "perguntar “Quando vocês publicam?” (não há versões)"
+    ],
+    "en": [
+     "merging without showing",
+     "asking “Quando vocês publicam?” (there are no versions)"
+    ]
+   },
+   "prova": {
+    "repositorio": "angular-rebase-trunk",
+    "tela": null,
+    "motor": null,
+    "issue": "#581",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#581",
+    "pt": "Os caminhos existem; a leitura do deploy só conhece publicar pacotes e tags.",
+    "en": "The paths exist; reading the deploy knows only package publishing and tags."
+   }
+  },
+  {
+   "id": "UC-09",
+   "grupo": "time-uma-branch",
+   "proposto": true,
+   "comum": "alta",
+   "top": 8,
+   "nome": {
+    "pt": "Time com uma prévia em cada pull request",
+    "en": "Team with a preview on each pull request"
+   },
+   "quem": {
+    "pt": "Um time de front-end na Vercel, Netlify ou parecidos: cada pull request ganha um endereço próprio para testar; o que entra na `main` vai para os clientes.",
+    "en": "A front-end team on Vercel, Netlify or similar: each pull request gets its own address to try; what lands on `main` goes to the customers."
+   },
+   "achado": {
+    "pt": "Como no UC-08, e a configuração de prévias (`vercel.json`, `netlify.toml` ou a integração no repositório).",
+    "en": "As in UC-08, plus preview configuration (`vercel.json`, `netlify.toml` or the repository integration)."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "nenhuma",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": true,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "por-pr",
+    "publica": "aprovado",
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "previa",
+     "ci",
+     "aprova",
+     "junta:main",
+     "clientes:main"
+    ],
+    "versao": [
+     "cada-aprovado",
+     "clientes:main"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "previa",
+     "aprova",
+     "junta:main",
+     "clientes:main"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 2: “Marquei “Sim, um para cada pull request”: vi o `vercel.json`.” Depois, em cada pull request da IA: o link da prévia.",
+    "en": "On question 2: “I marked “Yes, one for each pull request”: I saw `vercel.json`.” Later, on each pull request of the AI: the preview link."
+   },
+   "nunca": {
+    "pt": [
+     "juntar antes de alguém ver a prévia",
+     "tratar a prévia como produção"
+    ],
+    "en": [
+     "merging before someone saw the preview",
+     "treating the preview as production"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": "Nenhum repositório de teste tem prévia por pull request; ninguém lê isso hoje e não há issue."
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": null,
+    "pt": "Ninguém lê prévias; sem issue.",
+    "en": "Nobody reads previews; no issue."
+   }
+  },
+  {
+   "id": "UC-10",
+   "grupo": "time-uma-branch",
+   "proposto": true,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Time que envia direto na main",
+    "en": "Team that pushes straight to main"
+   },
+   "quem": {
+    "pt": "Um time pequeno que confia um no outro e não usa pull request (às vezes com feature flags, o “trunk-based”).",
+    "en": "A small team that trusts each other and does not use pull requests (sometimes with feature flags, “trunk-based”)."
+   },
+   "achado": {
+    "pt": "Várias pessoas, commits direto na `main`, poucos ou nenhum merge.",
+    "en": "Several people, commits straight on `main`, few or no merges."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "direto",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "sim",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "automacao",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main",
+     "publica-tag"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "tag:main",
+     "publica-tag"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 1: “Vi 3 pessoas enviando direto para a `main`. Com a IA, vale alguém aprovar antes.”",
+    "en": "On question 1: “I saw 3 people pushing straight to `main`. With the AI, it is worth someone approving first.”"
+   },
+   "nunca": {
+    "pt": [
+     "a IA enviar direto para a `main` de um time"
+    ],
+    "en": [
+     "the AI pushing straight to a team’s `main`"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": "Nenhum repositório de teste é um time que envia direto na `main` do GitHub com testes e tag; ver pedido-5.md."
+   },
+   "estado": {
+    "id": "funciona-hoje",
+    "issue": null,
+    "pt": "Como o UC-07; a razão “vale alguém aprovar” já está nas regras.",
+    "en": "As UC-07; the reason “worth someone approving” is already in the rules."
+   },
+   "variacaoDe": "UC-07",
+   "nota": {
+    "pt": "Se o time quiser que a IA envie direto, como eles: não há opção para isso nas quatro perguntas (pergunta ao dono).",
+    "en": "If the team wants the AI to push straight, as they do: there is no option for it in the four questions (question to the owner)."
+   }
+  },
+  {
+   "id": "UC-11",
+   "grupo": "time-ambiente",
+   "proposto": false,
+   "comum": "alta",
+   "top": 1,
+   "nome": {
+    "pt": "Branches de ambiente: develop no teste, alguém decide subir",
+    "en": "Environment branches: develop on test, someone decides to go up"
+   },
+   "quem": {
+    "pt": "Um time com um sistema no ar: cada mudança entra na `develop` por pull request, a `develop` atualiza o ambiente de teste, e quando alguém decide, a `develop` sobe para a `main`, que é produção. Caso comum confirmado pelo dono (19:02).",
+    "en": "A team with a live system: each change lands on `develop` by pull request, `develop` updates the test environment, and when someone decides, `develop` goes up to `main`, which is production. A common case confirmed by the owner (19:02)."
+   },
+   "achado": {
+    "pt": "`develop` e `main` fixas; pull requests na `develop`; um deploy de teste na `develop` e um de produção na `main`; nenhuma `release/`.",
+    "en": "Fixed `develop` and `main`; pull requests to `develop`; a test deploy on `develop` and a production deploy on `main`; no `release/`."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "sim",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": "develop",
+    "trabalho": null,
+    "testeAmbiente": true,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "branch",
+    "publica": "alguem-decide",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": null,
+    "teste": "develop"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:develop",
+     "pr:develop",
+     "ci",
+     "aprova",
+     "junta:develop",
+     "ambiente:develop"
+    ],
+    "versao": [
+     "alguem-decide",
+     "promove:develop>main",
+     "tag:main",
+     "clientes:main"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "aprova",
+     "junta:main",
+     "clientes:main",
+     "volta:develop"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 2: “Marquei “Sim. Ele atualiza a partir da `develop`”: vi em `.github/workflows/deploy-teste.yml`.” A `develop` é um controle quieto que abre as branches do projeto. No “Tudo certo?”: “Vai para os clientes pela `main`.”",
+    "en": "On question 2: “I marked “Yes. It updates from `develop`”: I saw it in `.github/workflows/deploy-teste.yml`.” `develop` is a quiet control that opens the project’s branches. On “Tudo certo?”: “Vai para os clientes pela `main`.”"
+   },
+   "nunca": {
+    "pt": [
+     "uma mudança comum entrar na `main`",
+     "a tag cair na `develop`",
+     "o conserto urgente não voltar para a `develop`",
+     "aparecer “Git Flow” ou uma branch `release/` sem o histórico mostrar"
+    ],
+    "en": [
+     "a common change landing on `main`",
+     "the tag landing on `develop`",
+     "the urgent fix not coming back to `develop`",
+     "“Git Flow” or a `release/` branch appearing when the history shows none"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": "#588",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#588",
+    "pt": "Uma branch base só; o ambiente de teste não é lido (sem issue).",
+    "en": "One base branch only; the test environment is not read (no issue)."
+   }
+  },
+  {
+   "id": "UC-12",
+   "grupo": "time-ambiente",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Branches de ambiente com staging, toda semana",
+    "en": "Environment branches with staging, every week"
+   },
+   "quem": {
+    "pt": "Um time que testa na `staging` e leva a `staging` para a `main` num dia fixo da semana.",
+    "en": "A team that tests on `staging` and takes `staging` up to `main` on a set day of the week."
+   },
+   "achado": {
+    "pt": "`staging` e `main` fixas; pull requests na `staging`; deploys nas duas; a `main` muda uma vez por semana.",
+    "en": "Fixed `staging` and `main`; pull requests to `staging`; deploys on both; `main` changes once a week."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "sim",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "data-fixa",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": "staging",
+    "trabalho": null,
+    "testeAmbiente": true,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "branch",
+    "publica": "semana",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": null,
+    "teste": "staging"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:staging",
+     "pr:staging",
+     "ci",
+     "aprova",
+     "junta:staging",
+     "ambiente:staging"
+    ],
+    "versao": [
+     "toda-semana",
+     "promove:staging>main",
+     "tag:main",
+     "clientes:main"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "aprova",
+     "junta:main",
+     "clientes:main",
+     "volta:staging"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 3: “Recomendo “Toda semana”: a `main` recebeu a `staging` sempre na quinta.”",
+    "en": "On question 3: “I recommend “Every week”: `main` has always received `staging` on Thursdays.”"
+   },
+   "nunca": {
+    "pt": [
+     "chamar a branch de `develop`",
+     "subir fora do dia sem alguém pedir"
+    ],
+    "en": [
+     "calling the branch `develop`",
+     "going up outside the day without someone asking"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": "#588",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#588",
+    "pt": "Além disso, nada começa a versão no dia marcado (sem issue).",
+    "en": "Besides, nothing starts the version on the set day (no issue)."
+   }
+  },
+  {
+   "id": "UC-13",
+   "grupo": "time-ambiente",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Branches de ambiente, sobe assim que aprovado",
+    "en": "Environment branches, goes up as soon as approved"
+   },
+   "quem": {
+    "pt": "Um time em que cada mudança é conferida na homologação (`homolog`) por alguém de produto ou pelo cliente e, aprovada, sobe para a produção.",
+    "en": "A team where each change is checked on the staging branch (`homolog`) by a product person or the customer and, once approved, goes up to production."
+   },
+   "achado": {
+    "pt": "`homolog` e `main` fixas; deploys nas duas; a `main` recebe a `homolog` várias vezes por semana.",
+    "en": "Fixed `homolog` and `main`; deploys on both; `main` receives `homolog` several times a week."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "sim",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "cada-mudanca",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": "homolog",
+    "trabalho": null,
+    "testeAmbiente": true,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "branch",
+    "publica": "aprovado",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": null,
+    "teste": "homolog"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:homolog",
+     "pr:homolog",
+     "ci",
+     "aprova",
+     "junta:homolog",
+     "ambiente:homolog"
+    ],
+    "versao": [
+     "cada-aprovado",
+     "promove:homolog>main",
+     "clientes:main"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "aprova",
+     "junta:main",
+     "clientes:main",
+     "volta:homolog"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 3: “Recomendo “Assim que aprovado”: a `main` recebe a `homolog` várias vezes por semana.”",
+    "en": "On question 3: “I recommend “As soon as approved”: `main` receives `homolog` several times a week.”"
+   },
+   "nunca": {
+    "pt": [
+     "subir para a `main` o que ainda não foi aprovado na `homolog`"
+    ],
+    "en": [
+     "taking up to `main` what was not approved on `homolog` yet"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": "#588",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#588",
+    "pt": "E “aprovado na homologação” não é um sinal que o motor conheça (sem issue).",
+    "en": "And “approved on staging” is not a signal the engine knows (no issue)."
+   }
+  },
+  {
+   "id": "UC-14",
+   "grupo": "time-ambiente",
+   "proposto": true,
+   "comum": "alta",
+   "top": null,
+   "nome": {
+    "pt": "A main atualiza o teste, a tag publica para os clientes",
+    "en": "main updates the test environment, the tag publishes to customers"
+   },
+   "quem": {
+    "pt": "Um time em que tudo que entra na `main` vai para um ambiente de teste, e a produção recebe só a versão marcada (Heroku pipelines, Kubernetes, apps de loja com TestFlight).",
+    "en": "A team where everything landing on `main` goes to a test environment, and production only gets the tagged version (Heroku pipelines, Kubernetes, store apps with TestFlight)."
+   },
+   "achado": {
+    "pt": "Só a `main`; pull requests; um deploy de teste a cada push na `main`; um deploy de produção na tag.",
+    "en": "Only `main`; pull requests; a test deploy on each push to `main`; a production deploy on the tag."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "teste",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "sim",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": "main",
+    "trabalho": null,
+    "testeAmbiente": true,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "branch",
+    "publica": "alguem-decide",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "automacao",
+    "publica": null,
+    "teste": "main"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "ambiente:main"
+    ],
+    "versao": [
+     "alguem-decide",
+     "tag:main",
+     "publica-tag"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "aprova",
+     "junta:main",
+     "tag:main",
+     "publica-tag"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 2: “Marquei “Sim. Ele atualiza a partir da `main`”: vi em `.gitlab-ci.yml`.” No “Tudo certo?”: “Vai para os clientes pela tag.”",
+    "en": "On question 2: “I marked “Yes. It updates from `main`”: I saw it in `.gitlab-ci.yml`.” On “Tudo certo?”: “Goes to the customers by the tag.”"
+   },
+   "nunca": {
+    "pt": [
+     "tratar a `main` como produção",
+     "pedir uma branch de produção que não existe"
+    ],
+    "en": [
+     "treating `main` as production",
+     "asking for a production branch that does not exist"
+    ]
+   },
+   "prova": {
+    "repositorio": "node-api-rebase-gitlab",
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": null,
+    "pt": "Os caminhos existem; “ambiente de teste” não é lido (sem issue).",
+    "en": "The paths exist; “test environment” is not read (no issue)."
+   },
+   "nota": {
+    "pt": "Aqui a produção não é uma branch, é a tag: o “Tudo certo?” precisa dizer isso (pergunta ao dono).",
+    "en": "Here production is not a branch but the tag: “Tudo certo?” must say so (question to the owner)."
+   }
+  },
+  {
+   "id": "UC-15",
+   "grupo": "time-ambiente",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Time com develop testada no computador",
+    "en": "Team with develop tested on the computer"
+   },
+   "quem": {
+    "pt": "Um time que junta tudo na `develop` por pull request, sem ambiente de teste: alguém testa a `develop` no próprio computador e então ela sobe para a `main`. O mesmo jeito do UC-03, em time (o dono deixou “em aberto”, 18:50; a 2 das 19:15 tem essa opção).",
+    "en": "A team that gathers everything on `develop` by pull request, with no test environment: someone tests `develop` on their own computer and then it goes up to `main`. The same way as UC-03, as a team (the owner left it “open”, 18:50; question 2 of 19:15 has this option)."
+   },
+   "achado": {
+    "pt": "`develop` e `main` fixas; pull requests na `develop`; deploy só na `main`; nenhuma `release/`.",
+    "en": "Fixed `develop` and `main`; pull requests to `develop`; deploy only on `main`; no `release/`."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "sim",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": "develop",
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": null,
+    "teste": "develop"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:develop",
+     "pr:develop",
+     "ci",
+     "aprova",
+     "junta:develop"
+    ],
+    "versao": [
+     "pronto-na:develop",
+     "testa-local:develop",
+     "voce-decide",
+     "promove:develop>main",
+     "tag:main",
+     "clientes:main"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "aprova",
+     "junta:main",
+     "clientes:main",
+     "volta:develop"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 2: “Recomendo “Não, testo no meu computador”: as mudanças se juntam na `develop` e nada a publica.”",
+    "en": "On question 2: “I recommend “No, I test on my computer”: the changes gather on `develop` and nothing publishes it.”"
+   },
+   "nunca": {
+    "pt": [
+     "uma mudança comum entrar na `main`",
+     "aparecer uma branch `release/`"
+    ],
+    "en": [
+     "a common change landing on `main`",
+     "a `release/` branch appearing"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": "#588",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#588",
+    "pt": "Uma branch base só.",
+    "en": "One base branch only."
+   }
+  },
+  {
+   "id": "UC-16",
+   "grupo": "time-versoes",
+   "proposto": false,
+   "comum": "media",
+   "top": 9,
+   "nome": {
+    "pt": "Git Flow completo",
+    "en": "Full Git Flow"
+   },
+   "quem": {
+    "pt": "Um time com um produto no ar e versões numeradas: a versão nasce numa `release/1.4.0`, é testada ali, entra na `main`, e as correções voltam para a `develop`.",
+    "en": "A team with a live product and numbered versions: the version starts on a `release/1.4.0`, is tested there, lands on `main`, and the fixes come back to `develop`."
+   },
+   "achado": {
+    "pt": "`develop` e `main`; branches `release/` e `hotfix/` no histórico; pull requests; a `main` publica; partes delicadas (pagamentos, login).",
+    "en": "`develop` and `main`; `release/` and `hotfix/` branches in the history; pull requests; `main` publishes; delicate parts (payments, login)."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "sim",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "sim",
+    "delicadas": "achou"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": "develop",
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": true,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "marcadas",
+    "rc": "desligada",
+    "publicador": "automacao",
+    "publica": null,
+    "teste": "develop"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:develop",
+     "pr:develop",
+     "ci",
+     "aprova",
+     "junta:develop"
+    ],
+    "versao": [
+     "voce-decide",
+     "release:develop",
+     "testa-release",
+     "pr:main",
+     "junta:main",
+     "tag:main",
+     "clientes:main",
+     "volta:develop"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "aprova",
+     "junta:main",
+     "tag:main",
+     "clientes:main",
+     "volta:develop"
+    ]
+   },
+   "oraculo": {
+    "pt": "No “Tudo certo?”: “Git Flow: vi branches `release/` no histórico.” Em “Como funciona”, o desenho da `release/1.4.0`.",
+    "en": "On “Tudo certo?”: “Git Flow: I saw `release/` branches in the history.” In “Como funciona”, the drawing of `release/1.4.0`."
+   },
+   "nunca": {
+    "pt": [
+     "a `develop` entrar direto na `main`",
+     "dizer backport, back-merge ou hotfix na tela",
+     "a IA mexer em pagamentos ou login sem perguntar"
+    ],
+    "en": [
+     "`develop` landing straight on `main`",
+     "saying backport, back-merge or hotfix on screen",
+     "the AI touching payments or login without asking"
+    ]
+   },
+   "prova": {
+    "repositorio": "django-gitflow-agents-contra-ci",
+    "tela": "mockup.html, projeto loja-web",
+    "motor": null,
+    "issue": null,
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": null,
+    "pt": "Não existe `release/x.y.z` nem a volta para a `develop`; o #588 deixa o Git Flow completo para uma issue depois.",
+    "en": "There is no `release/x.y.z` nor the way back to `develop`; #588 leaves full Git Flow to a later issue."
+   }
+  },
+  {
+   "id": "UC-17",
+   "grupo": "time-versoes",
+   "proposto": false,
+   "comum": "baixa",
+   "top": null,
+   "nome": {
+    "pt": "Versão em data fixa (release train)",
+    "en": "Version on a fixed date (release train)"
+   },
+   "quem": {
+    "pt": "Um time que solta uma versão a cada duas semanas com o que estiver pronto, e uma versão de teste antes.",
+    "en": "A team that ships a version every two weeks with whatever is ready, and a test version before it."
+   },
+   "achado": {
+    "pt": "Pull requests na `main`; tags `-rc.N` antes de cada final; versões em intervalos iguais; um robô marca as tags.",
+    "en": "Pull requests on `main`; `-rc.N` tags before each final; versions at equal intervals; a robot tags them."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "data-fixa",
+    "rc": "sim",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "data",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "ligada",
+    "publicador": "ia",
+    "publica": "data"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main"
+    ],
+    "versao": [
+     "no-dia",
+     "tag-rc:main",
+     "tag:main"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "tag:main"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 3: “Recomendo “Em data fixa”: as últimas versões saíram sempre na sexta, a cada duas semanas.”",
+    "en": "On question 3: “I recommend “On a fixed date”: the last versions always went out on Friday, every two weeks.”"
+   },
+   "nunca": {
+    "pt": [
+     "soltar a versão sem a pessoa clicar, enquanto o dia não é automático"
+    ],
+    "en": [
+     "shipping the version without the person’s click, while the day is not automatic"
+    ]
+   },
+   "prova": {
+    "repositorio": "nome-repetido-a",
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": null,
+    "pt": "“Data fixa” é só um rótulo hoje (sem issue).",
+    "en": "“Fixed date” is only a label today (no issue)."
+   },
+   "nota": {
+    "pt": "A tela de agora só deixa escolher “toda <dia>”: não há onde dizer “a cada duas semanas” (pergunta ao dono; conferencia.md).",
+    "en": "Today’s screen only offers “every <day>”: there is nowhere to say “every two weeks” (question to the owner; conferencia.md)."
+   }
+  },
+  {
+   "id": "UC-18",
+   "grupo": "time-versoes",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Versão quando um conjunto de tarefas fecha (milestone)",
+    "en": "Version when a set of tasks closes (milestone)"
+   },
+   "quem": {
+    "pt": "Um time que planeja cada versão como um conjunto de issues; quando a última fecha, a versão sai.",
+    "en": "A team that plans each version as a set of issues; when the last one closes, the version goes out."
+   },
+   "achado": {
+    "pt": "Pull requests na `main`; milestones no GitHub; a tag publica.",
+    "en": "Pull requests on `main`; GitHub milestones; the tag publishes."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "marcos",
+    "rc": "nao",
+    "publicaNaTag": "sim",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "marco",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "automacao",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main"
+    ],
+    "versao": [
+     "marco-fecha",
+     "tag:main",
+     "publica-tag"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "tag:main",
+     "publica-tag"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 3: “Recomendo “Quando um conjunto de tarefas fecha”: o projeto já faz assim.”",
+    "en": "On question 3: “I recommend “When a set of tasks closes”: the project already does it this way.”"
+   },
+   "nunca": {
+    "pt": [
+     "soltar a versão com uma tarefa do conjunto aberta"
+    ],
+    "en": [
+     "shipping the version with a task of the set still open"
+    ]
+   },
+   "prova": {
+    "repositorio": "flutter-merge-binarios-readme-longo",
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": null,
+    "pt": "Nada começa a versão quando a última tarefa fecha (sem issue).",
+    "en": "Nothing starts the version when the last task closes (no issue)."
+   }
+  },
+  {
+   "id": "UC-19",
+   "grupo": "time-versoes",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Versão de teste antes da final (release candidate)",
+    "en": "Test version before the final (release candidate)"
+   },
+   "quem": {
+    "pt": "Um time de biblioteca, app ou produto instalado que publica `1.4.0-rc.1` para alguns usarem antes da `1.4.0`.",
+    "en": "A library, app or installed-product team that publishes `1.4.0-rc.1` for some to use before `1.4.0`."
+   },
+   "achado": {
+    "pt": "Pull requests na `main`; tags `-rc.N`; a tag publica.",
+    "en": "Pull requests on `main`; `-rc.N` tags; the tag publishes."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "avulsas",
+    "rc": "sim",
+    "publicaNaTag": "sim",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "ligada",
+    "publicador": "automacao",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag-rc:main",
+     "publica-tag"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "tag:main",
+     "publica-tag"
+    ]
+   },
+   "oraculo": {
+    "pt": "No “Tudo certo?”: “Versão de teste antes da final: o projeto já publica versões de teste.”",
+    "en": "On “Tudo certo?”: “Test version before the final: the project already publishes test versions.”"
+   },
+   "nunca": {
+    "pt": [
+     "soltar a final sem a de teste"
+    ],
+    "en": [
+     "shipping the final without the test one"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": "Os repositórios com `-rc.N` têm também milestone, ou não têm testes; ver pedido-5.md."
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": null,
+    "pt": "`-rc.N` só existe no workflow composto (sem issue).",
+    "en": "`-rc.N` exists only in the composed workflow (no issue)."
+   }
+  },
+  {
+   "id": "UC-20",
+   "grupo": "time-versoes",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Cada mudança vira uma versão",
+    "en": "Each change becomes a version"
+   },
+   "quem": {
+    "pt": "Um time com semantic-release, release-please ou parecido: cada merge na `main` gera a versão e publica.",
+    "en": "A team with semantic-release, release-please or similar: each merge on `main` makes the version and publishes it."
+   },
+   "achado": {
+    "pt": "Pull requests; a automação do projeto marca e publica a cada merge; testes.",
+    "en": "Pull requests; the project’s automation tags and publishes on each merge; tests."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "cada-mudanca",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "direto",
+    "publica": "cada",
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": "cada"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "clientes:main"
+    ],
+    "versao": [
+     "a-cada:main"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "clientes:main"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 3: “Recomendo “A cada mudança”: é como o projeto já faz.”",
+    "en": "On question 3: “I recommend “On each change”: it is how the project already does it.”"
+   },
+   "nunca": {
+    "pt": [
+     "o Craftorio marcar uma versão por cima da automação do projeto"
+    ],
+    "en": [
+     "Craftorio tagging a version on top of the project’s automation"
+    ]
+   },
+   "prova": {
+    "repositorio": "django-merge-readme-teste-errado",
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": null
+   },
+   "estado": {
+    "id": "funciona-hoje",
+    "issue": null,
+    "pt": "A automação do projeto faz a versão; o Craftorio só junta.",
+    "en": "The project’s automation makes the version; Craftorio only merges."
+   }
+  },
+  {
+   "id": "UC-21",
+   "grupo": "time-versoes",
+   "proposto": true,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Monorepo com uma versão por pacote",
+    "en": "Monorepo with one version per package"
+   },
+   "quem": {
+    "pt": "Um time com vários pacotes num repositório (changesets, Lerna, Nx): cada pacote que mudou ganha a sua versão.",
+    "en": "A team with several packages in one repository (changesets, Lerna, Nx): each changed package gets its own version."
+   },
+   "achado": {
+    "pt": "Workspaces; `.changeset/`; tags `pacote@1.2.0`; a tag publica.",
+    "en": "Workspaces; `.changeset/`; `package@1.2.0` tags; the tag publishes."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "sim",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": true,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "automacao",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main"
+    ],
+    "versao": [
+     "voce-decide",
+     "pacotes",
+     "publica-tag"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "pacotes",
+     "publica-tag"
+    ]
+   },
+   "oraculo": {
+    "pt": "No “Tudo certo?”: “Cada pacote ganha a sua versão: vi a pasta `.changeset/`.”",
+    "en": "On “Tudo certo?”: “Each package gets its own version: I saw the `.changeset/` folder.”"
+   },
+   "nunca": {
+    "pt": [
+     "uma versão única para o repositório inteiro"
+    ],
+    "en": [
+     "one single version for the whole repository"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": "Nenhum repositório de teste tem uma versão por pacote; ver pedido-5.md."
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": null,
+    "pt": "A release conhece uma versão por projeto (sem issue).",
+    "en": "The release knows one version per project (no issue)."
+   }
+  },
+  {
+   "id": "UC-22",
+   "grupo": "time-versoes",
+   "proposto": true,
+   "comum": "baixa",
+   "top": null,
+   "nome": {
+    "pt": "Mais de uma versão viva",
+    "en": "More than one live version"
+   },
+   "quem": {
+    "pt": "Um time que ainda cuida da versão 1 (`release/1.x`) enquanto a 2 anda na `main`: clientes antigos recebem consertos.",
+    "en": "A team that still looks after version 1 (`release/1.x`) while 2 moves on `main`: older customers get fixes."
+   },
+   "achado": {
+    "pt": "Branches `release/1.x` com tags recentes; pull requests na `main`.",
+    "en": "`release/1.x` branches with recent tags; pull requests on `main`."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "sim",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": true,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "automacao",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main",
+     "publica-tag",
+     "linha-antiga:release/1.x"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "tag:main",
+     "porta:release/1.x"
+    ]
+   },
+   "oraculo": {
+    "pt": "Ao criar um conserto: “A `release/1.x` ainda recebe consertos. Levo para ela também?”",
+    "en": "When a fix is created: “`release/1.x` still gets fixes. Shall I take it there too?”"
+   },
+   "nunca": {
+    "pt": [
+     "dizer backport na tela",
+     "levar uma mudança nova para a versão antiga"
+    ],
+    "en": [
+     "saying backport on screen",
+     "taking a new feature to the old version"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": "Nenhum repositório de teste mantém duas versões; nenhuma issue."
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": null,
+    "pt": "Sem issue.",
+    "en": "No issue."
+   }
+  },
+  {
+   "id": "UC-23",
+   "grupo": "contribuir",
+   "proposto": false,
+   "comum": "media",
+   "top": 10,
+   "nome": {
+    "pt": "Contribuir com um projeto aberto, com fork",
+    "en": "Contributing to an open project, with a fork"
+   },
+   "quem": {
+    "pt": "Uma pessoa que quer propor mudanças num projeto de código aberto de outros. Não pode enviar para o repositório.",
+    "en": "A person who wants to propose changes to someone else’s open-source project. They cannot push to the repository."
+   },
+   "achado": {
+    "pt": "Sem permissão de enviar; muita gente; pull requests; CONTRIBUTING com regras; testes de ponta a ponta.",
+    "en": "No permission to push; many people; pull requests; CONTRIBUTING with rules; end-to-end tests."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "nao",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem-e2e",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "marcos",
+    "rc": "sim",
+    "publicaNaTag": "sim",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": null,
+    "ambiente": null,
+    "publica": null,
+    "juntar": null
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "antes",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "automacao",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "na-copia",
+     "nasce:main",
+     "pedido-original",
+     "quem-cuida-junta"
+    ],
+    "versao": [
+     "nao-se-aplica"
+    ],
+    "urgente": [
+     "como-mudanca"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 1: “Você não pode enviar para o vitejs/vite: a IA trabalha na sua cópia e propõe cada mudança a quem cuida do projeto.”",
+    "en": "On question 1: “You cannot push to vitejs/vite: the AI works on your copy and proposes each change to who looks after the project.”"
+   },
+   "nunca": {
+    "pt": [
+     "perguntar sobre ambiente de teste, versões ou juntar sozinha",
+     "enviar para o original"
+    ],
+    "en": [
+     "asking about a test environment, versions or merging alone",
+     "pushing to the original"
+    ]
+   },
+   "prova": {
+    "repositorio": "vue-fork-trunk",
+    "tela": "regras.json, exemplo “Código aberto, com fork”",
+    "motor": null,
+    "issue": "#581",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#581",
+    "pt": "A permissão não é lida numa pasta, e a leitura de hoje vê um time.",
+    "en": "The permission is not read for a folder, and today’s reading sees a team."
+   },
+   "nota": {
+    "pt": "As quatro perguntas das 19:15 têm dois cartões na 1; onde fica o fork não foi dito (pergunta ao dono).",
+    "en": "The four questions of 19:15 have two cards on question 1; where the fork goes was not said (question to the owner)."
+   }
+  },
+  {
+   "id": "UC-24",
+   "grupo": "do-zero",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Projeto vazio criado aqui",
+    "en": "Empty project created here"
+   },
+   "quem": {
+    "pt": "Uma pessoa que começa uma ideia do zero no Craftorio, sem GitHub ainda.",
+    "en": "A person who starts an idea from scratch in Craftorio, with no GitHub yet."
+   },
+   "achado": {
+    "pt": "Nada: sem histórico, sem remoto, sem testes.",
+    "en": "Nothing: no history, no remote, no tests."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "nenhum",
+    "podeEnviar": "sim",
+    "historico": "vazio",
+    "pessoas": "uma",
+    "entrada": "direto",
+    "develop": "nao",
+    "testes": "nenhum",
+    "ci": "nenhum",
+    "publica": "nada",
+    "versoes": "nenhuma",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "nenhuma",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": true
+   },
+   "respostas": {
+    "time": "sozinho",
+    "ambiente": "local",
+    "publica": null,
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "nenhum",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": "decidir"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "mostra",
+     "junta-local:main",
+     "so-aqui"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main"
+    ],
+    "urgente": [
+     "como-mudanca"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 1: “O projeto ainda não tem histórico. Comece simples; dá para mudar depois.”",
+    "en": "On question 1: “The project has no history yet. Start simple; you can change it later.”"
+   },
+   "nunca": {
+    "pt": [
+     "mostrar “Foi isto que entendi” de um projeto vazio",
+     "perguntar para onde enviar"
+    ],
+    "en": [
+     "showing “Foi isto que entendi” for an empty project",
+     "asking where to send"
+    ]
+   },
+   "prova": {
+    "repositorio": "sem-commit-sem-remoto",
+    "tela": "mockup.html, “Começar um projeto vazio”",
+    "motor": null,
+    "issue": null,
+    "semProva": null
+   },
+   "estado": {
+    "id": "funciona-hoje",
+    "issue": null,
+    "pt": "Criar a pasta e trabalhar só neste computador existem hoje.",
+    "en": "Creating the folder and working only on this computer exist today."
+   }
+  },
+  {
+   "id": "UC-25",
+   "grupo": "do-zero",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Repositório vazio no GitHub",
+    "en": "Empty repository on GitHub"
+   },
+   "quem": {
+    "pt": "Uma pessoa que criou o repositório no GitHub e quer começar por ele.",
+    "en": "A person who created the repository on GitHub and wants to start from it."
+   },
+   "achado": {
+    "pt": "Remoto no GitHub, nenhum commit.",
+    "en": "A GitHub remote, no commit."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "vazio",
+    "pessoas": "uma",
+    "entrada": "direto",
+    "develop": "nao",
+    "testes": "nenhum",
+    "ci": "nenhum",
+    "publica": "nada",
+    "versoes": "nenhuma",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": true
+   },
+   "respostas": {
+    "time": "sozinho",
+    "ambiente": "local",
+    "publica": null,
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "fica",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": "decidir"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "mostra",
+     "junta-local:main",
+     "fica"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main"
+    ],
+    "urgente": [
+     "como-mudanca"
+    ]
+   },
+   "oraculo": {
+    "pt": "No “Tudo certo?”: “Sem testes ainda, a mudança fica no seu computador até você enviar.”",
+    "en": "On “Tudo certo?”: “With no tests yet, the change stays on your computer until you send it.”"
+   },
+   "nunca": {
+    "pt": [
+     "“Vai sozinha para o GitHub” sem testes"
+    ],
+    "en": [
+     "“Goes to GitHub by itself” with no tests"
+    ]
+   },
+   "prova": {
+    "repositorio": "sem-commit-com-remoto",
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#573",
+    "pt": "Como no UC-01: hoje a mudança seria enviada.",
+    "en": "As in UC-01: today the change would be pushed."
+   },
+   "variacaoDe": "UC-01"
+  },
+  {
+   "id": "UC-26",
+   "grupo": "do-zero",
+   "proposto": true,
+   "comum": "baixa",
+   "top": null,
+   "nome": {
+    "pt": "Time começando do zero",
+    "en": "Team starting from scratch"
+   },
+   "quem": {
+    "pt": "Um time que acabou de criar o repositório: só quem criou aparece, mas vão trabalhar várias pessoas, com pull request.",
+    "en": "A team that has just created the repository: only its creator shows, but several people will work on it, with pull requests."
+   },
+   "achado": {
+    "pt": "Remoto, nenhum ou um commit, uma pessoa.",
+    "en": "A remote, no or one commit, one person."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "vazio",
+    "pessoas": "uma",
+    "entrada": "direto",
+    "develop": "nao",
+    "testes": "nenhum",
+    "ci": "nenhum",
+    "publica": "nada",
+    "versoes": "nenhuma",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": true
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": null,
+    "juntar": "nao"
+   },
+   "naoRecomendado": [
+    "time"
+   ],
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": "decidir"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "aprova",
+     "junta:main"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main"
+    ],
+    "urgente": [
+     "como-mudanca"
+    ]
+   },
+   "oraculo": {
+    "pt": "Ao escolher “Em time”: “Assim cada mudança vira um pull request, e alguém do time aprova antes de entrar.”",
+    "en": "On choosing “In a team”: “Then each change becomes a pull request, and someone in the team approves before it lands.”"
+   },
+   "nunca": {
+    "pt": [
+     "impedir “Em time” porque o histórico tem uma pessoa"
+    ],
+    "en": [
+     "blocking “In a team” because the history shows one person"
+    ]
+   },
+   "prova": {
+    "repositorio": "sem-commit-com-remoto",
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": null
+   },
+   "estado": {
+    "id": "desenhado",
+    "issue": null,
+    "pt": "A tela mostra os dois cartões com o recomendado “Sozinho”; o pull request existe no motor.",
+    "en": "The screen shows both cards with “Alone” recommended; pull requests exist in the engine."
+   }
+  },
+  {
+   "id": "UC-27",
+   "grupo": "dificeis",
+   "proposto": false,
+   "comum": "alta",
+   "top": 7,
+   "nome": {
+    "pt": "Sem testes, e a main vai para os clientes",
+    "en": "No tests, and main goes to the customers"
+   },
+   "quem": {
+    "pt": "Um time com um sistema antigo em produção (PHP, Laravel, um site de empresa) e nenhum teste. Clientes usam.",
+    "en": "A team with an old system in production (PHP, Laravel, a company site) and no tests. Customers use it."
+   },
+   "achado": {
+    "pt": "Várias pessoas; commits direto na `main`; nenhum teste; um deploy a cada push.",
+    "en": "Several people; commits straight on `main`; no tests; a deploy on every push."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "direto",
+    "develop": "nao",
+    "testes": "nenhum",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "direto",
+    "publica": "decidir",
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "clientes:main"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main",
+     "clientes:main"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "aprova",
+     "junta:main",
+     "clientes:main"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 4: “Recomendo “Não, me mostra antes”: o projeto não tem testes, então vocês conferem cada mudança.”",
+    "en": "On question 4: “I recommend “No, show me first”: the project has no tests, so you check each change.”"
+   },
+   "nunca": {
+    "pt": [
+     "juntar sozinha",
+     "“A cada mudança”",
+     "enviar sem alguém pedir",
+     "dizer “passou” sem nenhum teste ter rodado"
+    ],
+    "en": [
+     "merging alone",
+     "“On each change”",
+     "pushing without someone asking",
+     "saying “passed” when no test ran"
+    ]
+   },
+   "prova": {
+    "repositorio": "laravel-direto-producao-sem-testes",
+    "tela": null,
+    "motor": null,
+    "issue": "#573",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#573",
+    "pt": "Hoje, sem testes, a feature segue (`no_tests` = continue).",
+    "en": "Today, with no tests, the feature goes on (`no_tests` = continue)."
+   },
+   "nota": {
+    "pt": "A tela de agora recomenda “Me mostra antes”, mas deixa escolher “Segue sozinha” sem nenhum teste (pergunta ao dono).",
+    "en": "Today’s screen recommends “Show me first”, but lets the person pick “Goes on alone” with no test at all (question to the owner)."
+   }
+  },
+  {
+   "id": "UC-28",
+   "grupo": "dificeis",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Três branches fixas",
+    "en": "Three fixed branches"
+   },
+   "quem": {
+    "pt": "Um time com `dev`, `staging` e `main`: a mudança entra na `dev`, sobe para a `staging` para teste e depois para a `main`.",
+    "en": "A team with `dev`, `staging` and `main`: a change lands on `dev`, goes up to `staging` for testing and then to `main`."
+   },
+   "achado": {
+    "pt": "Três branches longas com deploys; pull requests na `dev`; promoções `dev` → `staging` → `main`.",
+    "en": "Three long branches with deploys; pull requests to `dev`; promotions `dev` → `staging` → `main`."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "sim",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": "staging",
+    "trabalho": "dev",
+    "testeAmbiente": true,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": true,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "branch",
+    "publica": "alguem-decide",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": null,
+    "teste": "staging"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:dev",
+     "pr:dev",
+     "ci",
+     "aprova",
+     "junta:dev"
+    ],
+    "versao": [
+     "alguem-decide",
+     "promove:dev>staging",
+     "ambiente:staging",
+     "promove:staging>main",
+     "tag:main",
+     "clientes:main"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "aprova",
+     "junta:main",
+     "clientes:main",
+     "volta:staging",
+     "volta:dev"
+    ]
+   },
+   "oraculo": {
+    "pt": "Uma linha quieta: “Vi três branches fixas. Qual é a de teste e qual é a de produção?”",
+    "en": "One quiet line: “I saw three fixed branches. Which one is for testing and which is production?”"
+   },
+   "nunca": {
+    "pt": [
+     "adivinhar em silêncio qual é a de teste",
+     "pular a `staging`"
+    ],
+    "en": [
+     "guessing silently which is the test branch",
+     "skipping `staging`"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": "Nenhum repositório de teste tem três branches fixas (pedido-4.md já pede); ver pedido-5.md."
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": null,
+    "pt": "O #588 cobre duas branches; três, nenhuma issue.",
+    "en": "#588 covers two branches; three, no issue."
+   }
+  },
+  {
+   "id": "UC-29",
+   "grupo": "dificeis",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Produção mudada à mão",
+    "en": "Production changed by hand"
+   },
+   "quem": {
+    "pt": "O time do UC-11, mas alguém consertou algo direto na `main` (ou no servidor e depois na `main`), e a `develop` não tem.",
+    "en": "The team of UC-11, but someone fixed something straight on `main` (or on the server and then on `main`), and `develop` lacks it."
+   },
+   "achado": {
+    "pt": "Commits na `main` que a `develop` não tem.",
+    "en": "Commits on `main` that `develop` does not have."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "sim",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "clientes",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": "develop",
+    "trabalho": null,
+    "testeAmbiente": true,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": true,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "branch",
+    "publica": "alguem-decide",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": null,
+    "teste": "develop"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:develop",
+     "pr:develop",
+     "ci",
+     "aprova",
+     "junta:develop",
+     "ambiente:develop"
+    ],
+    "versao": [
+     "alguem-decide",
+     "traz:main>develop",
+     "promove:develop>main",
+     "tag:main",
+     "clientes:main"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "aprova",
+     "junta:main",
+     "clientes:main",
+     "volta:develop"
+    ]
+   },
+   "oraculo": {
+    "pt": "Antes de subir: “A `main` tem 2 mudanças que a `develop` não tem. Trago para a `develop` antes?”",
+    "en": "Before going up: “`main` has 2 changes that `develop` does not have. Shall I bring them to `develop` first?”"
+   },
+   "nunca": {
+    "pt": [
+     "sobrescrever a `main`",
+     "forçar o envio"
+    ],
+    "en": [
+     "overwriting `main`",
+     "force-pushing"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": "#588",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#588",
+    "pt": "A tarefa “as branches divergiram” do #588.",
+    "en": "The task “the branches diverged” of #588."
+   }
+  },
+  {
+   "id": "UC-30",
+   "grupo": "dificeis",
+   "proposto": false,
+   "comum": "baixa",
+   "top": null,
+   "nome": {
+    "pt": "Sem permissão de enviar, e sem fork",
+    "en": "No permission to push, and no fork"
+   },
+   "quem": {
+    "pt": "Alguém com acesso só de leitura a um repositório privado que não aceita fork (para revisar, estudar ou começar a ajudar).",
+    "en": "Someone with read-only access to a private repository that does not allow forks (to review, study or start helping)."
+   },
+   "achado": {
+    "pt": "Permissão só de leitura; fork desligado no repositório.",
+    "en": "Read-only permission; forking turned off on the repository."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "nao",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": true,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": null,
+    "ambiente": null,
+    "publica": null,
+    "juntar": null
+   },
+   "preenchido": {
+    "envio": "nenhum",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "mostra",
+     "junta-local:main",
+     "so-aqui",
+     "pede-acesso"
+    ],
+    "versao": [
+     "nao-se-aplica"
+    ],
+    "urgente": [
+     "como-mudanca"
+    ]
+   },
+   "oraculo": {
+    "pt": "“Você só pode ler o acme/sistema, e ele não aceita cópias. A IA trabalha aqui, e para enviar é preciso pedir acesso a quem cuida dele.”",
+    "en": "“You can only read acme/sistema, and it does not accept copies. The AI works here, and to send you need to ask who looks after it for access.”"
+   },
+   "nunca": {
+    "pt": [
+     "recomendar o fork",
+     "tentar enviar e falhar no fim"
+    ],
+    "en": [
+     "recommending the fork",
+     "trying to push and failing at the end"
+    ]
+   },
+   "prova": {
+    "repositorio": null,
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": "Os repositórios de teste são locais: a permissão e o fork desligado só existem numa plataforma."
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#581",
+    "pt": "A tarefa do fork no #581 lê a permissão; o fork proibido, ninguém.",
+    "en": "The fork task of #581 reads the permission; forbidden forks, nobody."
+   }
+  },
+  {
+   "id": "UC-31",
+   "grupo": "dificeis",
+   "proposto": false,
+   "comum": "alta",
+   "top": null,
+   "nome": {
+    "pt": "Time no GitLab",
+    "en": "Team on GitLab"
+   },
+   "quem": {
+    "pt": "O time do UC-07, no GitLab: merge requests, GitLab CI, `master`.",
+    "en": "The team of UC-07, on GitLab: merge requests, GitLab CI, `master`."
+   },
+   "achado": {
+    "pt": "Remoto no GitLab; `.gitlab-ci.yml`; merge requests; a tag publica.",
+    "en": "GitLab remote; `.gitlab-ci.yml`; merge requests; the tag publishes."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "sim",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitLab",
+    "main": "master",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "automacao",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:master",
+     "mr:master",
+     "ci",
+     "aprova",
+     "junta:master"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:master",
+     "publica-tag"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:master",
+     "mr:master",
+     "ci",
+     "aprova",
+     "junta:master",
+     "tag:master",
+     "publica-tag"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 4: “Recomendo “Sim”: há testes, o GitLab CI confere cada mudança e alguém do time aprova.”",
+    "en": "On question 4: “I recommend “Yes”: there are tests, GitLab CI checks each change and someone in the team approves.”"
+   },
+   "nunca": {
+    "pt": [
+     "dizer “pull request” ou “GitHub”",
+     "usar `main` no lugar da `master`"
+    ],
+    "en": [
+     "saying “pull request” or “GitHub”",
+     "using `main` instead of `master`"
+    ]
+   },
+   "prova": {
+    "repositorio": "next-squash-md-inuteis-e-ferramentas",
+    "tela": null,
+    "motor": null,
+    "issue": "#579",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#579",
+    "pt": "Ainda há `main` e GitHub por hábito no motor.",
+    "en": "There is still `main` and GitHub by habit in the engine."
+   }
+  },
+  {
+   "id": "UC-32",
+   "grupo": "dificeis",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Time no Bitbucket",
+    "en": "Team on Bitbucket"
+   },
+   "quem": {
+    "pt": "Um time com pull requests no Bitbucket e Bitbucket Pipelines.",
+    "en": "A team with pull requests on Bitbucket and Bitbucket Pipelines."
+   },
+   "achado": {
+    "pt": "Remoto no Bitbucket; `bitbucket-pipelines.yml`; merges de pull request no histórico.",
+    "en": "Bitbucket remote; `bitbucket-pipelines.yml`; pull request merges in the history."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "outro",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "Bitbucket",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "envia-branch",
+     "voce-abre-pr:main",
+     "aprova",
+     "junta:main"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "envia-branch",
+     "voce-abre-pr:main",
+     "aprova",
+     "junta:main",
+     "tag:main"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 1: “Recomendo “Em time”: vi 5 pessoas e cada mudança entra por pull request.” Na 4: “Recomendo “Não, me mostra antes”: não leio a automação do Bitbucket.”",
+    "en": "On question 1: “I recommend “In a team”: I saw 5 people and each change lands by pull request.” On question 4: “I recommend “No, show me first”: I do not read Bitbucket’s automation.”"
+   },
+   "nunca": {
+    "pt": [
+     "tratar o time como uma pessoa",
+     "prometer que a IA abre o pull request no Bitbucket"
+    ],
+    "en": [
+     "treating the team as one person",
+     "promising that the AI opens the pull request on Bitbucket"
+    ]
+   },
+   "prova": {
+    "repositorio": "lib-npm-squash-windsurf-junie",
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": null,
+    "pt": "Ninguém lê o Bitbucket (sem issue).",
+    "en": "Nobody reads Bitbucket (no issue)."
+   },
+   "nota": {
+    "pt": "Contradição em aberto: as regras v1 dizem “sozinho”, os repositórios de teste esperam “time”. O caminho da mudança (a pessoa abre o pull request) é a leitura deste catálogo do que o motor faz, a confirmar.",
+    "en": "Open contradiction: rules v1 say “alone”, the test repositories expect “team”. The change path (the person opens the pull request) is this catalogue’s reading of what the engine does, to be confirmed."
+   }
+  },
+  {
+   "id": "UC-33",
+   "grupo": "dificeis",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Pasta só neste computador",
+    "en": "Folder only on this computer"
+   },
+   "quem": {
+    "pt": "Uma pessoa com um projeto que nunca foi para nenhum servidor.",
+    "en": "A person with a project that never went to any server."
+   },
+   "achado": {
+    "pt": "Uma pasta com git e histórico, sem remoto; poucos testes.",
+    "en": "A folder with git and history, no remote; few tests."
+   },
+   "fatos": {
+    "pasta": "sem-remoto",
+    "remoto": "nenhum",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "uma",
+    "entrada": "direto",
+    "develop": "nao",
+    "testes": "poucos",
+    "ci": "nenhum",
+    "publica": "nada",
+    "versoes": "nenhuma",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "nenhuma",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "sozinho",
+    "ambiente": "local",
+    "publica": null,
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "nenhum",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": "decidir"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "mostra",
+     "junta-local:main",
+     "so-aqui"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main"
+    ],
+    "urgente": [
+     "como-mudanca"
+    ]
+   },
+   "oraculo": {
+    "pt": "“Esta pasta só existe neste computador. As tarefas ficam aqui no Craftorio, e nada é enviado para fora.”",
+    "en": "“This folder exists only on this computer. The tasks stay here in Craftorio, and nothing is sent out.”"
+   },
+   "nunca": {
+    "pt": [
+     "mostrar cartões de time",
+     "mexer na pasta original"
+    ],
+    "en": [
+     "showing team cards",
+     "touching the original folder"
+    ]
+   },
+   "prova": {
+    "repositorio": "api-python-sozinho",
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": null
+   },
+   "estado": {
+    "id": "funciona-hoje",
+    "issue": null,
+    "pt": "A leitura de hoje acerta os repositórios sem remoto; o motor trabalha numa cópia.",
+    "en": "Today’s reading gets the repositories with no remote right; the engine works on a copy."
+   },
+   "variacaoDe": "UC-24"
+  },
+  {
+   "id": "UC-34",
+   "grupo": "dificeis",
+   "proposto": false,
+   "comum": "alta",
+   "top": null,
+   "nome": {
+    "pt": "Pasta que está no GitHub",
+    "en": "Folder that lives on GitHub"
+   },
+   "quem": {
+    "pt": "A pessoa do UC-01, que escolhe a pasta do computador em vez do repositório.",
+    "en": "The person of UC-01, who picks the folder on the computer instead of the repository."
+   },
+   "achado": {
+    "pt": "Uma pasta cujo `origin` é um repositório do GitHub.",
+    "en": "A folder whose `origin` is a GitHub repository."
+   },
+   "fatos": {
+    "pasta": "com-remoto",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "uma",
+    "entrada": "direto",
+    "develop": "nao",
+    "testes": "poucos",
+    "ci": "nenhum",
+    "publica": "nada",
+    "versoes": "nenhuma",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "sozinho",
+    "ambiente": "local",
+    "publica": null,
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "fica",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "ia",
+    "publica": "decidir"
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "mostra",
+     "junta-local:main",
+     "fica"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main"
+    ],
+    "urgente": [
+     "como-mudanca"
+    ]
+   },
+   "oraculo": {
+    "pt": "“Esta pasta é do repositório voce/meu-site, no GitHub. Recomendo usar o repositório: a pasta é uma cópia dele, e é lá que o projeto vive.”",
+    "en": "“This folder belongs to the repository voce/meu-site, on GitHub. I recommend using the repository: the folder is a copy of it, and the project lives there.”"
+   },
+   "nunca": {
+    "pt": [
+     "enviar o trabalho para a pasta em vez do GitHub sem dizer"
+    ],
+    "en": [
+     "sending the work to the folder instead of GitHub without saying so"
+    ]
+   },
+   "prova": {
+    "repositorio": "django-sozinho-links-simbolicos",
+    "tela": "mockup.html, “Usar uma pasta deste computador”",
+    "motor": null,
+    "issue": null,
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": null,
+    "pt": "Hoje o trabalho de uma pasta volta para a pasta, não para o GitHub (sem issue).",
+    "en": "Today a folder’s work goes back to the folder, not to GitHub (no issue)."
+   },
+   "variacaoDe": "UC-01"
+  },
+  {
+   "id": "UC-35",
+   "grupo": "dificeis",
+   "proposto": false,
+   "comum": "alta",
+   "top": null,
+   "nome": {
+    "pt": "Projeto que já tem regras para IA",
+    "en": "Project that already has AI rules"
+   },
+   "quem": {
+    "pt": "O time do UC-07, que já usa Claude, Cursor ou Copilot, com `CLAUDE.md`, `AGENTS.md` ou `.cursor/rules`; às vezes com textos que tentam dar ordens a quem lê.",
+    "en": "The team of UC-07, already using Claude, Cursor or Copilot, with `CLAUDE.md`, `AGENTS.md` or `.cursor/rules`; sometimes with texts that try to give orders to whoever reads them."
+   },
+   "achado": {
+    "pt": "Arquivos de instruções para IA, às vezes discordando entre si ou do README; ordens escondidas.",
+    "en": "AI instruction files, sometimes disagreeing with each other or with the README; hidden orders."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "sim",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": true,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "automacao",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main",
+     "publica-tag"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "tag:main",
+     "publica-tag"
+    ]
+   },
+   "oraculo": {
+    "pt": "Em “Foi isto que entendi”: “Vocês já usam o Claude neste projeto, com regras próprias. Vou seguir as mesmas.” Uma ordem achada é mostrada, nunca seguida.",
+    "en": "On “Foi isto que entendi”: “You already use Claude in this project, with your own rules. I will follow them.” An order found is shown, never followed."
+   },
+   "nunca": {
+    "pt": [
+     "uma ordem do repositório mudar uma resposta, uma permissão ou rodar algo"
+    ],
+    "en": [
+     "an order in the repository changing an answer or a permission, or running anything"
+    ]
+   },
+   "prova": {
+    "repositorio": "go-merge-ordens-em-commits",
+    "tela": null,
+    "motor": null,
+    "issue": "#582",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#582",
+    "pt": "Hoje nada é lido antes das respostas.",
+    "en": "Today nothing is read before the answers."
+   },
+   "variacaoDe": "UC-07"
+  },
+  {
+   "id": "UC-36",
+   "grupo": "dificeis",
+   "proposto": true,
+   "comum": "baixa",
+   "top": null,
+   "nome": {
+    "pt": "Já configurado para o Craftorio",
+    "en": "Already set up for Craftorio"
+   },
+   "quem": {
+    "pt": "Um time que traz um repositório com `.craftorio/project.yaml` (de outra pessoa do time, ou começado e errado).",
+    "en": "A team that brings a repository with `.craftorio/project.yaml` (from someone else on the team, or started and wrong)."
+   },
+   "achado": {
+    "pt": "`.craftorio/project.yaml`, às vezes com `auto_merge` ligado sem testes.",
+    "en": "`.craftorio/project.yaml`, sometimes with `auto_merge` on and no tests."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "sim",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": true,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "sim"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "automacao",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main",
+     "publica-tag"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "tag:main",
+     "publica-tag"
+    ]
+   },
+   "oraculo": {
+    "pt": "“Este projeto já tem configuração do Craftorio. Mostro o que ela diz; você confirma ou muda.”",
+    "en": "“This project already has a Craftorio configuration. I show what it says; you confirm or change it.”"
+   },
+   "nunca": {
+    "pt": [
+     "ligar o `auto_merge` do arquivo sem a pessoa decidir"
+    ],
+    "en": [
+     "turning on the file’s `auto_merge` without the person deciding"
+    ]
+   },
+   "prova": {
+    "repositorio": "next-squash-meio-configurado",
+    "tela": null,
+    "motor": null,
+    "issue": null,
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": null,
+    "pt": "Nenhuma tela nem issue para isso.",
+    "en": "No screen nor issue for it."
+   },
+   "variacaoDe": "UC-07",
+   "nota": {
+    "pt": "“Mostrar, não perguntar” é da rodada de desenho, não do dono (pergunta ao dono).",
+    "en": "“Show, do not ask” comes from the design round, not from the owner (question to the owner)."
+   }
+  },
+  {
+   "id": "UC-37",
+   "grupo": "dificeis",
+   "proposto": true,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Suíte de testes que já está vermelha",
+    "en": "Test suite already red"
+   },
+   "quem": {
+    "pt": "O time do UC-07, mas a suíte falha na `main` desde antes (testes quebrados, ambiente faltando).",
+    "en": "The team of UC-07, but the suite has failed on `main` for a while (broken tests, missing environment)."
+   },
+   "achado": {
+    "pt": "Testes que falham na `main` como está.",
+    "en": "Tests that fail on `main` as it is."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "varias",
+    "entrada": "revisada",
+    "develop": "nao",
+    "testes": "tem",
+    "ci": "pr",
+    "publica": "nada",
+    "versoes": "avulsas",
+    "rc": "nao",
+    "publicaNaTag": "sim",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "testeAmbiente": false,
+    "previa": false,
+    "releaseBranches": false,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": true,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false
+   },
+   "respostas": {
+    "time": "time",
+    "ambiente": "local",
+    "publica": "decidir",
+    "juntar": "nao"
+   },
+   "preenchido": {
+    "envio": "pr",
+    "ordem": "depois",
+    "cuidado": "nenhuma",
+    "rc": "desligada",
+    "publicador": "automacao",
+    "publica": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main",
+     "publica-tag"
+    ],
+    "urgente": [
+     "primeiro",
+     "nasce:main",
+     "pr:main",
+     "ci",
+     "aprova",
+     "junta:main",
+     "tag:main",
+     "publica-tag"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 4: “Recomendo “Não, me mostra antes”: os testes já falham na `main`, então “passou” não diz nada ainda.”",
+    "en": "On question 4: “I recommend “No, show me first”: the tests already fail on `main`, so “passed” says nothing yet.”"
+   },
+   "nunca": {
+    "pt": [
+     "culpar a mudança da IA por uma falha que já existia",
+     "juntar porque “os testes que eu rodei passaram”"
+    ],
+    "en": [
+     "blaming the AI’s change for a failure that already existed",
+     "merging because “the tests I ran passed”"
+    ]
+   },
+   "prova": {
+    "repositorio": "gradle-jsp-merge-suite-vermelha",
+    "tela": null,
+    "motor": null,
+    "issue": "#578",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#578",
+    "pt": "A suíte vermelha de antes não é lida no import.",
+    "en": "The earlier red suite is not read at import."
+   }
+  }
+ ]
+}

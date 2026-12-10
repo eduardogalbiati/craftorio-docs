@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craftorio</title>
+<style>
+/* tokens de packages/ui-kit/style.css, como no mockup da importação */
+:root {
+  --bg: #0e1014; --panel: #151820; --panel-2: #1b1f29; --border: #262b37; --text: #e6e8ee; --muted: #8a91a3;
+  --accent: #7c9cff; --green: #4ade80; --radius: 10px; --mono: "Cascadia Code", Consolas, "SF Mono", monospace;
+  --focus-ring: 2px solid var(--accent);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: #08090c; color: var(--text); font: 13px/1.45 "Segoe UI", system-ui, sans-serif; display: flex; flex-direction: column; padding: 10px 10px 0; overflow-x: hidden; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg.ui-icon { fill: none; stroke: currentColor; flex: none; }
+:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: rgba(138,145,163,.3); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; } ::-webkit-scrollbar-track { background: transparent; }
+code { font-family: var(--mono); font-size: .88em; }
+h1, h2, p { margin: 0; }
+
+/* a moldura do app */
+.app { flex: 1; min-height: 0; display: flex; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; position: relative; }
+
+/* a barra fina: as áreas */
+.trilho { flex: none; width: 52px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0; background: var(--panel); border-right: 1px solid var(--border); position: relative; z-index: 3; }
+.trilho .sp { flex: 1; }
+.trilho button { position: relative; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 9px; background: none; color: var(--muted); }
+.trilho button:hover { color: var(--text); background: var(--panel-2); }
+.trilho button[aria-current="true"], .trilho button[aria-expanded="true"] { color: var(--text); background: #232836; }
+.trilho .ui-icon { width: 18px; height: 18px; }
+/* o nome de cada ícone, ao passar o mouse e ao chegar pelo teclado */
+.trilho button::after { content: attr(aria-label); position: absolute; left: 44px; top: 50%; transform: translateY(-50%); padding: 5px 9px; border-radius: 7px; background: #262b37; border: 1px solid #343a49; color: var(--text); font-size: 12px; white-space: nowrap; pointer-events: none; opacity: 0; }
+.trilho button:hover::after, .trilho button:focus-visible::after { opacity: 1; }
+.trilho .sinal { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.trilho .gira { position: absolute; top: 3px; right: 3px; width: 9px; height: 9px; margin: 0; }
+
+/* o menu da área */
+.sub { flex: none; width: 212px; display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; border-right: 1px solid var(--border); position: relative; z-index: 2; }
+.sub h2 { font-size: 15px; font-weight: 600; padding: 2px 8px 12px; }
+.sub .grupo { color: var(--muted); font-size: 12px; padding: 16px 8px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub .item { display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--muted); text-align: left; white-space: nowrap; }
+.sub .item:hover { color: var(--text); background: var(--panel); }
+.sub .item[aria-current="page"] { color: var(--text); background: var(--panel-2); }
+/* o seletor: vale para este menu e para a tela ao lado */
+.sel { position: relative; margin-bottom: 10px; }
+.sel > button { display: flex; align-items: center; gap: 8px; width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); font-weight: 600; text-align: left; }
+.sel > button:hover { border-color: #3a4152; }
+.sel > button span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sel > button .ui-icon { color: var(--muted); }
+.pop { position: absolute; z-index: 5; padding: 6px; background: var(--panel-2); border: 1px solid #343a49; border-radius: 10px; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+.sel .pop { top: 44px; left: 0; width: 264px; }
+.pop .tit { color: var(--muted); font-size: 12px; padding: 6px 10px 6px; }
+.pop .lin { display: grid; grid-template-columns: minmax(0, 1fr) 16px; align-items: center; column-gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 7px; background: none; text-align: left; }
+.pop .lin.so { display: block; }
+.pop .lin:hover { background: #232836; }
+.pop .lin b { font-weight: 600; display: block; }
+.pop .lin small { color: var(--muted); font-size: 12px; display: block; }
+.pop .lin .ui-icon { color: var(--accent); }
+.pop .nada { color: var(--muted); padding: 8px 10px; }
+.avisos { left: 58px; bottom: 10px; width: 300px; }
+.assist { bottom: 50px; width: 340px; padding: 8px; }
+.assist .campo { margin: 0; }
+.assist input { height: 40px; }
+
+/* a tela */
+.tela { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.head { flex: none; display: flex; align-items: center; gap: 10px; height: 52px; padding: 8px 12px 8px 20px; background: var(--panel); border-bottom: 1px solid var(--border); }
+.head .title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head .title span { color: var(--muted); font-weight: 500; }
+.head .sp { flex: 1; }
+.head .icon-btn { margin-left: -8px; }
+.icon-btn { width: 30px; height: 30px; display: inline-grid; place-items: center; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); }
+.icon-btn:hover { border-color: #3a4152; }
+.quiet { background: none; border: 0; padding: 6px 8px; border-radius: 8px; color: var(--muted); white-space: nowrap; }
+.quiet:hover { color: var(--text); }
+.btn { border: 1px solid var(--border); background: var(--panel-2); padding: 7px 14px; border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.btn:hover { border-color: #3a4152; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #0b0d12; }
+.btn.primary:hover { filter: brightness(1.08); }
+
+.main { flex: 1; min-height: 0; overflow: auto; display: flex; padding: 32px 24px 56px; }
+.col { width: 100%; max-width: 620px; margin: auto; }
+.col.alto { margin-top: 12px; }
+h1 { font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; margin: 0 0 32px; }
+h1 + .depois { color: var(--muted); font-size: 15px; margin: -20px 0 32px; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; min-height: 48px; }
+.acoes .btn { padding: 13px 26px; font-size: 16px; border-radius: 10px; }
+.acoes span { color: var(--muted); margin-left: 6px; }
+
+/* as frases, como na importação */
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; min-height: 58px; padding: 14px 0; border-top: 1px solid var(--border); font-size: 16px; }
+.lista li:last-child { border-bottom: 1px solid var(--border); }
+.lista .nota { display: block; color: var(--muted); font-size: 12px; margin: 0 0 3px; }
+.lista .mais { display: block; margin-top: 5px; color: var(--muted); font-size: 14px; }
+.lista code { padding: 1px 6px; border-radius: 5px; background: var(--panel-2); border: 1px solid var(--border); white-space: nowrap; }
+.lista .mais code { padding: 0; border: 0; background: none; }
+.lista .quiet { font-size: 14px; }
+.frases li { align-items: start; padding: 13px 0; font-size: 15px; }
+.frases .quiet { margin-top: -4px; }
+/* as escolhas do projeto, como na importação: uma linha por escolha; a linha inteira abre as opções */
+.escolhas { list-style: none; margin: 0 -12px; padding: 0; }
+.escolhas > li { border-top: 1px solid var(--border); }
+.escolhas > li:last-child { border-bottom: 1px solid var(--border); }
+.escolha { display: grid; grid-template-columns: minmax(0, 1fr) 16px; align-items: center; column-gap: 16px; width: 100%; min-height: 54px; padding: 7px 12px; border: 0; background: none; text-align: left; font-size: 16px; }
+.escolha:hover { background: var(--panel); }
+.escolha:focus-visible { outline-offset: -2px; }
+.escolha small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 1px; }
+.escolha .ui-icon { color: var(--muted); }
+.escolhas .ops { padding: 2px 12px 18px; }
+.ops { display: grid; gap: 10px; }
+.op { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 14px; row-gap: 3px; align-items: center; text-align: left; width: 100%; min-height: 50px; padding: 11px 20px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; font-size: 16px; }
+.op:hover { border-color: #3a4152; background: var(--panel-2); }
+.op .bola { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #3a4150; display: grid; place-items: center; }
+.op .nota { color: var(--muted); font-size: 12px; }
+.op .porque { grid-column: 2 / -1; color: var(--muted); font-size: 13px; }
+.op .rec { grid-column: 2 / -1; color: var(--accent); font-size: 13px; margin-top: 5px; }
+.op[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: rgba(124,156,255,.08); }
+.op[aria-checked="true"] .bola { border-color: var(--accent); }
+.op[aria-checked="true"] .bola::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.op .caixa { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid #3a4150; display: grid; place-items: center; color: #0b0d12; }
+.op .caixa .ui-icon { width: 12px; height: 12px; stroke-width: 2.5; visibility: hidden; }
+.op.marca[aria-checked="true"] { border-color: var(--border); box-shadow: none; background: var(--panel); }
+.op.marca[aria-checked="true"]:hover { border-color: #3a4152; background: var(--panel-2); }
+.op.marca[aria-checked="true"] .caixa { background: var(--accent); border-color: var(--accent); }
+.op.marca[aria-checked="true"] .caixa .ui-icon { visibility: visible; }
+.op .pasta { font: 12px var(--mono); color: var(--muted); }
+.main:has(.como) { padding-top: 20px; padding-bottom: 24px; }
+.col.como { margin-top: 0; }
+.tres li { align-items: center; padding: 18px 0; }
+.tres .btn { min-width: 132px; justify-content: center; font-size: 14px; padding: 9px 16px; }
+.tres h1 { margin-bottom: 32px; }
+.tres .feito { display: flex; align-items: center; gap: 6px; color: var(--green); }
+.tres .feito .ui-icon { width: 13px; height: 13px; }
+.rodape { margin-top: 18px; margin-left: -8px; }
+.lendo li { grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 14px; }
+.lendo .achado { color: var(--muted); font-size: 14px; text-align: right; }
+.lendo .ui-icon { color: var(--green); }
+.lendo .espera { width: 6px; height: 6px; margin: 0 6px; border-radius: 50%; background: #3a4150; }
+.lendo li[data-e="espera"] { color: var(--muted); }
+.gira { display: block; width: 14px; height: 14px; margin: 0 2px; border-radius: 50%; border: 1.5px solid #3a4150; border-top-color: var(--accent); animation: gira 1s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.onde { display: flex; align-items: center; gap: 5px; margin-right: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.onde i { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+.onde i.a { background: var(--text); }
+.onde span { margin-left: 7px; }
+
+/* as listas simples: uma linha por coisa */
+.pagina { flex: 1; min-height: 0; overflow: auto; padding: 28px 32px 56px; }
+.linhas { list-style: none; margin: 0; padding: 0; max-width: 860px; }
+.linhas li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 20px; min-height: 56px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 15px; }
+.linhas li:first-child { border-top: 0; }
+.linhas .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.linhas small { display: block; color: var(--muted); font-size: 12px; }
+.linhas.ordem li { grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 14px; }
+.linhas .n { color: var(--muted); text-align: right; }
+.linhas .quiet { font-size: 13px; margin-right: -8px; }
+.linhas .quieta { color: var(--muted); }
+.pagina .grupo { max-width: 860px; color: var(--muted); font-size: 12px; margin: 0 0 2px; }
+.pagina .linhas + .grupo { margin-top: 28px; }
+.linhas .est { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex: none; }
+.campo { display: flex; gap: 10px; max-width: 860px; margin-bottom: 18px; }
+.campo input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; font-size: 15px; }
+.campo input::placeholder { color: var(--muted); }
+.campo input:focus { outline: none; border-color: var(--accent); }
+.campo .btn { height: 48px; padding: 0 20px; border-radius: 10px; }
+.vazio { margin: auto; text-align: center; max-width: 380px; }
+.vazio b { display: block; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.vazio p { color: var(--muted); font-size: 14px; }
+.pagina.meio { display: flex; }
+
+/* os projetos */
+.cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.cartao { display: flex; flex-direction: column; gap: 4px; min-height: 148px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; text-align: left; }
+.cartao:hover { border-color: #3a4152; background: var(--panel-2); }
+.cartao .nome { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.cartao .nome .ui-icon { color: var(--muted); }
+.cartao .repo { color: var(--muted); }
+.cartao .pe { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; color: var(--muted); }
+
+/* uma execução: os passos no alto, a conversa embaixo */
+.passos { display: flex; align-items: center; gap: 8px; margin: 0 0 30px; padding: 0; list-style: none; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+.passos li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.passos li + li::before { content: ""; width: 18px; height: 1px; background: var(--border); }
+.passos li[aria-current="step"] { color: var(--text); }
+.passos .espera { width: 6px; height: 6px; border-radius: 50%; background: #3a4150; }
+.fala { margin: 0 0 16px; padding: 14px 18px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; font-size: 15px; }
+.fala .nota { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.fala code { padding: 1px 6px; border-radius: 5px; background: var(--panel-2); border: 1px solid var(--border); }
+
+/* o aviso: a única coisa que chama, e só até o clique */
+.bal.dabarra.aviso { display: flex; align-items: center; gap: 14px; max-width: none; padding: 10px 10px 10px 16px; white-space: nowrap; }
+.aviso b { display: block; font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; }
+.aviso small { display: block; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.aviso .btn.primary { padding: 9px 16px; animation: pulso 2.4s ease-in-out infinite; }
+@keyframes pulso { 0%, 100% { box-shadow: 0 0 0 0 rgba(124,156,255,0); } 50% { box-shadow: 0 0 0 7px rgba(124,156,255,.2); } }
+@media (prefers-reduced-motion: reduce) { .aviso .btn.primary { animation: none; } .gira { animation-duration: 3s; } }
+
+/* fora da moldura: pular entre os momentos */
+.momentos { flex: none; height: 30px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.momentos button { background: none; border: 0; padding: 3px 7px; border-radius: 6px; font-size: 11px; color: #4d5364; }
+.momentos button:hover { color: var(--muted); }
+.momentos button[aria-current="true"] { color: var(--muted); }
+
+/* o Oráculo: a figura no pé da barra fina, a voz do aviso e de "O que importa" */
+.trilho .orc { pointer-events: none; }
+/* o bloco onde ele fala (rosto, balão, a vez da pessoa) está em src/oraculo.js, igual ao da importação */
+.saiba { background: none; border: 0; padding: 0; color: var(--muted); font-size: 12px; text-decoration: underline; text-decoration-color: #3a4150; text-underline-offset: 3px; white-space: nowrap; }
+.saiba:hover { color: var(--text); }
+.importa .grupo { color: var(--muted); font-size: 12px; margin: 18px 0 6px; }
+.importa .par .grupo:first-child { margin-top: 0; }
+.importa .tres li { padding: 13px 0; min-height: 0; }
+.importa .rodape { margin-top: 10px; }
+.importa .rodape + .rodape { margin-left: 8px; }
+.conhecendo { display: block; margin-bottom: 18px; }
+.pop.assist { left: 66px; top: calc(100% - 127px); width: 320px; padding: 0; background: none; border: 0; box-shadow: none; }
+.pop.assist .orac-conv input { background: var(--panel); }
+.linhas .val { font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pagina .pe-nota { max-width: 860px; margin-top: 22px; color: var(--muted); font-size: 12px; }
+@media (max-width: 1100px) { .sub { width: 196px; } .pagina { padding: 24px 24px 48px; } }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="momentos" id="momentos" aria-label="Momentos"></nav>
+<script>
+'use strict';
+const ICONS = {"arrow-left":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m8 12.667-4.667-4.667 4.667-4.667\"/><path d=\"M12.667 8H3.333\"/></svg>","plus":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.333 8h9.333\"/><path d=\"M8 3.333v9.333\"/></svg>","check":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M13.333 4 6 11.333l-3.333-3.333\"/></svg>","mark-github":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 14.667v-2.667a3.2 3.2 0 0 0-0.667-2.333c2 0 4-1.333 4-3.667 0.053-0.833-0.18-1.653-0.667-2.333 0.187-0.767 0.187-1.567 0-2.333 0 0-0.667 0-2 1-1.76-0.333-3.573-0.333-5.333 0C4 1.333 3.333 1.333 3.333 1.333c-0.2 0.767-0.2 1.567 0 2.333A3.602 3.602 0 0 0 2.667 6c0 2.333 2 3.667 4 3.667-0.26 0.327-0.453 0.7-0.567 1.1-0.113 0.4-0.147 0.82-0.1 1.233v2.667\"/><path d=\"M6 12c-3.007 1.333-3.333-1.333-4.667-1.333\"/></svg>","chevron-down":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4 6 4 4 4-4\"/></svg>","chevron-right":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 12 4-4-4-4\"/></svg>","folder":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M13.333 13.333a1.333 1.333 0 0 0 1.333-1.333V5.333a1.333 1.333 0 0 0-1.333-1.333h-5.267a1.333 1.333 0 0 1-1.127-0.6L6.4 2.6A1.333 1.333 0 0 0 5.287 2H2.667a1.333 1.333 0 0 0-1.333 1.333v8.667a1.333 1.333 0 0 0 1.333 1.333Z\"/></svg>","bell":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 5.333a4 4 0 0 1 8 0c0 4.667 2 6 2 6H2s2-1.333 2-6\"/><path d=\"M6.867 14a1.293 1.293 0 0 0 2.267 0\"/></svg>","pencil":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M14.116 4.541a0.667 0.667 0 0 0-2.657-2.658L2.561 10.783a1.333 1.333 0 0 0-0.333 0.553l-0.881 2.901a0.333 0.333 0 0 0 0.415 0.415l2.902-0.88a1.333 1.333 0 0 0 0.553-0.331z\"/><path d=\"m10 3.333 2.667 2.667\"/></svg>","inbox":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><polyline points=\"14.667 8 10.667 8 9.333 10 6.667 10 5.333 8 1.333 8\"/><path d=\"M3.633 3.407 1.333 8v4a1.333 1.333 0 0 0 1.333 1.333h10.667a1.333 1.333 0 0 0 1.333-1.333v-4l-2.3-4.593A1.333 1.333 0 0 0 11.173 2.667H4.827a1.333 1.333 0 0 0-1.193 0.74z\"/></svg>","document":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 1.333H4a1.333 1.333 0 0 0-1.333 1.333v10.667a1.333 1.333 0 0 0 1.333 1.333h8a1.333 1.333 0 0 0 1.333-1.333V4.667Z\"/><path d=\"M9.333 1.333v2.667a1.333 1.333 0 0 0 1.333 1.333h2.667\"/><path d=\"M6.667 6H5.333\"/><path d=\"M10.667 8.667H5.333\"/><path d=\"M10.667 11.333H5.333\"/></svg>","app-window":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"1.333\" y=\"2.667\" width=\"13.333\" height=\"10.667\" rx=\"1.333\"/><path d=\"M6.667 2.667v2.667\"/><path d=\"M1.333 5.333h13.333\"/><path d=\"M4 2.667v2.667\"/></svg>","code":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><polyline points=\"10.667 12 14.667 8 10.667 4\"/><polyline points=\"5.333 4 1.333 8 5.333 12\"/></svg>","list-checks":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m2 11.333 1.333 1.333 2.667-2.667\"/><path d=\"m2 4.667 1.333 1.333 2.667-2.667\"/><path d=\"M8.667 4h5.333\"/><path d=\"M8.667 8h5.333\"/><path d=\"M8.667 12h5.333\"/></svg>","map":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9.404 3.702a1.333 1.333 0 0 0 1.192 0l2.439-1.22A0.667 0.667 0 0 1 14 3.079v8.509a0.667 0.667 0 0 1-0.369 0.596l-3.035 1.518a1.333 1.333 0 0 1-1.192 0l-2.808-1.404a1.333 1.333 0 0 0-1.192 0l-2.439 1.22A0.667 0.667 0 0 1 2 12.921V4.412a0.667 0.667 0 0 1 0.369-0.596l3.035-1.518a1.333 1.333 0 0 1 1.192 0z\"/><path d=\"M10 3.843v10\"/><path d=\"M6 2.157v10\"/></svg>","pull-request":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"4\" cy=\"4\" r=\"2\"/><path d=\"M8.667 4h2a1.333 1.333 0 0 1 1.333 1.333v4.667\"/><line x1=\"4\" x2=\"4\" y1=\"6\" y2=\"14\"/></svg>","tag":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.391 1.724A1.333 1.333 0 0 0 7.448 1.333H2.667a1.333 1.333 0 0 0-1.333 1.333v4.781a1.333 1.333 0 0 0 0.391 0.943l5.803 5.803a1.617 1.617 0 0 0 2.28 0l4.387-4.387a1.617 1.617 0 0 0 0-2.28z\"/><circle cx=\"5\" cy=\"5\" r=\"0.333\" fill=\"currentColor\"/></svg>","eye":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1.375 8.232a0.667 0.667 0 0 1 0-0.464 7.167 7.167 0 0 1 13.251 0 0.667 0.667 0 0 1 0 0.464 7.167 7.167 0 0 1-13.251 0\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/></svg>","crosshair":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><line x1=\"14.667\" x2=\"12\" y1=\"8\" y2=\"8\"/><line x1=\"4\" x2=\"1.333\" y1=\"8\" y2=\"8\"/><line x1=\"8\" x2=\"8\" y1=\"4\" y2=\"1.333\"/><line x1=\"8\" x2=\"8\" y1=\"14.667\" y2=\"12\"/></svg>","lock":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"12\" height=\"7.333\" x=\"2\" y=\"7.333\" rx=\"1.333\" ry=\"1.333\"/><path d=\"M4.667 7.333V4.667a3.333 3.333 0 0 1 6.667 0v2.667\"/></svg>","gauge":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m8 9.333 2.667-2.667\"/><path d=\"M2.227 12.667a6.667 6.667 0 1 1 11.547 0\"/></svg>","circle-check":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"m6 8 1.333 1.333 2.667-2.667\"/></svg>","users":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10.667 14v-1.333a2.667 2.667 0 0 0-2.667-2.667H4a2.667 2.667 0 0 0-2.667 2.667v1.333\"/><circle cx=\"6\" cy=\"4.667\" r=\"2.667\"/><path d=\"M14.667 14v-1.333a2.667 2.667 0 0 0-2-2.58\"/><path d=\"M10.667 2.087a2.667 2.667 0 0 1 0 5.167\"/></svg>","building":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 14.667V2.667a1.333 1.333 0 0 1 1.333-1.333h5.333a1.333 1.333 0 0 1 1.333 1.333v12Z\"/><path d=\"M4 8H2.667a1.333 1.333 0 0 0-1.333 1.333v4a1.333 1.333 0 0 0 1.333 1.333h1.333\"/><path d=\"M12 6h1.333a1.333 1.333 0 0 1 1.333 1.333v6a1.333 1.333 0 0 1-1.333 1.333h-1.333\"/><path d=\"M6.667 4h2.667\"/><path d=\"M6.667 6.667h2.667\"/><path d=\"M6.667 9.333h2.667\"/><path d=\"M6.667 12h2.667\"/></svg>","sliders":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><line x1=\"14\" x2=\"9.333\" y1=\"2.667\" y2=\"2.667\"/><line x1=\"6.667\" x2=\"2\" y1=\"2.667\" y2=\"2.667\"/><line x1=\"14\" x2=\"8\" y1=\"8\" y2=\"8\"/><line x1=\"5.333\" x2=\"2\" y1=\"8\" y2=\"8\"/><line x1=\"14\" x2=\"10.667\" y1=\"13.333\" y2=\"13.333\"/><line x1=\"8\" x2=\"2\" y1=\"13.333\" y2=\"13.333\"/><line x1=\"9.333\" x2=\"9.333\" y1=\"1.333\" y2=\"4\"/><line x1=\"5.333\" x2=\"5.333\" y1=\"6.667\" y2=\"9.333\"/><line x1=\"10.667\" x2=\"10.667\" y1=\"12\" y2=\"14.667\"/></svg>","info":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"M8 10.667v-2.667\"/><path d=\"M8 5.333h0.007\"/></svg>","cog":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 13.333a5.333 5.333 0 1 0 0-10.667 5.333 5.333 0 0 0 0 10.667Z\"/><path d=\"M8 9.333a1.333 1.333 0 1 0 0-2.667 1.333 1.333 0 0 0 0 2.667Z\"/><path d=\"M8 1.333v1.333\"/><path d=\"M8 14.667v-1.333\"/><path d=\"m11.333 13.773-0.667-1.153\"/><path d=\"M7.333 6.847 4.667 2.227\"/><path d=\"m13.773 11.333-1.153-0.667\"/><path d=\"m2.227 4.667 1.153 0.667\"/><path d=\"M9.333 8h5.333\"/><path d=\"M1.333 8h1.333\"/><path d=\"m13.773 4.667-1.153 0.667\"/><path d=\"m2.227 11.333 1.153-0.667\"/><path d=\"m11.333 2.227-0.667 1.153\"/><path d=\"m7.333 9.153-2.667 4.62\"/></svg>","flow":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"5.333\" height=\"5.333\" x=\"2\" y=\"2\" rx=\"1.333\"/><path d=\"M4.667 7.333v2.667a1.333 1.333 0 0 0 1.333 1.333h2.667\"/><rect width=\"5.333\" height=\"5.333\" x=\"8.667\" y=\"8.667\" rx=\"1.333\"/></svg>","circle-play":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><polygon points=\"6.667 5.333 10.667 8 6.667 10.667 6.667 5.333\"/></svg>","route":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"4\" cy=\"12.667\" r=\"2\"/><path d=\"M6 12.667h5.667a2.333 2.333 0 0 0 0-4.667h-7.333a2.333 2.333 0 0 1 0-4.667H10\"/><circle cx=\"12\" cy=\"3.333\" r=\"2\"/></svg>","bot":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 5.333V2.667H5.333\"/><rect width=\"10.667\" height=\"8\" x=\"2.667\" y=\"5.333\" rx=\"1.333\"/><path d=\"M1.333 9.333h1.333\"/><path d=\"M13.333 9.333h1.333\"/><path d=\"M10 8.667v1.333\"/><path d=\"M6 8.667v1.333\"/></svg>","moon":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 2a4 4 0 0 0 6 6 6 6 0 1 1-6-6Z\"/></svg>","settings":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.147 1.333h-0.293a1.333 1.333 0 0 0-1.333 1.333v0.12a1.333 1.333 0 0 1-0.667 1.153l-0.287 0.167a1.333 1.333 0 0 1-1.333 0l-0.1-0.053a1.333 1.333 0 0 0-1.82 0.487l-0.147 0.253a1.333 1.333 0 0 0 0.487 1.82l0.1 0.067a1.333 1.333 0 0 1 0.667 1.147v0.34a1.333 1.333 0 0 1-0.667 1.16l-0.1 0.06a1.333 1.333 0 0 0-0.487 1.82l0.147 0.253a1.333 1.333 0 0 0 1.82 0.487l0.1-0.053a1.333 1.333 0 0 1 1.333 0l0.287 0.167a1.333 1.333 0 0 1 0.667 1.153V13.333a1.333 1.333 0 0 0 1.333 1.333h0.293a1.333 1.333 0 0 0 1.333-1.333v-0.12a1.333 1.333 0 0 1 0.667-1.153l0.287-0.167a1.333 1.333 0 0 1 1.333 0l0.1 0.053a1.333 1.333 0 0 0 1.82-0.487l0.147-0.26a1.333 1.333 0 0 0-0.487-1.82l-0.1-0.053a1.333 1.333 0 0 1-0.667-1.16v-0.333a1.333 1.333 0 0 1 0.667-1.16l0.1-0.06a1.333 1.333 0 0 0 0.487-1.82l-0.147-0.253a1.333 1.333 0 0 0-1.82-0.487l-0.1 0.053a1.333 1.333 0 0 1-1.333 0l-0.287-0.167a1.333 1.333 0 0 1-0.667-1.153V2.667a1.333 1.333 0 0 0-1.333-1.333z\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/></svg>","house":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 14v-5.333a0.667 0.667 0 0 0-0.667-0.667h-2.667a0.667 0.667 0 0 0-0.667 0.667v5.333\"/><path d=\"M2 6.667a1.333 1.333 0 0 1 0.473-1.019l4.667-3.999a1.333 1.333 0 0 1 1.721 0l4.667 3.999A1.333 1.333 0 0 1 14 6.667v6a1.333 1.333 0 0 1-1.333 1.333H3.333a1.333 1.333 0 0 1-1.333-1.333z\"/></svg>","server":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"13.333\" height=\"5.333\" x=\"1.333\" y=\"1.333\" rx=\"1.333\" ry=\"1.333\"/><rect width=\"13.333\" height=\"5.333\" x=\"1.333\" y=\"9.333\" rx=\"1.333\" ry=\"1.333\"/><line x1=\"4\" x2=\"4.007\" y1=\"4\" y2=\"4\"/><line x1=\"4\" x2=\"4.007\" y1=\"12\" y2=\"12\"/></svg>","terminal":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><polyline points=\"2.667 11.333 6.667 7.333 2.667 3.333\"/><line x1=\"8\" x2=\"13.333\" y1=\"12.667\" y2=\"12.667\"/></svg>"};
+const ic = (n) => ICONS[n] || '';
+// O Oráculo: a figura (o desenho escolhido, "Só o visor"), em SVG, em quatro estados (esperando, lendo, falando,
+// contente), com uma cor de destaque; e o bloco onde ele fala: o rosto, um balão com o rabicho apontando para o rosto
+// e, embaixo, a vez da pessoa. O mesmo arquivo entra na importação e no menu, para o bloco ser um só.
+// Oraculo.svg(estado, tamanho) devolve o <svg>; o movimento é CSS (classes orc-), pequeno e lento, e para com
+// prefers-reduced-motion. Oraculo.bloco({...}) devolve o bloco; Oraculo.escrita(texto, k) devolve o texto com as k
+// primeiras letras à vista e o resto já ocupando o seu lugar (o balão não cresce enquanto ele escreve).
+// Os dois desenhos não escolhidos ficaram em src/oraculo-registro.js, que só oraculo-personagem.html carrega.
+(function (root) {
+  const A = '#7c9cff'; const L = '#56638f'; const F = '#131826';
+  const ESTADOS = ['esperando', 'lendo', 'falando', 'contente'];
+
+  // o do meio: só o visor dos robôs, de frente, sem corpo nem braços (quem faz o trabalho tem os dois)
+  function visor(e) {
+    const olhos = e === 'contente' ? `<path class="orc-olhos" d="M14.5 27q3.5-5.5 7 0M26.5 27q3.5-5.5 7 0" fill="none" stroke="${A}" stroke-width="2.4" stroke-linecap="round"/>`
+      : e === 'lendo' ? `<g class="orc-olhos" fill="${A}"><rect x="16" y="24.5" width="4" height="5" rx="2"/><rect x="28" y="24.5" width="4" height="5" rx="2"/></g>`
+      : `<g class="orc-olhos" fill="${A}"><rect x="16" y="${e === 'falando' ? 19.5 : 21}" width="4" height="8" rx="2"/><rect x="28" y="${e === 'falando' ? 19.5 : 21}" width="4" height="8" rx="2"/></g>`;
+    const boca = e === 'falando' ? `<rect class="orc-boca" x="19.5" y="32" width="9" height="2.4" rx="1.2" fill="${A}"/>` : '';
+    return ['0 0 48 48', `<g class="orc-corpo"><path d="M24 10.5V7" stroke="${L}" stroke-width="2" stroke-linecap="round"/><circle class="orc-antena" cx="24" cy="5.2" r="2.4" fill="${A}"/>
+      <rect x="6" y="11" width="36" height="30" rx="10" fill="${F}" stroke="${L}" stroke-width="2"/>${olhos}${boca}</g>`];
+  }
+
+  const DESENHOS = { visor };
+  function svg(estado = 'esperando', tamanho = 28, desenho = 'visor') {
+    const e = ESTADOS.includes(estado) ? estado : 'esperando';
+    const [vb, corpo] = (DESENHOS[desenho] || visor)(e);
+    return `<svg class="orc orc-d-${desenho} orc-${e}" data-illustration width="${tamanho}" height="${tamanho}" viewBox="${vb}" aria-hidden="true" focusable="false">${corpo}</svg>`;
+  }
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // `trecho` vira <code>; as letras depois da k-ésima ficam invisíveis, no lugar
+  function escrita(s, k = 1e9) {
+    let n = 0; let a = ''; let b = '';
+    for (const parte of String(s).split(/(`[^`]+`)/)) {
+      const code = parte.length > 2 && parte[0] === '`'; const t = code ? parte.slice(1, -1) : parte;
+      const ate = Math.max(0, Math.min(t.length, k - n)); n += t.length;
+      const w = (x) => (x ? (code ? `<code>${esc(x)}</code>` : esc(x)) : '');
+      a += w(t.slice(0, ate)); b += w(t.slice(ate));
+    }
+    return a + (b ? `<span class="h">${b}</span>` : '');
+  }
+  // o bloco, lido de cima para baixo: o rosto, o balão do que ele diz, e a conversa (a vez da pessoa).
+  // o: { estado, fala (HTML), antes (HTML: uma resposta pronta da pessoa, quando fechado), prontas [HTML], semIA,
+  //      g: null (fechado) | {} (aberto) | { p, pensando } | { p, r, falhou } (p e r já em HTML), marcar: { rotulo, attrs },
+  //      t: { perguntar, outra, deNovo, pensando, semIA, escreva, rotulo } }
+  // À vista ficam, no máximo, a última pergunta e a resposta dela.
+  function bloco(o) {
+    const t = o.t; const g = o.g; let conv;
+    const eu = (rot, attrs) => `<button type="button" class="bal eu" ${attrs}>${rot}</button>`;
+    const vaga = (rot, act) => `<button type="button" class="vaga" data-act="${act}" data-k="perguntar">${rot}</button>`;
+    if (!g) conv = (o.antes || '') + vaga(t.perguntar, 'perguntar');
+    else if (g.pensando) conv = `<p class="bal eu dito">${g.p}</p><div class="bal pensa"><p role="status">${t.pensando}</p></div>`;
+    else if (g.r) conv = `<p class="bal eu dito">${g.p}</p><div class="bal" data-act="resp-toda"><p class="orac-resp" id="resp" role="status">${g.r}</p></div>${o.marcar ? eu(o.marcar.rotulo, o.marcar.attrs) : ''}${vaga(g.falhou ? t.deNovo : t.outra, g.falhou ? 'de-novo' : 'perguntar')}`;
+    else conv = (o.prontas || []).map((p, i) => eu(p, `data-act="pronta" data-arg="${i}"`)).join('')
+      + (o.semIA ? `<p class="orac-sem">${t.semIA}</p>` : `<form id="f-perg"><input id="perg" data-k="perg" type="text" autocomplete="off" aria-label="${t.rotulo}" placeholder="${t.escreva}"></form>`);
+    return `<aside class="orac" aria-label="Oráculo"><span class="orac-face" id="orc">${svg(o.estado, 28)}</span><div class="bal rabo"><p class="orac-fala" role="status">${o.fala}</p></div><div class="orac-conv">${conv}</div></aside>`;
+  }
+
+  const CSS = `
+.orc { display: inline-block; flex: none; vertical-align: middle; overflow: visible; }
+.orc .orc-corpo, .orc .orc-olhos, .orc .orc-boca, .orc .orc-barra, .orc .orc-varre, .orc .orc-antena { transform-box: fill-box; transform-origin: center; }
+.orc-esperando .orc-corpo, .orc-falando .orc-corpo { animation: orc-respira 6s ease-in-out infinite; }
+.orc-esperando .orc-olhos, .orc-falando .orc-olhos { animation: orc-pisca 5.6s ease-in-out infinite; }
+.orc-lendo .orc-olhos { animation: orc-le 3.6s ease-in-out infinite; }
+.orc-lendo .orc-antena { animation: orc-pulso 2.8s ease-in-out infinite; }
+.orc-falando .orc-boca { animation: orc-fala 1.5s ease-in-out infinite; }
+.orc-contente .orc-corpo { animation: orc-aceno 5s ease-in-out infinite; }
+@keyframes orc-respira { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+@keyframes orc-pisca { 0%, 93%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.12); } }
+@keyframes orc-le { 0%, 100% { transform: translateX(-2.2px); } 62% { transform: translateX(2.2px); } 78% { transform: translateX(2.2px); } }
+@keyframes orc-pulso { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes orc-fala { 0%, 100% { transform: scaleX(.5); } 50% { transform: scaleX(1.1); } }
+@keyframes orc-aceno { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.4px); } }
+@media (prefers-reduced-motion: reduce) { .orc, .orc * { animation: none !important; } }
+/* a tela onde ele fala: a pergunta ocupa uma faixa de altura fixa (.cab), encostada nas opções, e a primeira opção
+   começa na mesma linha em todas as telas; por isso o rosto dele não muda de lugar de uma pergunta para a outra */
+.main:has(.col.q) { container-type: inline-size; padding-top: 0; padding-bottom: 0; }
+.col.q { max-width: 972px; margin: 0 auto; padding: 28px 0 16px; }
+.cab { display: flex; flex-direction: column; justify-content: flex-end; min-height: 120px; max-width: 620px; margin-bottom: 26px; }
+.col.q .cab h1 { margin: 0; }
+.col.q .cab .passo { margin: 0 0 10px; }
+.col.q .cab .depois { margin: 8px 0 0; }
+.col.q .cab .mudou { margin: 6px 0 0; }
+.par .acoes { margin-top: 28px; }
+/* o bloco: ao lado das opções, na altura da primeira; onde não cabe ao lado, acima delas, com o rosto à esquerda do balão */
+.par { display: grid; grid-template-columns: minmax(0, 620px) 320px; column-gap: 32px; align-items: start; }
+.orac { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.orac-face { display: flex; width: 28px; height: 28px; margin-bottom: 10px; }
+/* o balão: uma forma só, quieta. Um passo acima do fundo, borda fina em volta, sem sombra nem lado colorido */
+.bal { position: relative; margin: 0; padding: 9px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; color: #b4bac9; font-size: 13px; line-height: 1.5; text-align: left; }
+.bal p { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.bal code { padding: 0; border: 0; background: none; color: var(--text); white-space: normal; overflow-wrap: anywhere; }
+.bal .h { visibility: hidden; }
+.bal.rabo::before { content: ""; position: absolute; left: 8px; top: -6px; width: 10px; height: 10px; background: inherit; border: inherit; border-width: 1px 0 0 1px; border-radius: 2px 0 0 0; transform: rotate(45deg); }
+.bal.rabo.lado::before { left: -6px; top: 14px; border-width: 0 0 1px 1px; border-radius: 0 0 0 2px; }
+/* quando ele fala de onde mora, no pé da barra fina: o mesmo balão, com o rabicho apontando para o rosto da barra */
+.bal.dabarra { position: absolute; z-index: 4; left: 66px; bottom: 108px; transform: translateY(50%); max-width: 440px; }
+.bal.rabo.lado.dabarra::before { top: calc(50% - 5px); }
+/* a vez da pessoa: os balões dela ficam do lado direito; a vaga é uma resposta esperando ser escrita */
+.orac-conv { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.orac-conv > div.bal { flex: 1 1 100%; }
+.bal.pensa { color: var(--muted); }
+.bal.eu { flex: 0 1 auto; max-width: 100%; padding: 6px 12px; background: none; border-radius: 12px 12px 4px 12px; color: var(--muted); }
+button.bal.eu:hover { color: var(--text); border-color: #3a4152; }
+.bal.eu.dito { background: var(--panel-2); color: #b4bac9; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.vaga, .orac-conv form { flex: 1 1 100%; margin: 0; }
+.vaga, .orac-conv input { display: block; width: 100%; height: 34px; padding: 0 12px; background: none; border: 1px solid var(--border); border-radius: 12px 12px 4px 12px; color: var(--muted); font-size: 13px; text-align: left; }
+.vaga:hover { color: var(--text); border-color: #3a4152; }
+.orac-conv input { color: var(--text); background: var(--bg); }
+.orac-conv input::placeholder { color: var(--muted); }
+.orac-conv input:focus { outline: none; border-color: var(--accent); }
+.orac-sem { flex: 1 1 100%; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+@container (max-width: 980px) {
+  .col.q { max-width: 620px; padding: 12px 0 8px; }
+  .cab { min-height: 68px; margin-bottom: 14px; }
+  .col.q .cab h1 { font-size: 26px; }
+  .col.q .cab .depois { margin-top: 3px; font-size: 13px; line-height: 1.3; }
+  .par .acoes { margin-top: 16px; }
+  .par { grid-template-columns: minmax(0, 1fr); }
+  .orac { order: -1; grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; margin-bottom: 16px; min-height: 103px; }
+  .orac-face { margin: 6px 0 0; }
+  .orac > :not(.orac-face) { grid-column: 2; }
+  .orac > .bal.rabo::before { left: -6px; top: 14px; border-width: 0 0 1px 1px; border-radius: 0 0 0 2px; }
+  .vaga, .orac-conv form { flex: 0 0 320px; }
+}`;
+  if (typeof document !== 'undefined') { const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); }
+
+  const api = { svg, bloco, escrita, desenhos: DESENHOS, ESTADOS, COR: A, CSS };
+  if (typeof module === 'object' && module.exports) module.exports = api; else root.Oraculo = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+const fig = (e, t = 28) => Oraculo.svg(e, t);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const $ = (s, r = document) => r.querySelector(s);
+
+// as áreas: [id, nome, ícone, do projeto escolhido?, telas: [id, nome, ícone, ação principal, vazio: título, frase]]
+const AREAS = [
+  ['plan', 'Planejar', 'pencil', true, [
+    ['ideias', 'Ideias', 'inbox'],
+    ['documentos', 'Documentos', 'document', 'Novo documento', 'Nenhum documento ainda', 'A ideia vira um documento que todos leem antes de virar tarefa.'],
+    ['mockups', 'Mockups', 'app-window', 'Novo mockup', 'Nenhum mockup ainda', 'Desenhe uma tela antes de alguém escrever código.'],
+  ]],
+  ['build', 'Construir', 'code', true, [
+    ['backlog', 'Backlog', 'list-checks'],
+    ['roadmap', 'Roadmap', 'map'],
+    ['prs', 'Pull requests', 'pull-request', '', 'Nenhum pull request aberto', 'Quando a IA termina um trabalho, a mudança espera aqui até alguém olhar e aprovar.'],
+    ['versoes', 'Versões', 'tag', 'Nova versão', 'Nenhuma versão por sair', 'O que foi aprovado se junta aqui até virar a próxima versão.'],
+  ]],
+  ['ver', 'Entender', 'eye', true, [
+    ['importa', 'O que importa', 'crosshair'],
+    ['seguranca', 'Segurança', 'lock', 'Verificar de novo', '14 pontos de segurança', 'Os 2 mais importantes estão em O que importa.'],
+    ['qualidade', 'Qualidade', 'gauge', 'Analisar de novo', '31 pontos de qualidade', 'Nenhum pede pressa.'],
+    ['testes', 'Testes', 'circle-check', 'Analisar de novo', '214 testes, quase todos das telas', 'Os pagamentos quase não têm testes.'],
+    ['atividade', 'Atividade', 'users'],
+    ['mapa', 'Mapa do código', 'building', 'Atualizar o mapa', '1.812 arquivos em 9 partes', 'Cada parte do código é um bairro. Quanto mais alto o prédio, mais gente mexe nele.'],
+  ]],
+  ['proj', 'Projetos', 'folder', false, [
+    ['todos', 'Todos os projetos', 'folder'],
+    ['como', 'Como funciona', 'sliders'],
+    ['geral', 'Geral', 'info', '', 'Nome, pasta e repositório', '`acme/loja-web`, na branch `develop`.'],
+    ['avancado', 'Avançado', 'cog', '', 'Para quem quer mexer nos detalhes', 'Prévia local, verificações e remover o projeto.'],
+  ]],
+  ['auto', 'Automação', 'flow', false, [
+    ['execucoes', 'Execuções', 'circle-play'],
+    ['workflows', 'Workflows', 'route', 'Novo workflow', 'Os caminhos que a IA segue', 'Um para cada tipo de trabalho: novidade, correção, versão.'],
+    ['agentes', 'Agentes', 'bot', 'Novo agente', 'Quem faz cada passo', 'Quem escreve, quem revisa, quem testa, e o que cada um sabe fazer.'],
+    ['vigia', 'Vigília noturna', 'moon', 'Ligar para esta noite', 'A vigília está desligada', 'Ligada, a IA segue o Roadmap enquanto vocês dormem e conta de manhã como foi.'],
+    ['uso', 'Uso e desempenho', 'gauge', '', 'Nada gasto hoje', 'O gasto de cada dia e o tempo de cada trabalho, por projeto e por workflow.'],
+    ['regras', 'Regras e limites', 'sliders', '', 'Um trabalho por vez, sem limite de gasto', 'Quantos trabalhos rodam juntos e quanto a IA pode gastar por dia.'],
+  ]],
+  ['conf', 'Configurações', 'settings', false, [
+    ['geral', 'Geral', 'house'],
+    ['ia', 'IA e ferramentas', 'bot', '', 'Claude Code conduz os trabalhos', 'Também achei o GitHub CLI e o Git neste computador.'],
+    ['avisos', 'Avisos', 'bell', '', 'Os avisos chegam aqui no app', 'Dá para receber também no celular.'],
+    ['dados', 'Dados', 'server', '', 'Tudo fica neste computador', 'Em `~/craftorio`: os projetos, o histórico e o que a IA produziu.'],
+    ['avancado', 'Avançado', 'cog', '', 'Para quem quer mexer nos detalhes', 'Modo de simulação e telas ainda em teste.'],
+  ]],
+  // do computador inteiro, não de um projeto: um ícone no pé da barra fina, sem menu ao lado
+  ['term', 'Terminais', 'terminal', false, []],
+];
+const area = (id) => AREAS.find((a) => a[0] === id);
+const PROJ_SUB = ['como', 'geral', 'avancado']; // em Projetos: as telas do projeto escolhido
+
+// os projetos de exemplo, os mesmos da importação
+const PROJETOS = [
+  { nome: 'loja-web', repo: 'acme/loja-web', est: { plan: '2 ideias', build: '2 no Roadmap', ver: '3 coisas importantes' },
+    rec: 2, porque: 'Vi 4 pessoas, e as mudanças entram pela `develop`.', auto: [2, 'Foi o que vi em `.github/workflows/deploy.yml`.'],
+    partes: [['Pagamentos', 'api/pagamentos/', 'pagamentos'], ['Login e senhas', 'api/auth/', 'login'], ['Migrações do banco', 'api/migrations/', 'migrações'], ['Infraestrutura', 'infra/', 'infraestrutura']],
+    pergunta: ['Com `pytest`, na pasta `api/`', 'Com `make test`', 'A API não tem testes'],
+    e: { como: 2, main: 2, quando: 0, teste: true, cuid: [true, true, true, true], decide: 0, resp: 0 } },
+  { nome: 'api-pedidos', repo: 'acme/api-pedidos', est: { plan: 'Nenhuma ideia', build: '1 no Roadmap', ver: 'Tudo em ordem' },
+    rec: 1, porque: 'Vi 3 pessoas, e as mudanças entram direto pela `main`.', auto: [1, 'Foi o que vi em `.github/workflows/staging.yml`.'],
+    partes: [['Login e senhas', 'auth/', 'login'], ['Migrações do banco', 'migrations/', 'migrações']],
+    e: { como: 1, main: 1, quando: 0, teste: false, cuid: [true, true], decide: 0, resp: 0 } },
+];
+const E0 = JSON.stringify(PROJETOS.map((p) => p.e));
+const ANALISE = [
+  ['Segurança', 'Procurando senhas e falhas conhecidas', '14 pontos, 2 importantes'],
+  ['Qualidade', 'Lendo o código parte por parte', '31 pontos'],
+  ['Testes', 'Vendo o que os testes protegem', '214 testes'],
+  ['Mapa do código', 'Desenhando o mapa', '1.812 arquivos'],
+];
+const TRES = [
+  ['Segurança', 'A senha do banco de dados está escrita no código.', 'Quem abre o repositório consegue ler, em `api/settings.py`.', 'Tirar a senha do banco do código'],
+  ['Segurança', 'O login usa uma biblioteca com uma falha conhecida.', 'Atualizar a biblioteca resolve.', 'Atualizar a biblioteca de login'],
+  ['Qualidade', 'O cálculo do frete está repetido em três lugares.', 'Juntar num só evita que um mude e os outros não.', 'Juntar o cálculo do frete num lugar só', 'Refatorar'],
+];
+// o que o Oráculo diz em "O que importa": o que entendeu e por onde começaria; e as perguntas prontas dali
+const ORAC = { fala: 'O loja-web é uma loja de roupas com pagamento online. A API é a parte mais frágil: eu começaria pela senha do banco.',
+  perguntas: [['Por que começar pela senha?', 'Porque quem abre o repositório já consegue ler a senha, hoje. As outras podem dar problema; esta já é um.'],
+    ['O que é refatorar?', 'É reorganizar o código sem mudar o que ele faz. Os testes mostram que nada quebrou.'],
+    ['O que acontece quando eu clico?', 'Eu crio a tarefa, ponho em primeiro no Roadmap e a IA começa. Nada entra sem a aprovação de vocês.']],
+  ativar: { fala: 'Depois de ativar, eu leio o código a fundo e te aviso.',
+    perguntas: [['O que acontece depois de ativar?', 'Leio o código a fundo, o que leva alguns minutos, e aviso do que achei. Nada no projeto muda sozinho.'], ['Posso mudar isso depois?', 'Pode: tudo isto fica em Projetos › Como funciona, e você muda quando quiser.']] },
+  naoSei: 'Isso eu ainda não sei dizer. O que sei deste projeto está nesta tela.' };
+// o bloco dele (src/oraculo.js): o que diz, as perguntas prontas da tela e, no máximo, a última pergunta com a resposta
+const T_ORAC = { perguntar: 'Perguntar ao Oráculo', outra: 'Outra pergunta', deNovo: 'Tentar de novo', pensando: 'Pensando…', semIA: '', escreva: 'Escreva a sua pergunta', rotulo: 'Sua pergunta ao Oráculo' };
+const oracDe = () => (S.momento === 'ativar' ? ORAC.ativar : ORAC);
+const bloco = () => { const g = S.perg; const o = oracDe();
+  return Oraculo.bloco({ estado: g && g.pensando ? 'lendo' : g && g.r && g.k < g.r.length ? 'falando' : 'esperando', fala: fmt(o.fala), prontas: o.perguntas.map(([q]) => esc(q)), t: T_ORAC,
+    g: g && g.p != null ? { ...g, p: esc(g.p), r: g.r && Oraculo.escrita(g.r, g.k ?? 1e9) } : g }); };
+// a resposta é escrita no mesmo passo da apresentação da importação (window.mock.letra); um clique no balão mostra tudo
+function responder(g) {
+  S.perg = g;
+  if (window.mock.escreve && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    g.k = 0;
+    const id = setInterval(() => { if (S.perg !== g || g.k >= g.r.length) { clearInterval(id); if (S.perg === g) desenhar(); return; } g.k += 1; const e = $('#resp'); if (e) e.innerHTML = Oraculo.escrita(g.r, g.k); }, window.mock.letra);
+  }
+  desenhar('perguntar');
+}
+// a atividade do time, sem números por pessoa: [agora: título, detalhe], [o quê, quanto, detalhe]
+const ATIV = [
+  { agora: ['3 pull requests esperando alguém olhar', 'O mais antigo está aberto há 2 dias.'], l: [['Pull requests abertos', '18'], ['Pull requests fechados', '16'], ['Comentários', '64', 'Uns 4 por pull request.'], ['Tempo que um pull request fica aberto', '1 dia e meio', 'A metade fecha antes disso.'], ['Entradas na `main`', '4', 'Feitas por Ana e Rui, a cada versão.']] },
+  { agora: ['1 pull request esperando alguém olhar', 'Aberto há 2 horas.'], l: [['Pull requests abertos', '9'], ['Pull requests fechados', '9'], ['Comentários', '21', 'Uns 2 por pull request.'], ['Tempo que um pull request fica aberto', '6 horas', 'A metade fecha antes disso.'], ['Entradas na `main`', '9', 'Feitas por Bia, Caio e Davi.']] },
+];
+const PASSOS = ['Entender', 'Corrigir', 'Testar', 'Revisar', 'Pull request'];
+const IDEIAS = [['Cupom de desconto por tempo limitado', 'Nova'], ['Avisar por e-mail quando o pedido sair', 'Virou documento']];
+// o Backlog de cada projeto: [o que há para fazer, número no GitHub, está no Roadmap?]
+const BACKLOG = {
+  0: [['Cupom de desconto não entra no carrinho', '#231', true], ['A página do pedido demora para abrir', '#228', true], ['Mostrar o prazo de entrega no carrinho', '#226'], ['Traduzir a página de ajuda', '#219']],
+  1: [['Avisar quando o estoque acabar', '#81', true], ['Paginar a lista de pedidos', '#79']],
+};
+const TERMINAIS = [['~/craftorio/loja-web', 'loja-web · aberto há 20 minutos'], ['~/craftorio/api-pedidos', 'api-pedidos · aberto ontem'], ['~/notas', 'Fora dos projetos · aberto ontem']];
+
+// momento: ativar (a última tela da importação) ou app. analise: nao | rodando | pronta | vista. arrumou: índices de TRES.
+const S = { momento: 'ativar', volta: 'importa', area: 'ver', tela: { plan: 'ideias', build: 'backlog', ver: 'importa', proj: 'todos', auto: 'execucoes', conf: 'geral' }, aberta: null, proj: 0, analise: 'nao', lido: 0, aviso: false, adiado: false, arrumou: [], run: false, pop: null, perg: null, balao: false };
+const P = () => PROJETOS[S.proj];
+const temAnalise = () => S.proj === 0 && (S.analise === 'pronta' || S.analise === 'vista');
+let relogio = null;
+
+// ---- as telas ----
+const head = (titulo, escopo, acao = '', volta = '') => `<header class="head">${volta ? `<button type="button" class="icon-btn" data-act="tela" data-arg="${volta}" data-k="volta" aria-label="Voltar">${ic('arrow-left')}</button>` : ''}<div class="title">${esc(titulo)}${escopo ? ` <span>· ${esc(escopo)}</span>` : ''}</div><span class="sp"></span>${acao}</header>`;
+const principal = (t, act = 'nada') => (t ? `<button type="button" class="btn primary" data-act="${act}">${ic('plus')}${esc(t)}</button>` : '');
+const acaoDe = (t) => (t ? `<button type="button" class="btn${/^(Novo|Nova)/.test(t) ? ' primary' : ''}" data-act="nada">${/^(Novo|Nova)/.test(t) ? ic('plus') : ''}${esc(t)}</button>` : '');
+const vazio = (t, d) => `<div class="pagina meio"><div class="vazio"><b>${fmt(t)}</b><p>${fmt(d)}</p></div></div>`;
+
+function telaImporta() {
+  const p = P();
+  if (S.proj === 0 && S.analise === 'rodando') {
+    return `${head('O que importa', p.nome)}<div class="main"><div class="col"><span class="conhecendo">${fig('lendo', 40)}</span><h1>Estou conhecendo ${esc(p.nome)} a fundo</h1><p class="depois">Leva uns dez minutos. Pode passear: eu aviso quando terminar.</p>
+      <ul class="lista lendo">${ANALISE.map(([t, lendo, achou], i) => (i < S.lido ? `<li>${ic('check')}<span>${t}</span><span class="achado">${achou}</span></li>` : i === S.lido ? `<li><span class="gira"></span><span>${t}</span><span class="achado">${lendo}</span></li>` : `<li data-e="espera"><span class="espera"></span><span>${t}</span><span></span></li>`)).join('')}</ul></div></div>`;
+  }
+  if (!temAnalise()) return `${head('O que importa', p.nome, acaoDe('Analisar de novo'))}<div class="main"><div class="col"><h1>Tudo em ordem em ${esc(p.nome)}</h1><p class="depois">Olhei a segurança, a qualidade e os testes ontem. Nada pede atenção agora.</p></div></div>`;
+  const falta = TRES.length - S.arrumou.length; const primeiro = TRES.findIndex((_, i) => !S.arrumou.includes(i));
+  const h1 = S.arrumou.length === 0 ? 'Três coisas pedem atenção' : falta === 0 ? 'As três já estão sendo arrumadas' : falta === 1 ? 'Duas já estão sendo arrumadas' : 'Uma já está sendo arrumada';
+  const item = ([, frase, mais, , botao], i) => (S.arrumou.includes(i)
+    ? `<li><div><span class="nota feito">${ic('check')}A IA já começou</span>${fmt(frase)}<span class="mais">${i === S.arrumou[0] ? 'É a primeira do Roadmap.' : 'Está no Roadmap, em seguida.'}</span></div><button type="button" class="btn" data-act="acompanhar" data-arg="${i}" data-k="ac${i}">Acompanhar</button></li>`
+    : `<li><div>${fmt(frase)}<span class="mais">${fmt(mais)}</span></div><button type="button" class="btn${i === primeiro && S.arrumou.length === 0 ? ' primary' : ''}" data-act="arrumar" data-arg="${i}">${botao || 'Arrumar agora'}</button></li>`);
+  const grupo = (nome) => `<p class="grupo" id="g-${nome}">${nome}</p><ul class="lista tres" aria-labelledby="g-${nome}">${TRES.map((t, i) => (t[0] === nome ? item(t, i) : '')).join('')}</ul>`;
+  return `${head('O que importa', p.nome)}<div class="main"><div class="col importa q"><div class="cab"><h1>${h1}</h1></div>
+    <div class="par"><div>${grupo('Segurança')}${grupo('Qualidade')}
+    <button type="button" class="quiet rodape" data-act="tela" data-arg="seguranca">Ver os outros 12 pontos de segurança</button><button type="button" class="quiet rodape" data-act="tela" data-arg="qualidade">Ver as outras 30 sugestões de qualidade</button></div>${bloco()}</div></div></div>`;
+}
+// Atividade: o que o time fez com os pull requests, do time inteiro
+function telaAtividade() {
+  const a = ATIV[S.proj];
+  return `${head('Atividade', P().nome)}<div class="pagina"><p class="grupo" id="g-ag">Agora</p><ul class="linhas" aria-labelledby="g-ag"><li><div class="t">${a.agora[0]}<small>${a.agora[1]}</small></div></li></ul>
+    <p class="grupo" id="g-30">Nos últimos 30 dias</p><ul class="linhas" aria-labelledby="g-30">${a.l.map(([t, v, d]) => `<li><div class="t">${fmt(t)}${d ? `<small>${d}</small>` : ''}</div><span class="val">${v}</span></li>`).join('')}</ul>
+    <p class="pe-nota">Do time inteiro, sem números por pessoa.</p></div>`;
+}
+
+// o que a IA está fazendo agora neste projeto: [o que é, índice em TRES]
+const rodando = () => (S.proj === 0 ? S.arrumou.map((i) => [TRES[i][3], i]) : []);
+// Backlog: a lista do que há para fazer
+function telaBacklog() {
+  return `${head('Backlog', P().nome, principal('Nova tarefa'))}<div class="pagina"><ul class="linhas">
+    ${rodando().map(([t]) => `<li><div class="t">${esc(t)}<small>Criada agora</small></div><span class="est"><span class="gira"></span>Rodando</span></li>`).join('')}
+    ${BACKLOG[S.proj].map(([t, n, r]) => `<li><div class="t">${esc(t)}<small>${n} no GitHub</small></div>${r ? '<span class="est">No Roadmap</span>' : '<button type="button" class="quiet" data-act="nada">Pôr no Roadmap</button>'}</li>`).join('')}</ul></div>`;
+}
+// Roadmap: a ordem em que roda, com o que roda agora
+function telaRoadmap() {
+  const r = rodando();
+  return `${head('Roadmap', P().nome)}<div class="pagina"><p class="grupo" id="g-agora">Rodando agora</p><ul class="linhas" aria-labelledby="g-agora">
+    ${r.length ? r.map(([t, i]) => `<li><div class="t">${esc(t)}<small>Passo 1 de 5 · ${PASSOS[0]}</small></div><button type="button" class="btn" data-act="acompanhar" data-arg="${i}">Acompanhar</button></li>`).join('')
+    : '<li><div class="t quieta">Nada rodando</div><button type="button" class="btn" data-act="nada">Começar</button></li>'}</ul>
+    <p class="grupo" id="g-seguida">Em seguida</p><ol class="linhas ordem" aria-labelledby="g-seguida">${BACKLOG[S.proj].filter((x) => x[2]).map(([t, n], k) => `<li><span class="n">${k + 1}</span><div class="t">${esc(t)}<small>${n} no GitHub</small></div></li>`).join('')}</ol></div>`;
+}
+function telaTerminais() {
+  return `${head('Terminais', 'neste computador', principal('Novo terminal'))}<div class="pagina"><ul class="linhas">${TERMINAIS.map(([p, d]) => `<li><div class="t"><code>${esc(p)}</code><small>${esc(d)}</small></div><button type="button" class="quiet" data-act="nada">Abrir</button></li>`).join('')}</ul></div>`;
+}
+function telaRun() {
+  const t = TRES[S.run === false ? 0 : S.run];
+  return `${head(t[3], P().nome, '<button type="button" class="quiet" data-act="nada">Parar</button>', S.volta)}<div class="main"><div class="col alto">
+    <ol class="passos">${PASSOS.map((n, i) => `<li${i === 0 ? ' aria-current="step"' : ''}>${i === 0 ? '<span class="gira"></span>' : '<span class="espera"></span>'}${n}</li>`).join('')}</ol>
+    <div class="fala"><span class="nota">IA · agora</span>${t === TRES[0] ? fmt('Achei a senha em `api/settings.py`, na linha 42. Vou tirá-la do código e passar a ler de uma variável de ambiente.') : fmt('Comecei pelo que já existe, para não mudar o que funciona.')}</div>
+    <div class="fala"><span class="nota">IA · agora</span>${t === TRES[0] ? 'A senha antiga continua no histórico do repositório. Trocar a senha no banco é com vocês: eu lembro no final.' : 'Quando terminar, a mudança espera a aprovação de vocês em Pull requests.'}</div>
+  </div></div>`;
+}
+function telaIdeias() {
+  const l = S.proj === 0 ? IDEIAS : [];
+  return `${head('Ideias', P().nome)}<div class="pagina"><form class="campo"><input type="text" placeholder="Escreva uma ideia, do jeito que vier" aria-label="Nova ideia"><button type="button" class="btn primary" data-act="nada">Guardar</button></form>
+    <ul class="linhas">${l.map(([t, e]) => `<li><div class="t">${esc(t)}</div><span class="est">${e}</span></li>`).join('')}</ul></div>`;
+}
+function telaProjetos() {
+  return `${head('Todos os projetos', '', principal('Novo projeto'))}<div class="pagina"><div class="cartoes">${PROJETOS.map((p, i) => `<button type="button" class="cartao" data-act="abrir" data-arg="${i}"><span class="nome">${ic('mark-github')}${esc(p.nome)}</span><span class="repo">${esc(p.repo)}</span>
+    <span class="pe">${i === 0 && S.analise === 'rodando' ? '<span class="gira"></span>Analisando o código' : (i === 0 ? '3 coisas importantes' : '<span class="ponto"></span>Tudo em ordem')}</span></button>`).join('')}</div></div>`;
+}
+// as escolhas do projeto: [id, o nome da escolha, o valor em poucas palavras]
+function escolhas() {
+  const p = P(); const e = p.e; const m = p.partes.filter((x, i) => e.cuid[i]).map((x) => x[2]);
+  const onde = m.length === 0 ? 'Em nenhuma parte' : m.length === 1 ? m[0] : m.length === 2 ? `${m[0]} e ${m[1]}` : `${m[0]}, ${m[1]} e mais ${m.length - 2}`;
+  return [
+    ['como', 'Como vocês trabalham', ['Sozinho, direto na `main`', 'Em time, com a `main`', 'Em time, com `develop` e `main`'][e.como]],
+    ['main', 'Quando algo entra na `main`', ['Nada acontece', 'Vai para um ambiente de teste', 'Vai direto para os clientes'][e.main]],
+    ['versao', 'Quando sai uma versão', ['Quando você decidir', 'A cada mudança que entra', 'Toda sexta-feira'][e.quando] + (e.teste ? ', com versão de teste antes' : '')],
+    ['cuidado', 'Onde a IA pergunta antes', onde.replace(/^[a-zà-ú]/, (c) => c.toUpperCase())],
+    ['decide', 'Quanto a IA decide sozinha', ['Espera aprovação', 'Só chama na dúvida', 'Segue sozinha'][e.decide]],
+    ...(p.pergunta ? [['resp', 'Os testes da API', p.pergunta[e.resp]]] : []),
+  ];
+}
+// as opções de uma escolha, nos cartões da importação: [título, o que quer dizer, a razão da recomendação, nome técnico]
+function opcoes(id) {
+  const p = P(); const e = p.e; const t = e.como === 2 ? 'develop' : 'main'; const cli = e.main === 2; const solo = e.como === 0;
+  const radio = (campo, l) => l.map((o, i) => (o ? `<button type="button" class="op" role="radio" aria-checked="${e[campo] === i}" data-act="op" data-arg="${campo}:${i}" data-k="op-${campo}-${i}"><span class="bola"></span><span>${fmt(o[0])}</span><span class="nota">${o[3] || ''}</span>${o[1] ? `<span class="porque">${fmt(o[1])}</span>` : ''}${o[2] ? `<span class="rec">${fmt(o[2])}</span>` : ''}</button>` : '')).join('');
+  const marca = (on, tit, pasta, arg) => `<button type="button" class="op marca" role="checkbox" aria-checked="${on}" data-act="op" data-arg="${arg}" data-k="op-${arg}"><span class="caixa">${ic('check')}</span><span>${tit}</span><span class="pasta">${esc(pasta)}</span></button>`;
+  const rec = (i, l) => l.map((o, k) => (o && k === i ? [o[0], o[1], `Recomendado. ${p.porque}`, o[3]] : o));
+  const junta = solo ? `Se os testes passam, a IA junta na \`${t}\`` : `Depois de aprovada, a IA junta na \`${t}\``;
+  if (id === 'como') return radio('como', rec(p.rec, [['Trabalho sozinho', 'Tudo vai direto para a `main`.'], ['Em time, com a `main`', 'Cada mudança vira um pull request: alguém olha e aprova antes de entrar na `main`.', '', 'GitHub Flow'], ['Em time, com `develop` e `main`', 'As mudanças aprovadas entram na `develop`. A versão leva para a `main`.', '', 'Git Flow']]));
+  if (id === 'main') return radio('main', ['Nada', 'Vai para um ambiente de teste', 'Vai direto para os clientes'].map((o, i) => [o, '', i === p.auto[0] ? p.auto[1] : '']));
+  if (id === 'versao') return radio('quando', [['Quando eu decidir', '', cli ? 'Recomendado. Nada chega aos clientes sem você pedir.' : 'Recomendado. Nada sai sem você pedir.'], e.como === 2 ? null : ['A cada mudança que entra'], ['Em data fixa', '', '', 'Toda sexta-feira']]) + marca(e.teste, 'Publicar uma versão de teste antes da final', '', 'teste');
+  if (id === 'cuidado') return p.partes.map(([n, pasta], i) => marca(e.cuid[i], n, pasta, `cuid:${i}`)).join('');
+  if (id === 'decide') return radio('decide', [['Me mostra antes de juntar', solo ? `Nada entra na \`${t}\` sem o seu sim.` : `A IA mostra a mudança e espera. Quem junta na \`${t}\` é uma pessoa.`, cli && t === 'main' ? 'Recomendado. O que entra na `main` vai direto para os clientes.' : 'Recomendado para quem está começando. Dá para soltar mais depois.'], ['Só me chama na dúvida', `${junta}. Na dúvida, pergunta.`], ['Segue sozinha', `${junta}. Só pergunta nas partes marcadas.`]]);
+  return radio('resp', p.pergunta.map((o, i) => [o, '', i === 0 ? 'Recomendado. Achei o pytest na lista do que a API usa.' : '']));
+}
+// uma linha por escolha; aberta, mostra as opções e a razão da recomendação
+const linhas = (abre) => `<ul class="escolhas">${escolhas().map(([id, n, v]) => { const on = abre && S.aberta === id; return `<li><button type="button" class="escolha" data-act="${abre ? 'esc' : 'nada'}" data-arg="${id}" data-k="e-${id}"${abre ? ` aria-expanded="${on}"` : ''}><span><small>${fmt(n)}</small>${fmt(v)}</span>${on ? ic('chevron-down') : ic('chevron-right')}</button>${on ? `<div class="ops" role="group" aria-label="${esc(n.replace(/`/g, ''))}">${opcoes(id)}</div>` : ''}</li>`; }).join('')}</ul>`;
+function telaComo() {
+  return `${head('Como funciona', P().nome)}<div class="main"><div class="col como">${linhas(true)}</div></div>`;
+}
+function telaExecucoes() {
+  const l = [...S.arrumou.map((i) => [TRES[i][3], 'loja-web', 'Rodando · passo 1 de 5', i]), ['Exportar os pedidos em CSV', 'api-pedidos', 'Esperando sua aprovação'], ['Corrigir o total do frete', 'api-pedidos', 'Terminou ontem']];
+  return `${head('Execuções', 'todos os projetos')}<div class="pagina"><ul class="linhas">${l.map(([t, p, e, i]) => `<li><div class="t">${esc(t)}<small>${p}</small></div><span class="est">${i !== undefined ? '<span class="gira"></span>' : ''}${e}</span></li>`).join('')}</ul></div>`;
+}
+function telaConfGeral() {
+  const l = [['Idioma', 'Português (Brasil)'], ['Onde ficam os projetos', '~/craftorio'], ['Ditado por voz', 'Desligado']];
+  return `${head('Geral', 'neste computador')}<div class="main"><div class="col"><ul class="lista frases">${l.map(([n, v]) => `<li><div><span class="nota">${n}</span>${v}</div><button type="button" class="quiet" data-act="nada">Mudar</button></li>`).join('')}</ul></div></div>`;
+}
+const TELAS = { 'ver/importa': telaImporta, 'ver/atividade': telaAtividade, 'build/backlog': telaBacklog, 'build/roadmap': telaRoadmap, 'plan/ideias': telaIdeias, 'proj/todos': telaProjetos, 'proj/como': telaComo, 'auto/execucoes': telaExecucoes, 'conf/geral': telaConfGeral };
+const ESCOPO = { proj: () => P().nome, auto: () => 'todos os projetos', conf: () => 'neste computador' };
+
+function tela() {
+  const a = area(S.area); const id = S.tela[S.area];
+  if (a[0] === 'term') return telaTerminais();
+  if (id === 'run') return telaRun();
+  if (TELAS[`${a[0]}/${id}`]) return TELAS[`${a[0]}/${id}`]();
+  const [, nome, , acao, t, d] = a[4].find((x) => x[0] === id);
+  const escopo = a[3] ? P().nome : ESCOPO[a[0]]();
+  if (a[0] === 'ver' && !temAnalise()) return `${head(nome, escopo)}${S.proj === 0 ? vazio('Ainda estou analisando', 'Aviso quando terminar.') : vazio('Tudo em ordem', 'Nada pede atenção agora.')}`;
+  if (a[0] === 'build' && id === 'prs' && S.proj === 1) return `${head(nome, escopo)}<div class="pagina"><ul class="linhas"><li><div class="t">Exportar os pedidos em CSV<small>Os testes passaram · aberto há 2 horas</small></div><button type="button" class="btn" data-act="nada">Revisar</button></li></ul></div>`;
+  return `${head(nome, escopo, acaoDe(acao))}${vazio(t, d)}`;
+}
+
+function sub() {
+  const a = area(S.area); const atual = S.tela[S.area] === 'run' ? S.volta : S.tela[S.area];
+  const item = ([id, nome, icone]) => `<button type="button" class="item" data-act="tela" data-arg="${id}" data-k="t-${id}"${id === atual ? ' aria-current="page"' : ''}>${ic(icone)}${nome}</button>`;
+  const sel = a[3] ? `<div class="sel"><button type="button" data-act="pop" data-arg="sel" data-k="sel" aria-haspopup="listbox" aria-expanded="${S.pop === 'sel'}" aria-label="Projeto: ${esc(P().nome)}. Trocar de projeto">${ic('folder')}<span>${esc(P().nome)}</span>${ic('chevron-down')}</button>
+    ${S.pop === 'sel' ? `<div class="pop" role="listbox" aria-label="Projetos"><div class="tit">Trocar de projeto</div>${PROJETOS.map((p, i) => `<button type="button" class="lin" role="option" aria-selected="${i === S.proj}" data-act="proj" data-arg="${i}"><span><b>${esc(p.nome)}</b><small>${estado(i, a[0])}</small></span>${i === S.proj ? ic('check') : '<span></span>'}</button>`).join('')}</div>` : ''}</div>` : '';
+  const itens = a[0] === 'proj'
+    ? `${item(a[4][0])}<div class="grupo">${esc(P().nome)}</div>${a[4].slice(1).map(item).join('')}`
+    : a[4].map(item).join('');
+  return `<nav class="sub" aria-label="${a[1]}"><h2>${a[1]}</h2>${sel}${itens}</nav>`;
+}
+function estado(i, a) {
+  if (i === 0 && a === 'ver') return S.analise === 'rodando' ? 'Analisando o código' : S.arrumou.length ? `${S.arrumou.length} de 3 sendo arrumadas` : '3 coisas importantes';
+  if (i === 0 && a === 'build' && S.arrumou.length) return `${S.arrumou.length} rodando, 2 em seguida`;
+  return PROJETOS[i].est[a];
+}
+
+function trilho() {
+  const b = ([id, nome, icone]) => `<button type="button" data-act="area" data-arg="${id}" data-k="a-${id}" aria-label="${nome}"${id === S.area ? ' aria-current="true"' : ''}>${ic(icone)}${id === 'ver' && S.analise === 'rodando' && S.area !== 'ver' ? '<span class="gira"></span>' : ''}</button>`;
+  const pendente = S.analise === 'pronta' && S.adiado;
+  return `<nav class="trilho" aria-label="Áreas">${AREAS.slice(0, 5).map(b).join('')}<span class="sp"></span>${b(AREAS[6])}
+    <button type="button" data-act="pop" data-arg="assist" data-k="assist" aria-label="Oráculo" aria-haspopup="true" aria-expanded="${S.pop === 'assist'}">${fig(S.balao ? 'contente' : S.aviso || S.pop === 'assist' ? 'falando' : S.analise === 'rodando' ? 'lendo' : 'esperando', 22)}</button>
+    <button type="button" data-act="pop" data-arg="avisos" data-k="sino" aria-label="Avisos${pendente ? ': 1 novo' : ''}" aria-haspopup="true" aria-expanded="${S.pop === 'avisos'}">${ic('bell')}${pendente ? '<span class="sinal"></span>' : ''}</button>${b(AREAS[5])}</nav>`;
+}
+const avisos = () => (S.pop === 'assist' ? `<div class="pop assist" role="dialog" aria-label="Oráculo"><div class="bal rabo lado"><p>Pergunte sobre os seus projetos. Eu leio tudo e não mudo nada sem o seu clique.</p></div><form class="orac-conv"><input type="text" data-k="pergunta" placeholder="Escreva a sua pergunta" aria-label="Sua pergunta ao Oráculo"></form></div>` : S.pop !== 'avisos' ? '' : `<div class="pop avisos" role="dialog" aria-label="Avisos"><div class="tit">Avisos</div>${S.analise === 'pronta' || S.analise === 'vista'
+  ? '<button type="button" class="lin so" data-act="ver"><span><b>Terminei de ler o loja-web</b><small>Achei três coisas que pedem atenção.</small></span></button>' : '<div class="nada">Nenhum aviso por enquanto.</div>'}</div>`);
+const aviso = () => (S.aviso ? `<div class="bal rabo lado dabarra aviso" role="status"><div><b>Terminei de ler o loja-web</b><small>Achei três coisas que pedem atenção.</small></div><button type="button" class="btn primary" data-act="ver" data-k="ver">Ver agora</button><button type="button" class="quiet" data-act="depois">Depois</button></div>` : '');
+
+function telaAtivar() {
+  return `<div class="tela"><header class="head"><button type="button" class="icon-btn" style="margin-left:0" data-act="nada" aria-label="Voltar">${ic('arrow-left')}</button><div class="title">Novo projeto <span>· loja-web</span></div><span class="sp"></span><div class="onde" aria-label="Último passo">${'<i></i>'.repeat(7)}<i class="a"></i><span>Último passo</span></div></header>
+    <div class="main"><div class="col q"><div class="cab"><h1>Tudo certo?</h1></div><div class="par"><div>${linhas(false)}
+    <div class="acoes"><button type="button" class="btn primary" data-act="ativar" data-k="ativar">Ativar projeto</button></div></div>${bloco()}</div></div></div></div>`;
+}
+
+const MOMENTOS = [['ativar', 'Ativar'], ['analisando', 'Analisando'], ['passeando', 'Passeando'], ['aviso', 'Aviso'], ['importa', 'O que importa'], ['arrumando', 'Arrumar agora'], ['execucao', 'Execução']];
+function desenhar(foco) {
+  const k = foco || document.activeElement?.dataset?.k;
+  $('#app').innerHTML = S.momento === 'ativar' ? telaAtivar() : `${trilho()}${S.area === 'term' ? '' : sub()}<div class="tela">${tela()}</div>${aviso()}${avisos()}${S.balao ? '<div class="bal rabo lado dabarra" role="status">O loja-web está ativo. Eu fico aqui: é só chamar.</div>' : ''}`;
+  $('#momentos').innerHTML = MOMENTOS.map(([m, r]) => `<button type="button" data-m="${m}" aria-current="${S.marca === m}">${r}</button>`).join('');
+  if (k) $(`[data-k="${k}"]`)?.focus();
+}
+
+// a análise corre no fundo, uma linha por vez, e avisa no fim
+function analisar() {
+  clearTimeout(relogio);
+  if (S.analise !== 'rodando') return;
+  relogio = setTimeout(() => {
+    S.lido += 1;
+    if (S.lido >= ANALISE.length) { S.analise = 'pronta'; S.aviso = true; S.marca = 'aviso'; desenhar(); return; }
+    desenhar(); analisar();
+  }, window.mock.tempo);
+}
+function ver() { S.aviso = false; S.adiado = false; S.pop = null; S.analise = 'vista'; S.proj = 0; S.area = 'ver'; S.tela.ver = 'importa'; S.marca = 'importa'; }
+
+function momento(m) {
+  clearTimeout(relogio);
+  Object.assign(S, { momento: m === 'ativar' ? 'ativar' : 'app', marca: m, area: 'ver', proj: 0, analise: 'nao', lido: 0, aviso: false, adiado: false, arrumou: [], run: false, pop: null, perg: null, balao: false });
+  JSON.parse(E0).forEach((e, i) => { PROJETOS[i].e = e; });
+  S.aberta = null; Object.assign(S.tela, { plan: 'ideias', build: 'backlog', ver: 'importa', proj: 'todos', auto: 'execucoes', conf: 'geral' });
+  if (m === 'analisando') { S.analise = 'rodando'; }
+  if (m === 'passeando') { S.analise = 'rodando'; S.lido = 2; S.area = 'build'; }
+  if (m === 'aviso') { S.analise = 'pronta'; S.lido = 4; S.aviso = true; S.area = 'build'; }
+  if (m === 'importa') { S.analise = 'vista'; }
+  if (m === 'arrumando') { S.analise = 'vista'; S.arrumou = [0]; }
+  if (m === 'execucao') { S.analise = 'vista'; S.arrumou = [0]; S.run = 0; S.volta = 'importa'; S.tela.ver = 'run'; }
+  desenhar(); analisar();
+}
+
+document.addEventListener('click', (e) => {
+  const m = e.target.closest('#momentos [data-m]');
+  if (m) return momento(m.dataset.m);
+  const b = e.target.closest('[data-act]');
+  if (!b) { if (S.pop) { S.pop = null; desenhar(); } return; }
+  const { act, arg } = b.dataset; let foco;
+  if (act !== 'pop') S.pop = null;
+  S.balao = false;
+  if (act === 'perguntar') { S.perg = {}; return desenhar('perg'); }
+  if (act === 'pronta') { const [q, r] = oracDe().perguntas[arg]; return responder({ p: q, r }); }
+  if (act === 'resp-toda') { if (S.perg && S.perg.k < S.perg.r.length) { S.perg.k = 1e9; desenhar(); } return; }
+  if (act !== 'arrumar' && act !== 'acompanhar') S.perg = null;
+  if (act === 'ativar') { S.balao = true; S.momento = 'app'; S.marca = 'analisando'; S.area = 'ver'; S.tela.ver = 'importa'; S.proj = 0; S.analise = 'rodando'; S.lido = 0; desenhar('a-ver'); return analisar(); }
+  if (act === 'area') { S.area = arg; if (S.tela[arg] === 'run') S.tela[arg] = S.volta; if (S.analise === 'rodando') S.marca = arg === 'ver' ? 'analisando' : 'passeando'; }
+  else if (act === 'tela') { S.tela[S.area] = arg; S.aberta = null; }
+  else if (act === 'esc') { S.aberta = S.aberta === arg ? null : arg; foco = `e-${arg}`; }
+  else if (act === 'op') { const e = P().e; const [c, i] = arg.split(':'); if (c === 'teste') e.teste = !e.teste; else if (c === 'cuid') e.cuid[i] = !e.cuid[i]; else e[c] = Number(i); if (e.como === 2 && e.quando === 1) e.quando = 0; foco = b.dataset.k; }
+  else if (act === 'pop') { S.pop = S.pop === arg ? null : arg; if (S.pop === 'assist') foco = 'pergunta'; }
+  else if (act === 'proj') { S.proj = Number(arg); if (S.tela[S.area] === 'run') S.tela[S.area] = S.volta; foco = 'sel'; }
+  else if (act === 'abrir') { S.proj = Number(arg); S.tela.proj = 'como'; S.aberta = null; foco = 't-como'; }
+  else if (act === 'ver') { ver(); foco = 't-importa'; }
+  else if (act === 'depois') { S.aviso = false; S.adiado = true; foco = 'sino'; }
+  else if (act === 'arrumar') { S.arrumou.push(Number(arg)); S.marca = 'arrumando'; foco = `ac${arg}`; }
+  else if (act === 'acompanhar') { S.run = Number(arg); S.volta = S.tela[S.area]; S.tela[S.area] = 'run'; S.marca = 'execucao'; foco = 'volta'; }
+  desenhar(foco);
+});
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); if (e.target.id !== 'f-perg') return;
+  const t = e.target.querySelector('input').value.trim(); if (!t) return;
+  S.perg = { p: t, pensando: true }; desenhar();
+  setTimeout(() => { if (S.perg && S.perg.pensando && S.perg.p === t) responder({ p: t, r: ORAC.naoSei }); }, window.mock.pensa);
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.pop) { const k = S.pop === 'sel' ? 'sel' : S.pop === 'assist' ? 'assist' : 'sino'; S.pop = null; desenhar(k); } });
+
+// letra: os milissegundos por letra quando ele escreve uma resposta, o mesmo passo da importação
+window.mock = { momento, tempo: 2600, pensa: 1800, letra: 28, escreve: true, escreveAte: (k) => { if (S.perg) { S.perg.k = k; desenhar(); } } };
+momento('ativar');
+</script>
+</body>
+</html>

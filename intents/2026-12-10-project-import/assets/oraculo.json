@@ -1,0 +1,115 @@
+{
+  "versao": 1,
+  "sobre": "A voz do Oráculo na importação. Nada aqui chama modelo: são textos escritos, preenchidos com os dados do projeto ({chave}, [singular|plural], como em regras.json). O que ele recomenda e por quê vem de regras.json (`recomenda`, `porque`); este arquivo só diz como ele fala. `muda`: uma frase por opção, dita quando a pessoa escolhe algo diferente do recomendado: o que muda, sem julgar. `perguntas`: as perguntas prontas de cada tela, com a resposta escrita (curta: cabe em três linhas do balão, e o que ele diz em cada tela também; tools/shots-v7.js confere); `se` mostra a pergunta só com certos fatos; `marca` oferece marcar uma opção, e quem clica é a pessoa. A pergunta escrita à mão é a única coisa que vai ao modelo (oraculo-no-onboarding.md).",
+  "apresenta": [
+    "Eu sou o Oráculo. Cuido do seu projeto junto com você.",
+    "Leio o código, acompanho o trabalho da IA e conto o que importa.",
+    "Eu explico e sugiro. Nada muda sem a sua palavra.",
+    "Depois daqui, fico sempre por perto: no canto de baixo, à esquerda, em qualquer tela."
+  ],
+  "falas": {
+    "recomendo": "Recomendo “{opcao}”",
+    "marquei": "Marquei “{opcao}”",
+    "rcTambem": "E uma versão de teste antes.",
+    "clientes": "Daqui em diante, recomendo mais cuidado.",
+    "cuidadoAchei": "Achei [esta parte delicada|estas {k} partes delicadas] no código e [marquei|marquei todas]. Nas marcadas, a IA pergunta antes de mudar algo.",
+    "cuidadoSolta": "Em {partes}, a IA passa a mudar sem perguntar antes.",
+    "cuidadoNada": "Não achei pagamentos, login nem banco neste projeto. Se houver uma pasta delicada, diga qual.",
+    "cuidadoNova": "Anotei `{pasta}`: ali a IA também pergunta antes.",
+    "entendi": "Se algo estiver errado, corrija: eu sigo o que você disser.",
+    "resumo": "Depois de ativar, eu leio o código a fundo e te aviso.",
+    "ativo": "O {nome} está ativo. Eu fico aqui: é só chamar.",
+    "perguntar": "Perguntar ao Oráculo",
+    "outra": "Outra pergunta",
+    "deNovo": "Tentar de novo",
+    "escreva": "Escreva a sua pergunta",
+    "pensando": "Pensando…",
+    "semIA": "Para escrever a sua pergunta, conecte uma IA em Configurações.",
+    "falha": "Não consegui responder agora. O que eu disse acima continua valendo.",
+    "naoSei": "Isso eu não sei dizer só com o que li deste projeto. Sobre esta tela, o que sei está acima."
+  },
+  "muda": {
+    "fonte": {
+      "repositorio": "Assim as tarefas e as aprovações ficam no {plataforma}, e o que a IA fizer chega lá.",
+      "pasta": "Assim nada vai para o {plataforma}: as tarefas e o trabalho da IA ficam só neste computador."
+    },
+    "como": {
+      "sozinho": "Assim cada mudança entra direto na `{main}`, sem esperar a aprovação de outra pessoa.",
+      "sozinho-develop": "Assim cada mudança entra direto na `{develop}`, e só a versão chega à `{main}`.",
+      "time-main": "Assim cada mudança espera alguém aprovar e entra direto na `{main}`, sem passar por outra branch.",
+      "time-develop": "Assim as mudanças aprovadas se juntam na `{develop}`, e a `{main}` só muda quando sai uma versão.",
+      "fork": "Assim a IA trabalha numa cópia sua e só propõe as mudanças: quem aceita é quem cuida do projeto."
+    },
+    "main": {
+      "nada": "Assim eu trato a `{main}` como o lugar que guarda o código, e publicar fica sendo outro passo.",
+      "teste": "Assim eu conto que cada mudança na `{main}` aparece primeiro num ambiente de teste.",
+      "clientes": "Assim eu conto que cada mudança na `{main}` chega aos clientes em seguida."
+    },
+    "quando": {
+      "decidir": "Assim as mudanças se acumulam e a versão só sai quando você pedir.",
+      "marco": "Assim a versão sai sozinha quando a última tarefa do conjunto fecha.",
+      "cada": "Assim cada mudança que entra na `{main}` vira uma versão, sem ninguém pedir.",
+      "data": "Assim a versão sai toda {dia}, com o que estiver pronto até lá."
+    },
+    "rc": {
+      "ligada": "Assim sai primeiro uma versão de teste, e a final só depois dela.",
+      "desligada": "Assim a versão final sai direto, sem uma de teste antes."
+    },
+    "ordem": {
+      "antes": "Assim a IA escreve primeiro o teste e só depois o código, o que leva um pouco mais em cada tarefa.",
+      "depois": "Assim a IA escreve o código e os testes dele juntos, na mesma mudança.",
+      "sem": "Assim a IA muda só o código, e conferir cada mudança fica com [você|vocês]."
+    },
+    "decide": {
+      "mostra": "Assim nada se junta sem [o seu sim|o sim de alguém do time].",
+      "duvida": "Assim a IA junta sozinha o que [passar nos testes|for aprovado] e só chama quando tiver dúvida.",
+      "segue": "Assim a IA junta sozinha o que [passar nos testes|for aprovado], sem perguntar."
+    }
+  },
+  "perguntas": {
+    "pasta": [
+      { "p": "Qual a diferença?", "r": "Pelo {plataforma}, as tarefas e as aprovações ficam lá. Só com a pasta, tudo fica neste computador." },
+      { "p": "Você mexe na minha pasta?", "r": "Não. Eu trabalho numa cópia própria; a sua pasta fica como está." }
+    ],
+    "entendi": [
+      { "p": "De onde você tirou isso?", "r": "Dos arquivos, dos testes, do histórico e do `README.md`. Só li: nada foi mudado nem executado." },
+      { "p": "E se algo estiver errado?", "r": "Clique em “Corrigir” e escreva como é. Eu sigo o que você disser, e as recomendações se ajustam." }
+    ],
+    "como": [
+      { "p": "O que é um pull request?", "r": "É um pedido para juntar uma mudança. Ela fica separada até alguém olhar e aprovar; só então entra na `{main}`." },
+      { "p": "E se eu mudar de ideia depois?", "r": "Você muda quando quiser, em Projetos › Como funciona. O novo jeito vale para o trabalho seguinte." },
+      { "p": "Dá para trabalhar só com a `{main}`?", "se": { "develop": ["sim"], "pessoas": ["varias"] }, "r": "Dá. Cada mudança aprovada entra direto na `{main}`, e a `{develop}` deixa de receber o trabalho.", "marca": { "q": "como", "o": "time-main" } },
+      { "p": "E se entrar mais alguém no projeto?", "se": { "pessoas": ["uma"] }, "r": "Aí vale passar para “Em time, com a `{main}`”. Você muda isso em Projetos › Como funciona." }
+    ],
+    "main": [
+      { "p": "Como você sabe disso?", "se": { "publica": ["clientes", "teste"] }, "r": "Li em `{arquivo}`: ele roda a cada mudança que entra na `{main}`. Não executei nada." },
+      { "p": "Como você sabe disso?", "se": { "publica": ["nada"] }, "r": "Procurei algo que rode quando uma mudança entra na `{main}` e não achei. Se existir, marque a opção certa." },
+      { "p": "Por que isso importa?", "r": "Muda o cuidado das próximas escolhas: se vai para os clientes, recomendo [o seu sim|o sim do time] antes de tudo." }
+    ],
+    "versao": [
+      { "p": "O que é uma versão?", "r": "É um ponto do projeto com nome, como `{prox}`: junta as mudanças prontas até ali. É o que se publica." },
+      { "p": "O que é uma versão de teste?", "r": "É a mesma versão, publicada antes como `{prox}-rc.1`, para experimentar. Se estiver bem, a final sai igual." },
+      { "p": "E se eu mudar de ideia depois?", "r": "Você muda quando quiser, em Projetos › Como funciona. As versões que já saíram ficam como estão." }
+    ],
+    "ordem": [
+      { "p": "Qual a diferença na prática?", "r": "Antes: a IA escreve o teste e só para quando ele passa. Depois: código e testes saem juntos, mais rápido." },
+      { "p": "Preciso saber escrever testes?", "r": "Não. Quem escreve é a IA; [você só vê|vocês só veem] se passaram ou não." }
+    ],
+    "cuidado": [
+      { "p": "O que acontece nas partes marcadas?", "r": "Quando uma tarefa precisar mexer ali, a IA mostra o que pretende mudar e espera [a sua resposta|a resposta de vocês]." },
+      { "p": "Como você achou essas partes?", "r": "Pelos nomes das pastas e pelo que o código faz ali: cobrança, senhas, banco, servidores. Dá para adicionar outras." }
+    ],
+    "decide": [
+      { "p": "O que conta como dúvida?", "r": "Quando a tarefa não diz o bastante, há dois caminhos bem diferentes ou um teste deixa de passar." },
+      { "p": "Posso soltar mais depois?", "r": "Pode, quando quiser, em Projetos › Como funciona. Muita gente começa vendo tudo e solta depois." }
+    ],
+    "pergunta": [
+      { "p": "Onde você achou o pytest?", "r": "No `api/requirements.txt`, que lista o que a API usa. O comando para rodar não está escrito; por isso pergunto." },
+      { "p": "E se eu não souber?", "r": "Deixe a recomendada. Se os testes não rodarem assim, eu aviso na primeira execução e você corrige." }
+    ],
+    "resumo": [
+      { "p": "O que acontece depois de ativar?", "r": "Leio o código a fundo, o que leva alguns minutos, e aviso do que achei. Nada no projeto muda sozinho." },
+      { "p": "Posso mudar isso depois?", "r": "Pode: tudo isto fica em Projetos › Como funciona, e você muda quando quiser." }
+    ]
+  }
+}

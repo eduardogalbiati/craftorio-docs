@@ -1148,7 +1148,7 @@ html,body{overflow-x:clip}
     <span><svg class="brx" width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="2" width="20" height="10" rx="5" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.4"/><circle cx="15.5" cy="7" r="4.4" fill="#facc15" fill-opacity=".28"/><circle cx="15.5" cy="7" r="2.6" fill="#facc15"/></svg>farol amarelo: parado num gate, esperando uma pessoa</span>
     <span><i style="background:#facc15;width:4px;height:14px;border-radius:0;vertical-align:-3px"></i>barra amarela: travada, espera outra issue ou uma liberação manual</span>
     <span><i style="background:#7c9cff"></i><i style="background:#c084fc"></i><i style="background:#7dd3fc"></i>linhas dos slots 1, 2 e 3</span>
-    <span><i style="background:#5eead4"></i>testes no pull request, sem ocupar slot</span>
+    <span><i style="background:#5eead4"></i>slots de pull request: escreve e revisa aqui, testa no GitHub</span>
     <span><i style="background:#4ade80"></i>entregue nas últimas 24 horas</span>
     <span><b class="dsh"></b>slot livre</span>
     <span><svg class="brx" width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7H12" stroke="#f472b6" stroke-width="4"/><circle cx="18" cy="7" r="5.2" fill="none" stroke="#f472b6" stroke-width="2.2"/><circle cx="18" cy="7" r="2" fill="#f472b6"/></svg>termina em outra branch</span>
@@ -1492,12 +1492,13 @@ function countTo(el,n,dec,suf,inst,delay){
 
 /* ================= page text rendered from FACTORY ================= */
 var SLOTC=['#7c9cff','#c084fc','#7dd3fc','#f0abfc'];
-/* limits are per machine (owner 2026-12-11): the first lanes are this computer's slots; a run whose tests are left to its
-   pull request holds none and gets a lane of its own (slot.pr), outside the machine's */
+/* the lanes by kind (owner 2026-12-11): the first ones are this machine's slots (the tests run here); the others are the
+   pull request's (written and reviewed here, the tests run on GitHub). factory.json says how many of each (lanes), and
+   both kinds are always on the map, free or not. An older file has only slot.pr. */
 var PRC='#5eead4';
-function isPR(i){var x=(FACTORY.slots||[])[i];return !!(x&&x.pr);}
+function isPR(i){var x=(FACTORY.slots||[])[i],k=FACTORY.lanes;return k?i>=k.machine:!!(x&&x.pr);}
 function laneC(i){return isPR(i)?PRC:SLOTC[i%SLOTC.length];}
-function laneName(i){return isPR(i)?T_('No PR'):'Slot '+(i+1);}
+function laneName(i){var k=FACTORY.lanes;return isPR(i)?(k?'PR '+(i-k.machine+1):T_('No PR')):'Slot '+(i+1);}
 /* ================= language ================= */
 /* =====================================================================
    String table: Portuguese (the source text) -> English. T_('texto') returns the text in the chosen language.
@@ -1600,7 +1601,7 @@ var TR={'começa':'starts','O código do Craftorio em módulos com contrato, par
 /* --- overview: dynamic --- */
 'atualizado às {0}':'updated at {0}','Hoje, {0}':'Today, {0}',
 'Uma issue':'One issue','Duas issues':'Two issues','Três issues':'Three issues','Quatro issues':'Four issues',
-'um slot livre':'one free slot','dois slots livres':'two free slots','três slots livres':'three free slots','Cinco issues':'Five issues','Seis issues':'Six issues','Sete issues':'Seven issues','Oito issues':'Eight issues','Nove issues':'Nine issues','Dez issues':'Ten issues','No PR':'On its PR','testes no pull request, sem ocupar slot':'tests on the pull request, holding no slot','testes no PR':'tests on the PR','merge do PR':'PR merge','testando no pull request':'testing on its pull request','{0} no pull request':'{0} on their pull request',
+'um slot livre':'one free slot','dois slots livres':'two free slots','três slots livres':'three free slots','Cinco issues':'Five issues','Seis issues':'Six issues','Sete issues':'Seven issues','Oito issues':'Eight issues','Nove issues':'Nine issues','Dez issues':'Ten issues','No PR':'On its PR','slots de pull request: escreve e revisa aqui, testa no GitHub':'pull request slots: written and reviewed here, tested on GitHub','testes no GitHub':'tests on GitHub','testando no GitHub':'testing on GitHub','{0} de {1} slots da máquina':'{0} of {1} machine slots','{0} de {1} de pull request':'{0} of {1} pull request slots','rodando no {0}':'running on {0}','testes no PR':'tests on the PR','merge do PR':'PR merge','testando no pull request':'testing on its pull request','{0} no pull request':'{0} on their pull request',
 '<em>{0}</em> rodando<br>ao mesmo tempo.':'<em>{0}</em> running<br>at the same time.',
 '<em>Uma issue</em> rodando.':'<em>One issue</em> running.',
 '<em>{0}</em> rodando,<br>{1}.':'<em>{0}</em> running,<br>{1}.',
@@ -1776,7 +1777,7 @@ document.querySelectorAll('.langsw button').forEach(function(b){b.addEventListen
 var NUMW={1:'Uma issue',2:'Duas issues',3:'Três issues',4:'Quatro issues',5:'Cinco issues',6:'Seis issues',7:'Sete issues',8:'Oito issues',9:'Nove issues',10:'Dez issues'}, FREEW={1:'um slot livre',2:'dois slots livres',3:'três slots livres'};
 var CHIP={pronto:'pronto',andamento:'em andamento',proxima:'próxima',depois:'depois',porvir:'por vir'};
 var SDLC=['intent','spec','plan','building','delivered'],SDLCN=['Intent','Spec','Plano','Construção','Entregue'];
-function stats(F){var occ=0,run=0,gate=0,pr=0;F.slots.forEach(function(s){if(s){if(s.pr)pr++;else occ++;if(s.gate)gate++;else run++;}});return {occ:occ,run:run,gate:gate,pr:pr,free:F.slots.length-pr-occ,n:F.slots.length-pr,ready:F.yard.ready.chain.length+F.yard.ready.free.length};}
+function stats(F){var occ=0,run=0,gate=0,pr=0,k=F.lanes,np=k?F.slots.length-k.machine:0;F.slots.forEach(function(s){if(s){if(s.pr)pr++;else occ++;if(s.gate)gate++;else run++;}});if(!k)np=pr;return {occ:occ,run:run,gate:gate,pr:pr,np:np,free:F.slots.length-np-occ,n:F.slots.length-np,ready:F.yard.ready.chain.length+F.yard.ready.free.length};}
 /* weekday and date in the chosen language, from dateISO (or from the ISO timestamp of the live JSON) */
 function dateParts(F){
   if(F.dateISO){var d=new Date(F.dateISO+'T12:00:00');if(!isNaN(d)){var loc=LANG==='pt'?'pt-BR':'en-US';
@@ -1980,9 +1981,9 @@ function renderPage(inst){
   var k=$('f-kpis').querySelectorAll('b'),relRun=(R&&!R.ok&&!R.gate)?1:0;
   countTo(k[0],s.run+relRun,0,'',cInst);countTo(k[1],F.delivered.today,0,'',cInst);countTo(k[2],F.kpis.closed30,0,'',cInst);countTo(k[3],F.kpis.life,1,' d',cInst);
   $('f-kpis').firstElementChild.className='kpi'+((s.run||relRun)?' hot':'')+($('f-kpis').firstElementChild.classList.contains('rv')?' rv':'');
-  setHTML($('f-slots'),(R&&!R.ok)?T_('release em andamento · slots em espera'):isOff(F)?T_('fábrica desligada'):F_('{0} de {1} slots ocupados',s.occ,s.n)+(s.pr?' · '+F_('{0} no pull request',s.pr):''),inst);
+  setHTML($('f-slots'),(R&&!R.ok)?T_('release em andamento · slots em espera'):isOff(F)?T_('fábrica desligada'):F_(F.lanes?'{0} de {1} slots da máquina':'{0} de {1} slots ocupados',s.occ,s.n)+(F.lanes?' · '+F_('{0} de {1} de pull request',s.pr,s.np):s.pr?' · '+F_('{0} no pull request',s.pr):''),inst);
   /* "Agora": one card per slot, built once; afterwards only the fields that changed are touched */
-  var box=$('f-now'),stg=F.stages.map(function(x){return T_(String(x).toLowerCase());}),key=LANG+'|'+s.n+'+'+s.pr+'|'+stg.join(),i;
+  var box=$('f-now'),stg=F.stages.map(function(x){return T_(String(x).toLowerCase());}),key=LANG+'|'+s.n+'+'+F.slots.length+'|'+stg.join(),i;
   if(box._key!==key){box._key=key;var ch='';
     function cardOf(i){return '<a class="card slotc" href="#roadmap" style="--c:'+laneC(i)+'"><div class="k"><span>'+laneName(i)+'</span><b data-f="st"></b></div><div class="n" data-f="n"></div><div class="t" data-f="t"></div><div class="trk">'+stg.map(function(){return '<i></i>';}).join('')+'</div><div class="trl">'+stg.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div><div class="where" data-f="w"></div></a>';}
     for(i=0;i<s.n;i++)ch+=cardOf(i);
@@ -2016,7 +2017,7 @@ function renderPage(inst){
       if(relRunning(F)&&!isOff(F))L=F.release.gate?['gate','Release aguardando você']:['rls pulse','Gerando a release'];
       lv.className='live '+L[0];setHTML(lv.lastChild,T_(L[1]),i2);}
     var tr=$('hs-trs');if(!tr)return;
-    if(tr._n!==s.n+'+'+s.pr){tr._n=s.n+'+'+s.pr;tr.innerHTML=F.slots.map(function(x,i3){return '<span class="tr" style="--c:'+laneC(i3)+'"><i></i><span></span></span>';}).join('');}
+    if(tr._n!==s.n+'+'+F.slots.length){tr._n=s.n+'+'+F.slots.length;tr.innerHTML=F.slots.map(function(x,i3){return '<span class="tr" style="--c:'+laneC(i3)+'"><i></i><span></span></span>';}).join('');}
     F.slots.forEach(function(sl,i3){var e=tr.children[i3];e.classList.toggle('gate',!!(sl&&sl.gate));e.classList.toggle('off',!sl);
       setHTML(e.lastChild,laneName(i3)+' · '+(sl?esc(T_(sl.gate?'aguardando uma pessoa':sl.label)):T_(isOff(F)?'desligado':(R&&!R.ok)?'em espera':'livre')),i2);});}
   if(pbox._key!==pkey){var firstP=pbox._key==null;pbox._key=pkey;
@@ -2368,7 +2369,7 @@ function palette(){
   T={bg:'#0e1014',panel2:'#1b1f29',line2:'#323848',rail:OFF?'#3a4152':'#5a6276',text:OFF?'#9aa1b3':'#e6e8ee',muted:'#8a91a3',green:OFF?'#6b7388':'#4ade80',yellow:OFF?'#6b7388':'#e3bd3a',slate:OFF?'#4a5163':'#7f879b',amber:'#facc15'};
   MF=mapModel(FACTORY);
   LC=MF.slots.map(function(x,i){return OFF?'#59607a':laneC(i);});if(MF.rel&&!OFF)LC=[RELC];
-  N=MF.slots.length;NL=Math.max(1,MF.slots.filter(function(x){return !(x&&x.pr);}).length);   /* NL: this machine's lanes, in the middle */
+  N=MF.slots.length;NL=MF.rel?1:FACTORY.lanes?FACTORY.lanes.machine:Math.max(1,MF.slots.filter(function(x){return !(x&&x.pr);}).length);   /* NL: this machine's lanes, in the middle */
 }
 function still(){return reduce||OFF;}
 /* while a replay plays, "now" for the map is the replayed time and every animation runs about 3 times faster (owner 2026-12-09) */
@@ -2530,7 +2531,7 @@ function layout(){
    release's single line and back (owner 2026-12-09) */
 var LMs=tw(1);
 /* the machine's lanes in the middle; each lane of a pull request one step further out: below, above, below... */
-function laneIx(l){if(l<NL)return l-(NL-1)/2;var k=l-NL,side=k%2?-1:1;return side*((NL-1)/2+1+Math.floor(k/2));}
+function laneIx(l){if(FACTORY.lanes&&!MF.rel)return l-(N-1)/2;if(l<NL)return l-(NL-1)/2;var k=l-NL,side=k%2?-1:1;return side*((NL-1)/2+1+Math.floor(k/2));}
 function maxLane(down){var m=0;for(var l=0;l<N;l++)m=Math.max(m,down?laneIx(l):Math.abs(laneIx(l)));return m;}
 function minLane(){var m=0;for(var l=0;l<N;l++)m=Math.min(m,laneIx(l));return m;}
 function offs(l){return laneIx(l)*M.LS*val(LMs);}
@@ -2648,7 +2649,7 @@ function tipHTML(h){
     var w=whyChip(c);if(w&&c.why!=='now')warn.push(w[1]);
     if(c.est)warn.push(T_('complexidade sem histórico: a duração é uma estimativa'));
   }else{var sl=(F.slots||[])[h.run];if(!sl)return '';var r=P&&(P.run||[]).filter(function(x){return x.s===h.run;})[0]||null;
-    n=[sl.n];title=sl.title||ti[sl.n]||'';state=sl.pr?T_('testando no pull request'):F_('rodando no Slot {0}',h.run+1);
+    n=[sl.n];title=sl.title||ti[sl.n]||'';state=sl.pr&&sl.stage>2?T_('testando no GitHub'):FACTORY.lanes?F_('rodando no {0}',laneName(h.run)):F_('rodando no Slot {0}',h.run+1);
     row('stage',esc(F_('etapa: {0}',T_(sl.label))));
     if(r&&r.b)row('clock',esc(r.a?F_('começou às {0}, termina {1}',hhmm(Date.parse(r.a)),hm10(Date.parse(r.b))):F_('termina {0}',hm10(Date.parse(r.b)))));
     if(r)facts(r);
@@ -2725,7 +2726,7 @@ function depDraw(e,pts,A){var P=val(e.dep.p),L=[],tot=0,i;for(i=1;i<pts.length;i
   train(0,q,GRAPH,a,diag,T.green);if(!diag){ctx.globalAlpha=a;if(vert)tx(e.c.n.join('+'),q[0]-16,q[1]-6,'600 10.5px '+MONO,T.text,'right','middle');else trainNum(e.c.n.join('+'),q[0],q[1]-17,T.text);}
   ctx.globalAlpha=A;}
 function depart(){
-  var m=M,F=FACTORY,PL=D.plInfo||planOf(F),now=NOWMS()/EPM,n=Math.min(Math.max(NL,1),3),named=NL<=3,hz=D.plH?val(D.plH):planHorizon(PL),A=val(D.yA[2]),k,i,OR=LAMP;
+  var m=M,F=FACTORY,PL=D.plInfo||planOf(F),now=NOWMS()/EPM,n=Math.min(Math.max(NL,1),3),named=NL<=3&&!FACTORY.lanes,hz=D.plH?val(D.plH):planHorizon(PL),A=val(D.yA[2]),k,i,OR=LAMP;
   var list=[],deps=[];for(k in D.pl){var e=D.pl[k];
     if(e.dep){if(settled(e.dep.p)&&val(e.dep.p)>=1){delete D.pl[k];continue;}deps.push(e);continue;}
     if(e.gone&&settled(e.al)){delete D.pl[k];continue;}list.push(e);}
@@ -2986,7 +2987,7 @@ function draw(){
     var slab=F.rel?'Release '+F.rel.version:laneName(l);
     if(!vert&&N>3){/* many lanes: the outer diagonals cross the inner names there, so each name sits between the first two stations */p=at(l,m.A0+m.cw/2);tx(slab,p[0],p[1]-12,'600 11px '+SANS,lc,'center');}
     else if(!vert){p=at(l,m.A0-30);tx(slab,p[0],p[1]+((l===N-1&&N>1)?19:-11),'600 11.5px '+SANS,lc,'right');}
-    else if(N>3){/* many lanes on a phone: the name sits on its lane, two heights in turn so neighbours do not touch */var ly3=m.A0-38-(Math.round(laneIx(l)+10)%2?15:0);p=at(l,ly3);var s3=isPR(l)?'PR':'S'+(l+1),w3=tW(s3,'600 11px '+SANS);rr(p[0]-w3/2-4,ly3-8,w3+8,16,4,'#141821');tx(s3,p[0],ly3+0.5,'600 11px '+SANS,lc,'center','middle');}
+    else if(N>3){/* many lanes on a phone: the name sits on its lane, two heights in turn so neighbours do not touch */var ly3=m.A0-38-(Math.round(laneIx(l)+10)%2?15:0);p=at(l,ly3);var s3=isPR(l)?(FACTORY.lanes?'PR'+(l-FACTORY.lanes.machine+1):'PR'):'S'+(l+1),w3=tW(s3,'600 11px '+SANS);rr(p[0]-w3/2-4,ly3-8,w3+8,16,4,'#141821');tx(s3,p[0],ly3+0.5,'600 11px '+SANS,lc,'center','middle');}
     else{var ly=m.A0-58;p=at(l,ly);if(l===N-1&&N>1)tx(slab,p[0]+14,ly,'600 11.5px '+SANS,lc,'left','middle');else tx(slab,p[0]-14,ly,'600 11.5px '+SANS,lc,'right','middle');}
     if(so<0.5&&!OFF&&anyRun&&val(D.line)>0.95){ctx.globalAlpha=(1-so*2)*val(d.lab);p=pos(l,(m.ns-1)/2+0.5);var fw=tW(T_('slot livre'),'11.5px '+SANS);rr(p[0]-fw/2-7,p[1]-10,fw+14,20,5,T.bg);tx(T_('slot livre'),p[0],p[1]+0.5,'11.5px '+SANS,T.muted,'center','middle');}
     ctx.globalAlpha=1;

@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Craftorio · Novo projeto</title>
+<style>
+/* layout.css — a fonte única das distâncias (layout.md). Entra igual nos dois mockups (a importação e o app inteiro) e na
+   página do componente; tools/mede-layout.js mede as telas contra ela. Cores: os tokens de packages/ui-kit/style.css. */
+:root {
+  --bg: #0e1014; --panel: #151820; --panel-2: #1b1f29; --border: #262b37; --text: #e6e8ee; --muted: #8a91a3;
+  --accent: #7c9cff; --green: #4ade80; --radius: 10px; --mono: "Cascadia Code", Consolas, "SF Mono", monospace;
+  --focus-ring: 2px solid var(--accent); --sans: "Segoe UI", system-ui, sans-serif;
+  /* a escala: base de 4 px, sete degraus. Todo espaço interno (contado da borda para dentro), margem e vão é um deles */
+  --s1: 4px;   /* um título e o seu texto; um rótulo e o seu valor */
+  --s2: 8px;   /* coisas pequenas vizinhas: ícone e rótulo, balão e resposta, dentro de um controle */
+  --s3: 12px;  /* entre cartões da mesma lista; do ícone ao texto; os lados de um balão */
+  --s4: 16px;  /* o espaço interno de um cartão */
+  --s6: 24px;  /* entre blocos: o título e as opções, as opções e o botão */
+  --s8: 32px;  /* entre a coluna das opções e a do Oráculo; as margens da página */
+  --s12: 48px; /* o respiro do alto de uma página; a altura do botão principal e da faixa do alto */
+  --b: 1px;    /* a borda: faz parte do espaço interno (16 = 15 + 1) */
+  /* o ritmo do texto: tamanho e altura de linha andam em pares, e toda linha é múltiplo de 4 */
+  --t11: 11px/16px var(--sans); /* título de seção em maiúsculas (o h2 do kit) */
+  --t12: 12px/16px var(--sans); /* nota, rótulo, o fim da linha de um cartão */
+  --t13: 13px/20px var(--sans); /* corpo: descrição, balão, linha de lista densa */
+  --t16: 16px/24px var(--sans); /* título de cartão, frase de lista, botão principal */
+  --t20: 20px/28px var(--sans); /* a fala grande do Oráculo */
+  --t28: 28px/36px var(--sans); /* a pergunta, o título da tela */
+  /* os controles têm altura, não espaço em cima e embaixo: 24 · 32 · 40 · 48 */
+  --h-p: 24px; --h-m: 32px; --h-g: 40px; --h-gg: 48px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: #08090c; color: var(--text); font: var(--t13); display: flex; flex-direction: column; padding: 10px 10px 0; overflow-x: hidden; }
+button, input, select { font: inherit; color: inherit; margin: 0; }
+button { cursor: pointer; padding: 0; }
+h1, h2, p, ul, ol { margin: 0; }
+:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: rgba(138,145,163,.3); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; } ::-webkit-scrollbar-track { background: transparent; }
+/* o trecho de código dentro de uma frase: menor, para a altura das letras bater com a do texto, e com a linha em 1 para não
+   engordar a linha da frase (a fonte de largura fixa tem outra subida e outra descida) */
+code { font-family: var(--mono); font-size: .88em; line-height: 1; }
+:is(.pill, .b-l, .lin) > code { font: inherit; font-family: var(--mono); }
+
+/* o ícone ao lado de um texto: vive numa caixa da altura da linha desse texto (.ic) e sobe da linha de base até o centro
+   óptico, a meio caminho entre o centro das minúsculas e o das maiúsculas: (1cap + 1ex) / 4. Vale para qualquer fonte,
+   tamanho e recipiente (flex, grid ou texto corrido). --i é o tamanho do desenho; o traço é o do kit (1,5 em 16) */
+svg.ui-icon { fill: none; stroke: currentColor; flex: none; }
+.ic { --i: 16px; display: inline-block; flex: none; height: 1lh; white-space: nowrap; }
+.ic > svg { width: var(--i); height: var(--i); vertical-align: calc((1cap + 1ex) / 4 - var(--i) / 2); }
+/* o ícone sozinho num botão fica no centro geométrico */
+.icon-btn > .ic, .trilho button > .ic, .caixa > .ic, .pq > .ic { display: contents; }
+
+/* a moldura do app e a faixa do alto */
+.app { flex: 1; min-height: 0; display: flex; background: var(--bg); border: var(--b) solid var(--border); border-radius: 12px; overflow: hidden; position: relative; }
+.head { flex: none; display: flex; align-items: center; gap: var(--s3); height: var(--s12); padding: 0 var(--s3); background: var(--panel); border-bottom: var(--b) solid var(--border); }
+.head .title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head .title span { color: var(--muted); font-weight: 400; }
+.head .sp, .sp { flex: 1; }
+.icon-btn { flex: none; width: var(--h-m); height: var(--h-m); display: inline-grid; place-items: center; border-radius: 8px; border: var(--b) solid var(--border); background: var(--panel-2); }
+.icon-btn:hover, .btn:hover { border-color: #3a4152; }
+/* onde a pessoa está: quieto, no alto */
+.onde { display: flex; align-items: center; gap: var(--s1); color: var(--muted); font: var(--t12); white-space: nowrap; }
+.onde i { width: 4px; height: 4px; border-radius: 50%; background: #3a4150; }
+.onde i.f { background: var(--muted); }
+.onde i.a { background: var(--text); }
+.onde span { margin-left: var(--s2); }
+/* os botões: a altura é do controle; os lados, um degrau. O botão quieto é só texto, e a sua área de toque sobra para
+   fora (margem negativa de um degrau), para o texto dele alinhar com o que está em volta */
+.btn { flex: none; display: inline-flex; align-items: center; gap: var(--s2); height: var(--h-m); padding: 0 calc(var(--s3) - var(--b)); border: var(--b) solid var(--border); border-radius: 8px; background: var(--panel-2); font-weight: 600; white-space: nowrap; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #0b0d12; }
+.btn.primary:hover { filter: brightness(1.08); }
+.quiet { display: inline-flex; align-items: center; gap: var(--s2); height: var(--h-m); padding: 0 var(--s2); margin: 0 calc(-1 * var(--s2)); background: none; border: 0; border-radius: 8px; color: var(--muted); white-space: nowrap; }
+.quiet:hover { color: var(--text); }
+.saiba { background: none; border: 0; padding: 0; color: var(--muted); font: var(--t12); text-decoration: underline; text-decoration-color: #3a4150; text-underline-offset: 3px; white-space: nowrap; }
+.saiba:hover, .saiba[aria-expanded="true"] { color: var(--text); }
+.pill { display: inline-flex; align-items: center; gap: var(--s2); height: var(--h-m); padding: 0 calc(var(--s3) - var(--b)); border-radius: 999px; border: var(--b) solid var(--border); background: var(--bg); color: var(--muted); white-space: nowrap; }
+.pill[aria-pressed="true"], .pill[aria-checked="true"] { border-color: var(--accent); color: var(--text); }
+.pill[aria-checked="true"] { background: rgba(124,156,255,.08); }
+
+/* a barra fina das áreas */
+.trilho { flex: none; width: var(--s12); display: flex; flex-direction: column; align-items: center; gap: var(--s1); padding: var(--s2) 0; background: var(--panel); border-right: var(--b) solid var(--border); position: relative; z-index: 3; }
+.trilho button { position: relative; width: var(--h-g); height: var(--h-g); display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--muted); }
+.trilho button:hover { color: var(--text); background: var(--panel-2); }
+.trilho button[aria-current="true"], .trilho button[aria-expanded="true"] { color: var(--text); background: #232836; }
+.trilho .ui-icon { width: 20px; height: 20px; }
+
+/* a tela: uma coluna de leitura. Uma coisa só (um campo, uma leitura) fica no meio da altura; uma pergunta fica presa
+   no alto (.col.q, em src/pergunta.js), para a primeira opção e o rosto do Oráculo não mudarem de lugar */
+.main { flex: 1; min-height: 0; overflow: auto; display: flex; padding: var(--s8) var(--s6); scrollbar-gutter: stable both-edges; }
+.col { width: 100%; max-width: 624px; margin: auto; }
+h1 { font: var(--t28); font-weight: 600; letter-spacing: -.01em; }
+h1 code { font-size: .9em; }
+h1 + .depois { margin-top: var(--s2); color: var(--muted); font: var(--t16); }
+.depois code, .linha code { color: var(--text); }
+.col > h1 ~ :is(.ops, .lista, .outra, .repos, .prov, .escolhas, .campo) { margin-top: var(--s6); }
+.linha { margin-top: var(--s3); color: var(--muted); }
+.grupo { margin: var(--s6) 0 var(--s2); color: var(--muted); font: var(--t12); }
+.grupo:first-child { margin-top: 0; }
+
+/* o botão principal: começa na borda esquerda dos cartões, a um bloco (24) deles; ao lado, só ações quietas */
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s6); margin-top: var(--s6); }
+.acoes > .btn { height: var(--h-gg); padding: 0 calc(var(--s6) - var(--b)); border-radius: var(--radius); font: var(--t16); font-weight: 600; }
+.acoes > .quiet { margin: 0; padding: 0; }
+.acoes > span { color: var(--muted); }
+
+/* um campo de texto com o seu botão */
+.outra, .campo { display: flex; gap: var(--s3); }
+.outra input, .campo input { flex: 1; min-width: 0; height: var(--h-gg); padding: 0 calc(var(--s4) - var(--b)); background: var(--bg); border: var(--b) solid var(--border); border-radius: var(--radius); font: var(--t16); }
+.outra input::placeholder, .campo input::placeholder { color: var(--muted); }
+.outra input:focus, .campo input:focus { outline: none; border-color: var(--accent); }
+.outra .btn, .campo .btn { height: var(--h-gg); padding: 0 calc(var(--s6) - var(--b)); border-radius: var(--radius); }
+
+/* as frases: uma linha por coisa, o texto à esquerda e a ação quieta no fim */
+.lista { list-style: none; padding: 0; }
+.lista li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s4); min-height: var(--s12); padding: calc(var(--s3) - var(--b)) 0 var(--s3); border-top: var(--b) solid var(--border); font: var(--t16); }
+.lista li:last-child { padding-bottom: calc(var(--s3) - var(--b)); border-bottom: var(--b) solid var(--border); }
+.lista .nota { display: block; color: var(--muted); font: var(--t12); }
+.lista form { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); }
+.lista input { flex: 1; min-width: 0; height: var(--h-g); padding: 0 calc(var(--s3) - var(--b)); background: var(--bg); border: var(--b) solid var(--accent); border-radius: 8px; outline: none; }
+.lista form .btn { height: var(--h-g); }
+.lista .quiet { margin-right: 0; padding-right: 0; }
+
+/* os cartões de projeto */
+.cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s4); }
+.cartao { display: flex; flex-direction: column; gap: var(--s1); min-height: 144px; padding: calc(var(--s4) - var(--b)); background: var(--panel); border: var(--b) solid var(--border); border-radius: 12px; text-align: left; }
+.cartao .nome { display: flex; align-items: center; gap: var(--s2); font: var(--t16); font-weight: 600; }
+.cartao .nome .ui-icon { color: var(--muted); }
+.cartao .repo { color: var(--muted); }
+.cartao .pe { display: flex; align-items: center; gap: var(--s2); min-height: var(--h-m); margin-top: auto; color: var(--muted); }
+
+/* o que gira e o que espera */
+.gira { flex: none; display: block; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #3a4150; border-top-color: var(--accent); animation: gira 1s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.ponto { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.chave { flex: none; width: 36px; height: 20px; padding: 0; border-radius: 999px; border: var(--b) solid #3a4150; background: var(--panel-2); position: relative; }
+.chave::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--muted); transition: transform .15s; }
+.chave[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+.chave[aria-checked="true"]::after { background: #0b0d12; transform: translateX(16px); }
+@media (prefers-reduced-motion: reduce) { .chave::after { transition: none; } .gira { animation-duration: 3s; } }
+
+/* fora da moldura: os atalhos do mockup (não são do app, e a medida não os conta) */
+.momentos { flex: none; height: 30px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.momentos button { background: none; border: 0; padding: 3px 6px; border-radius: 6px; font-size: 11px; color: #4d5364; white-space: nowrap; }
+.momentos button:hover, .momentos button[aria-current="true"] { color: var(--muted); }
+.momentos i { width: 1px; height: 12px; margin: 0 8px; background: var(--border); }
+@media (max-width: 1100px) { .momentos { gap: 0; } .momentos button { padding: 3px 3px; font-size: 10px; } .momentos i { margin: 0 3px; } }
+
+/* ---- só destas telas (a importação). Tudo em degraus de src/layout.css; a pergunta é src/pergunta.js e o bloco do
+   Oráculo, src/oraculo.js ---- */
+.app { flex-direction: column; }
+.head > .quiet { margin: 0; }
+
+/* dentro de um cartão marcado: o aviso da branch, o endereço do ambiente, o dia da semana */
+.op .pasta { font-family: var(--mono); }
+.op .dia { display: inline-flex; align-items: baseline; gap: var(--s1); }
+.op select { height: var(--h-p); margin: calc(-1 * var(--s1)) 0; padding: 0 calc(var(--s1) - var(--b)); background: var(--bg); border: var(--b) solid var(--border); border-radius: 4px; font: var(--t12); }
+.aviso-b { display: flex; align-items: center; gap: var(--s2); color: #d3a85c; font: var(--t12); }
+.aviso-b .ic { --i: 12px; }
+.op .ajuste { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); min-height: var(--h-p); font: var(--t12); }
+.op .ajuste form { display: flex; gap: var(--s2); flex: 1; }
+.op .ajuste input { flex: 1; min-width: 0; height: var(--h-m); padding: 0 calc(var(--s3) - var(--b)); background: var(--bg); border: var(--b) solid var(--accent); border-radius: 8px; font: var(--t13); outline: none; }
+.op .ajuste code { color: var(--muted); }
+.par .ops + :is(.outra, .lista, .mais1, .linha) { margin-top: var(--s3); }
+.mais1 { margin-left: 0; padding-left: 0; }
+.explica.solta { margin-bottom: var(--s4); }
+.explica.solta .mini { margin-top: 0; }
+
+/* o que entendi, o comando dos testes: linhas de 40, a frase em 16/24 */
+.entendi .lista li, .prontas .lista li { min-height: var(--h-g); padding-top: calc(var(--s2) - var(--b)); padding-bottom: var(--s2); }
+.entendi .lista li:last-child, .prontas .lista li:last-child { padding-bottom: calc(var(--s2) - var(--b)); }
+.lista.calma li { font: var(--t13); }
+.lista code { color: var(--text); }
+.resumo .acoes span { color: var(--muted); }
+
+/* a conferência: uma linha por escolha. O rótulo (12/16), o valor (13/20) e, embaixo dele, a razão (12/16). A linha
+   inteira abre a escolha; ela passa 12 para fora da coluna, para o texto alinhar com o título */
+.escolhas { list-style: none; margin: 0 calc(-1 * var(--s3)); padding: 0; }
+.escolhas > li { position: relative; display: grid; grid-template-columns: 184px minmax(0, 1fr) 16px; align-items: baseline; column-gap: var(--s3); padding: calc(var(--s1) - var(--b)) var(--s3) var(--s1); border-top: var(--b) solid var(--border); }
+.escolhas > li:last-child { padding-bottom: calc(var(--s1) - var(--b)); border-bottom: var(--b) solid var(--border); }
+.escolhas > li:hover { background: var(--panel); }
+.escolhas > li > :not(.escolha) { position: relative; pointer-events: none; }
+.escolha { position: absolute; inset: 0; width: 100%; padding: 0; background: none; border: 0; }
+.escolha:focus-visible { outline-offset: -2px; }
+.escolhas small { color: var(--muted); font: var(--t12); }
+.escolhas .pq { display: block; color: var(--muted); font: var(--t12); }
+.escolhas .pq.av { color: #d3a85c; }
+.escolhas .tec { margin-left: var(--s2); color: var(--muted); font-size: 12px; }
+.escolhas .tec code, .escolhas .pq code { color: inherit; }
+.escolhas .bwrap { pointer-events: auto; position: static; }
+.escolhas .bpop { top: calc(100% + var(--s1)); }
+.escolhas > li > .ic { color: var(--muted); }
+.grupo-e { margin: var(--s4) 0 var(--s2); color: var(--muted); font: var(--t12); }
+
+/* o nome da branch: um controle quieto, dentro da frase, que abre as branches do projeto */
+.bwrap { position: relative; display: inline-block; }
+.bchip { display: inline; padding: 0; background: none; border: 0; border-radius: 4px; color: var(--text); font: inherit; text-decoration: underline dashed #56607a; text-underline-offset: 3px; }
+.bchip .ic { --i: 12px; margin-left: var(--s1); color: var(--muted); }
+.bchip:hover, .bchip[aria-expanded="true"] { background: var(--panel-2); text-decoration-style: solid; }
+.bpop { position: absolute; z-index: 6; left: 0; top: calc(100% + var(--s1)); display: block; width: 352px; background: var(--panel-2); box-shadow: 0 0 0 1px #3a4152, 0 12px 32px rgba(0,0,0,.45); border-radius: var(--radius); overflow: hidden; cursor: default; font: var(--t13); }
+.filtro { display: flex; align-items: center; gap: var(--s2); height: var(--h-g); padding: 0 var(--s4); color: var(--muted); }
+.filtro input { flex: 1; min-width: 0; height: 100%; padding: 0; background: none; border: 0; outline: none; color: var(--text); }
+.filtro input::placeholder { color: var(--muted); }
+.bpop .filtro { padding: 0 var(--s3); box-shadow: 0 1px 0 var(--border); }
+#blista { display: block; max-height: 240px; overflow-y: auto; }
+.b-l { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); width: 100%; height: var(--h-g); padding: 0 var(--s3); background: none; border: 0; text-align: left; color: var(--muted); font: var(--t13); white-space: nowrap; }
+.b-l code { color: var(--text); }
+.b-l span { font: var(--t12); }
+.b-l b { color: var(--accent); font-weight: 400; }
+.b-l:hover { background: #232836; }
+.b-l[aria-selected="true"] { background: rgba(124,156,255,.10); }
+.b-l:focus-visible, .repo-l:focus-visible { outline-offset: -2px; }
+.bpop .sem { display: block; padding: var(--s3); color: var(--muted); }
+
+/* escolher: os repositórios da conta primeiro; o link e a pasta, depois */
+.prov { display: flex; gap: var(--s2); }
+.prov .pill { background: var(--panel); }
+.prov .pill span:not(.ic) { color: var(--muted); font: var(--t12); }
+.repos { margin-top: var(--s3); background: var(--panel); box-shadow: 0 0 0 1px var(--border) inset; border-radius: 12px; overflow: hidden; }
+.repos .filtro:focus-within { box-shadow: 0 0 0 1px var(--accent) inset; border-radius: 12px 12px 0 0; }
+.repo-l { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); width: 100%; height: var(--h-g); padding: 0 var(--s4); background: none; border: 0; box-shadow: 0 1px 0 var(--border) inset; text-align: left; font: var(--t13); color: var(--muted); }
+.repo-l b { color: var(--text); font-weight: 600; }
+.repo-l span + span { font: var(--t12); white-space: nowrap; }
+.repo-l:hover:not(:disabled) { background: var(--panel-2); }
+.repo-l:disabled { cursor: default; }
+.repo-l:disabled b { color: var(--muted); font-weight: 400; }
+.repos .sem { padding: var(--s3) var(--s4); box-shadow: 0 1px 0 var(--border) inset; color: var(--muted); }
+.repos + .outra { margin-top: var(--s3); }
+.acoes.outras { margin-top: var(--s2); gap: 0 var(--s6); }
+
+/* a leitura: ele se apresenta escrevendo; embaixo, pequeno, o que está sendo lido de verdade */
+.apres { min-height: 264px; }
+.apres #orc { display: block; height: var(--s12); margin-bottom: var(--s6); }
+#fala p { margin-bottom: var(--s2); font: var(--t20); }
+#fala .h { visibility: hidden; }
+#fala .cursor { display: inline-block; width: 2px; height: 1em; background: var(--accent); vertical-align: -3px; }
+.lendo-agora { display: flex; align-items: center; gap: var(--s2); min-height: var(--h-p); margin-top: var(--s6); color: var(--muted); }
+.lendo-agora .ic { color: var(--green); }
+.lendo-agora .quanto { margin-left: auto; white-space: nowrap; }
+.lendo .acoes { min-height: var(--s12); }
+
+/* depois de ativar: a barra fina do app, com ele no pé; a lista de projetos; as mudanças prontas e o conserto */
+.comtrilho { flex: 1; min-height: 0; display: flex; }
+.comtrilho > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.comtrilho .head { padding-left: var(--s6); }
+.projetos { flex: 1; min-height: 0; overflow: auto; padding: var(--s8); }
+.cartao .pe .saiba { margin-left: auto; }
+.col.prontas, .col.conserto { margin-top: var(--s12); }
+.estado { display: flex; align-items: baseline; gap: var(--s2); margin-top: var(--s4); color: var(--muted); }
+.estado .ic { color: var(--green); }
+.estado code, .conserto code { color: var(--text); }
+.urg { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s4); }
+.urg > span { margin-right: var(--s2); }
+.urg .pill { background: var(--panel); color: var(--text); }
+.conserto .mini { margin-top: var(--s4); }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="momentos" id="momentos" aria-label="Momentos"></nav>
+<script>
+'use strict';
+const ICONS = {"document":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 1.333H4a1.333 1.333 0 0 0-1.333 1.333v10.667a1.333 1.333 0 0 0 1.333 1.333h8a1.333 1.333 0 0 0 1.333-1.333V4.667Z\"/><path d=\"M9.333 1.333v2.667a1.333 1.333 0 0 0 1.333 1.333h2.667\"/><path d=\"M6.667 6H5.333\"/><path d=\"M10.667 8.667H5.333\"/><path d=\"M10.667 11.333H5.333\"/></svg>","circle-play":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><polygon points=\"6.667 5.333 10.667 8 6.667 10.667 6.667 5.333\"/></svg>","pause":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"9.333\" y=\"2.667\" width=\"2.667\" height=\"10.667\" rx=\"0.667\"/><rect x=\"4\" y=\"2.667\" width=\"2.667\" height=\"10.667\" rx=\"0.667\"/></svg>","refresh":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 8a6 6 0 0 1 6-6 6.5 6.5 0 0 1 4.493 1.827L14 5.333\"/><path d=\"M14 2v3.333h-3.333\"/><path d=\"M14 8a6 6 0 0 1-6 6 6.5 6.5 0 0 1-4.493-1.827L2 10.667\"/><path d=\"M5.333 10.667H2v3.333\"/></svg>","undo":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9.333 2.667 6l3.333-3.333\"/><path d=\"M2.667 6h7a3.667 3.667 0 0 1 3.667 3.667a3.667 3.667 0 0 1-3.667 3.667H7.333\"/></svg>","bug":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5.333 1.333 1.253 1.253\"/><path d=\"M9.413 2.587 10.667 1.333\"/><path d=\"M6 4.753v-0.667a2.002 2.002 0 1 1 4 0v0.667\"/><path d=\"M8 13.333c-2.2 0-4-1.8-4-4v-2a2.667 2.667 0 0 1 2.667-2.667h2.667a2.667 2.667 0 0 1 2.667 2.667v2c0 2.2-1.8 4-4 4\"/><path d=\"M8 13.333v-6\"/><path d=\"M4.353 6C3.067 5.867 2 4.733 2 3.333\"/><path d=\"M4 8.667H1.333\"/><path d=\"M2 14c0-1.4 1.133-2.6 2.533-2.667\"/><path d=\"M13.98 3.333c0 1.4-1.067 2.533-2.333 2.667\"/><path d=\"M14.667 8.667h-2.667\"/><path d=\"M11.467 11.333c1.4 0.067 2.533 1.267 2.533 2.667\"/></svg>","wrench":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9.8 4.2a0.667 0.667 0 0 0 0 0.933l1.067 1.067a0.667 0.667 0 0 0 0.933 0l2.513-2.513a4 4 0 0 1-5.293 5.293l-4.607 4.607a1.413 1.413 0 0 1-2-2l4.607-4.607a4 4 0 0 1 5.293-5.293l-2.507 2.507z\"/></svg>","arrow-left":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m8 12.667-4.667-4.667 4.667-4.667\"/><path d=\"M12.667 8H3.333\"/></svg>","arrow-right":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.333 8h9.333\"/><path d=\"m8 3.333 4.667 4.667-4.667 4.667\"/></svg>","check":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M13.333 4 6 11.333l-3.333-3.333\"/></svg>","chevron-right":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 12 4-4-4-4\"/></svg>","chevron-down":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4 6 4 4 4-4\"/></svg>","circle-alert":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><line x1=\"8\" x2=\"8\" y1=\"5.333\" y2=\"8\"/><line x1=\"8\" x2=\"8.007\" y1=\"10.667\" y2=\"10.667\"/></svg>","folder":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M13.333 13.333a1.333 1.333 0 0 0 1.333-1.333V5.333a1.333 1.333 0 0 0-1.333-1.333h-5.267a1.333 1.333 0 0 1-1.127-0.6L6.4 2.6A1.333 1.333 0 0 0 5.287 2H2.667a1.333 1.333 0 0 0-1.333 1.333v8.667a1.333 1.333 0 0 0 1.333 1.333Z\"/></svg>","plus":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.333 8h9.333\"/><path d=\"M8 3.333v9.333\"/></svg>","mark-github":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 14.667v-2.667a3.2 3.2 0 0 0-0.667-2.333c2 0 4-1.333 4-3.667 0.053-0.833-0.18-1.653-0.667-2.333 0.187-0.767 0.187-1.567 0-2.333 0 0-0.667 0-2 1-1.76-0.333-3.573-0.333-5.333 0C4 1.333 3.333 1.333 3.333 1.333c-0.2 0.767-0.2 1.567 0 2.333A3.602 3.602 0 0 0 2.667 6c0 2.333 2 3.667 4 3.667-0.26 0.327-0.453 0.7-0.567 1.1-0.113 0.4-0.147 0.82-0.1 1.233v2.667\"/><path d=\"M6 12c-3.007 1.333-3.333-1.333-4.667-1.333\"/></svg>","mark-gitlab":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m14.667 8.86-2.22-6.667a0.28 0.28 0 0 0-0.093-0.12 0.253 0.253 0 0 0-0.147-0.073 0.26 0.26 0 0 0-0.153 0.047 0.28 0.28 0 0 0-0.093 0.12l-1.507 4.447H5.547L4.067 2.173a0.28 0.28 0 0 0-0.067-0.12 0.253 0.253 0 0 0-0.173-0.053 0.26 0.26 0 0 0-0.153 0.047 0.28 0.28 0 0 0-0.093 0.12L1.333 8.86a0.493 0.493 0 0 0 0.18 0.553L8 14l6.46-4.587a0.473 0.473 0 0 0 0.207-0.553Z\"/></svg>","search":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"7.333\" cy=\"7.333\" r=\"5.333\"/><path d=\"m14 14-2.867-2.867\"/></svg>","pencil":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M14.116 4.541a0.667 0.667 0 0 0-2.657-2.658L2.561 10.783a1.333 1.333 0 0 0-0.333 0.553l-0.881 2.901a0.333 0.333 0 0 0 0.415 0.415l2.902-0.88a1.333 1.333 0 0 0 0.553-0.331z\"/><path d=\"m10 3.333 2.667 2.667\"/></svg>","code":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><polyline points=\"10.667 12 14.667 8 10.667 4\"/><polyline points=\"5.333 4 1.333 8 5.333 12\"/></svg>","eye":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1.375 8.232a0.667 0.667 0 0 1 0-0.464 7.167 7.167 0 0 1 13.251 0 0.667 0.667 0 0 1 0 0.464 7.167 7.167 0 0 1-13.251 0\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/></svg>","flow":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"5.333\" height=\"5.333\" x=\"2\" y=\"2\" rx=\"1.333\"/><path d=\"M4.667 7.333v2.667a1.333 1.333 0 0 0 1.333 1.333h2.667\"/><rect width=\"5.333\" height=\"5.333\" x=\"8.667\" y=\"8.667\" rx=\"1.333\"/></svg>","terminal":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><polyline points=\"2.667 11.333 6.667 7.333 2.667 3.333\"/><line x1=\"8\" x2=\"13.333\" y1=\"12.667\" y2=\"12.667\"/></svg>","bell":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 5.333a4 4 0 0 1 8 0c0 4.667 2 6 2 6H2s2-1.333 2-6\"/><path d=\"M6.867 14a1.293 1.293 0 0 0 2.267 0\"/></svg>","settings":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.147 1.333h-0.293a1.333 1.333 0 0 0-1.333 1.333v0.12a1.333 1.333 0 0 1-0.667 1.153l-0.287 0.167a1.333 1.333 0 0 1-1.333 0l-0.1-0.053a1.333 1.333 0 0 0-1.82 0.487l-0.147 0.253a1.333 1.333 0 0 0 0.487 1.82l0.1 0.067a1.333 1.333 0 0 1 0.667 1.147v0.34a1.333 1.333 0 0 1-0.667 1.16l-0.1 0.06a1.333 1.333 0 0 0-0.487 1.82l0.147 0.253a1.333 1.333 0 0 0 1.82 0.487l0.1-0.053a1.333 1.333 0 0 1 1.333 0l0.287 0.167a1.333 1.333 0 0 1 0.667 1.153V13.333a1.333 1.333 0 0 0 1.333 1.333h0.293a1.333 1.333 0 0 0 1.333-1.333v-0.12a1.333 1.333 0 0 1 0.667-1.153l0.287-0.167a1.333 1.333 0 0 1 1.333 0l0.1 0.053a1.333 1.333 0 0 0 1.82-0.487l0.147-0.26a1.333 1.333 0 0 0-0.487-1.82l-0.1-0.053a1.333 1.333 0 0 1-0.667-1.16v-0.333a1.333 1.333 0 0 1 0.667-1.16l0.1-0.06a1.333 1.333 0 0 0 0.487-1.82l-0.147-0.253a1.333 1.333 0 0 0-1.82-0.487l-0.1 0.053a1.333 1.333 0 0 1-1.333 0l-0.287-0.167a1.333 1.333 0 0 1-0.667-1.153V2.667a1.333 1.333 0 0 0-1.333-1.333z\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/></svg>","user":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12.667 14v-1.333a2.667 2.667 0 0 0-2.667-2.667H6a2.667 2.667 0 0 0-2.667 2.667v1.333\"/><circle cx=\"8\" cy=\"4.667\" r=\"2.667\"/></svg>","users":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10.667 14v-1.333a2.667 2.667 0 0 0-2.667-2.667H4a2.667 2.667 0 0 0-2.667 2.667v1.333\"/><circle cx=\"6\" cy=\"4.667\" r=\"2.667\"/><path d=\"M14.667 14v-1.333a2.667 2.667 0 0 0-2-2.58\"/><path d=\"M10.667 2.087a2.667 2.667 0 0 1 0 5.167\"/></svg>","route":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"4\" cy=\"12.667\" r=\"2\"/><path d=\"M6 12.667h5.667a2.333 2.333 0 0 0 0-4.667h-7.333a2.333 2.333 0 0 1 0-4.667H10\"/><circle cx=\"12\" cy=\"3.333\" r=\"2\"/></svg>","server":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"13.333\" height=\"5.333\" x=\"1.333\" y=\"1.333\" rx=\"1.333\" ry=\"1.333\"/><rect width=\"13.333\" height=\"5.333\" x=\"1.333\" y=\"9.333\" rx=\"1.333\" ry=\"1.333\"/><line x1=\"4\" x2=\"4.007\" y1=\"4\" y2=\"4\"/><line x1=\"4\" x2=\"4.007\" y1=\"12\" y2=\"12\"/></svg>","pull-request":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"4\" cy=\"4\" r=\"2\"/><path d=\"M8.667 4h2a1.333 1.333 0 0 1 1.333 1.333v4.667\"/><line x1=\"4\" x2=\"4\" y1=\"6\" y2=\"14\"/></svg>","desktop":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"13.333\" height=\"9.333\" x=\"1.333\" y=\"2\" rx=\"1.333\"/><line x1=\"5.333\" x2=\"10.667\" y1=\"14\" y2=\"14\"/><line x1=\"8\" x2=\"8\" y1=\"11.333\" y2=\"14\"/></svg>","minus":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.333 8h9.333\"/></svg>","tag":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.391 1.724A1.333 1.333 0 0 0 7.448 1.333H2.667a1.333 1.333 0 0 0-1.333 1.333v4.781a1.333 1.333 0 0 0 0.391 0.943l5.803 5.803a1.617 1.617 0 0 0 2.28 0l4.387-4.387a1.617 1.617 0 0 0 0-2.28z\"/><circle cx=\"5\" cy=\"5\" r=\"0.333\" fill=\"currentColor\"/></svg>","list-checks":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m2 11.333 1.333 1.333 2.667-2.667\"/><path d=\"m2 4.667 1.333 1.333 2.667-2.667\"/><path d=\"M8.667 4h5.333\"/><path d=\"M8.667 8h5.333\"/><path d=\"M8.667 12h5.333\"/></svg>","git-merge":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"4\" cy=\"4\" r=\"2\"/><path d=\"M4 14V6a6 6 0 0 0 6 6\"/></svg>","calendar":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5.333 1.333v2.667\"/><path d=\"M10.667 1.333v2.667\"/><rect width=\"12\" height=\"12\" x=\"2\" y=\"2.667\" rx=\"1.333\"/><path d=\"M2 6.667h12\"/></svg>","arrow-up":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m3.333 8 4.667-4.667 4.667 4.667\"/><path d=\"M8 12.667V3.333\"/></svg>","branch":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><line x1=\"4\" x2=\"4\" y1=\"2\" y2=\"10\"/><circle cx=\"12\" cy=\"4\" r=\"2\"/><circle cx=\"4\" cy=\"12\" r=\"2\"/><path d=\"M12 6a6 6 0 0 1-6 6\"/></svg>","zap":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2.667 9.333a0.667 0.667 0 0 1-0.52-1.087l6.6-6.8a0.333 0.333 0 0 1 0.573 0.307l-1.28 4.013A0.667 0.667 0 0 0 8.667 6.667h4.667a0.667 0.667 0 0 1 0.52 1.087l-6.6 6.8a0.333 0.333 0 0 1-0.573-0.307l1.28-4.013A0.667 0.667 0 0 0 7.333 9.333z\"/></svg>","bot":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 5.333V2.667H5.333\"/><rect width=\"10.667\" height=\"8\" x=\"2.667\" y=\"5.333\" rx=\"1.333\"/><path d=\"M1.333 9.333h1.333\"/><path d=\"M13.333 9.333h1.333\"/><path d=\"M10 8.667v1.333\"/><path d=\"M6 8.667v1.333\"/></svg>","circle-check":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"m6 8 1.333 1.333 2.667-2.667\"/></svg>","ban":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"m3.267 3.267 9.467 9.467\"/></svg>","help":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"M6.06 6a2 2 0 0 1 3.887 0.667c0 1.333-2 2-2 2\"/><path d=\"M8 11.333h0.007\"/></svg>","play":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><polygon points=\"4 2 13.333 8 4 14 4 2\"/></svg>"};
+const REGRAS = {"versao":2,"sobre":"As regras da importação de um projeto. Cada pergunta tem as suas regras em ordem: a primeira cujo `se` vale ganha, e a última não tem `se`. Um `se` junta condições com E; cada condição aceita qualquer valor da lista. Chave simples = um fato lido do projeto; chave com @ = a resposta de uma pergunta anterior (a dada pela pessoa, ou a recomendada quando ela só confirma). `aparece` diz quando uma pergunta ou opção existe para o projeto. `pergunta: true` = tem tela própria na importação (são quatro: como, ambiente, quando, decide; mais `fonte`, só para uma pasta); `menosSe` (uma lista de `se`) diz quando nem essa é perguntada. Todo o resto vem preenchido com a recomendação e é visto e mudado em \"Tudo certo?\", cada linha com a sua razão. `variantes` troca o texto de uma pergunta ou opção conforme os fatos e as respostas (a primeira que vale). `jeitos` dá o nome técnico do jeito de trabalhar, que só aparece como aprendizado. Nenhuma regra chama um modelo. Textos: {main} (a branch de produção, pelo nome real), {teste} (a branch de teste, pelo nome real: `develop`, `dev`, `stage`, `staging`, `homolog`...), {repo}, {plataforma}, {n}, {arquivo}, {arquivoTeste}, {arquivoPrevia}, {dia}, {ci}, {prox} vêm do projeto, e {cai} é a branch onde a mudança pronta cai (a de teste, quando há uma; senão a de produção); [singular|plural] segue a resposta de `como` (sozinho ou em time).","fatos":[{"id":"pasta","nome":"De onde veio","valores":[{"id":"nao","nome":"Repositório ou link"},{"id":"com-remoto","nome":"Pasta que está no GitHub"},{"id":"sem-remoto","nome":"Pasta só deste computador"}],"lido":"A escolha da pessoa; numa pasta, `git remote get-url origin` (folderRemote em packages/engine/domains/project/projects.js, l. 212-220; inspectFolder em folder-import.js)."},{"id":"remoto","nome":"Onde o projeto vive","valores":[{"id":"plataforma","nome":"GitHub ou GitLab"},{"id":"outro","nome":"Outro servidor git"},{"id":"nenhum","nome":"Só neste computador"}],"lido":"O endereço do repositório (Platforms.platformOfRepoUrl, packages/shared/platforms)."},{"id":"podeEnviar","nome":"Permissão de enviar","valores":[{"id":"sim","nome":"Pode enviar"},{"id":"nao","nome":"Só leitura"}],"lido":"`gh api repos/<dono>/<repo>` (permissions.push) ou `glab api projects/<caminho>` (readPush em packages/engine/service/areas/project-onboarding.js, l. 579-590)."},{"id":"historico","nome":"Histórico","valores":[{"id":"tem","nome":"Tem histórico"},{"id":"vazio","nome":"Vazio"}],"lido":"`git rev-list --count HEAD`: vazio com nenhum commit ou só o primeiro (workflow-interview.js, simulatedProfile)."},{"id":"pessoas","nome":"Quem mexe","valores":[{"id":"uma","nome":"Uma pessoa"},{"id":"varias","nome":"Várias pessoas"}],"lido":"`git shortlog -sne HEAD`; identidades com o mesmo nome ou e-mail contam como uma pessoa (peopleOf em workflow-interview.js)."},{"id":"entrada","nome":"Como as mudanças entram","valores":[{"id":"direto","nome":"Direto na branch"},{"id":"revisada","nome":"Revisadas antes"}],"lido":"`git rev-list --merges --count HEAD` contra os commits diretos de quem faz os merges (landingOf em workflow-interview.js)."},{"id":"develop","nome":"Branch de teste","valores":[{"id":"nao","nome":"Não tem"},{"id":"sim","nome":"Tem, e recebe as mudanças"}],"lido":"Novo: `git for-each-ref refs/remotes` e os merges recentes. Reconhecida pelo que faz, e não pelo nome: uma branch fixa, além da de produção, onde as mudanças caem e de onde a de produção é atualizada. O nome (`develop`, `dev`, `stage`, `staging`, `homolog`...) só desempata, e as telas mostram sempre o nome real ({teste}). Com três branches fixas, a de teste é a que alimenta a de produção; a pessoa troca na lista de branches, na própria pergunta. Hoje só a lista de branches é lida (domains/project/project-inputs.js, l. 34-42)."},{"id":"testeAr","nome":"O que a branch de teste publica","valores":[{"id":"nada","nome":"Nada"},{"id":"ambiente","nome":"Um ambiente de teste"}],"lido":"Novo: um job que publica a cada push na branch de teste (`on.push.branches` em `.github/workflows`, `only`/`rules` no `.gitlab-ci.yml`), do mesmo jeito que mainPublish vê a main (release-analysis.js, l. 58-65). Sem isso, a branch só recebe as mudanças e o teste é no computador."},{"id":"previa","nome":"Ambiente por pull request","valores":[{"id":"nao","nome":"Não tem"},{"id":"sim","nome":"Tem"}],"lido":"Novo: `vercel.json`, `netlify.toml`, `render.yaml` com previews, ou um job de deploy disparado por `pull_request`."},{"id":"releases","nome":"Branches release/","valores":[{"id":"nao","nome":"Não usa"},{"id":"sim","nome":"Usa"}],"lido":"Novo: branches `release/…` em `git for-each-ref` ou nas mensagens de merge do histórico (`Merge branch 'release/…'`). É o que separa o Git Flow das branches de ambiente."},{"id":"testes","nome":"Testes","valores":[{"id":"nenhum","nome":"Nenhum"},{"id":"poucos","nome":"Poucos"},{"id":"tem","nome":"Tem"},{"id":"tem-e2e","nome":"Tem, e de ponta a ponta"}],"lido":"detectTestCommand (engine/suite-step.js), hasTestFiles (engine/test-paths.js) e detectE2eCommand (domains/project/project-run-defaults.js). Novo: `poucos` = menos de 10 arquivos de teste."},{"id":"ci","nome":"Automação (CI)","valores":[{"id":"nenhum","nome":"Nenhuma"},{"id":"versao","nome":"Só nas versões"},{"id":"pr","nome":"Em cada mudança"}],"lido":"Os gatilhos de `.github/workflows` e `.gitlab-ci.yml` (ciKindOf em engine/ci-triggers.js: none, release, pr+release)."},{"id":"publica","nome":"O que a branch de produção publica","valores":[{"id":"nada","nome":"Nada"},{"id":"teste","nome":"Um ambiente de teste"},{"id":"clientes","nome":"Os clientes"}],"lido":"Um job que publica a cada push na main (mainPublish em domains/releases/release-analysis.js, l. 58-65). Novo: `teste` quando o job publica num ambiente staging ou preview."},{"id":"versoes","nome":"Versões já publicadas","valores":[{"id":"nenhuma","nome":"Nenhuma"},{"id":"avulsas","nome":"De vez em quando"},{"id":"marcos","nome":"Por marco"},{"id":"cada-mudanca","nome":"A cada mudança"},{"id":"data-fixa","nome":"Em data fixa"}],"lido":"As tags e a automação (detectedFlow em release-analysis.js, l. 170-177: manual, milestone, per-merge, train)."},{"id":"rc","nome":"Versões de teste","valores":[{"id":"nao","nome":"Não usa"},{"id":"sim","nome":"Já usa"}],"lido":"Tags que terminam em `-rc.N` (RC_TAG em release-analysis.js, l. 39)."},{"id":"publicaNaTag","nome":"Quem publica a versão","valores":[{"id":"nao","nome":"Ninguém, sozinho"},{"id":"sim","nome":"A automação, na tag"}],"lido":"Um job que roda quando uma tag é criada (ciOnTag em release-analysis.js, l. 148)."},{"id":"delicadas","nome":"Partes delicadas","valores":[{"id":"nada","nome":"Não achei"},{"id":"achou","nome":"Achei"}],"lido":"Novo: pastas cujo nome diz pagamentos, login, migrações do banco ou infraestrutura (`git ls-files`)."}],"impossivel":[{"se":{"pasta":["com-remoto"],"remoto":["nenhum"]},"porque":"uma pasta que está no GitHub tem onde viver"},{"se":{"pasta":["sem-remoto"],"remoto":["plataforma","outro"]},"porque":"uma pasta só deste computador não está em servidor nenhum"},{"se":{"remoto":["outro","nenhum"],"podeEnviar":["nao"]},"porque":"a permissão só é lida no GitHub e no GitLab"},{"se":{"historico":["vazio"],"pessoas":["varias"]},"porque":"sem histórico não há como ver várias pessoas"},{"se":{"historico":["vazio"],"entrada":["revisada"]},"porque":"sem histórico não há mudança revisada"},{"se":{"historico":["vazio"],"versoes":["avulsas","marcos","cada-mudanca","data-fixa"]},"porque":"sem histórico não há versão publicada"},{"se":{"versoes":["nenhuma"],"rc":["sim"]},"porque":"versão de teste é uma versão"},{"se":{"ci":["nenhum"],"publica":["teste","clientes"]},"porque":"quem publica é a automação"},{"se":{"ci":["nenhum"],"publicaNaTag":["sim"]},"porque":"quem publica é a automação"},{"se":{"ci":["nenhum"],"versoes":["marcos","cada-mudanca","data-fixa"]},"porque":"esses ritmos são lidos da automação"},{"se":{"develop":["nao"],"testeAr":["ambiente"]},"porque":"sem branch de teste, nada é publicado a partir dela"},{"se":{"ci":["nenhum"],"testeAr":["ambiente"]},"porque":"quem publica é a automação"},{"se":{"remoto":["outro","nenhum"],"previa":["sim"]},"porque":"ambiente por pull request só existe no GitHub e no GitLab"},{"se":{"develop":["nao"],"releases":["sim"]},"porque":"uma branch `release/` nasce da branch de teste"},{"se":{"historico":["vazio"],"releases":["sim"]},"porque":"sem histórico não há branch `release/`"},{"se":{"historico":["vazio"],"develop":["sim"]},"porque":"sem histórico não há como ver para onde as mudanças vão"}],"perguntas":[{"id":"fonte","tipo":"escolha","titulo":"Esta pasta é do repositório {repo}, no {plataforma}","curto":"De onde vem","aparece":{"pasta":["com-remoto"]},"pergunta":true,"opcoes":[{"id":"repositorio","titulo":"Usar o {repo}, do {plataforma}","icone":"mark-github","linha":"As tarefas e as aprovações ficam lá, e o que a IA fizer chega lá.","valor":"Do {plataforma}","agora":"o projeto vem do {plataforma}"},{"id":"pasta","titulo":"Usar só esta pasta","icone":"folder","linha":"Nada vai para o {plataforma}. As tarefas ficam aqui no Craftorio.","valor":"Só a pasta","agora":"você usa só a pasta"}],"regras":[{"se":{"pasta":["com-remoto"]},"recomenda":"repositorio","porque":"Porque a pasta é uma cópia dele, e é lá que o projeto vive."},{"se":{"pasta":["sem-remoto"]},"recomenda":"pasta","porque":"Esta pasta só existe neste computador."},{"recomenda":"repositorio","porque":"Você escolheu o repositório."}]},{"id":"tarefas","tipo":"confirma","titulo":"Onde ficam as tarefas","curto":"As tarefas","aparece":{},"pergunta":false,"opcoes":[{"id":"plataforma","titulo":"As tarefas ficam nas issues do {plataforma}.","valor":"Nas issues do {plataforma}"},{"id":"local","titulo":"As tarefas ficam aqui no Craftorio, só neste computador.","valor":"Aqui no Craftorio"}],"regras":[{"se":{"remoto":["plataforma"],"@fonte":["repositorio"]},"recomenda":"plataforma","porque":"O projeto vive no {plataforma}."},{"recomenda":"local","porque":"Sem GitHub nem GitLab, não há onde criar issues."}]},{"id":"como","tipo":"escolha","pergunta":true,"titulo":"Você trabalha sozinho ou em time?","curto":"Como [você trabalha|vocês trabalham]","aparece":{},"opcoes":[{"id":"sozinho","titulo":"Sozinho","icone":"user","linha":"Só eu mexo no código. Ninguém precisa aprovar.","valor":"Sozinho","agora":"você trabalha sozinho","como":["Cada mudança pronta entra na `{cai}`, sem esperar ninguém.","Quem confere é você, e os testes."],"desenho":"sozinho"},{"id":"time","titulo":"Em time","icone":"users","linha":"Cada mudança vira um pull request, e alguém do time aprova.","valor":"Em time","agora":"vocês trabalham em time","como":["Cada mudança nasce numa branch curta, só dela.","A IA abre o pull request, os testes rodam e alguém do time aprova.","Aprovado, entra na `{cai}`."],"desenho":"time-main"},{"id":"fork","aparece":{"podeEnviar":["nao"]},"titulo":"Contribuo com um projeto que não é meu","nome":"Fork","icone":"route","linha":"A IA trabalha numa cópia sua e manda cada mudança como pull request para o projeto.","valor":"De fora, por um fork","agora":"você contribui de fora","como":["O Craftorio cria um fork do projeto na sua conta.","Cada mudança sai dele como um pull request para o projeto original.","Quem cuida do projeto decide se entra."],"desenho":"fork"}],"regras":[{"se":{"remoto":["plataforma"],"podeEnviar":["nao"],"@fonte":["repositorio"]},"recomenda":"fork","esconde":["time"],"porque":"Você não pode enviar para o {repo}."},{"se":{"pasta":["com-remoto"],"@fonte":["pasta"]},"recomenda":"sozinho","esconde":["time","fork"],"porque":"Porque você escolheu usar só a pasta: sem o {plataforma}, não há pull request."},{"se":{"remoto":["nenhum"]},"recomenda":"sozinho","esconde":["time","fork"],"porque":"O projeto só existe neste computador, e ali não há pull request."},{"se":{"remoto":["outro"]},"recomenda":"sozinho","esconde":["time","fork"],"porque":"Fora do GitHub e do GitLab, não há pull request."},{"se":{"historico":["vazio"]},"recomenda":"sozinho","porque":"O projeto ainda não tem histórico. Dá para mudar depois."},{"se":{"pessoas":["varias"],"entrada":["revisada"]},"recomenda":"time","porque":"Vi {n} pessoas, e as mudanças entram por pull request."},{"se":{"pessoas":["varias"]},"recomenda":"time","porque":"Vi {n} pessoas mexendo no código. Com a IA, vale alguém aprovar antes."},{"recomenda":"sozinho","porque":"Só vi você mexendo neste projeto."}]},{"id":"ambiente","tipo":"escolha","pergunta":true,"titulo":"[Você tem|Vocês têm] um ambiente de teste?","curto":"Ambiente de teste","aparece":{"@como":["sozinho","time"]},"opcoes":[{"id":"branch","titulo":"Sim","nome":"branches de ambiente","icone":"server","linha":"Ele atualiza a partir da `{teste}`.","valor":"Sim, atualiza a partir da `{teste}`","agora":"o ambiente de teste atualiza a partir da `{teste}`","como":["Cada mudança pronta entra na `{teste}`, e o ambiente de teste se atualiza.","Publicar é promover: o que está na `{teste}` sobe para a `{main}`."],"desenho":"promover","variantes":[{"se":{"develop":["nao"]},"linha":"Ele atualiza a partir da `{main}`.","valor":"Sim, atualiza a partir da `{main}`","agora":"o ambiente de teste atualiza a partir da `{main}`","nome":"","como":["Cada mudança pronta entra na `{main}`, e o ambiente de teste se atualiza.","Publicar é marcar a versão: é ela que vai para os clientes."],"desenho":"decidir"}]},{"id":"previa","aparece":{"remoto":["plataforma"],"@fonte":["repositorio"]},"titulo":"Sim, um para cada pull request","icone":"pull-request","linha":"Vercel, Netlify e parecidos.","valor":"Sim, um para cada pull request","agora":"cada pull request tem o seu ambiente de teste","como":["Cada pull request ganha um endereço próprio para testar.","Aprovado, entra na `{main}`."],"desenho":"time-main"},{"id":"local","titulo":"Não, [testo no meu computador|testamos no computador]","icone":"desktop","linha":"As mudanças entram na `{teste}`, [eu testo e publico|a gente testa e publica].","valor":"Não, o teste é no computador","agora":"o teste é no computador","como":["As mudanças prontas entram na `{teste}`.","[Você testa|Vocês testam] no computador. Publicar leva a `{teste}` para a `{main}`."],"desenho":"promover"},{"id":"nao","titulo":"Não","icone":"minus","linha":"O que fica pronto já vai para os clientes.","valor":"Não","agora":"não há ambiente de teste","como":["Cada mudança pronta entra direto na `{main}`."],"desenho":"sozinho","variantes":[{"se":{"publica":["nada","teste"]},"linha":"O que fica pronto entra direto na `{main}`."}]}],"regras":[{"se":{"develop":["sim"],"testeAr":["ambiente"]},"recomenda":"branch","porque":"Vi em `{arquivoTeste}` que a `{teste}` atualiza o ambiente de teste."},{"se":{"previa":["sim"],"@fonte":["repositorio"]},"recomenda":"previa","porque":"Vi o `{arquivoPrevia}`: cada pull request ganha um endereço para testar."},{"se":{"develop":["nao"],"publica":["teste"]},"recomenda":"branch","porque":"Vi em `{arquivo}` que a `{main}` atualiza um ambiente de teste."},{"se":{"develop":["sim"]},"recomenda":"local","porque":"As mudanças entram na `{teste}`, e não achei nada que a publique."},{"se":{"publica":["clientes"]},"recomenda":"nao","porque":"Vi em `{arquivo}` que a `{main}` vai direto para os clientes."},{"recomenda":"nao","porque":"Não achei um ambiente de teste neste projeto."}]},{"id":"quando","tipo":"escolha","pergunta":true,"menosSe":[{"versoes":["nenhuma"],"publica":["nada"]},{"@ambiente":["local"]}],"titulo":"Quando [você publica|vocês publicam]?","curto":"Quando [você publica|vocês publicam]","variantes":[{"se":{"@ambiente":["branch"],"develop":["sim"]},"titulo":"Quando o que está no teste vai para os clientes?","curto":"Do teste para os clientes"}],"aparece":{"@como":["sozinho","time"]},"opcoes":[{"id":"decidir","titulo":"Quando [eu|alguém] decidir","nome":"sob demanda","icone":"tag","linha":"As mudanças se acumulam. Só [publico quando eu pedir|publica quando alguém pedir].","valor":"Quando [você|alguém] decidir","agora":"publicar é quando [você decide|alguém decide]","como":["As mudanças prontas ficam esperando.","Quando [você pede|alguém pede], a IA reúne tudo, escreve as notas e marca a versão."],"desenho":"decidir"},{"id":"marco","aparece":{"@ambiente":["previa","local","nao"]},"titulo":"Quando um conjunto de tarefas fecha","nome":"milestone","icone":"list-checks","linha":"Fechou a última tarefa do milestone, a versão sai.","valor":"Quando o milestone fecha","agora":"a versão sai quando o milestone fecha","como":["Cada versão tem a sua lista de tarefas, combinada antes.","Quando a última fecha, a IA marca a versão com tudo o que entrou."],"desenho":"marco"},{"id":"cada","aparece":{"@ambiente":["branch","previa","nao"]},"titulo":"A cada mudança","nome":"entrega contínua","icone":"git-merge","linha":"Toda mudança que entra na `{main}` já é publicada.","valor":"A cada mudança","agora":"cada mudança já é publicada","como":["Não há espera: entrou na `{main}`, foi publicada.","Pede bons testes, porque ninguém confere o conjunto antes."],"desenho":"cada","variantes":[{"se":{"@ambiente":["branch"],"develop":["sim"]},"titulo":"Assim que aprovado","linha":"Aprovou no teste, sobe para a `{main}` na hora.","valor":"Assim que aprovado no teste","agora":"o que é aprovado no teste sobe na hora","como":["Alguém olha a mudança no ambiente de teste e aprova.","Aprovada, ela sobe da `{teste}` para a `{main}`, sem esperar as outras."],"desenho":"promover"}]},{"id":"data","titulo":"Em data fixa","nome":"release train","icone":"calendar","linha":"No dia marcado sai a versão, com o que estiver pronto.","valor":"Toda {dia}","agora":"publicar é em data fixa","como":["O trem parte no dia certo: o que estiver pronto embarca.","O que não ficou pronto espera a próxima data."],"desenho":"data","variantes":[{"se":{"@ambiente":["branch"],"develop":["sim"]},"titulo":"Toda semana","linha":"No dia marcado, sobe o que estiver no teste."}]}],"regras":[{"se":{"versoes":["cada-mudanca"],"testes":["nenhum"]},"recomenda":"decidir","porque":"O projeto publica a cada mudança, mas não tem testes."},{"se":{"versoes":["cada-mudanca"],"@ambiente":["local"]},"recomenda":"decidir","porque":"Porque [você testa|vocês testam] no computador antes de publicar."},{"se":{"versoes":["cada-mudanca"]},"recomenda":"cada","porque":"É como o projeto já faz."},{"se":{"versoes":["data-fixa"]},"recomenda":"data","porque":"As últimas versões saíram sempre na {dia}."},{"se":{"versoes":["marcos"],"@ambiente":["previa","local","nao"]},"recomenda":"marco","porque":"O projeto já faz assim."},{"recomenda":"decidir","porque":"Nada vai para os clientes sem [você|alguém] pedir."}]},{"id":"sobe","tipo":"escolha","pergunta":false,"titulo":"Como a `{teste}` chega à `{main}`?","curto":"Como sobe","aparece":{"@como":["time"],"@ambiente":["branch","local"],"develop":["sim"]},"opcoes":[{"id":"direto","titulo":"Direto","nome":"branches de ambiente","icone":"arrow-up","linha":"Tudo que está na `{teste}` sobe para a `{main}`.","valor":"A `{teste}` sobe direto","agora":"a `{teste}` sobe direto para a `{main}`","desenho":"promover"},{"id":"release","titulo":"Por uma branch `release/`","nome":"Git Flow","icone":"branch","linha":"A versão nasce numa `release/{prox}`, é testada ali e entra na `{main}`.","valor":"Por uma branch `release/`","agora":"a versão passa por uma branch `release/`","desenho":"time-develop"}],"regras":[{"se":{"releases":["sim"],"@como":["time"],"@ambiente":["branch","local"]},"recomenda":"release","porque":"O histórico tem branches `release/`."},{"recomenda":"direto","porque":"É o caminho mais simples, e não vi branches `release/` no histórico."}]},{"id":"rc","tipo":"escolha","pergunta":false,"titulo":"Publicar uma versão de teste antes da final?","nome":"release candidate","curto":"Versão de teste antes","aparece":{"@como":["sozinho","time"],"@quando":["decidir","marco","data"]},"opcoes":[{"id":"ligada","titulo":"Sim","nome":"release candidate","icone":"tag","linha":"Primeiro sai a `{prox}-rc.1`, para quem quiser experimentar.","valor":"Sim","agora":"sai uma versão de teste antes da final","como":["Primeiro sai a `{prox}-rc.1`, para quem quiser experimentar.","Se estiver tudo bem, a mesma versão sai como `{prox}`."],"desenho":"rc"},{"id":"desligada","titulo":"Não","icone":"minus","linha":"A versão final sai direto.","valor":"Não","agora":"a versão final sai direto"}],"regras":[{"se":{"@quando":["cada"]},"recomenda":"desligada","porque":"Cada mudança já é publicada."},{"se":{"rc":["sim"]},"recomenda":"ligada","porque":"O projeto já publica versões de teste antes da final."},{"se":{"@ambiente":["nao"],"publica":["clientes"]},"recomenda":"ligada","porque":"Porque não há ambiente de teste, e a `{main}` vai direto para os clientes."},{"recomenda":"desligada","porque":"Para a maioria dos projetos, a versão final basta."}]},{"id":"publicador","tipo":"escolha","pergunta":false,"titulo":"Quem publica a versão?","curto":"Quem publica","aparece":{"publicaNaTag":["sim"],"@como":["sozinho","time"]},"opcoes":[{"id":"automacao","titulo":"O {ci}","icone":"zap","linha":"Ele publica quando a tag da versão é criada.","valor":"O {ci}, na tag","agora":"quem publica é o {ci}"},{"id":"ia","titulo":"A IA","icone":"bot","linha":"Ela marca a versão e escreve as notas.","valor":"A IA","agora":"quem publica é a IA"}],"regras":[{"se":{"publicaNaTag":["sim"]},"recomenda":"automacao","porque":"Achei o job que roda quando uma tag é criada."},{"recomenda":"ia","porque":"Não achei nada que publique uma versão sozinho."}]},{"id":"ordem","tipo":"escolha","titulo":"Os testes vêm antes ou depois do código?","curto":"Os testes","aparece":{},"pergunta":false,"opcoes":[{"id":"antes","titulo":"Antes do código","nome":"test-first (TDD)","icone":"circle-check","linha":"A IA escreve o teste a partir da tarefa, e só então o código, até passar.","valor":"Antes do código","agora":"os testes vêm antes do código","como":["O teste diz o que a tarefa pede, antes de existir código.","Dá mais certeza de que foi feito o que se pediu. Leva um pouco mais."],"desenho":"antes"},{"id":"depois","titulo":"Depois do código","nome":"code-first","icone":"code","linha":"A IA escreve o código e, junto, os testes dele.","valor":"Depois do código","agora":"os testes vêm depois do código","como":["O código vem primeiro; os testes conferem o que ele faz.","É mais rápido. O teste segue o código, não a tarefa."],"desenho":"depois"},{"id":"sem","aparece":{"testes":["nenhum"]},"titulo":"Sem testes por enquanto","icone":"ban","linha":"A IA só muda o código. Quem confere cada mudança é você.","valor":"Sem testes por enquanto","agora":"o trabalho é sem testes"}],"regras":[{"se":{"testes":["tem-e2e"]},"recomenda":"antes","porque":"O projeto tem testes que o usam como uma pessoa usaria."},{"se":{"testes":["nenhum"]},"recomenda":"depois","porque":"Não achei testes. Assim eles começam a existir, com cada mudança."},{"se":{"testes":["poucos"]},"recomenda":"depois","porque":"O projeto tem poucos testes. Assim cada mudança traz os seus."},{"recomenda":"depois","porque":"É o mais rápido, e os testes acompanham cada mudança."}]},{"id":"cuidado","tipo":"marcar","titulo":"Onde a IA não mexe sem falar com [você|vocês]?","curto":"Onde a IA pergunta antes","aparece":{"delicadas":["achou"]},"pergunta":false,"opcoes":[{"id":"marcadas","titulo":"As partes achadas, todas marcadas","valor":"Nas partes achadas"},{"id":"nenhuma","titulo":"Nenhuma parte marcada","valor":"Em nenhuma parte"}],"regras":[{"se":{"delicadas":["achou"]},"recomenda":"marcadas","porque":"Achei estas partes no código."},{"recomenda":"nenhuma","porque":"Não achei pagamentos, login nem banco neste projeto."}]},{"id":"envio","tipo":"escolha","pergunta":false,"titulo":"Quando uma mudança fica pronta, para onde ela vai?","curto":"Quando fica pronta","aparece":{"@como":["sozinho"],"remoto":["plataforma","outro"],"@fonte":["repositorio"]},"opcoes":[{"id":"computador","titulo":"Fica no meu computador","icone":"desktop","linha":"Eu envio para o {plataforma} quando quiser.","valor":"Fica no seu computador","agora":"a mudança pronta fica no seu computador"},{"id":"remoto","titulo":"Vai sozinha para o {plataforma}","icone":"arrow-up","linha":"A IA faz o push para a `{main}` assim que termina.","valor":"Vai sozinha para o {plataforma}","agora":"a mudança pronta vai sozinha para o {plataforma}","variantes":[{"se":{"@ambiente":["branch","local"],"develop":["sim"]},"linha":"A IA faz o push para a `{teste}` assim que termina."}]}],"regras":[{"se":{"testes":["nenhum"]},"recomenda":"computador","porque":"Porque o projeto não tem testes: vale olhar antes de enviar."},{"se":{"@ambiente":["branch","local"],"develop":["sim"]},"recomenda":"remoto","porque":"Porque ela cai na `{teste}`, que é para testar."},{"se":{"publica":["clientes"]},"recomenda":"computador","porque":"Porque o que entra na `{main}` vai direto para os clientes."},{"se":{"publica":["nada"]},"recomenda":"remoto","porque":"Porque a `{main}` não publica nada sozinha, e há testes."},{"recomenda":"computador","porque":"Para começar. Dá para ligar depois."}]},{"id":"decide","tipo":"escolha","pergunta":true,"titulo":"A IA pode fazer o merge sozinha?","curto":"A IA faz o merge sozinha","aparece":{},"opcoes":[{"id":"mostra","titulo":"Não, [quero|queremos] ver antes","icone":"eye","linha":"A IA mostra a mudança pronta e espera [o seu sim|o sim de alguém do time].","valor":"Não, espera [o seu sim|o sim do time]","agora":"a IA mostra antes do merge"},{"id":"duvida","aparece":{"@como":["sozinho","time"]},"titulo":"Sim, e [me|nos] chama na dúvida","icone":"help","linha":"[Se os testes passam|Depois do pull request aprovado], a IA faz o merge. Na dúvida, pergunta.","valor":"Sim, e chama na dúvida","agora":"a IA faz o merge e só chama na dúvida"},{"id":"segue","aparece":{"@como":["sozinho","time"]},"titulo":"Sim, sempre","icone":"play","linha":"[Se os testes passam|Depois do pull request aprovado], a IA faz o merge, sem perguntar.","valor":"Sim, sempre","agora":"a IA faz o merge sempre"}],"regras":[{"se":{"@como":["fork"]},"recomenda":"mostra","porque":"Porque você contribui de fora: quem faz o merge é quem cuida do projeto."},{"se":{"testes":["nenhum"]},"recomenda":"mostra","porque":"Porque o projeto não tem testes: só [você confere|vocês conferem] cada mudança."},{"se":{"@ambiente":["nao"],"publica":["clientes"]},"recomenda":"mostra","porque":"Porque o que entra na `{main}` já vai para os clientes."},{"se":{"testes":["poucos"]},"recomenda":"mostra","porque":"Porque o projeto tem poucos testes: vale olhar antes."},{"se":{"@como":["time"],"ci":["pr"],"testes":["tem","tem-e2e"]},"recomenda":"duvida","porque":"Porque há testes, o CI roda em cada pull request e alguém do time aprova."},{"se":{"@como":["sozinho"],"@ambiente":["branch","local"],"develop":["sim"],"testes":["tem","tem-e2e"]},"recomenda":"duvida","porque":"Porque há testes, e a mudança cai na `{teste}`, que é para testar."},{"recomenda":"mostra","porque":"Para começar. Dá para soltar mais depois."}]}],"jeitos":{"sobre":"O nome usual do jeito de trabalhar, tirado das respostas (a primeira regra que vale). `reconhece` diz, em palavras, como cada um é reconhecido no projeto.","regras":[{"se":{"@como":["fork"]},"nome":"Fork","reconhece":"A pessoa não pode enviar para o repositório (`podeEnviar: nao`): o trabalho sai de uma cópia dela, por pull request."},{"se":{"@como":["time"],"@ambiente":["branch","local"],"@sobe":["release"]},"nome":"Git Flow","reconhece":"Um time com branch de teste e branches `release/` no histórico (`releases: sim`): a versão nasce numa `release/x.y.z`, entra na de produção e volta para a de teste."},{"se":{"@ambiente":["branch"],"develop":["sim"]},"nome":"branches de ambiente","reconhece":"Duas branches fixas, e cada uma é um lugar onde o sistema roda (GitLab Flow, environment branches): a de teste atualiza o ambiente de teste (`develop: sim` e `testeAr: ambiente`) e a de produção vai para os clientes. Subir de uma para a outra chama-se promover. Vale para um time e para quem trabalha sozinho."},{"se":{"@ambiente":["local"]},"nome":"`{teste}` e `{main}`","reconhece":"Duas branches fixas, mas nada publica a de teste (`develop: sim`, `testeAr: nada`): as mudanças entram nela, o teste é no computador, e publicar é levar tudo para a de produção, sem branch `release/`."},{"se":{"@como":["time"]},"nome":"GitHub Flow","reconhece":"Um time com uma branch fixa só: cada mudança nasce numa branch curta e entra por pull request (com ou sem ambiente por pull request)."},{"nome":"direto na `{main}`","reconhece":"Uma pessoa, uma branch fixa: cada mudança pronta entra nela."}]},"seguro":{"sobre":"O que a conferência (tools/confere-regras.js) proíbe: sem teste nenhum no projeto, ou com a resposta `sem testes`, nenhuma combinação recomenda publicar sozinha (quando = cada), fazer o merge sozinha (decide = duvida ou segue) nem enviar sozinha (envio = remoto).","semTestes":[{"testes":["nenhum"]},{"@ordem":["sem"]}],"proibido":{"quando":["cada"],"decide":["duvida","segue"],"envio":["remoto"]}},"exemplos":[{"id":"sozinho","nome":"Sozinho, só com a main, sem testes","fatos":{"pasta":"nao","remoto":"plataforma","podeEnviar":"sim","historico":"tem","pessoas":"uma","entrada":"direto","develop":"nao","testeAr":"nada","previa":"nao","releases":"nao","testes":"nenhum","ci":"nenhum","publica":"nada","versoes":"nenhuma","rc":"nao","publicaNaTag":"nao","delicadas":"nada"},"dados":{"repo":"voce/meu-site","n":1}},{"id":"sozinho-develop","nome":"Sozinho: develop para testar, main para os clientes","fatos":{"pasta":"nao","remoto":"plataforma","podeEnviar":"sim","historico":"tem","pessoas":"uma","entrada":"direto","develop":"sim","testeAr":"nada","previa":"nao","releases":"nao","testes":"tem","ci":"versao","publica":"clientes","versoes":"avulsas","rc":"nao","publicaNaTag":"nao","delicadas":"nada"},"dados":{"repo":"voce/app-agenda","n":1,"teste":"develop","arquivo":".github/workflows/publicar.yml"}},{"id":"time-main","nome":"Time na main, com CI","fatos":{"pasta":"nao","remoto":"plataforma","podeEnviar":"sim","historico":"tem","pessoas":"varias","entrada":"revisada","develop":"nao","testeAr":"nada","previa":"nao","releases":"nao","testes":"tem","ci":"pr","publica":"nada","versoes":"avulsas","rc":"nao","publicaNaTag":"sim","delicadas":"nada"},"dados":{"repo":"acme/api-pedidos","n":6}},{"id":"time-previa","nome":"Time na main, com um ambiente por pull request","fatos":{"pasta":"nao","remoto":"plataforma","podeEnviar":"sim","historico":"tem","pessoas":"varias","entrada":"revisada","develop":"nao","testeAr":"nada","previa":"sim","releases":"nao","testes":"tem","ci":"pr","publica":"clientes","versoes":"cada-mudanca","rc":"nao","publicaNaTag":"nao","delicadas":"nada"},"dados":{"repo":"acme/site-novo","n":3}},{"id":"ambiente","nome":"Time: stage para testar, main em produção","fatos":{"pasta":"nao","remoto":"plataforma","podeEnviar":"sim","historico":"tem","pessoas":"varias","entrada":"revisada","develop":"sim","testeAr":"ambiente","previa":"nao","releases":"nao","testes":"tem","ci":"pr","publica":"clientes","versoes":"avulsas","rc":"nao","publicaNaTag":"sim","delicadas":"achou"},"dados":{"repo":"acme/loja-web","n":4,"teste":"stage","arquivoTeste":".github/workflows/deploy-stage.yml","sobra":true}},{"id":"git-flow","nome":"Time com Git Flow (branches release/)","fatos":{"pasta":"nao","remoto":"plataforma","podeEnviar":"sim","historico":"tem","pessoas":"varias","entrada":"revisada","develop":"sim","testeAr":"nada","previa":"nao","releases":"sim","testes":"tem","ci":"pr","publica":"clientes","versoes":"avulsas","rc":"sim","publicaNaTag":"sim","delicadas":"nada"},"dados":{"repo":"acme/erp","n":9,"teste":"develop"}},{"id":"fork","nome":"Código aberto, com fork","fatos":{"pasta":"nao","remoto":"plataforma","podeEnviar":"nao","historico":"tem","pessoas":"varias","entrada":"revisada","develop":"nao","testeAr":"nada","previa":"nao","releases":"nao","testes":"tem-e2e","ci":"pr","publica":"nada","versoes":"marcos","rc":"sim","publicaNaTag":"sim","delicadas":"nada"},"dados":{"repo":"vitejs/vite","n":900}},{"id":"vazio","nome":"Repositório sem histórico","fatos":{"pasta":"nao","remoto":"plataforma","podeEnviar":"sim","historico":"vazio","pessoas":"uma","entrada":"direto","develop":"nao","testeAr":"nada","previa":"nao","releases":"nao","testes":"nenhum","ci":"nenhum","publica":"nada","versoes":"nenhuma","rc":"nao","publicaNaTag":"nao","delicadas":"nada"},"dados":{"repo":"voce/ideia-nova","n":1}}],"dadosPadrao":{"main":"main","teste":"develop","repo":"acme/projeto","plataforma":"GitHub","n":4,"arquivo":".github/workflows/deploy.yml","arquivoTeste":".github/workflows/deploy-teste.yml","arquivoPrevia":"vercel.json","dia":"sexta-feira","ci":"GitHub Actions","prox":"1.4.0","cai":"main"}};
+// O motor das regras da importação (regras.json): o mesmo arquivo é lido pelo mockup, pelo mapa de decisões e
+// pela conferência (tools/confere-regras.js). Puro: não lê arquivo nem tela, não chama modelo.
+// - vale(se, fatos, respostas): um `se` (condições ligadas por E; chave com @ = resposta de pergunta anterior);
+// - passo(q, fatos, resp, dadas): uma pergunta; avaliar(R, fatos, dadas): todas, em ordem, cada uma com { aparece, perguntada (tem tela
+//   própria na importação; senão vem preenchida e é vista em "Tudo certo?"), regra (o índice da que ganhou), recomenda,
+//   porque, leu (as chaves que a regra leu), visiveis (as opções mostradas), valor (a resposta dada, se ainda é
+//   mostrada; senão a recomendada), dada }; as perguntas seguintes leem `valor`;
+// - com(x, fatos, resp): a pergunta ou a opção com o texto da primeira `variantes` que vale;
+// - jeito(R, fatos, resp): o nome técnico do jeito de trabalhar (regras.json `jeitos`), com o índice da regra;
+// - plural(resp): o [singular|plural] dos textos segue a resposta de `como`;
+// - texto(s, dados, plural): troca {chave} pelos dados do projeto e [singular|plural];
+// - caminho(R, fatos, dadas, { sobra, vazio }): as telas que a pessoa atravessa, na ordem;
+// - impossivel(R, fatos): a primeira combinação que não acontece num projeto real, ou null.
+(function (root) {
+  const lista = (v) => (Array.isArray(v) ? v : [v]);
+  const vale = (se, fatos, resp) => Object.entries(se || {}).every(([k, v]) => lista(v).includes(k[0] === '@' ? resp[k.slice(1)] : fatos[k]));
+
+  // uma pergunta, dadas as respostas das anteriores (`resp`)
+  function passo(q, fatos, resp, dadas = {}) {
+    const i = q.regras.findIndex((r) => vale(r.se, fatos, resp));
+    const regra = q.regras[i];
+    const visiveis = q.opcoes.filter((o) => vale(o.aparece, fatos, resp) && !(regra.esconde || []).includes(o.id)).map((o) => o.id);
+    const aparece = vale(q.aparece, fatos, resp);
+    const perguntada = aparece && !!q.pergunta && !(q.menosSe || []).some((se) => vale(se, fatos, resp));
+    const dada = aparece && dadas[q.id] != null && visiveis.includes(dadas[q.id]);
+    return { aparece, perguntada, regra: i, recomenda: regra.recomenda, porque: regra.porque, leu: Object.keys(regra.se || {}), visiveis, valor: dada ? dadas[q.id] : regra.recomenda, dada };
+  }
+  function avaliar(R, fatos, dadas = {}) {
+    const resp = {}; const out = {};
+    for (const q of R.perguntas) { out[q.id] = passo(q, fatos, resp, dadas); resp[q.id] = out[q.id].valor; }
+    return out;
+  }
+  const com = (x, fatos, resp) => { const v = (x.variantes || []).find((y) => vale(y.se, fatos, resp)); if (!v) return x; const { se, ...troca } = v; return { ...x, ...troca }; };
+  function jeito(R, fatos, resp) { const i = R.jeitos.regras.findIndex((r) => vale(r.se, fatos, resp)); return { regra: i, ...R.jeitos.regras[i] }; }
+  const plural = (resp) => resp.como === 'time';
+
+  const texto = (s, dados = {}, varios = false) => String(s == null ? '' : s)
+    .replace(/\[([^\]|]*)\|([^\]]*)\]/g, (m, um, muitos) => (varios ? muitos : um))
+    .replace(/\{(\w+)\}/g, (m, k) => (dados[k] != null ? dados[k] : m));
+
+  // as telas, na ordem em que são perguntadas (a ordem das regras é outra: é a de quem lê a resposta de quem)
+  const TELAS = [['como', 'como'], ['ambiente', 'ambiente'], ['quando', 'versao'], ['decide', 'decide']];
+  function caminho(R, fatos, dadas = {}, { sobra = false, vazio = false } = {}) {
+    const a = avaliar(R, fatos, dadas);
+    const meio = TELAS.filter(([q]) => a[q].perguntada).map(([, t]) => t);
+    return ['escolher', ...(vazio ? ['nome'] : [...(a.fonte.perguntada || fatos.pasta === 'sem-remoto' ? ['pasta'] : []), 'lendo', 'entendi']), ...meio, ...(sobra ? ['pergunta'] : []), 'resumo'];
+  }
+  // os cliques: um por tela (escolher o projeto, "Continuar" no fim da leitura, cada resposta, "Ativar projeto")
+  const cliques = (telas) => telas.length;
+
+  const impossivel = (R, fatos) => (R.impossivel || []).find((x) => vale(x.se, fatos, {})) || null;
+
+  const api = { avaliar, caminho, cliques, com, impossivel, jeito, passo, plural, texto, vale, TELAS };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Motor = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// O Oráculo: a figura (o desenho escolhido, "Só o visor"), em SVG, em quatro estados (esperando, lendo, falando,
+// contente), com uma cor de destaque; e o bloco onde ele fala: o rosto, um balão com o rabicho apontando para o rosto
+// e, embaixo, a vez da pessoa. O mesmo arquivo entra na importação e no menu, para o bloco ser um só.
+// Na coluna há três tipos de coisa, e um olhar separa os três: o que ele disse (.bal: balão quieto, à esquerda), o que a
+// pessoa disse (.bal.eu: balão em destaque, à direita) e o que ela ainda pode clicar ou escrever (.chip e .vaga: controles).
+// Oraculo.svg(estado, tamanho) devolve o <svg>; o movimento é CSS (classes orc-), pequeno e lento, e para com
+// prefers-reduced-motion. Oraculo.bloco({...}) devolve o bloco; Oraculo.escrita(texto, k) devolve o texto com as k
+// primeiras letras à vista e o resto já ocupando o seu lugar (o balão não cresce enquanto ele escreve).
+// Os dois desenhos não escolhidos ficaram em src/oraculo-registro.js, que só oraculo-personagem.html carrega.
+(function (root) {
+  const A = '#7c9cff'; const L = '#56638f'; const F = '#131826';
+  const ESTADOS = ['esperando', 'lendo', 'falando', 'contente'];
+
+  // o do meio: só o visor dos robôs, de frente, sem corpo nem braços (quem faz o trabalho tem os dois)
+  function visor(e) {
+    const olhos = e === 'contente' ? `<path class="orc-olhos" d="M14.5 27q3.5-5.5 7 0M26.5 27q3.5-5.5 7 0" fill="none" stroke="${A}" stroke-width="2.4" stroke-linecap="round"/>`
+      : e === 'lendo' ? `<g class="orc-olhos" fill="${A}"><rect x="16" y="24.5" width="4" height="5" rx="2"/><rect x="28" y="24.5" width="4" height="5" rx="2"/></g>`
+      : `<g class="orc-olhos" fill="${A}"><rect x="16" y="${e === 'falando' ? 19.5 : 21}" width="4" height="8" rx="2"/><rect x="28" y="${e === 'falando' ? 19.5 : 21}" width="4" height="8" rx="2"/></g>`;
+    const boca = e === 'falando' ? `<rect class="orc-boca" x="19.5" y="32" width="9" height="2.4" rx="1.2" fill="${A}"/>` : '';
+    return ['0 0 48 48', `<g class="orc-corpo"><path d="M24 10.5V7" stroke="${L}" stroke-width="2" stroke-linecap="round"/><circle class="orc-antena" cx="24" cy="5.2" r="2.4" fill="${A}"/>
+      <rect x="6" y="11" width="36" height="30" rx="10" fill="${F}" stroke="${L}" stroke-width="2"/>${olhos}${boca}</g>`];
+  }
+
+  const DESENHOS = { visor };
+  function svg(estado = 'esperando', tamanho = 28, desenho = 'visor') {
+    const e = ESTADOS.includes(estado) ? estado : 'esperando';
+    const [vb, corpo] = (DESENHOS[desenho] || visor)(e);
+    return `<svg class="orc orc-d-${desenho} orc-${e}" data-illustration width="${tamanho}" height="${tamanho}" viewBox="${vb}" aria-hidden="true" focusable="false">${corpo}</svg>`;
+  }
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // `trecho` vira <code>; as letras depois da k-ésima ficam invisíveis, no lugar
+  function escrita(s, k = 1e9) {
+    let n = 0; let a = ''; let b = '';
+    for (const parte of String(s).split(/(`[^`]+`)/)) {
+      const code = parte.length > 2 && parte[0] === '`'; const t = code ? parte.slice(1, -1) : parte;
+      const ate = Math.max(0, Math.min(t.length, k - n)); n += t.length;
+      const w = (x) => (x ? (code ? `<code>${esc(x)}</code>` : esc(x)) : '');
+      a += w(t.slice(0, ate)); b += w(t.slice(ate));
+    }
+    return a + (b ? `<span class="h">${b}</span>` : '');
+  }
+  // o bloco, lido de cima para baixo: o rosto, o balão do que ele diz, e a conversa (a vez da pessoa).
+  // o: { estado, fala (HTML), antes (HTML: uma resposta pronta da pessoa, quando fechado), prontas [HTML], semIA,
+  //      g: null (fechado) | {} (aberto) | { p, pensando } | { p, r, falhou } (p e r já em HTML), marcar: { rotulo, attrs },
+  //      t: { perguntar, outra, deNovo, pensando, semIA, escreva, rotulo } }
+  // À vista ficam, no máximo, a última pergunta e a resposta dela.
+  function bloco(o) {
+    const t = o.t; const g = o.g; let conv;
+    const eu = (rot, attrs) => `<button type="button" class="chip" ${attrs}>${rot}</button>`;
+    const vaga = (rot, act) => `<button type="button" class="vaga" data-act="${act}" data-k="perguntar">${rot}</button>`;
+    if (!g) conv = (o.antes || '') + vaga(t.perguntar, 'perguntar');
+    else if (g.pensando) conv = `<p class="bal eu">${g.p}</p><div class="bal pensa"><p role="status">${t.pensando}</p></div>`;
+    else if (g.r) conv = `<p class="bal eu">${g.p}</p><div class="bal" data-act="resp-toda"><p class="orac-resp" id="resp" role="status">${g.r}</p></div>${o.marcar ? eu(o.marcar.rotulo, o.marcar.attrs) : ''}${vaga(g.falhou ? t.deNovo : t.outra, g.falhou ? 'de-novo' : 'perguntar')}`;
+    else conv = (o.prontas || []).map((p, i) => eu(p, `data-act="pronta" data-arg="${i}"`)).join('')
+      + (o.semIA ? `<p class="orac-sem">${t.semIA}</p>` : `<form id="f-perg"><input id="perg" data-k="perg" type="text" autocomplete="off" aria-label="${t.rotulo}" placeholder="${t.escreva}"></form>`);
+    return `<aside class="orac${o.classe ? ` ${o.classe}` : ''}" aria-label="Oráculo"><span class="orac-face" id="orc">${svg(o.estado, 28)}</span><div class="bal rabo"><p class="orac-fala" role="status">${o.fala}</p></div><div class="orac-conv">${conv}</div></aside>`;
+  }
+
+  const CSS = `
+.orc { display: inline-block; flex: none; vertical-align: middle; overflow: visible; }
+.orc .orc-corpo, .orc .orc-olhos, .orc .orc-boca, .orc .orc-barra, .orc .orc-varre, .orc .orc-antena { transform-box: fill-box; transform-origin: center; }
+.orc-esperando .orc-corpo, .orc-falando .orc-corpo { animation: orc-respira 6s ease-in-out infinite; }
+.orc-esperando .orc-olhos, .orc-falando .orc-olhos { animation: orc-pisca 5.6s ease-in-out infinite; }
+.orc-lendo .orc-olhos { animation: orc-le 3.6s ease-in-out infinite; }
+.orc-lendo .orc-antena { animation: orc-pulso 2.8s ease-in-out infinite; }
+.orc-falando .orc-boca { animation: orc-fala 1.5s ease-in-out infinite; }
+.orc-contente .orc-corpo { animation: orc-aceno 5s ease-in-out infinite; }
+@keyframes orc-respira { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+@keyframes orc-pisca { 0%, 93%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.12); } }
+@keyframes orc-le { 0%, 100% { transform: translateX(-2.2px); } 62% { transform: translateX(2.2px); } 78% { transform: translateX(2.2px); } }
+@keyframes orc-pulso { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes orc-fala { 0%, 100% { transform: scaleX(.5); } 50% { transform: scaleX(1.1); } }
+@keyframes orc-aceno { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.4px); } }
+@media (prefers-reduced-motion: reduce) { .orc, .orc * { animation: none !important; } }
+/* o bloco do Oráculo: o rosto, o balão do que ele diz e a vez da pessoa. As distâncias são os degraus de src/layout.css.
+   Na coluna larga (ao lado das opções): o rosto de 64 no centro da coluna, o balão a 12 dele, com o rabicho apontando
+   para o centro do rosto; o balão e o campo vão de uma borda à outra da coluna. Onde não cabe ao lado (o recipiente tem
+   menos de 980 px): acima das opções, o rosto de 28 à esquerda, o rabicho de lado, no centro do rosto e da primeira linha */
+.orac { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.orac-face { display: flex; width: 64px; height: 64px; margin: 0 auto var(--s3); }
+.orac-face svg { width: 100%; height: 100%; }
+/* o balão dele: uma forma só, quieta. 8 em cima e embaixo, 12 dos lados (com a borda); o texto no par 13/20 */
+.bal { position: relative; margin: 0; padding: calc(var(--s2) - var(--b)) calc(var(--s3) - var(--b)); background: var(--panel); border: var(--b) solid var(--border); border-radius: 12px; color: #b4bac9; font: var(--t13); text-align: left; }
+.bal p { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.bal code { color: var(--text); white-space: normal; overflow-wrap: anywhere; }
+.bal .h { visibility: hidden; }
+/* o rabicho: um quadrado de 8 girado, com o centro em cima da borda do balão e no eixo do rosto */
+.bal.rabo::before { content: ""; position: absolute; left: calc(50% - 4px); top: -5px; width: 8px; height: 8px; background: inherit; border: inherit; border-width: 1px 0 0 1px; border-radius: 2px 0 0 0; transform: rotate(45deg); }
+.bal.rabo.lado::before { left: -5px; top: 13px; border-width: 0 0 1px 1px; border-radius: 0 0 0 2px; }
+/* quando ele fala de onde mora, no pé da barra fina: o mesmo balão, com o rabicho apontando para o rosto da barra */
+.bal.dabarra { position: absolute; z-index: 4; left: 64px; bottom: 112px; transform: translateY(50%); max-width: 440px; }
+.bal.rabo.lado.dabarra::before { top: calc(50% - 4px); }
+/* a vez da pessoa: a 8 do balão dele; o que ela disse e o que pode clicar encostam na borda direita da coluna */
+.orac-conv { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s2); margin-top: var(--s2); }
+.orac-conv > div.bal { flex: 1 1 100%; }
+.bal.pensa { color: var(--muted); }
+/* o que a pessoa disse: o tom do destaque, cheio, sem borda, com o canto de quem fala à direita. Não é a cor do botão principal */
+body { --eu-fundo: #2e3b68; --eu-texto: #eef1ff; }
+body.eu-acento { --eu-fundo: var(--accent); --eu-texto: #0b0d12; }
+.bal.eu { flex: 0 1 auto; max-width: 100%; margin-left: auto; background: var(--eu-fundo); border-color: transparent; border-radius: 12px 12px 4px 12px; color: var(--eu-texto); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.bal.eu code { color: inherit; }
+/* o que ela ainda pode clicar: pílulas vazadas, da altura de um controle (32); e o campo de escrever, de borda a borda */
+.chip { flex: 0 1 auto; display: inline-flex; align-items: center; max-width: 100%; min-height: var(--h-m); padding: calc(var(--s1) - var(--b)) calc(var(--s3) - var(--b)); background: none; border: var(--b) solid #3f475a; border-radius: 16px; color: var(--text); font: var(--t13); text-align: left; }
+.chip:hover { border-color: var(--accent); background: rgba(124,156,255,.08); }
+.chip code { white-space: normal; }
+.vaga, .orac-conv form { flex: 1 1 100%; margin: 0; }
+.vaga, .orac-conv input { display: block; width: 100%; height: var(--h-m); padding: 0 calc(var(--s3) - var(--b)); background: var(--bg); border: var(--b) solid var(--border); border-radius: 8px; color: var(--muted); font: var(--t13); text-align: left; }
+.vaga { cursor: text; }
+.vaga:hover { color: var(--text); border-color: #3a4152; }
+.orac-conv input { color: var(--text); }
+.orac-conv input::placeholder { color: var(--muted); }
+.orac-conv input:focus { outline: none; border-color: var(--accent); }
+.orac-sem { flex: 1 1 100%; margin: 0; color: var(--muted); font: var(--t12); }
+/* estreito: o rosto pequeno à esquerda do balão, o bloco acima das opções, com altura fixa (um balão de duas linhas e o
+   campo) para a primeira opção não mudar de lugar */
+.orac.topo, .orac.lado { grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--s3); }
+:is(.orac.topo, .orac.lado) > .orac-face { width: 28px; height: 28px; margin: var(--s1) 0 0; }
+:is(.orac.topo, .orac.lado) > :not(.orac-face) { grid-column: 2; }
+:is(.orac.topo, .orac.lado) > .bal.rabo::before { left: -5px; top: 13px; border-width: 0 0 1px 1px; border-radius: 0 0 0 2px; }
+:is(.orac.topo, .orac.lado) :is(.vaga, .orac-conv form) { flex: 0 0 320px; }
+@container (max-width: 980px) {
+  .par > .orac { order: -1; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--s3); margin-bottom: var(--s4); min-height: 96px; }
+  .par > .orac > .orac-face { width: 28px; height: 28px; margin: var(--s1) 0 0; }
+  .par > .orac > :not(.orac-face) { grid-column: 2; }
+  .par > .orac > .bal.rabo::before { left: -5px; top: 13px; border-width: 0 0 1px 1px; border-radius: 0 0 0 2px; }
+  .par > .orac :is(.vaga, .orac-conv form) { flex: 0 0 320px; }
+}`;
+  if (typeof document !== 'undefined') { const s = document.createElement('style'); s.textContent = CSS; document.head.insertBefore(s, document.head.querySelector('style')); }
+
+  const api = { svg, bloco, escrita, desenhos: DESENHOS, ESTADOS, COR: A, CSS };
+  if (typeof module === 'object' && module.exports) module.exports = api; else root.Oraculo = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// A pergunta: UM componente, o mesmo na importação, no app e onde mais alguém precise decidir (uma execução parada, uma
+// dúvida num documento). Partes: o título (com uma linha antes e outra depois, se houver), as opções com ícone, o que fica
+// no fim da linha de cada opção ("Recomendado", o nome usual, "Como funciona"), a coluna do Oráculo (src/oraculo.js) e o
+// botão principal. As distâncias são os degraus de src/layout.css; layout.md diz de onde vem cada uma.
+//   Pergunta.cabeca({ antes, titulo, depois, nota })       o título, numa faixa de altura fixa
+//   Pergunta.opcao({ papel, marcado, attrs, icone, titulo, rec, nome, como, texto, aberto, dentro, fim })
+//   Pergunta.opcoes(htmls, { papel, rotuloPor, baixa })     a lista de cartões
+//   Pergunta.botao({ rotulo, attrs, seta, lado })           o botão principal e, ao lado, só ações quietas
+//   Pergunta.tela({ cabeca, corpo, oraculo })               tudo junto: a faixa, a coluna das opções e a do Oráculo
+// icone: o <svg> do kit, 'bola' (uma escolha sem ícone próprio) ou 'caixa' (várias podem ser marcadas).
+(function (root) {
+  const CHECK = '<svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+  const ico = (i) => `<span class="ico">${i === 'bola' ? '<i class="bola"></i>' : i === 'caixa' ? `<i class="caixa">${CHECK}</i>` : i || ''}</span>`;
+  function opcao(o) {
+    const papel = o.papel || (o.icone === 'caixa' ? 'checkbox' : 'radio');
+    const fim = `${o.rec ? `<span class="rec-m">${o.rec}</span>` : ''}${o.nome ? `<span class="nome">${o.nome}</span>` : ''}${o.fim || ''}${o.como ? `<button type="button" class="saiba" ${o.como.attrs || ''} aria-expanded="${!!o.aberto}">${o.como.rotulo || 'Como funciona'}</button>` : ''}`;
+    return `<div class="op${o.icone === 'caixa' ? ' marca' : ''}" role="${papel}" tabindex="0" aria-checked="${!!o.marcado}" ${o.attrs || ''}>${ico(o.icone)}<span class="tit">${o.titulo}</span>${fim ? `<span class="nota">${fim}</span>` : ''}${
+      o.aberto ? `<div class="explica">${o.aberto}</div>` : o.texto ? `<span class="porque">${o.texto}</span>` : ''}${o.dentro || ''}</div>`;
+  }
+  const opcoes = (htmls, { papel = 'radiogroup', rotuloPor = 'h', classe = '' } = {}) => `<div class="ops${classe ? ` ${classe}` : ''}" role="${papel}" aria-labelledby="${rotuloPor}">${htmls.join('')}</div>`;
+  const cabeca = ({ antes = '', titulo, depois = '', nota = '', id = 'h' }) => `<div class="cab">${antes ? `<p class="passo">${antes}</p>` : ''}<h1 id="${id}">${titulo}</h1>${depois ? `<p class="depois">${depois}</p>` : ''}${nota ? `<p class="mudou" role="status">${nota}</p>` : ''}</div>`;
+  const botao = ({ rotulo, attrs = '', seta = '', lado = '', quieto = false }) => `<div class="acoes"><button type="button" class="btn${quieto ? '' : ' primary'}" ${attrs}>${rotulo}${seta}</button>${lado}</div>`;
+  const tela = ({ cabeca: c = '', corpo, oraculo = '' }) => `${c}<div class="par${oraculo ? '' : ' so'}"><div>${corpo}</div>${oraculo}</div>`;
+
+  const CSS = `
+/* a pergunta fica presa no alto, numa área que mede a si mesma: com 980 px ou mais, as opções e o Oráculo lado a lado;
+   com menos, o Oráculo vai para cima das opções */
+.main:has(.col.q), .q-area { container-type: inline-size; }
+.main:has(.col.q) { padding-top: 0; padding-bottom: 0; }
+.col.q { max-width: 976px; margin: 0 auto; padding: var(--s6) 0; }
+/* a faixa do título tem altura fixa (96: duas linhas de título e uma linha antes ou depois) e o título encosta embaixo.
+   Assim a primeira opção começa na mesma linha em todas as perguntas */
+.cab { display: flex; flex-direction: column; justify-content: flex-end; min-height: 96px; max-width: 624px; margin-bottom: var(--s6); }
+.cab .passo { margin-bottom: var(--s1); color: var(--muted); }
+.cab .depois { margin-top: var(--s1); color: var(--muted); font: var(--t13); }
+.cab .depois .saiba { margin-left: var(--s2); }
+.cab .mudou { margin-top: var(--s1); color: var(--muted); }
+.cab code { color: var(--text); }
+/* duas colunas: as opções (até 624) e o Oráculo (320), a 32 uma da outra; as duas começam na mesma linha */
+.par { display: grid; grid-template-columns: minmax(0, 624px) 320px; column-gap: var(--s8); align-items: start; }
+.par.so { grid-template-columns: minmax(0, 624px); }
+.par > div > :first-child { margin-top: 0; }
+/* os cartões: 16 de espaço interno, 12 entre eles. Três colunas: a caixa do ícone (24, a altura da linha do título),
+   o texto, e o fim da linha. A primeira linha é alinhada pela linha de base: o ícone, o título e o que fica no fim */
+.ops { display: grid; gap: var(--s3); }
+.op { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: var(--s3); row-gap: var(--s1); align-items: baseline; width: 100%; padding: calc(var(--s4) - var(--b)); background: var(--panel); border: var(--b) solid var(--border); border-radius: 12px; font: var(--t16); text-align: left; cursor: pointer; }
+.op:hover { border-color: #3a4152; background: var(--panel-2); }
+.op[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: rgba(124,156,255,.08); }
+/* o ícone: uma caixa de 24 × 24 na primeira linha do título, o desenho de 20 (traço de 1,9) no centro óptico dela.
+   Nunca centrado na altura do cartão: quando o cartão cresce, o ícone fica com o título */
+.op > .ico { grid-column: 1; grid-row: 1; display: block; height: 1lh; text-align: center; color: var(--muted); white-space: nowrap; }
+.op > .ico > * { --i: 20px; width: var(--i); height: var(--i); vertical-align: calc((1cap + 1ex) / 4 - var(--i) / 2); }
+.op > .ico > .ic { display: contents; }
+.op > .ico > .ic > svg { --i: 20px; width: var(--i); height: var(--i); vertical-align: calc((1cap + 1ex) / 4 - var(--i) / 2); }
+.op[aria-checked="true"] > .ico { color: var(--accent); }
+.op .bola, .op .caixa { --i: 18px; display: inline-block; position: relative; border: 1.5px solid #3a4150; }
+.op .bola { border-radius: 50%; }
+.op .caixa { border-radius: 4px; color: #0b0d12; }
+.op .caixa svg { position: absolute; left: 1.5px; top: 1.5px; width: 12px; height: 12px; visibility: hidden; }
+.op[aria-checked="true"] .bola { border-color: var(--accent); }
+.op[aria-checked="true"] .bola::after { content: ""; position: absolute; left: 3.5px; top: 3.5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.op.marca[aria-checked="true"] { border-color: var(--border); box-shadow: none; background: var(--panel); }
+.op.marca[aria-checked="true"]:hover { border-color: #3a4152; background: var(--panel-2); }
+.op.marca[aria-checked="true"] .caixa { background: var(--accent); border-color: var(--accent); }
+.op.marca[aria-checked="true"] .caixa svg { visibility: visible; }
+.op > .tit { grid-column: 2; }
+/* o fim da linha: "Recomendado", o nome usual, "Como funciona". Texto menor (12/16), na linha de base do título, com a
+   borda direita no espaço interno do cartão, igual em todos os cartões */
+.op > .nota { grid-column: 3; display: inline-flex; align-items: baseline; gap: var(--s3); color: var(--muted); font: var(--t12); white-space: nowrap; }
+.rec-m { color: var(--accent); }
+/* o texto do cartão começa na borda esquerda do título */
+.op > :not(.ico, .tit, .nota) { grid-column: 2 / -1; }
+.op .porque { color: var(--muted); font: var(--t13); }
+.op code { color: inherit; }
+.op .tit code { color: var(--text); }
+.explica { color: var(--muted); font: var(--t13); }
+.explica code { color: var(--text); }
+.explica .tec b { color: var(--text); font-weight: 600; }
+.explica .pills { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s2) 0 var(--s1); }
+.mini { display: block; max-width: 100%; margin-top: var(--s2); }
+.mini text { font: 10.5px var(--mono); fill: var(--muted); }
+.mini text.v { fill: var(--text); }
+.par .acoes { margin-top: var(--s6); }
+@container (max-width: 980px) {
+  .col.q { max-width: 624px; padding: var(--s4) 0 var(--s1); }
+  .par .grupo { margin: var(--s4) 0 var(--s1); }
+  .par .grupo:first-child { margin-top: 0; }
+  .cab { min-height: 56px; margin-bottom: var(--s4); }
+  .cab h1 { font: var(--t20); font-weight: 600; }
+  .par { grid-template-columns: minmax(0, 1fr); }
+}`;
+  if (typeof document !== 'undefined') { const s = document.createElement('style'); s.textContent = CSS; document.head.insertBefore(s, document.head.querySelector('style')); }
+  const api = { opcao, opcoes, cabeca, botao, tela, ico, CSS };
+  if (typeof module === 'object' && module.exports) module.exports = api; else root.Pergunta = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+const VOZ = {"versao":2,"sobre":"A voz do Oráculo na importação. Nada aqui chama modelo: são textos escritos, preenchidos com os dados do projeto ({chave}, [singular|plural], como em regras.json). O que ele recomenda e por quê vem de regras.json (`recomenda`, `porque`); este arquivo só diz como ele fala. `muda`: uma frase por opção, dita quando a pessoa escolhe algo diferente do recomendado: o que muda, sem julgar. `perguntas`: as perguntas prontas de cada tela, com a resposta escrita (curta: cabe em três linhas do balão, e o que ele diz em cada tela também; tools/shots-v9.js confere); `se` mostra a pergunta só com certos fatos; `marca` oferece marcar uma opção, e quem clica é a pessoa. A pergunta escrita à mão é a única coisa que vai ao modelo (oraculo-no-onboarding.md).","apresenta":["Eu sou o Oráculo. Cuido do seu projeto junto com você.","Leio o código, acompanho o trabalho da IA e conto o que importa.","Eu explico e sugiro. Nada muda sem a sua palavra.","Depois daqui, fico sempre por perto: no canto de baixo, à esquerda, em qualquer tela."],"falas":{"recomendo":"Recomendo “{opcao}”","marquei":"Marquei “{opcao}”","preenchi":"Preenchi com “{opcao}”","cuidadoAchei":"Achei [esta parte delicada|estas {k} partes delicadas] no código e [marquei|marquei todas]. Nas marcadas, a IA pergunta antes de mudar algo.","cuidadoSolta":"Em {partes}, a IA passa a mudar sem perguntar antes.","cuidadoNada":"Não achei pagamentos, login nem banco neste projeto. Se houver uma pasta delicada, diga qual.","cuidadoNova":"Anotei `{pasta}`: ali a IA também pergunta antes.","entendi":"Se algo estiver errado, corrija: eu sigo o que você disser.","resumo":"O resto eu preenchi, cada linha com a razão. Depois de ativar, leio o código a fundo e te aviso.","funciona":"É o que você respondeu na importação. Mude o que quiser: vale para o trabalho seguinte.","branchTrocou":"Certo: daqui em diante, a branch de teste é a `{teste}`.","prodTrocou":"Certo: o que vai para os clientes sai da `{main}`.","endereco":"Anotei o endereço: vou pôr o link em cada mudança que chegar ao teste.","comando":"Certo: rodo os testes com `{cmd}`.","ativo":"O {nome} está ativo. Eu fico aqui: é só chamar.","perguntar":"Perguntar ao Oráculo","outra":"Outra pergunta","deNovo":"Tentar de novo","escreva":"Escreva a sua pergunta","pensando":"Pensando…","semIA":"Para escrever a sua pergunta, conecte uma IA em Configurações.","falha":"Não consegui responder agora. O que eu disse acima continua valendo.","naoSei":"Isso eu não sei dizer só com o que li deste projeto. Sobre esta tela, o que sei está acima."},"muda":{"fonte":{"repositorio":"Assim as tarefas e as aprovações ficam no {plataforma}, e o que a IA fizer chega lá.","pasta":"Assim nada vai para o {plataforma}: as tarefas e o trabalho da IA ficam só neste computador."},"como":{"sozinho":"Assim cada mudança pronta entra sem esperar a aprovação de outra pessoa.","time":"Assim cada mudança vira um pull request e espera alguém do time aprovar.","fork":"Assim a IA trabalha num fork seu e só manda pull requests: quem aceita é quem cuida do projeto."},"ambiente":{"branch":"Assim cada mudança pronta entra na `{teste}`, e só vai para os clientes quando sobe para a `{main}`.","branchNaMain":"Assim cada mudança pronta atualiza o ambiente de teste, e só vai para os clientes quando [você publicar|alguém publicar].","previa":"Assim cada pull request ganha um endereço para testar antes de entrar na `{main}`.","local":"Assim as mudanças entram na `{teste}`, e nada vai para a `{main}` sem [você|alguém] testar.","nao":"Assim cada mudança pronta entra direto na `{main}`, sem um teste no meio do caminho."},"quando":{"decidir":"Assim as mudanças se acumulam e só são publicadas quando [você|alguém] pedir.","marco":"Assim a versão sai sozinha quando a última tarefa do milestone fecha.","cada":"Assim cada mudança é publicada sem ninguém pedir.","cadaNoTeste":"Assim o que for aprovado no teste sobe para a `{main}` na hora, sem esperar as outras mudanças.","data":"Assim a versão sai toda {dia}, com o que estiver pronto até lá."},"sobe":{"direto":"Assim tudo que está na `{teste}` sobe direto para a `{main}`.","release":"Assim a versão passa por uma branch `release/{prox}` antes de entrar na `{main}`."},"rc":{"ligada":"Assim sai primeiro uma versão de teste, e a final só depois dela.","desligada":"Assim a versão final sai direto, sem uma de teste antes."},"publicador":{"automacao":"Assim a IA só cria a tag, e quem publica é o {ci}.","ia":"Assim a IA marca a versão e escreve as notas, sem passar pelo {ci}."},"ordem":{"antes":"Assim a IA escreve primeiro o teste e só depois o código, o que leva um pouco mais em cada tarefa.","depois":"Assim a IA escreve o código e os testes dele juntos, na mesma mudança.","sem":"Assim a IA muda só o código, e conferir cada mudança fica com [você|vocês]."},"envio":{"computador":"Assim nada sai do seu computador sem você enviar.","remoto":"Assim a IA faz o push de cada mudança pronta para a `{cai}`, sem esperar você."},"decide":{"mostra":"Assim nenhum merge acontece sem [o seu sim|o sim de alguém do time].","duvida":"Assim a IA faz o merge do que [passar nos testes|for aprovado] e só chama quando tiver dúvida.","segue":"Assim a IA faz o merge do que [passar nos testes|for aprovado], sem perguntar."}},"perguntas":{"pasta":[{"p":"Qual a diferença?","r":"Pelo {plataforma}, as tarefas e as aprovações ficam lá. Só com a pasta, tudo fica neste computador."},{"p":"Você mexe na minha pasta?","r":"Não. Eu trabalho numa cópia própria; a sua pasta fica como está."}],"entendi":[{"p":"De onde você tirou isso?","r":"Dos arquivos, dos testes, do histórico e do `README.md`. Só li: nada foi mudado nem executado."},{"p":"E se algo estiver errado?","r":"Clique em “Corrigir” e escreva como é. Eu sigo o que você disser, e as recomendações se ajustam."}],"como":[{"p":"O que é um pull request?","r":"É um pedido de merge. A mudança fica numa branch só dela até alguém olhar e aprovar; só então entra."},{"p":"E se eu mudar de ideia depois?","r":"Você muda quando quiser, em Projetos › Como funciona. O novo jeito vale para o trabalho seguinte."},{"p":"Dá para trabalhar sem pull request?","se":{"pessoas":["varias"],"podeEnviar":["sim"]},"r":"Dá, mas com {n} pessoas eu não recomendo: ninguém olha a mudança antes de ela entrar.","marca":{"q":"como","o":"sozinho"}},{"p":"E se entrar mais alguém no projeto?","se":{"pessoas":["uma"]},"r":"Aí é só marcar “Em time”, em Projetos › Como funciona. Vale para o trabalho seguinte."}],"ambiente":[{"p":"O que é um ambiente de teste?","r":"É uma cópia do sistema no ar, longe dos clientes, para ver a mudança funcionando antes de publicar."},{"p":"Por que isso importa?","r":"Diz onde cada mudança cai e quanto cuidado o resto pede: sem teste, o que entra já chega aos clientes."},{"p":"E se a branch for outra?","se":{"develop":["sim"]},"r":"Clique no nome dela, em “Sim”, e escolha na lista. As telas seguintes passam a usar a que você escolher."}],"versao":[{"p":"O que é promover?","se":{"develop":["sim"]},"r":"É levar o que está na `{teste}` para a `{main}`, do jeito que foi testado. Nada novo entra no caminho."},{"p":"O que é uma versão?","r":"É um ponto do projeto com nome, como `{prox}`: reúne as mudanças prontas até ali. É o que se publica."},{"p":"E se eu mudar de ideia depois?","r":"Você muda quando quiser, em Projetos › Como funciona. O que já foi publicado fica como está."}],"decide":[{"p":"O que é o merge?","r":"É a mudança entrar na `{cai}` e passar a fazer parte do projeto. Publicar é outro passo."},{"p":"O que conta como dúvida?","r":"Quando a tarefa não diz o bastante, há dois caminhos bem diferentes ou um teste deixa de passar."},{"p":"Posso soltar mais depois?","r":"Pode, quando quiser, em Projetos › Como funciona. Muita gente começa vendo tudo e solta depois."}],"ordem":[{"p":"Qual a diferença na prática?","r":"Antes: a IA escreve o teste e só para quando ele passa. Depois: código e testes saem juntos, mais rápido."},{"p":"Preciso saber escrever testes?","r":"Não. Quem escreve é a IA; [você só vê|vocês só veem] se passaram ou não."}],"cuidado":[{"p":"O que acontece nas partes marcadas?","r":"Quando uma tarefa precisar mexer ali, a IA mostra o que pretende mudar e espera [a sua resposta|a resposta de vocês]."},{"p":"Como você achou essas partes?","r":"Pelos nomes das pastas e pelo que o código faz ali: cobrança, senhas, banco, servidores. Dá para adicionar outras."}],"envio":[{"p":"Isso publica alguma coisa?","r":"Não. Enviar só guarda a mudança na `{cai}`, no {plataforma}. Publicar para os clientes é outro passo."},{"p":"Qual a diferença?","r":"No computador, você vê a mudança antes de ela sair. Indo sozinha, ela já fica guardada no {plataforma}."}],"rc":[{"p":"O que é uma versão de teste?","r":"É a mesma versão, publicada antes como `{prox}-rc.1`, para experimentar. Se estiver bem, a final sai igual."}],"publicador":[{"p":"Como você sabe disso?","r":"Li os arquivos do {ci}: há um job que roda quando uma tag é criada. Não executei nada."}],"pergunta":[{"p":"Onde você achou o pytest?","r":"No `api/requirements.txt`, que lista o que a API usa. O comando para rodar não está escrito; por isso pergunto."},{"p":"E se eu não souber?","r":"Deixe a recomendada. Se os testes não rodarem assim, eu aviso na primeira execução e você corrige."}],"resumo":[{"p":"Por que você preencheu o resto?","r":"Porque são escolhas que pouco mudam o dia a dia. Cada linha diz a razão, e você muda a que quiser."},{"p":"O que acontece depois de ativar?","r":"Leio o código a fundo, o que leva alguns minutos, e aviso do que achei. Nada no projeto muda sozinho."},{"p":"Posso mudar isso depois?","r":"Pode: tudo isto fica em Projetos › Como funciona, e você muda quando quiser."}],"funciona":[{"p":"Quando a mudança passa a valer?","r":"No trabalho seguinte. O que a IA já começou termina do jeito antigo."}]}};
+// o ícone ao lado de um texto vive numa caixa da altura da linha desse texto (src/layout.css, .ic)
+const ic = (n) => (ICONS[n] ? `<span class="ic">${ICONS[n]}</span>` : '');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const $ = (s, r = document) => r.querySelector(s);
+const Q = Object.fromEntries(REGRAS.perguntas.map((q) => [q.id, q]));
+const O = (q, o) => Q[q].opcoes.find((x) => x.id === o);
+
+// os três projetos de exemplo (e o vazio, que só nasce pelo link "Começar um projeto vazio"): cada um é os seus
+// fatos (regras.json diz como cada fato é lido); o que as telas recomendam vem das regras, nunca daqui
+// lendo: [o que é, o que achou, o que está sendo lido agora, nota, quanto demora em relação às outras linhas]
+// branches: as branches do projeto, a mais usada primeiro [nome, o que se sabe dela, há quanto tempo está parada], e por que ele sugeriu cada uma
+const F = (id) => REGRAS.exemplos.find((e) => e.id === id).fatos;
+const PROJETOS = [
+  { nome: 'meu-site', repo: 'voce/meu-site', pasta: '~/projetos/meu-site', leva: 'menos de um minuto',
+    fatos: { ...F('sozinho'), testes: 'poucos' }, dados: { n: 1, prox: '1.0.0' }, comando: ['npm test', 'package.json'],
+    branches: { porque: { teste: 'Só achei a `main` e duas branches curtas. Se uma delas for a de teste, escolha.', prod: 'Sugeri a `main`: é a branch padrão, e a única que fica.' },
+      lista: [['main', 'padrão · 86 commits · há 3 dias'], ['novo-layout', '4 commits · há 3 dias'], ['contato', '1 commit · há 2 meses', 'há 2 meses']] },
+    lendo: [['Os arquivos', 'HTML, CSS e JavaScript', 'Lendo os arquivos: 42'], ['Os testes', '3 testes', 'Lendo os testes: 3'], ['O histórico', 'só você, 86 mudanças', 'Lendo o histórico: 86 commits'], ['O que o projeto conta de si', 'o README', 'Lendo o `README.md`']],
+    entendi: [['', ['Um site pessoal, com portfólio e contato.', 'Feito em HTML, CSS e um pouco de JavaScript. Para rodar, basta abrir no navegador.', 'Tem poucos testes: 3, que rodam com `npm test`.', 'Só você mexe nele, sempre direto na `main`.', '@tarefas', 'Nenhuma IA trabalhou aqui ainda: não achei regras para ela.']]] },
+  { nome: 'loja-web', repo: 'acme/loja-web', pasta: '~/projetos/loja-web', leva: 'uns três minutos',
+    fatos: F('ambiente'), dados: { n: 4, prox: '1.4.0', teste: 'stage', arquivoTeste: '.github/workflows/deploy-stage.yml' }, comando: ['pnpm test', 'package.json'],
+    branches: { porque: { teste: 'Sugeri a `stage`: o deploy de teste sai dela, e é dela que a `main` recebe as mudanças.', prod: 'Sugeri a `main`: é a branch padrão, e o deploy de produção sai dela.' },
+      lista: [['stage', '212 merges este ano · ontem'], ['main', 'padrão · 31 merges · há 3 dias'], ['feature/checkout-pix', '9 commits · hoje'], ['fix/frete-gratis', '2 commits · há 2 dias'], ['feature/cupons', '14 commits · há 3 semanas'], ['homolog', 'parada há 7 meses', 'há 7 meses']] },
+    cuidado: [['Pagamentos', 'api/pagamentos/', 'pagamentos'], ['Login e senhas', 'api/auth/', 'login'], ['Migrações do banco', 'api/migrations/', 'migrações'], ['Infraestrutura', 'infra/', 'infraestrutura']],
+    lendo: [['Os arquivos', 'React e Python', 'Lendo os arquivos: 1.812'], ['Os testes', 'achei os das telas', 'Lendo os testes: 214'], ['O histórico', '4 pessoas, 120 pull requests', 'Lendo o histórico: 1.240 commits'], ['As versões', '12 versões, a última é a 1.3.2', 'Lendo as versões: 12'], ['O que o projeto conta de si', 'README, CLAUDE.md e AGENTS.md', 'Lendo o `README.md`, o `CLAUDE.md` e o `AGENTS.md`'], ['O que os arquivos não dizem', 'ficou 1 pergunta', 'Lendo o que os arquivos não dizem: `api/README.md`', 'Com a IA', 16]],
+    entendi: [
+      ['O projeto', ['Uma loja de roupas com pagamento online.', 'Feita em React e Python. Roda com pnpm, Docker e Postgres.', 'Os testes das telas rodam com `pnpm test`. Os da API, não achei.']],
+      ['O time', ['4 pessoas. O trabalho entra na `stage`; a `main` está no ar.', 'Cada pull request é aprovado por Ana ou Rui antes de entrar.', '@tarefas', 'Vocês já usam o Claude neste projeto, com regras próprias. Vou seguir as mesmas.']]],
+    contradiz: { fala: 'O README manda usar npm, mas o projeto usa pnpm. Fico com o pnpm.', botao: 'Prefiro o npm', depois: 'Certo: uso o npm, como diz o README.' },
+    pergunta: { p: 'Como rodo os testes da API?', porque: 'Achei o pytest na lista do que a API usa.', ops: ['Com `pytest`, na pasta `api/`', 'Com `make test`', 'A API não tem testes'],
+      muda: ['', 'Assim eu rodo os testes da API com `make test`.', 'Assim eu trato a API como sem testes, e os das telas continuam valendo.'] } },
+  { nome: 'app-agenda', repo: 'voce/app-agenda', pasta: '~/projetos/app-agenda', leva: 'um minuto',
+    fatos: F('sozinho-develop'), dados: { n: 1, prox: '2.3.0', teste: 'develop', arquivo: '.github/workflows/publicar.yml' }, comando: ['npm test', 'package.json'],
+    branches: { porque: { teste: 'Sugeri a `develop`: é nela que as suas mudanças caem, e a `main` só muda a partir dela.', prod: 'Sugeri a `main`: o `publicar.yml` publica o que entra nela.' },
+      lista: [['develop', '148 commits este ano · ontem'], ['main', 'padrão · 12 merges · há 2 semanas'], ['lembretes-por-email', '6 commits · ontem']] },
+    prontas: [['Lembrete por e-mail um dia antes', 'há 2 horas'], ['Corrigir o fuso horário na agenda da semana', 'ontem'], ['Exportar a agenda em PDF', 'há 3 dias']],
+    lendo: [['Os arquivos', 'TypeScript e React', 'Lendo os arquivos: 318'], ['Os testes', '64 testes', 'Lendo os testes: 64'], ['O histórico', 'só você, 412 mudanças', 'Lendo o histórico: 412 commits'], ['As versões', '9 versões, a última é a 2.2.1', 'Lendo as versões: 9'], ['O que o projeto conta de si', 'o README', 'Lendo o `README.md`']],
+    entendi: [['', ['Uma agenda para consultórios, com lembretes para os pacientes.', 'Feita em TypeScript e React. Roda com npm.', 'Tem 64 testes, que rodam com `npm test`.', 'Só você mexe nele. As mudanças entram na `develop`.', 'A `main` vai para os clientes: o `publicar.yml` publica o que entra nela.', '@tarefas', 'Nenhuma IA trabalhou aqui ainda: não achei regras para ela.']]] },
+  { nome: 'novo-projeto', repo: '', pasta: '', vazio: true, fatos: F('vazio'), dados: { n: 1, prox: '0.1.0' } },
+];
+const VAZIO = PROJETOS.findIndex((p) => p.vazio);
+const LISTA = [{ nome: 'api-pedidos', repo: 'acme/api-pedidos', pe: 'Ativo' }];
+// os repositórios da conta, como hoje: os mais recentes, com um filtro
+const REPOS = [{ repo: 'acme/loja-web', p: 1, meta: 'privado · atualizado ontem' }, { repo: 'voce/app-agenda', p: 2, meta: 'privado · atualizado ontem' }, { repo: 'voce/meu-site', p: 0, meta: 'público · atualizado há 3 dias' }, { repo: 'acme/api-pedidos', meta: 'já está no Craftorio' }];
+
+const DIAS = ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira'];
+
+// os momentos da importação; depois dela, à parte: as mudanças prontas e o conserto
+const MOMENTOS = [['escolher', 'Escolher'], ['pasta', 'Pasta'], ['lendo', 'Lendo'], ['entendi', 'Entendi'], ['como', 'Sozinho ou time'], ['ambiente', 'Ambiente'], ['versao', 'Publicar'], ['decide', 'Merge'], ['pergunta', 'Pergunta'], ['resumo', 'Tudo certo?'], ['lista', 'Lista'], ['funciona', 'Como funciona']];
+const DEPOIS = [['prontas', 'Prontas'], ['conserto', 'Conserto']];
+// r: as respostas que a pessoa mudou (o resto segue o recomendado); visto: o que cada tela recomendava da última vez
+// bt, bp: a branch de teste e a de produção, quando a pessoa trocou a sugerida; bopen: a lista de branches aberta ('teste' | 'prod')
+const S = { p: 1, tela: 'escolher', pasta: 'nao', prov: 0, filtro: '', lido: 0, tick: 0, orc: 'esperando', perg: null, ia: 'ligada', npm: false, nova: '', corr: {}, editando: null, r: {}, visto: {}, notas: {}, aberto: null, dia: 'sexta-feira', cmd: null, amb: '', bt: null, bp: null, bopen: null, bfiltro: '', bfala: '', cuid: [], extra: [], volta: '', casa: '', feito: null, resp: 0, outra: false, rascunho: '', link: '', parou: {}, ativo: {}, toast: '', momento: 'escolher', pr: '', urg: false };
+let timer = null; let escreve = null; let orcT = null;
+const P = () => PROJETOS[S.p];
+const ex = () => (P().vazio ? 1 : S.p);
+const prod = (p = P()) => (p === P() && S.bp) || 'main';
+// escolher uma branch de teste num projeto que não tinha uma é dizer que ela existe: o fato muda com ela
+const fatos = (p = P()) => ({ ...p.fatos, pasta: p.vazio ? 'nao' : S.pasta, ...(S.pasta === 'sem-remoto' && !p.vazio ? { remoto: 'nenhum', previa: 'nao' } : {}), ...(p === P() && S.bt && S.bt !== prod(p) ? { develop: 'sim' } : {}) });
+const A = (p = P()) => Motor.avaliar(REGRAS, fatos(p), p === P() ? S.r : {});
+const resp = (a = A()) => Object.fromEntries(Object.entries(a).map(([k, v]) => [k, v.valor]));
+// {teste} e {main} são os nomes reais das branches; {cai} é a branch onde a mudança pronta cai
+function dados(p = P(), amb = A(p).ambiente.valor) {
+  const f = fatos(p); const main = prod(p);
+  const teste = (p === P() && S.bt) || p.dados.teste || (amb === 'branch' ? main : 'develop');
+  return { ...REGRAS.dadosPadrao, ...p.dados, repo: p.repo, dia: S.dia, main, teste, cai: amb === 'local' || (amb === 'branch' && f.develop === 'sim') ? teste : main };
+}
+const voces = () => Motor.plural(resp());
+const T = (s) => fmt(Motor.texto(s, dados(), voces()));
+const Ov = (q, o) => Motor.com(O(q, o), fatos(), resp());
+const Qv = (q) => Motor.com(Q[q], fatos(), resp());
+const por = (q, v) => { if (A()[q].recomenda === v) delete S.r[q]; else S.r[q] = v; };
+const caminho = (p) => Motor.caminho(REGRAS, fatos(p), p === P() ? S.r : {}, { sobra: !!p.pergunta, vazio: !!p.vazio });
+// os passos que a pessoa conta: do que entendi (ou da primeira pergunta) até a conferência
+const passos = (p) => { const c = caminho(p); return c.slice(c.indexOf(p.vazio ? 'como' : 'entendi')); };
+const fim = (rotulo, extra = '') => Pergunta.botao({ rotulo: S.volta ? 'Pronto' : rotulo, attrs: 'data-act="seguir"', seta: ic('arrow-right'), lado: extra });
+const marca = (on, t, pasta, act, arg) => Pergunta.opcao({ icone: 'caixa', marcado: on, attrs: `data-act="${act}" data-arg="${arg}"`, titulo: t, fim: `<span class="pasta">${esc(pasta)}</span>` });
+const marcadas = (p) => [...(p.cuidado || []).filter((c, i) => S.cuid[i]).map((c) => c[2]), ...S.extra.filter((x) => x.on).map((x) => `\`${x.t}\``)];
+
+// ---- as branches: o nome é um controle quieto, que abre as branches do projeto (a mais usada primeiro, um filtro, a sugerida marcada) ----
+const sugerida = (qual, p = P()) => (qual === 'prod' ? 'main' : p.dados.teste || '');
+const listaB = (qual) => { const d = dados(); const atual = qual === 'prod' ? d.main : d.teste; const f = S.bfiltro.trim().toLowerCase();
+  return (P().branches?.lista || [['main', 'padrão']]).filter(([n]) => n.toLowerCase().includes(f))
+    .map(([n, meta]) => `<button type="button" role="option" aria-selected="${n === atual}" class="b-l" data-act="branch" data-arg="${esc(n)}"><code>${esc(n)}</code><span>${n === sugerida(qual) ? '<b>Sugerida</b> · ' : ''}${esc(meta)}</span></button>`).join('') || '<span class="sem">Nenhuma branch com esse nome.</span>'; };
+const chipB = (qual) => { const d = dados(); const nome = qual === 'prod' ? d.main : d.teste; const ab = S.bopen === qual;
+  return `<span class="bwrap"><button type="button" class="bchip" data-act="branches" data-arg="${qual}" aria-haspopup="listbox" aria-expanded="${ab}" aria-label="Trocar a branch ${qual === 'prod' ? 'de produção' : 'de teste'}, hoje ${esc(nome)}"><code>${esc(nome)}</code>${ic('chevron-down')}</button>${ab
+    ? `<span class="bpop" role="dialog" aria-label="Branches do projeto"><label class="filtro">${ic('search')}<input id="bfiltro" type="text" autocomplete="off" aria-label="Filtrar as branches" placeholder="Filtrar as branches" value="${esc(S.bfiltro)}"></label><span id="blista" role="listbox">${listaB(qual)}</span></span>` : ''}</span>`; };
+// uma branch que parece engano é avisada numa linha, sem bloquear
+function avisoB(qual) {
+  const d = dados(); const n = qual === 'prod' ? d.main : d.teste; const b = (P().branches?.lista || []).find((x) => x[0] === n);
+  if (b && b[2]) return `A \`${n}\` não recebe nada ${b[2]}.`;
+  if (d.main === d.teste && (S.bt || S.bp)) return qual === 'prod' ? `A \`${n}\` é a mesma do teste.` : `A \`${n}\` é a mesma que vai para os clientes.`;
+  return '';
+}
+
+// ---- o Oráculo ----
+// o que ele diz em cada tela vem das regras (regras.json: recomenda, porque) e da voz (oraculo.json); nada aqui chama modelo
+const fig = (e, t = 28) => Oraculo.svg(e, t);
+const baixa = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const V = (s, extra = {}, plural = voces()) => Motor.texto(s, { ...dados(), ...extra }, plural);
+// o que foi lido do projeto ele diz que marcou; o que é gosto, que recomenda; o que não tem tela na importação, que preencheu
+const LIDO = ['como', 'ambiente'];
+const verbo = (id) => (LIDO.includes(id) ? VOZ.falas.marquei : Q[id].pergunta ? VOZ.falas.recomendo : VOZ.falas.preenchi);
+function recFala(id) {
+  const a = A()[id]; const ini = V(verbo(id), { opcao: V(Ov(id, a.recomenda).titulo) }); const pq = V(a.porque);
+  return /^Porque /.test(pq) ? `${ini}, p${pq.slice(1)}` : `${ini}: ${baixa(pq)}`;
+}
+// duas opções dizem outra coisa conforme o caso: "Sim" sem branch de teste (o ambiente sai da de produção) e "Assim que aprovado"
+const vozDe = (id, v) => { const d = dados(); const m = VOZ.muda[id]; return (id === 'ambiente' && v === 'branch' && d.teste === d.main && m.branchNaMain) || (id === 'quando' && v === 'cada' && d.cai !== d.main && m.cadaNoTeste) || m[v]; };
+const falaQ = (id) => { const a = A()[id]; return a.valor === a.recomenda ? recFala(id) : V(vozDe(id, a.valor)); };
+const NUM = ['', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis'];
+function falaDe(tela, p) {
+  const a = A(); const f = VOZ.falas;
+  if (S.bopen && p.branches) return p.branches.porque[S.bopen];
+  if (S.bfala) return S.bfala;
+  if (tela === 'pasta') return falaQ('fonte');
+  if (tela === 'versao') return S.tocou === 'sobe' && a.sobe.aparece && a.sobe.valor !== a.sobe.recomenda ? V(VOZ.muda.sobe[a.sobe.valor]) : falaQ('quando');
+  if (tela === 'cuidado') { const ach = p.cuidado || []; const soltas = ach.filter((c, i) => !S.cuid[i]).map((c) => `\`${c[1]}\``);
+    if (S.nova) return V(f.cuidadoNova, { pasta: S.nova });
+    if (!ach.length) return f.cuidadoNada;
+    if (soltas.length) return V(f.cuidadoSolta, { partes: soltas.length > 1 ? `${soltas.slice(0, -1).join(', ')} e ${soltas[soltas.length - 1]}` : soltas[0] });
+    return V(f.cuidadoAchei, { k: NUM[ach.length] || ach.length }, ach.length > 1); }
+  if (tela === 'pergunta') { const q = p.pergunta; return S.resp === 0 ? `${V(f.recomendo, { opcao: q.ops[0] })}: ${baixa(q.porque)}` : typeof S.resp === 'object' ? 'Assim eu sigo o que você escreveu.' : q.muda[S.resp]; }
+  if (tela === 'entendi') return p.contradiz ? (S.npm ? p.contradiz.depois : p.contradiz.fala) : f.entendi;
+  if (tela === 'resumo') return f.resumo;
+  if (tela === 'funciona') return f.funciona;
+  return falaQ(tela);
+}
+// as telas onde ele fala: as da importação e as que "Tudo certo?" abre (o que veio preenchido)
+const PREENCHIDAS = ['ordem', 'cuidado', 'envio', 'rc', 'publicador'];
+const COM_ORACULO = ['pasta', 'entendi', 'como', 'ambiente', 'versao', 'decide', 'pergunta', 'resumo', 'funciona', ...PREENCHIDAS];
+const prontas = (tela) => (VOZ.perguntas[tela] || []).filter((x) => Motor.vale(x.se, fatos(), {}));
+// ele fala (ou lê, ou fica contente) por um instante e volta a esperar; só a figura é trocada, a tela não é redesenhada
+function falar(estado = 'falando', ms = 2400) {
+  S.orc = estado; clearTimeout(orcT);
+  orcT = setTimeout(() => { S.orc = 'esperando'; const e = $('#orc'); if (e && S.tela !== 'lendo') e.innerHTML = fig('esperando'); }, ms);
+}
+function oraculo(tela, p) {
+  const g = S.perg; const f = VOZ.falas; const a = A();
+  const m = g && g.r && g.marca && a[g.marca.q].visiveis.includes(g.marca.o) && a[g.marca.q].valor !== g.marca.o ? g.marca : null;
+  return Oraculo.bloco({ estado: S.orc, fala: fmt(falaDe(tela, p)), semIA: S.ia === 'sem',
+    antes: tela === 'entendi' && p.contradiz && !S.npm ? `<button type="button" class="chip" data-act="npm">${p.contradiz.botao}</button>` : '',
+    prontas: prontas(tela).map((x) => T(x.p)),
+    g: g && g.p != null ? { ...g, p: fmt(g.p), r: g.r && Oraculo.escrita(g.r, g.k ?? 1e9) } : g,
+    marcar: m && { rotulo: `Marcar “${T(O(m.q, m.o).titulo)}”`, attrs: `data-act="marcar" data-q="${m.q}" data-arg="${m.o}"` },
+    t: { perguntar: f.perguntar, outra: f.outra, deNovo: f.deNovo, pensando: f.pensando, semIA: f.semIA, escreva: f.escreva, rotulo: 'Sua pergunta ao Oráculo' } });
+}
+// a resposta é escrita no mesmo passo da apresentação (window.mock.letra); um clique no balão mostra tudo
+function responder(g) {
+  S.perg = g;
+  if (window.mock.escreve && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    g.k = 0;
+    const id = setInterval(() => {
+      if (S.perg !== g || g.k >= g.r.length) return clearInterval(id);
+      g.k += 1; const e = $('#resp'); if (e) e.innerHTML = Oraculo.escrita(g.r, g.k);
+    }, window.mock.letra);
+  }
+  falar('falando', window.mock.escreve ? Math.max(2400, g.r.length * window.mock.letra + 600) : 2400); desenhar();
+}
+// a pergunta fica numa faixa de altura fixa, encostada nas opções: assim a primeira opção (e o rosto dele) não muda de lugar
+const cab = (h) => `<div class="cab">${h}</div>`;
+const par = (tela, p, corpo) => Pergunta.tela({ corpo, oraculo: oraculo(tela, p) });
+// a apresentação: escrita letra a letra, no passo de quem lê; cada frase já ocupa o seu lugar, para nada pular
+const PAUSA = 14;
+const escrito = () => VOZ.apresenta.reduce((n, s) => n + s.length + PAUSA, 0);
+const estadoLendo = () => (S.tick < escrito() ? 'falando' : S.lido < P().lendo.length ? 'lendo' : 'esperando');
+function frases() {
+  let t = S.tick; let cursor = false;
+  return VOZ.apresenta.map((s) => { const k = Math.max(0, Math.min(s.length, t)); const aqui = !cursor && t >= 0 && t < s.length + PAUSA; if (aqui) cursor = true; t -= s.length + PAUSA;
+    return `<p><span>${esc(s.slice(0, k))}</span>${aqui ? '<span class="cursor"></span>' : ''}<span class="h">${esc(s.slice(k))}</span></p>`; }).join('');
+}
+function escrever() {
+  clearInterval(escreve); let e0 = estadoLendo();
+  escreve = setInterval(() => {
+    if (S.tela !== 'lendo' || S.tick >= escrito()) { clearInterval(escreve); escreve = null; } else S.tick += 1;
+    const el = $('#fala'); if (el) el.innerHTML = frases();
+    if (estadoLendo() !== e0) { e0 = estadoLendo(); const o = $('#orc'); if (o) o.innerHTML = fig(e0, 48); }
+  }, window.mock.letra);
+}
+
+// "Como funciona": dois traços, só o que a frase não mostra
+const TR = 'fill="none" stroke-width="1.5" stroke-linecap="round"';
+const mini = (h, rot, corpo) => `<svg class="mini" width="520" height="${Math.ceil(h / 4) * 4}" viewBox="0 0 520 ${h}" role="img" aria-label="${esc(rot)}">${corpo}</svg>`;
+const fio = (y, nome) => `<path d="M84 ${y}H512" stroke="#3a4150" ${TR}/><text x="0" y="${y + 4}">${esc(nome)}</text>`;
+const ponto = (x, y, on) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${on ? '#7c9cff' : '#596073'}"/>`;
+const bandeira = (x, y, t) => `<path d="M${x} ${y}V${y - 15}" stroke="#7c9cff" ${TR}/><text x="${x + 5}" y="${y - 8}" class="v">${esc(t)}</text>`;
+const caixa = (x, w, t, on) => `<rect x="${x}" y="3" width="${w}" height="24" rx="6" fill="none" stroke="${on ? '#7c9cff' : '#3a4150'}" stroke-width="1.5"/><text x="${x + w / 2}" y="19" text-anchor="middle"${on ? ' class="v"' : ''}>${esc(t)}</text>`;
+const seta = (x1, x2) => `<path d="M${x1} 15H${x2}M${x2 - 5} 11L${x2} 15L${x2 - 5} 19" stroke="#596073" ${TR}/>`;
+const DESENHOS = {
+  sozinho: (d) => mini(30, `Cada mudança entra direto na ${d.cai}`, fio(18, d.cai) + [150, 230, 310, 390, 470].map((x) => ponto(x, 18, true)).join('')),
+  'time-main': (d) => mini(52, `A mudança nasce numa branch, é aprovada e entra na ${d.cai}`, `${fio(42, d.cai)}<path d="M150 42C170 42 170 16 190 16H340C360 16 360 42 380 42" stroke="#7c9cff" ${TR}/>${ponto(300, 16, true)}${ponto(380, 42, true)}<text x="196" y="9">o pull request</text><text x="306" y="9">aprovado</text>`),
+  // o caminho simples: o que está na branch de teste sobe para a de produção
+  promover: (d) => mini(64, `O que está na ${d.teste} sobe para a ${d.main}`, `${fio(10, d.teste)}${fio(54, d.main)}${[150, 200, 250].map((x) => ponto(x, 10, true)).join('')}<path d="M290 10C320 10 320 54 350 54" stroke="#7c9cff" ${TR}/>${ponto(350, 54, true)}<text x="336" y="28">promover</text><text x="362" y="46" class="v">${esc(d.prox)}</text>${ponto(440, 10)}${ponto(480, 10)}`),
+  'time-develop': (d) => mini(64, `A branch release/${d.prox} nasce da ${d.teste}, entra na ${d.main} e volta para a ${d.teste}`, `${fio(10, d.teste)}${fio(54, d.main)}<path d="M170 10C194 10 194 32 218 32H380M380 32C404 32 404 54 428 54M380 32C404 32 404 10 428 10" stroke="#7c9cff" ${TR}/>${ponto(428, 54, true)}${ponto(428, 10, true)}<text x="226" y="25">release/${esc(d.prox)}</text><text x="440" y="46" class="v">${esc(d.prox)}</text>`),
+  // o conserto urgente: sai da de produção, entra nela e volta também para a de teste
+  urgente: (d) => mini(64, `O conserto sai da ${d.main}, entra nela e volta para a ${d.teste}`, `${fio(10, d.teste)}${fio(54, d.main)}<path d="M170 54C194 54 194 32 218 32H330M330 32C354 32 354 54 378 54M330 32C354 32 354 10 378 10" stroke="#7c9cff" ${TR}/>${ponto(378, 54, true)}${ponto(378, 10, true)}<text x="226" y="25">o conserto</text><text x="390" y="46" class="v">no ar</text>`),
+  fork: () => mini(56, 'A mudança sai do seu fork e chega ao projeto original como um pull request', `${fio(14, 'o original')}${fio(46, 'o seu fork')}<path d="M190 46H290C320 46 320 14 350 14" stroke="#7c9cff" ${TR}/>${ponto(190, 46, true)}${ponto(240, 46, true)}${ponto(350, 14, true)}<text x="336" y="36">o pull request</text>`),
+  decidir: (d) => mini(38, 'As mudanças se acumulam e a versão sai quando alguém pede', fio(30, d.main) + [130, 180, 230].map((x) => ponto(x, 30)).join('') + bandeira(300, 30, `a pedido: ${d.prox}`) + ponto(430, 30) + ponto(480, 30)),
+  marco: (d) => mini(38, 'A versão sai quando as tarefas do conjunto fecham', fio(30, d.main) + [120, 150, 180].map((x) => ponto(x, 30)).join('') + bandeira(215, 30, d.prox) + [300, 330, 360, 390].map((x) => ponto(x, 30)).join('') + bandeira(425, 30, 'a seguinte')),
+  cada: (d) => mini(38, 'Cada mudança que entra vira uma versão', fio(30, d.main) + [130, 250, 370].map((x, i) => ponto(x, 30, true) + bandeira(x, 30, d.prox.replace(/\d+$/, (n) => Number(n) + i))).join('')),
+  data: (d) => mini(38, 'No dia marcado sai a versão com o que estiver pronto', fio(30, d.main) + [120, 150, 180, 290, 330].map((x) => ponto(x, 30)).join('') + bandeira(215, 30, `sexta: ${d.prox}`) + bandeira(385, 30, 'sexta: a seguinte') + ponto(490, 30)),
+  rc: (d) => mini(38, 'Primeiro sai a versão de teste, depois a final', fio(30, d.main) + ponto(130, 30) + ponto(170, 30) + bandeira(215, 30, `${d.prox}-rc.1`) + bandeira(385, 30, d.prox)),
+  antes: () => mini(30, 'Primeiro o teste, depois o código, até passar', caixa(0, 110, 'o teste', true) + seta(118, 146) + caixa(154, 110, 'o código') + seta(272, 300) + caixa(308, 110, 'passou')),
+  depois: () => mini(30, 'Primeiro o código, depois os testes dele', caixa(0, 110, 'o código') + seta(118, 146) + caixa(154, 110, 'os testes', true) + seta(272, 300) + caixa(308, 110, 'passou')),
+};
+const saiba = (chave) => `<button type="button" class="saiba" data-act="saiba" data-arg="${chave}" aria-expanded="${S.aberto === chave}">Como funciona</button>`;
+// o nome técnico só aparece aqui e em "Tudo certo?", como aprendizado: o que este jeito de trabalhar se chama, se a pessoa marcar esta opção
+function nomeTecnico(id, oid) {
+  if (id !== 'ambiente') return '';
+  const f = fatos(); const j = Motor.jeito(REGRAS, f, resp(Motor.avaliar(REGRAS, f, { ...S.r, ambiente: oid })));
+  return /^[`d]/.test(j.nome) ? '' : ` <span class="tec">O nome disto: <b>${T(j.nome)}</b>.</span>`;
+}
+const explica = (o, id) => { const l = o.como || []; return `${l.map((x, i) => `<p>${T(x)}${i === l.length - 1 ? nomeTecnico(id, o.id) : ''}</p>`).join('')}${DESENHOS[o.desenho] ? DESENHOS[o.desenho](dados(P(), id === 'ambiente' ? o.id : undefined)) : ''}`; };
+const nota = (id) => (S.notas[id] ? `<p class="mudou" role="status">${fmt(S.notas[id])}</p>` : '');
+
+// os cartões de uma pergunta de regras.json: o ícone, o título, a linha que diz o que é, a marca da recomendada e,
+// para quem quiser, "Como funciona". `linha` e `dentro` deixam uma tela pôr um controle no cartão marcado
+function cartoes(id, { depois = () => '', linha = (o) => T(o.linha), dentro = () => '', nomes = false } = {}) {
+  const a = A()[id];
+  return Pergunta.opcoes(a.visiveis.map((oid) => {
+    const o = Ov(id, oid); const on = a.valor === oid; const chave = `${id}:${oid}`; const ab = S.aberto === chave; const ctl = depois(o, on);
+    return Pergunta.opcao({ marcado: on, attrs: `data-act="resp" data-q="${id}" data-arg="${oid}"`, icone: ICONS[o.icone], titulo: T(o.titulo),
+      rec: a.recomenda === oid ? (LIDO.includes(id) ? 'Foi o que li' : 'Recomendado') : '', nome: !ctl && nomes ? esc(o.nome || '') : '', fim: ctl,
+      como: o.como ? { attrs: `data-act="saiba" data-arg="${chave}"` } : null, aberto: ab ? explica(o, id) : '', texto: linha(o, on), dentro: on && !ab ? dentro(o) : '' });
+  }));
+}
+const usar = (id) => { const a = A()[id]; return a.valor !== a.recomenda ? 'Continuar' : LIDO.includes(id) ? 'Está certo' : 'Usar o recomendado'; };
+// uma pergunta inteira: o título, os cartões e o botão
+const tela = (id, p, { nome = id, extra = '', ...op } = {}) => `${cab(`<h1 id="h">${T(Qv(id).titulo)}</h1>${nota(id)}`)}${par(nome, p, `${cartoes(id, op)}${extra}${fim(usar(id))}`)}`;
+
+// a conferência: uma linha curta por escolha. Em cima, o que a pessoa respondeu; embaixo, o que veio preenchido, cada linha com a sua razão
+function escolhas(p) {
+  const a = A(); const m = marcadas(p); const v = (id) => T(Ov(id, a[id].valor).valor);
+  const onde = m.length === 0 ? 'Em nenhuma parte' : m.length === 1 ? m[0] : m.length === 2 ? `${m[0]} e ${m[1]}` : `${m[0]}, ${m[1]} e mais ${m.length - 2}`;
+  const amb = a.ambiente.valor; const comB = ['branch', 'local'].includes(amb); const j = Motor.jeito(REGRAS, fatos(), resp(a));
+  const L = [];
+  const lin = (q, rot, val, onde_, aviso = '') => { const pre = !!q && !a[q].perguntada; L.push({ q, rot, val, tela: onde_, pre, aviso, pq: S.notas[q] || (pre ? Motor.texto(a[q].porque, dados(), voces()) : '') }); };
+  if (a.fonte.aparece) lin('fonte', Q.fonte.curto, v('fonte'), 'pasta');
+  lin('como', Q.como.curto, `${v('como')}<span class="tec">${T(j.nome)}</span>`, 'como');
+  if (a.ambiente.aparece) lin('ambiente', Q.ambiente.curto, amb === 'branch' ? `Sim, atualiza a partir da ${chipB('teste')}` : amb === 'local' ? `Não: as mudanças entram na ${chipB('teste')}` : v('ambiente'), 'ambiente', comB ? avisoB('teste') : '');
+  if (a.quando.aparece) lin('quando', 'Vai para os clientes', `Pela ${chipB('prod')}, ${baixa(v('quando'))}`, 'versao', avisoB('prod'));
+  lin('decide', Q.decide.curto, v('decide'), 'decide');
+  if (p.pergunta) lin(null, 'Os testes da API', fmt(S.resp?.texto ?? p.pergunta.ops[S.resp]), 'pergunta');
+  lin('ordem', Q.ordem.curto, v('ordem') + (p.comando && a.ordem.valor !== 'sem' ? `, com <code>${esc(S.cmd ?? p.comando[0])}</code>` : ''), 'ordem');
+  lin('cuidado', Q.cuidado.curto, fmt(onde.replace(/^[a-zà-ú]/, (c) => c.toUpperCase())), 'cuidado');
+  if (a.envio.aparece) lin('envio', Q.envio.curto, v('envio'), 'envio');
+  if (a.rc.aparece) lin('rc', Q.rc.curto, v('rc'), 'rc');
+  if (a.publicador.aparece) lin('publicador', Q.publicador.curto, v('publicador'), 'publicador');
+  return L;
+}
+const linhaE = (x) => `<li><button type="button" class="escolha" data-act="mudar" data-arg="${x.tela}" aria-label="Mudar: ${esc(Motor.texto(x.rot, dados(), voces()).replace(/`/g, ''))}"></button><small>${T(x.rot)}</small><span class="v">${x.val}${x.aviso ? `<span class="pq av">${fmt(x.aviso)}</span>` : x.pq ? `<span class="pq">${fmt(x.pq)}</span>` : ''}</span>${ic('chevron-right')}</li>`;
+const conferencia = (p) => { const l = escolhas(p); const pre = l.filter((x) => x.pre);
+  return `<ul class="escolhas" aria-labelledby="h">${l.filter((x) => !x.pre).map(linhaE).join('')}</ul>${pre.length ? `<p class="grupo-e" id="g2">O resto eu preenchi. Mude o que quiser.</p><ul class="escolhas" aria-labelledby="g2">${pre.map(linhaE).join('')}</ul>` : ''}`; };
+const filtrados = () => REPOS.filter((r) => r.repo.toLowerCase().includes(S.filtro.trim().toLowerCase()));
+const linhasRepos = () => (S.prov === 1 ? '<p class="sem">Entre no GitLab para ver os seus repositórios. <button type="button" class="saiba" data-act="nada">Entrar no GitLab</button></p>'
+  : filtrados().map((r) => `<button type="button" class="repo-l" data-act="repo" data-arg="${r.p ?? ''}"${r.p == null ? ' disabled' : ''}><span>${esc(r.repo.split('/')[0])}/<b>${esc(r.repo.split('/')[1])}</b></span><span>${esc(r.meta)}</span></button>`).join('') || '<p class="sem">Nenhum repositório com esse nome.</p>');
+// a linha de "Sim" e de "Não, testo no meu computador": o nome da branch é o controle
+function linhaAmb(o, on) {
+  const marca_ = ['`{teste}`', '`{main}`'].find((t) => o.linha.includes(t));
+  if (!on || !['branch', 'local'].includes(o.id) || !marca_) return fmt(Motor.texto(o.linha, dados(P(), o.id), voces()));
+  const [antes, depois] = o.linha.split(marca_); return `${T(antes)}${chipB('teste')}${T(depois)}`;
+}
+// no cartão marcado: o aviso, se a branch parece engano; e, em "Sim", um lugar para o endereço do ambiente (não é obrigatório)
+function dentroAmb(o) {
+  if (!['branch', 'local'].includes(o.id)) return '';
+  const av = avisoB('teste');
+  const link = o.id !== 'branch' ? '' : S.editando === 'amb'
+    ? `<form id="f-amb"><input id="txt" type="text" autocomplete="off" aria-label="Endereço do ambiente de teste" placeholder="https://" value="${esc(S.rascunho)}"><button type="submit" class="btn">Pronto</button></form>`
+    : S.amb ? `<code>${esc(S.amb)}</code><button type="button" class="saiba" data-act="amb">Trocar</button>` : '<button type="button" class="saiba" data-act="amb">Adicionar o endereço do ambiente</button>';
+  return `${av ? `<span class="aviso-b" role="status">${ic('circle-alert')}<span>${fmt(av)}</span></span>` : ''}${link ? `<span class="ajuste">${link}</span>` : ''}`;
+}
+
+const TELAS = {
+  escolher: () => `<h1>Qual projeto você quer trazer?</h1><p class="depois">Eu leio o projeto sem mudar nada, você confere o que entendi e responde a poucas perguntas. Uma vez só por projeto.</p>
+    <div class="prov" role="group" aria-label="Onde está o projeto">
+      <button type="button" class="pill" aria-pressed="${S.prov === 0}" data-act="prov" data-arg="0">${ic('mark-github')}GitHub<span>voce</span></button>
+      <button type="button" class="pill" aria-pressed="${S.prov === 1}" data-act="prov" data-arg="1">${ic('mark-gitlab')}GitLab</button>
+    </div>
+    <div class="repos"><label class="filtro">${ic('search')}<input id="filtro" type="text" autocomplete="off" aria-label="Filtrar pelo nome" placeholder="Filtrar pelo nome" value="${esc(S.filtro)}"></label><div id="repos">${linhasRepos()}</div></div>
+    <form class="outra" id="f-link"><input id="txt" type="text" autocomplete="off" aria-label="Link de um repositório git" placeholder="Ou cole o link de qualquer repositório git" value="${esc(S.link)}"><button type="submit" class="btn${S.link.trim() ? ' primary' : ''}">Continuar</button></form>
+    <div class="acoes outras"><button type="button" class="quiet" data-act="pasta">${ic('folder')}Usar uma pasta deste computador</button><button type="button" class="quiet" data-act="vazio">${ic('plus')}Começar um projeto vazio</button></div>`,
+  pasta: (p) => { const copia = `<p class="linha">${fmt(`O Craftorio trabalha numa cópia própria e não toca em \`${p.pasta}\`.`)}</p>`; const troca = '<button type="button" class="quiet" data-act="trocar">Trocar pasta</button>';
+    return S.pasta === 'com-remoto'
+      ? `${cab(`<h1 id="h">${T(Q.fonte.titulo)}</h1>${nota('fonte')}`)}${par('pasta', p, `${cartoes('fonte')}${copia}${fim(usar('fonte'), troca)}`)}`
+      : `<h1 id="h">Esta pasta só existe neste computador</h1><p class="depois">${T(O('tarefas', 'local').titulo)} Nada é enviado para fora.</p>${copia}${fim('Continuar', troca)}`; },
+  nome: () => `<h1>Como o projeto vai se chamar?</h1>
+    <form class="outra" id="f-nome"><input id="txt" type="text" autocomplete="off" aria-label="Nome do projeto" placeholder="Nome do projeto" value="${esc(S.rascunho)}"><button type="submit" class="btn primary">Criar projeto</button></form>`,
+  lendo: (p) => { const leu = S.lido >= p.lendo.length;
+    return `<div class="apres" data-act="tudo" aria-label="${esc(VOZ.apresenta.join(' '))}"><span id="orc">${fig(estadoLendo(), 48)}</span><div id="fala" aria-hidden="true">${frases()}</div></div>
+    <p class="lendo-agora" role="status">${leu ? `${ic('check')}Terminei de ler o ${esc(p.nome)}.` : `<span class="gira"></span><span>${fmt(p.lendo[S.lido][2])}</span><span class="quanto">${S.lido + 1} de ${p.lendo.length} · leva ${esc(p.leva)}</span>`}</p>
+    <div class="acoes">${leu ? `<button type="button" class="btn primary" data-act="seguir">Continuar${ic('arrow-right')}</button>` : ''}</div>`; },
+  entendi: (p) => { let i = -1; const a = A(); const frase = (f) => (f === '@tarefas' ? Motor.texto(O('tarefas', a.tarefas.valor).titulo, dados()) : S.npm ? f.replace(/pnpm/g, 'npm') : f);
+    return `${cab('<h1 id="h">Foi isto que entendi</h1>')}
+    ${par('entendi', p, `${p.entendi.map(([g, l]) => `${g ? `<p class="grupo">${g}</p>` : ''}<ul class="lista" aria-label="${g || 'O projeto'}">${l.map((f) => { i += 1; return S.editando === i
+      ? `<li><form id="f-corr"><input id="txt" type="text" autocomplete="off" aria-label="Corrigir" value="${esc(S.rascunho)}"><button type="submit" class="btn">Pronto</button><button type="button" class="quiet" data-act="fechar">Cancelar</button></form></li>`
+      : `<li><div>${fmt(S.corr[i] ?? frase(f))}${S.corr[i] != null ? '<span class="nota">Corrigido por você</span>' : ''}</div><button type="button" class="quiet" data-act="corrigir" data-arg="${i}">Corrigir</button></li>`; }).join('')}</ul>`).join('')}
+    ${fim('Está certo')}`)}`; },
+  // as quatro perguntas
+  como: (p) => tela('como', p),
+  ambiente: (p) => tela('ambiente', p, { linha: linhaAmb, dentro: dentroAmb }),
+  versao: (p) => { const a = A(); const d = dados(); const duas = d.cai !== d.main; const rel = a.sobe.aparece && a.sobe.valor === 'release';
+    const sai = !duas ? `O que vai para os clientes sai da \`${d.main}\`.` : rel ? `Nasce uma \`release/${d.prox}\` da \`${d.teste}\`, que é testada e entra na \`${d.main}\`.` : `Publicar é promover: o que está na \`${d.teste}\` sobe para a \`${d.main}\`.`;
+    // como a versão sobe vem do histórico do projeto e é trocado aqui, quieto, só para quem abrir
+    const sobe = !a.sobe.aparece ? '' : `<div class="pills" role="radiogroup" aria-label="${esc(Motor.texto(Q.sobe.titulo, d).replace(/`/g, ''))}">${a.sobe.visiveis.map((o) => `<button type="button" class="pill" role="radio" aria-checked="${a.sobe.valor === o}" data-act="variante" data-q="sobe" data-arg="${o}">${T(O('sobe', o).titulo)}</button>`).join('')}</div><p class="tec">O nome disto: <b>${esc(O('sobe', a.sobe.valor).nome)}</b>.</p>`;
+    return `${cab(`<h1 id="h">${T(Qv('quando').titulo)}</h1><p class="depois">${fmt(sai)}${duas ? saiba('percurso') : ''}</p>${nota('quando')}`)}
+    ${par('versao', p, `${S.aberto === 'percurso' ? `<div class="explica solta">${DESENHOS[rel ? 'time-develop' : 'promover'](d)}${sobe}</div>` : ''}${cartoes('quando', { nomes: true, depois: (o, on) => (o.id === 'data' && on ? `<label class="dia">Toda <select id="dia" aria-label="Dia da semana">${DIAS.map((x) => `<option${x === S.dia ? ' selected' : ''}>${x}</option>`).join('')}</select></label>` : '') })}
+    ${fim(usar('quando'))}`)}`; },
+  decide: (p) => tela('decide', p),
+  // o que vem preenchido: "Tudo certo?" abre a mesma pergunta, com os mesmos cartões
+  ordem: (p) => tela('ordem', p, { nomes: true, extra: !p.comando || A().ordem.valor === 'sem' ? '' : `<ul class="lista calma">${S.editando === 'cmd'
+    ? `<li><form id="f-cmd"><input id="txt" type="text" autocomplete="off" aria-label="Comando dos testes" value="${esc(S.rascunho)}"><button type="submit" class="btn">Pronto</button><button type="button" class="quiet" data-act="fechar">Cancelar</button></form></li>`
+    : `<li><div>${fmt(`Os testes rodam com \`${S.cmd ?? p.comando[0]}\`.`)}<span class="nota">${S.cmd != null ? 'Corrigido por você' : fmt(`Li no \`${p.comando[1]}\`.`)}</span></div><button type="button" class="quiet" data-act="corrigir-cmd">Corrigir</button></li>`}</ul>` }),
+  envio: (p) => tela('envio', p),
+  rc: (p) => tela('rc', p),
+  publicador: (p) => tela('publicador', p),
+  cuidado: (p) => { const ach = p.cuidado || []; const n = marcadas(p).length;
+    return `${cab(`<h1 id="h">${T(Q.cuidado.titulo)}</h1>`)}
+    ${par('cuidado', p, `${Pergunta.opcoes([...ach.map(([t, pasta], i) => marca(S.cuid[i], t, pasta, 'cuid', i)), ...S.extra.map((x, i) => marca(x.on, `<code>${esc(x.t)}</code>`, 'Adicionada por você', 'extra', i))], { papel: 'group' })}
+    ${S.editando === 'nova'
+      ? `<form class="outra" id="f-nova"><input id="txt" type="text" autocomplete="off" aria-label="Pasta ou arquivo" placeholder="Pasta ou arquivo, como api/fiscal/" value="${esc(S.rascunho)}"><button type="submit" class="btn">Adicionar</button></form>`
+      : `<button type="button" class="quiet mais1" data-act="nova">+ Adicionar uma pasta</button>`}
+    ${fim(ach.length && S.cuid.every(Boolean) && !S.extra.length ? 'Usar o recomendado' : n ? 'Continuar' : 'Continuar sem marcar')}`)}`; },
+  pergunta: (p) => { const q = p.pergunta; return `${cab(`<p class="passo">Só isto os arquivos não disseram</p><h1 id="h">${esc(q.p)}</h1>`)}
+    ${par('pergunta', p, `${Pergunta.opcoes(q.ops.map((o, i) => Pergunta.opcao({ icone: 'bola', marcado: !S.outra && S.resp === i, attrs: `data-act="sobra" data-arg="${i}"`, titulo: fmt(o), rec: i === 0 ? 'Recomendado' : '' })))}
+    ${S.outra
+      ? `<form class="outra" id="f-outra"><input id="txt" type="text" autocomplete="off" aria-label="Outra resposta" placeholder="Escreva como os testes rodam" value="${esc(S.rascunho)}"><button type="submit" class="btn primary">Continuar</button></form>
+         <div class="acoes"><button type="button" class="quiet" data-act="fechar">Cancelar</button></div>`
+      : fim(S.resp === 0 ? 'Usar o recomendado' : 'Continuar', '<button type="button" class="quiet" data-act="outra">Outra resposta</button>')}`)}`; },
+  resumo: (p) => `${cab('<h1 id="h">Tudo certo?</h1>')}${par('resumo', p, `${conferencia(p)}
+    <div class="acoes"><button type="button" class="btn primary" data-act="ativar">Ativar projeto</button></div>`)}`,
+  // depois de ativar, em Projetos: as mesmas linhas, com a mesma razão, para mudar quando quiser
+  funciona: (p) => `${cab('<h1 id="h">Como funciona</h1>')}${par('funciona', p, conferencia(p))}`,
+};
+
+// ---- depois da importação ----
+const trilho = () => { const b = (i, n, on) => `<button type="button" data-act="nada" aria-label="${n}" title="${n}"${on ? ' aria-current="true"' : ''}>${i}</button>`;
+  return `<nav class="trilho" aria-label="Áreas">${b(ic('pencil'), 'Planejar')}${b(ic('code'), 'Construir', S.tela !== 'lista')}${b(ic('eye'), 'Entender')}${b(ic('folder'), 'Projetos', S.tela === 'lista')}${b(ic('flow'), 'Automação')}<span class="sp"></span>
+    ${b(ic('terminal'), 'Terminais')}${b(`<span id="orc">${fig(S.toast ? 'contente' : 'esperando', 22)}</span>`, 'Oráculo')}${b(ic('bell'), 'Avisos')}${b(ic('settings'), 'Configurações')}</nav>`; };
+const moldura = (titulo, corpo, extra = '') => `<div class="comtrilho">${trilho()}<div><div class="head"><div class="title">${titulo}</div><span class="sp"></span>${extra}</div>${corpo}</div></div>`;
+function lista() {
+  const meus = PROJETOS.filter((p, i) => S.ativo[i] || S.parou[i]).map((p) => ({ ...p, i: PROJETOS.indexOf(p) }));
+  const cartao = (p) => `<div class="cartao"><div class="nome">${ic(p.repo ? 'mark-github' : 'folder')}${esc(p.nome)}</div><div class="repo">${esc(p.repo || 'Neste computador')}</div>
+    <div class="pe">${p.i == null ? '<span class="ponto"></span>Ativo' : S.ativo[p.i] ? `<span class="gira"></span>Lendo o código a fundo<button type="button" class="saiba" data-act="funciona" data-arg="${p.i}">Como funciona</button>` : `Falta configurar<span class="sp"></span><button type="button" class="btn primary" data-act="continuar" data-arg="${p.i}">Continuar</button>`}</div></div>`;
+  return `${moldura('Projetos', `<div class="projetos"><div class="cartoes">${[...meus.filter((p) => !S.ativo[p.i]), ...LISTA, ...meus.filter((p) => S.ativo[p.i])].map(cartao).join('')}</div></div>`, `<button type="button" class="btn" data-act="novo">${ic('plus')}Novo projeto</button>`)}${S.toast ? `<div class="bal rabo lado dabarra" role="status">${esc(S.toast)}</div>` : ''}`;
+}
+// quem testa no próprio computador: as mudanças entram na branch de teste; "Testar" é o botão, "Publicar" fica quieto
+function prontasTela() {
+  const p = P(); const d = dados(); const l = p.prontas || [['Primeira mudança pronta', 'hoje'], ['Segunda mudança pronta', 'ontem'], ['Terceira mudança pronta', 'há 3 dias']];
+  const corpo = S.pr === 'publicado'
+    ? `<h1 id="h">A ${esc(d.prox)} foi publicada</h1><p class="estado" role="status">${ic('check')}<span>${fmt(`As ${l.length} mudanças subiram da \`${d.cai}\` para a \`${d.main}\`: já estão com os clientes.`)}</span></p>`
+    : `<h1 id="h">${l.length} mudanças prontas na <code>${esc(d.cai)}</code></h1>
+    <ul class="lista" aria-labelledby="h">${l.map(([t, q]) => `<li><div>${esc(t)}<span class="nota">Os testes passaram · ${esc(q)}</span></div></li>`).join('')}</ul>
+    ${S.pr === 'testando' ? `<p class="estado" role="status">${ic('check')}<span>${fmt(`Abri a \`${d.cai}\` em \`${p.pasta}\` e liguei o projeto: \`http://localhost:5173\``)}</span></p>` : ''}
+    ${S.pr === 'confirmar'
+      ? `<p class="estado" role="status"><span>${fmt(`Publicar a ${d.prox} com estas ${l.length} mudanças? Elas sobem da \`${d.cai}\` para a \`${d.main}\` e vão para os clientes.`)}</span></p><div class="acoes"><button type="button" class="btn primary" data-act="pr" data-arg="publicado">Publicar a ${esc(d.prox)}</button><button type="button" class="quiet" data-act="pr" data-arg="">Cancelar</button></div>`
+      : `<div class="acoes"><button type="button" class="btn primary" data-act="pr" data-arg="testando">Testar no meu computador</button><button type="button" class="quiet" data-act="pr" data-arg="confirmar">Publicar</button></div>
+         ${S.pr ? '' : `<p class="linha">${fmt(`Nada foi para a \`${d.main}\` ainda. Os clientes só recebem quando você publicar.`)}</p>`}`}`;
+  return moldura(`${esc(p.nome)} <span>· Prontas</span>`, `<div class="main"><div class="col prontas">${corpo}</div></div>`);
+}
+// o conserto urgente não é perguntado na importação: pergunta-se aqui, numa linha, ao criar um conserto
+function consertoTela() {
+  const p = P(); const d = dados(); const duas = d.cai !== d.main;
+  const o = (v, t) => `<button type="button" class="pill" role="radio" aria-checked="${S.urg === v}" data-act="urg" data-arg="${v ? 1 : ''}">${t}</button>`;
+  const vai = S.urg
+    ? (duas ? `Sai da \`${d.main}\`, é publicado assim que ficar pronto e volta também para a \`${d.teste}\`.` : 'Passa na frente das outras tarefas e é publicado assim que ficar pronto.')
+    : (duas ? `Entra na \`${d.teste}\`, como as outras mudanças, e vai para os clientes na próxima versão.` : `Entra na \`${d.main}\`, como as outras mudanças, e vai para os clientes na próxima versão.`);
+  return moldura(`${esc(p.nome)} <span>· Novo conserto</span>`, `<div class="main"><div class="col conserto"><h1 id="h">O que está quebrado?</h1>
+    <form class="outra" id="f-cons"><input id="cons" type="text" autocomplete="off" aria-labelledby="h" value="O botão de pagar não responde no celular"></form>
+    <div class="urg" role="radiogroup" aria-labelledby="urg-l"><span id="urg-l">Está quebrado para os clientes agora?</span>${o(true, 'Sim, é urgente')}${o(false, 'Pode ir na próxima versão')}</div>
+    <p class="linha" role="status">${fmt(vai)}</p>${S.urg && duas ? DESENHOS.urgente(d) : ''}
+    <div class="acoes"><button type="button" class="btn primary" data-act="nada">Criar conserto</button></div></div></div>`);
+}
+const FORA = { lista, prontas: prontasTela, conserto: consertoTela };
+function desenhar() {
+  const p = P(); const fora = ['escolher', 'nome'].includes(S.tela);
+  const ps = passos(p); const k = ps.indexOf(S.tela); const falta = ps.length - 1 - k;
+  $('#app').innerHTML = FORA[S.tela] ? FORA[S.tela]() : `<div class="head">
+      <button type="button" class="icon-btn" data-act="voltar" aria-label="Voltar" title="Voltar">${ic('arrow-left')}</button>
+      <div class="title">${S.casa ? 'Projetos' : 'Novo projeto'}${fora ? '' : ` <span>· ${esc(p.nome)}</span>`}</div><span class="sp"></span>
+      ${k < 0 || S.volta || S.casa ? '' : `<div class="onde" role="img" aria-label="Passo ${k + 1} de ${ps.length}">${ps.map((x, i) => `<i class="${i < k ? 'f' : i === k ? 'a' : ''}"></i>`).join('')}<span>${falta === 0 ? 'Último passo' : falta === 1 ? 'Falta 1 passo' : `Faltam ${falta} passos`}</span></div>`}
+      ${fora || S.casa ? '' : '<button type="button" class="quiet" data-act="depois">Continuar depois</button>'}
+    </div>
+    <div class="main"><div class="col ${S.tela}${COM_ORACULO.includes(S.tela) && !(S.tela === 'pasta' && S.pasta !== 'com-remoto') ? ' q' : ''}">${TELAS[S.tela](p)}</div></div>`;
+  const no = caminho(PROJETOS[ex()]); const b = ([m, r]) => `<button type="button" data-m="${m}" aria-current="${S.momento === m}">${r}</button>`;
+  $('#momentos').innerHTML = MOMENTOS.filter(([m]) => ['lista', 'pasta', 'funciona'].includes(m) || no.includes(m)).map(b).join('') + '<i></i>' + DEPOIS.map(b).join('')
+    + '<i></i>' + PROJETOS.filter((q) => !q.vazio).map((q, i) => `<button type="button" data-p="${i}" aria-current="${S.p === i}">${q.nome}</button>`).join('')
+    + `<i></i><button type="button" data-ia aria-current="${S.ia !== 'ligada'}">${{ ligada: 'IA ligada', sem: 'Sem IA', falha: 'IA falha' }[S.ia]}</button>`;
+  const t = $('#txt');
+  if (t && (S.tela !== 'escolher' || S.link)) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
+}
+
+// o que cada tela pergunta: ao chegar, se a recomendação mudou por causa de uma resposta anterior, a tela diz uma vez
+const PERGUNTAS_DA = { pasta: ['fonte'], como: ['como'], ambiente: ['ambiente'], versao: ['quando'], decide: ['decide'], ordem: ['ordem'], envio: ['envio'], rc: ['rc'], publicador: ['publicador'] };
+function notar(t) {
+  const a = A(); const ef = resp(a); const notas = {}; const tudo = t === 'resumo' || t === 'funciona';
+  for (const id of (tudo ? Object.keys(a) : PERGUNTAS_DA[t] || [])) {
+    const v = S.visto[id];
+    if (v && v.rec !== a[id].recomenda) {
+      const lidas = [...Object.keys(Q[id].regras[v.regra].se || {}), ...a[id].leu].filter((k) => k[0] === '@').map((k) => k.slice(1));
+      const causa = lidas.find((k) => v.resp[k] !== ef[k]);
+      if (causa) notas[id] = `Mudou porque agora ${Motor.texto(Ov(causa, ef[causa]).agora, dados(), voces())}.`;
+    }
+    if (a[id].aparece || !tudo) S.visto[id] = { rec: a[id].recomenda, regra: a[id].regra, resp: ef };
+  }
+  return notas;
+}
+function ir(t) {
+  clearTimeout(timer); timer = null; clearInterval(escreve); escreve = null; clearTimeout(orcT);
+  const outra = t !== S.tela;
+  Object.assign(S, { tela: t, outra: false, editando: null, rascunho: '', toast: '', bopen: null, bfiltro: '' });
+  if (outra) { S.aberto = null; S.notas = notar(t); S.perg = null; S.orc = 'esperando'; S.nova = ''; S.tocou = ''; S.bfala = ''; }
+  if (['resumo', 'lista', 'funciona'].includes(t)) S.volta = '';
+  if (t === 'funciona') S.casa = 'funciona'; else if (t === 'lista' || t === 'escolher') S.casa = '';
+  if (t === 'lendo') { S.lido = 0; S.tick = 0; ler(); escrever(); }
+  desenhar();
+}
+// a leitura anda sozinha, uma linha de cada vez (cada uma no seu tempo), e abre o que entendeu
+function ler() {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    S.lido += 1;
+    desenhar(); if (S.lido < P().lendo.length) ler();
+  }, window.mock.tempo * (P().lendo[S.lido][4] || 1));
+}
+function passo(d) {
+  const c = caminho(P()); const i = c.indexOf(S.tela) + d;
+  if (d < 0 && c[i] === 'lendo') return ir(c[i - 1]);
+  ir(i < 0 ? 'lista' : c[i]);
+}
+function comecar(i) { const q = PROJETOS[i]; Object.assign(S, { p: i, feito: i, npm: false, perg: null, nova: '', corr: {}, r: {}, visto: {}, notas: {}, aberto: null, dia: 'sexta-feira', cmd: null, amb: '', bt: null, bp: null, bopen: null, bfala: '', cuid: (q.cuidado || []).map(() => true), extra: [], volta: '', casa: '', resp: 0, pr: '', urg: false }); delete S.ativo[i]; delete S.parou[i]; }
+// escolher de novo o mesmo projeto (depois de voltar) não apaga o que já foi respondido
+const escolhido = (i) => { if (S.feito !== i) comecar(i); else S.p = i; };
+function sair() { if (!['escolher', 'nome'].includes(S.tela)) S.parou[S.p] = S.tela === 'lendo' ? 'entendi' : PREENCHIDAS.includes(S.tela) ? 'resumo' : S.tela; ir('lista'); }
+
+$('#app').addEventListener('click', (e) => {
+  if (e.target.closest('select, label.dia, label.filtro')) return;
+  const el = e.target.closest('[data-act]');
+  // a lista de branches fecha com um clique fora dela
+  if (S.bopen && !e.target.closest('.bwrap')) { S.bopen = null; if (!el) return desenhar(); }
+  if (!el || (e.target.closest('.bpop') && !el.closest('.bpop'))) return;
+  const act = el.dataset.act; const arg = el.dataset.arg; const n = Number(arg); const q = el.dataset.q;
+  S.momento = ''; if (act !== 'branch' && act !== 'branches') S.bfala = '';
+  if (act === 'tudo') { S.tick = 1e9; desenhar(); const o = $('#orc'); if (o) o.innerHTML = fig(estadoLendo(), 48); }
+  else if (act === 'perguntar') { S.perg = {}; desenhar(); $('#perg')?.focus(); }
+  else if (act === 'pronta') { const x = prontas(S.tela)[n]; responder({ p: V(x.p), r: V(x.r), marca: x.marca }); }
+  else if (act === 'resp-toda') { if (S.perg && S.perg.k < S.perg.r.length) { S.perg.k = 1e9; desenhar(); } }
+  else if (act === 'marcar') { por(q, arg); S.perg = null; falar(); desenhar(); }
+  else if (act === 'de-novo') perguntar(S.perg.p);
+  else if (act === 'npm') { S.npm = true; falar(); desenhar(); }
+  else if (act === 'repo') { escolhido(n); S.pasta = 'nao'; ir('lendo'); }
+  else if (act === 'pasta') { escolhido(ex()); S.pasta = 'com-remoto'; ir('pasta'); }
+  else if (act === 'trocar') { S.pasta = S.pasta === 'com-remoto' ? 'sem-remoto' : 'com-remoto'; S.notas = {}; desenhar(); }
+  else if (act === 'prov') { S.prov = n; desenhar(); }
+  else if (act === 'vazio') { comecar(VAZIO); ir('nome'); }
+  else if (act === 'voltar') { if (S.outra || S.editando != null) ir(S.tela); else if (S.volta) ir(S.volta); else if (S.tela === 'funciona') ir('lista'); else passo(-1); }
+  else if (act === 'depois') sair();
+  else if (act === 'seguir') { if (S.volta) ir(S.volta); else passo(1); }
+  else if (act === 'mudar') { const de = S.tela; ir(arg); S.volta = de; desenhar(); }
+  else if (act === 'saiba') { S.aberto = S.aberto === arg ? null : arg; desenhar(); const b = $(`[data-act="saiba"][data-arg="${arg}"]`); b?.focus(); $('.explica')?.scrollIntoView({ block: 'nearest' }); }
+  else if (act === 'resp') { const a = A()[q]; if (a.valor === arg) return desenhar(); S.tocou = q; por(q, arg); S.perg = null; falar(A()[q].valor === A()[q].recomenda ? 'contente' : 'falando'); desenhar(); }
+  else if (act === 'variante') { S.tocou = q; por(q, arg); falar(); desenhar(); $(`[data-act="variante"][data-arg="${arg}"]`)?.focus(); }
+  // as branches: abrir a lista (ele diz por que sugeriu aquela) e escolher outra (o nome muda em todas as telas seguintes)
+  else if (act === 'branches') { S.bopen = S.bopen === arg ? null : arg; S.bfiltro = ''; S.bfala = ''; S.perg = null; falar(); desenhar(); $('#bfiltro')?.focus(); }
+  else if (act === 'branch') { const qual = S.bopen; S.bopen = null;
+    if (qual === 'prod') S.bp = arg === 'main' ? null : arg; else { S.bt = null; S.bt = arg === dados().teste ? null : arg; }
+    S.bfala = V(qual === 'prod' ? VOZ.falas.prodTrocou : VOZ.falas.branchTrocou); falar(); desenhar(); $(`[data-act="branches"][data-arg="${qual}"]`)?.focus(); }
+  else if (act === 'amb') { S.editando = 'amb'; S.rascunho = S.amb; desenhar(); }
+  else if (act === 'cuid') { S.cuid[n] = !S.cuid[n]; S.nova = ''; falar(); desenhar(); }
+  else if (act === 'extra') { S.extra[n].on = !S.extra[n].on; desenhar(); }
+  else if (act === 'nova') { S.editando = 'nova'; S.rascunho = ''; desenhar(); }
+  else if (act === 'corrigir') { S.editando = n; const f = P().entendi.flatMap(([, l]) => l)[n]; S.rascunho = S.corr[n] ?? (f === '@tarefas' ? Motor.texto(O('tarefas', A().tarefas.valor).titulo, dados()) : f).replace(/`/g, ''); desenhar(); }
+  else if (act === 'corrigir-cmd') { S.editando = 'cmd'; S.rascunho = S.cmd ?? P().comando[0]; desenhar(); }
+  else if (act === 'fechar') ir(S.tela);
+  else if (act === 'sobra') { S.resp = n; S.outra = false; falar(n === 0 ? 'contente' : 'falando'); desenhar(); }
+  else if (act === 'outra') { S.outra = true; S.rascunho = S.resp?.texto || ''; desenhar(); }
+  else if (act === 'ativar') { S.ativo[S.p] = true; S.feito = null; delete S.parou[S.p]; ir('lista'); S.toast = V(VOZ.falas.ativo, { nome: P().nome }); desenhar(); timer = setTimeout(() => { S.toast = ''; desenhar(); }, window.mock.balao); }
+  else if (act === 'continuar') { S.p = n; ir(S.parou[n]); }
+  else if (act === 'funciona') { S.p = n; ir('funciona'); }
+  else if (act === 'novo') { if (P().vazio) S.p = 1; S.link = ''; S.filtro = ''; ir('escolher'); }
+  else if (act === 'pr') { S.pr = arg; desenhar(); }
+  else if (act === 'urg') { S.urg = !!arg; desenhar(); $(`[data-act="urg"][aria-checked="true"]`)?.focus(); }
+});
+// a pergunta escrita à mão: a única coisa que iria ao modelo. Aqui, uma resposta pronta se a pergunta for uma das da tela;
+// senão, ele diz que não sabe. Sem IA a linha nem aparece; com a IA falhando, ele diz isso e o resto da tela segue igual.
+const chave = (t) => t.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').trim();
+function perguntar(t) {
+  const onde = S.tela; S.perg = { p: t, pensando: true }; clearTimeout(orcT); S.orc = 'lendo'; desenhar();
+  timer = setTimeout(() => {
+    if (S.tela !== onde) return;
+    const x = prontas(onde).find((y) => chave(V(y.p).replace(/`/g, '')) === chave(t));
+    responder(S.ia === 'falha' ? { p: t, r: VOZ.falas.falha, falhou: true } : x ? { p: t, r: V(x.r), marca: x.marca } : { p: t, r: VOZ.falas.naoSei });
+  }, window.mock.pensa);
+}
+$('#app').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (e.target.id === 'f-perg') { const t = $('#perg').value.trim(); if (t) perguntar(t); return; }
+  if (e.target.id === 'f-cons') return;
+  const t = $('#txt').value.trim(); if (!t) return $('#txt').focus();
+  S.momento = '';
+  if (e.target.id === 'f-link') { escolhido(ex()); S.pasta = 'nao'; ir('lendo'); }
+  else if (e.target.id === 'f-nome') { PROJETOS[VAZIO].nome = t; S.pasta = 'nao'; ir('como'); }
+  else if (e.target.id === 'f-corr') { S.corr[S.editando] = t; ir('entendi'); }
+  else if (e.target.id === 'f-amb') { S.amb = t; S.editando = null; S.bfala = VOZ.falas.endereco; falar(); desenhar(); }
+  else if (e.target.id === 'f-cmd') { S.cmd = t; S.editando = null; S.bfala = V(VOZ.falas.comando, { cmd: t }); falar(); desenhar(); }
+  else if (e.target.id === 'f-nova') { S.extra.push({ t, on: true }); ir('cuidado'); S.nova = t; falar(); desenhar(); }
+  else if (e.target.id === 'f-outra') { S.resp = { texto: t }; passo(1); }
+});
+$('#app').addEventListener('input', (e) => {
+  if (e.target.id === 'filtro') { S.filtro = e.target.value; $('#repos').innerHTML = linhasRepos(); return; }
+  if (e.target.id === 'bfiltro') { S.bfiltro = e.target.value; $('#blista').innerHTML = listaB(S.bopen); return; }
+  if (e.target.id !== 'txt') return;
+  if (S.tela === 'escolher') { S.link = e.target.value; $('#f-link .btn').classList.toggle('primary', !!S.link.trim()); } else S.rascunho = e.target.value;
+});
+$('#app').addEventListener('change', (e) => { if (e.target.id === 'dia') S.dia = e.target.value; });
+$('#app').addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && S.bopen) { const qual = S.bopen; S.bopen = null; desenhar(); $(`[data-act="branches"][data-arg="${qual}"]`)?.focus(); }
+  else if (e.key === 'Escape' && (S.outra || S.editando != null)) ir(S.tela);
+  else if (e.key === 'ArrowDown' && e.target.id === 'bfiltro') { e.preventDefault(); $('#blista button')?.focus(); }
+  else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && e.target.matches('.b-l')) { e.preventDefault(); (e.key === 'ArrowDown' ? e.target.nextElementSibling : e.target.previousElementSibling || $('#bfiltro'))?.focus(); }
+  else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('div[role="radio"], div[role="checkbox"]')) { e.preventDefault(); const a = e.target.dataset; e.target.click(); $(`[data-act="${a.act}"][data-arg="${a.arg}"]`)?.focus(); }
+});
+
+// fora da moldura: abre um momento do projeto de exemplo escolhido, como se a pessoa tivesse chegado até ali
+function momento(m, i = ex()) {
+  if (m === 'prontas' && !PROJETOS[i].prontas) i = 2;
+  S.pasta = m === 'pasta' ? 'com-remoto' : 'nao';
+  S.ativo = {}; S.parou = {}; comecar(i); S.link = ''; S.filtro = ''; S.prov = 0;
+  if (!caminho(PROJETOS[i]).includes(m) && !['lista', 'funciona', 'prontas', 'conserto'].includes(m)) m = 'resumo';
+  S.momento = m; S.tela = '';
+  if (m === 'lista') S.parou[i] = 'ambiente';
+  if (['funciona', 'prontas', 'conserto'].includes(m)) S.ativo[i] = true;
+  ir(m);
+  if (m === 'lendo') { S.lido = P().lendo.length - 1; ler(); }
+  S.momento = m; desenhar();
+}
+$('#momentos').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.ia !== undefined) { S.ia = { ligada: 'sem', sem: 'falha', falha: 'ligada' }[S.ia]; S.perg = null; return desenhar(); }
+  const todos = [...MOMENTOS, ...DEPOIS];
+  if (b.dataset.m) momento(b.dataset.m); else momento(S.momento || (todos.some(([m]) => m === S.tela) ? S.tela : 'escolher'), Number(b.dataset.p));
+});
+// para a conferência (tools/shots-v9.js): põe no balão desta largura cada coisa que ele pode dizer (cada exemplo das regras e os três
+// projetos, cada opção de cada pergunta, cada resposta pronta) e devolve as que passam do limite de linhas
+function confereTextos() {
+  const el = $('.orac > .bal p'); const html = el.innerHTML; const lh = parseFloat(getComputedStyle(el).lineHeight); const ruins = []; let n = 0;
+  const acima = getComputedStyle($('.orac')).order === '-1';
+  const prova = (onde, txt, lim) => { el.style.webkitLineClamp = 'unset'; el.innerHTML = fmt(txt); n += 1; const k = Math.round(el.getBoundingClientRect().height / lh); if (k > lim) ruins.push(`${k} linhas · ${onde} · ${txt}`); };
+  const p = P(); const guarda = { fatos: p.fatos, dados: p.dados, r: S.r, pasta: S.pasta, cuid: S.cuid, resp: S.resp, npm: S.npm, tocou: S.tocou }; const fala = acima ? 2 : 3;
+  const reais = PROJETOS.filter((x) => !x.vazio);
+  const casos = [...REGRAS.exemplos.map((e) => [e.id, e.fatos, 'nao', e.dados]), ...reais.map((x) => [x.nome, x.fatos, 'nao', x.dados]), ['pasta', PROJETOS[1].fatos, 'com-remoto', PROJETOS[1].dados], ['pasta só', PROJETOS[0].fatos, 'com-remoto', PROJETOS[0].dados]];
+  const TQ = [['pasta', 'fonte'], ['como', 'como'], ['ambiente', 'ambiente'], ['versao', 'quando'], ['decide', 'decide'], ['ordem', 'ordem'], ['envio', 'envio'], ['rc', 'rc'], ['publicador', 'publicador']];
+  for (const [nome, f, pasta, dd] of casos) {
+    p.fatos = f; p.dados = dd; S.pasta = pasta;
+    for (const base of [{}, { fonte: 'pasta' }, { como: 'time' }, { como: 'sozinho' }, { ambiente: 'branch' }, { ambiente: 'previa' }, { ambiente: 'local' }, { ambiente: 'nao' }, { como: 'time', ambiente: 'branch' }, { como: 'sozinho', ambiente: 'local' }]) {
+      for (const [t, q] of TQ) {
+        S.r = { ...base }; S.tocou = ''; if (!A()[q].aparece) continue;
+        prova(`${nome} ${t} recomendada`, falaDe(t, p), fala);
+        for (const o of A()[q].visiveis) { S.r = { ...base, [q]: o }; if (A()[q].aparece) prova(`${nome} ${t} ${o}`, falaDe(t, p), fala); }
+      }
+      for (const o of ['direto', 'release']) { S.r = { ...base, sobe: o }; S.tocou = 'sobe'; if (A().sobe.aparece) prova(`${nome} versao sobe ${o}`, falaDe('versao', p), fala); }
+      S.r = { ...base }; S.tocou = '';
+      for (const [t, l] of Object.entries(VOZ.perguntas)) for (const x of l) if (Motor.vale(x.se, fatos(), {})) prova(`${nome} resposta ${t}`, V(x.r), 3);
+    }
+  }
+  Object.assign(p, { fatos: guarda.fatos, dados: guarda.dados }); Object.assign(S, { r: guarda.r, pasta: guarda.pasta, tocou: guarda.tocou });
+  // regra a regra (inclusive as que nenhum exemplo alcança), no singular e no plural, com cada variante do título
+  for (const q of REGRAS.perguntas) if (VOZ.muda[q.id]) for (const plural of [false, true]) {
+    for (const g of q.regras) { const o = O(q.id, g.recomenda);
+      for (const tit of [o.titulo, ...(o.variantes || []).map((x) => x.titulo).filter(Boolean)]) { const ini = V(verbo(q.id), { opcao: V(tit, {}, plural) }, plural); const pq = V(g.porque, {}, plural);
+        prova(`regra ${q.id}`, /^Porque /.test(pq) ? `${ini}, p${pq.slice(1)}` : `${ini}: ${baixa(pq)}`, fala); } }
+    for (const t of Object.values(VOZ.muda[q.id])) prova(`muda ${q.id}`, V(t, {}, plural), fala);
+  }
+  for (const l of Object.values(VOZ.perguntas)) for (const x of l) for (const plural of [false, true]) prova('resposta', V(x.r, {}, plural), 3);
+  for (const x of reais) for (const t of Object.values(x.branches.porque)) prova(`branches ${x.nome}`, t, fala);
+  for (const k of ['branchTrocou', 'prodTrocou']) prova(k, V(VOZ.falas[k], { teste: 'feature/checkout-pix', main: 'feature/checkout-pix' }), fala);
+  prova('comando', V(VOZ.falas.comando, { cmd: 'docker compose run --rm web pnpm test' }), fala);
+  const q = PROJETOS[1];
+  S.cuid = q.cuidado.map(() => true); prova('cuidado achei', falaDe('cuidado', q), fala); prova('cuidado nada', falaDe('cuidado', PROJETOS[0]), fala);
+  S.cuid = q.cuidado.map(() => false); prova('cuidado soltou todas', falaDe('cuidado', q), fala); S.cuid = q.cuidado.map((c, i) => i < 2); prova('cuidado soltou duas', falaDe('cuidado', q), fala);
+  prova('cuidado nova', V(VOZ.falas.cuidadoNova, { pasta: 'api/fiscal/notas/' }), fala);
+  for (const i of [0, 1, 2]) { S.resp = i; prova(`pergunta ${i}`, falaDe('pergunta', q), fala); }
+  for (const npm of [false, true]) { S.npm = npm; prova('entendi', falaDe('entendi', q), fala); } prova('entendi', falaDe('entendi', PROJETOS[0]), fala);
+  for (const k of ['resumo', 'funciona', 'endereco', 'falha', 'naoSei']) prova(k, VOZ.falas[k], ['falha', 'naoSei'].includes(k) ? 3 : fala);
+  Object.assign(S, { cuid: guarda.cuid, resp: guarda.resp, npm: guarda.npm }); el.style.webkitLineClamp = ''; el.innerHTML = html;
+  return { provados: n, limiteDaFala: fala, ruins: [...new Set(ruins)] };
+}
+// letra: os milissegundos por letra quando ele escreve (28: uma vez e meia mais rápido que os 42 de antes); vale para a apresentação e para as respostas
+// tom('acento'): só para comparar, pinta o balão da pessoa com a cor do botão principal
+window.mock = { momento, redesenha: () => desenhar(), tempo: 1100, letra: 28, escreve: true, pensa: 1800, balao: 7000, estado: S, avaliar: A, confereTextos, caminhoDe: (i) => Motor.caminho(REGRAS, { ...PROJETOS[i].fatos, pasta: 'nao' }, {}, { sobra: !!PROJETOS[i].pergunta }), tom: (t) => document.body.classList.toggle('eu-acento', t === 'acento') };
+momento('escolher', 1);
+</script>
+</body>
+</html>

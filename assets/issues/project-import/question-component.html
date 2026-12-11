@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Craftorio · O componente da pergunta</title>
+<style>
+/* layout.css — a fonte única das distâncias (layout.md). Entra igual nos dois mockups (a importação e o app inteiro) e na
+   página do componente; tools/mede-layout.js mede as telas contra ela. Cores: os tokens de packages/ui-kit/style.css. */
+:root {
+  --bg: #0e1014; --panel: #151820; --panel-2: #1b1f29; --border: #262b37; --text: #e6e8ee; --muted: #8a91a3;
+  --accent: #7c9cff; --green: #4ade80; --radius: 10px; --mono: "Cascadia Code", Consolas, "SF Mono", monospace;
+  --focus-ring: 2px solid var(--accent); --sans: "Segoe UI", system-ui, sans-serif;
+  /* a escala: base de 4 px, sete degraus. Todo espaço interno (contado da borda para dentro), margem e vão é um deles */
+  --s1: 4px;   /* um título e o seu texto; um rótulo e o seu valor */
+  --s2: 8px;   /* coisas pequenas vizinhas: ícone e rótulo, balão e resposta, dentro de um controle */
+  --s3: 12px;  /* entre cartões da mesma lista; do ícone ao texto; os lados de um balão */
+  --s4: 16px;  /* o espaço interno de um cartão */
+  --s6: 24px;  /* entre blocos: o título e as opções, as opções e o botão */
+  --s8: 32px;  /* entre a coluna das opções e a do Oráculo; as margens da página */
+  --s12: 48px; /* o respiro do alto de uma página; a altura do botão principal e da faixa do alto */
+  --b: 1px;    /* a borda: faz parte do espaço interno (16 = 15 + 1) */
+  /* o ritmo do texto: tamanho e altura de linha andam em pares, e toda linha é múltiplo de 4 */
+  --t11: 11px/16px var(--sans); /* título de seção em maiúsculas (o h2 do kit) */
+  --t12: 12px/16px var(--sans); /* nota, rótulo, o fim da linha de um cartão */
+  --t13: 13px/20px var(--sans); /* corpo: descrição, balão, linha de lista densa */
+  --t16: 16px/24px var(--sans); /* título de cartão, frase de lista, botão principal */
+  --t20: 20px/28px var(--sans); /* a fala grande do Oráculo */
+  --t28: 28px/36px var(--sans); /* a pergunta, o título da tela */
+  /* os controles têm altura, não espaço em cima e embaixo: 24 · 32 · 40 · 48 */
+  --h-p: 24px; --h-m: 32px; --h-g: 40px; --h-gg: 48px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: #08090c; color: var(--text); font: var(--t13); display: flex; flex-direction: column; padding: 10px 10px 0; overflow-x: hidden; }
+button, input, select { font: inherit; color: inherit; margin: 0; }
+button { cursor: pointer; padding: 0; }
+h1, h2, p, ul, ol { margin: 0; }
+:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: rgba(138,145,163,.3); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; } ::-webkit-scrollbar-track { background: transparent; }
+/* o trecho de código dentro de uma frase: menor, para a altura das letras bater com a do texto, e com a linha em 1 para não
+   engordar a linha da frase (a fonte de largura fixa tem outra subida e outra descida) */
+code { font-family: var(--mono); font-size: .88em; line-height: 1; }
+:is(.pill, .b-l, .lin) > code { font: inherit; font-family: var(--mono); }
+
+/* o ícone ao lado de um texto: vive numa caixa da altura da linha desse texto (.ic) e sobe da linha de base até o centro
+   óptico, a meio caminho entre o centro das minúsculas e o das maiúsculas: (1cap + 1ex) / 4. Vale para qualquer fonte,
+   tamanho e recipiente (flex, grid ou texto corrido). --i é o tamanho do desenho; o traço é o do kit (1,5 em 16) */
+svg.ui-icon { fill: none; stroke: currentColor; flex: none; }
+.ic { --i: 16px; display: inline-block; flex: none; height: 1lh; white-space: nowrap; }
+.ic > svg { width: var(--i); height: var(--i); vertical-align: calc((1cap + 1ex) / 4 - var(--i) / 2); }
+/* o ícone sozinho num botão fica no centro geométrico */
+.icon-btn > .ic, .trilho button > .ic, .caixa > .ic, .pq > .ic { display: contents; }
+
+/* a moldura do app e a faixa do alto */
+.app { flex: 1; min-height: 0; display: flex; background: var(--bg); border: var(--b) solid var(--border); border-radius: 12px; overflow: hidden; position: relative; }
+.head { flex: none; display: flex; align-items: center; gap: var(--s3); height: var(--s12); padding: 0 var(--s3); background: var(--panel); border-bottom: var(--b) solid var(--border); }
+.head .title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head .title span { color: var(--muted); font-weight: 400; }
+.head .sp, .sp { flex: 1; }
+.icon-btn { flex: none; width: var(--h-m); height: var(--h-m); display: inline-grid; place-items: center; border-radius: 8px; border: var(--b) solid var(--border); background: var(--panel-2); }
+.icon-btn:hover, .btn:hover { border-color: #3a4152; }
+/* onde a pessoa está: quieto, no alto */
+.onde { display: flex; align-items: center; gap: var(--s1); color: var(--muted); font: var(--t12); white-space: nowrap; }
+.onde i { width: 4px; height: 4px; border-radius: 50%; background: #3a4150; }
+.onde i.f { background: var(--muted); }
+.onde i.a { background: var(--text); }
+.onde span { margin-left: var(--s2); }
+/* os botões: a altura é do controle; os lados, um degrau. O botão quieto é só texto, e a sua área de toque sobra para
+   fora (margem negativa de um degrau), para o texto dele alinhar com o que está em volta */
+.btn { flex: none; display: inline-flex; align-items: center; gap: var(--s2); height: var(--h-m); padding: 0 calc(var(--s3) - var(--b)); border: var(--b) solid var(--border); border-radius: 8px; background: var(--panel-2); font-weight: 600; white-space: nowrap; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #0b0d12; }
+.btn.primary:hover { filter: brightness(1.08); }
+.quiet { display: inline-flex; align-items: center; gap: var(--s2); height: var(--h-m); padding: 0 var(--s2); margin: 0 calc(-1 * var(--s2)); background: none; border: 0; border-radius: 8px; color: var(--muted); white-space: nowrap; }
+.quiet:hover { color: var(--text); }
+.saiba { background: none; border: 0; padding: 0; color: var(--muted); font: var(--t12); text-decoration: underline; text-decoration-color: #3a4150; text-underline-offset: 3px; white-space: nowrap; }
+.saiba:hover, .saiba[aria-expanded="true"] { color: var(--text); }
+.pill { display: inline-flex; align-items: center; gap: var(--s2); height: var(--h-m); padding: 0 calc(var(--s3) - var(--b)); border-radius: 999px; border: var(--b) solid var(--border); background: var(--bg); color: var(--muted); white-space: nowrap; }
+.pill[aria-pressed="true"], .pill[aria-checked="true"] { border-color: var(--accent); color: var(--text); }
+.pill[aria-checked="true"] { background: rgba(124,156,255,.08); }
+
+/* a barra fina das áreas */
+.trilho { flex: none; width: var(--s12); display: flex; flex-direction: column; align-items: center; gap: var(--s1); padding: var(--s2) 0; background: var(--panel); border-right: var(--b) solid var(--border); position: relative; z-index: 3; }
+.trilho button { position: relative; width: var(--h-g); height: var(--h-g); display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--muted); }
+.trilho button:hover { color: var(--text); background: var(--panel-2); }
+.trilho button[aria-current="true"], .trilho button[aria-expanded="true"] { color: var(--text); background: #232836; }
+.trilho .ui-icon { width: 20px; height: 20px; }
+
+/* a tela: uma coluna de leitura. Uma coisa só (um campo, uma leitura) fica no meio da altura; uma pergunta fica presa
+   no alto (.col.q, em src/pergunta.js), para a primeira opção e o rosto do Oráculo não mudarem de lugar */
+.main { flex: 1; min-height: 0; overflow: auto; display: flex; padding: var(--s8) var(--s6); scrollbar-gutter: stable both-edges; }
+.col { width: 100%; max-width: 624px; margin: auto; }
+h1 { font: var(--t28); font-weight: 600; letter-spacing: -.01em; }
+h1 code { font-size: .9em; }
+h1 + .depois { margin-top: var(--s2); color: var(--muted); font: var(--t16); }
+.depois code, .linha code { color: var(--text); }
+.col > h1 ~ :is(.ops, .lista, .outra, .repos, .prov, .escolhas, .campo) { margin-top: var(--s6); }
+.linha { margin-top: var(--s3); color: var(--muted); }
+.grupo { margin: var(--s6) 0 var(--s2); color: var(--muted); font: var(--t12); }
+.grupo:first-child { margin-top: 0; }
+
+/* o botão principal: começa na borda esquerda dos cartões, a um bloco (24) deles; ao lado, só ações quietas */
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s6); margin-top: var(--s6); }
+.acoes > .btn { height: var(--h-gg); padding: 0 calc(var(--s6) - var(--b)); border-radius: var(--radius); font: var(--t16); font-weight: 600; }
+.acoes > .quiet { margin: 0; padding: 0; }
+.acoes > span { color: var(--muted); }
+
+/* um campo de texto com o seu botão */
+.outra, .campo { display: flex; gap: var(--s3); }
+.outra input, .campo input { flex: 1; min-width: 0; height: var(--h-gg); padding: 0 calc(var(--s4) - var(--b)); background: var(--bg); border: var(--b) solid var(--border); border-radius: var(--radius); font: var(--t16); }
+.outra input::placeholder, .campo input::placeholder { color: var(--muted); }
+.outra input:focus, .campo input:focus { outline: none; border-color: var(--accent); }
+.outra .btn, .campo .btn { height: var(--h-gg); padding: 0 calc(var(--s6) - var(--b)); border-radius: var(--radius); }
+
+/* as frases: uma linha por coisa, o texto à esquerda e a ação quieta no fim */
+.lista { list-style: none; padding: 0; }
+.lista li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s4); min-height: var(--s12); padding: calc(var(--s3) - var(--b)) 0 var(--s3); border-top: var(--b) solid var(--border); font: var(--t16); }
+.lista li:last-child { padding-bottom: calc(var(--s3) - var(--b)); border-bottom: var(--b) solid var(--border); }
+.lista .nota { display: block; color: var(--muted); font: var(--t12); }
+.lista form { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); }
+.lista input { flex: 1; min-width: 0; height: var(--h-g); padding: 0 calc(var(--s3) - var(--b)); background: var(--bg); border: var(--b) solid var(--accent); border-radius: 8px; outline: none; }
+.lista form .btn { height: var(--h-g); }
+.lista .quiet { margin-right: 0; padding-right: 0; }
+
+/* os cartões de projeto */
+.cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s4); }
+.cartao { display: flex; flex-direction: column; gap: var(--s1); min-height: 144px; padding: calc(var(--s4) - var(--b)); background: var(--panel); border: var(--b) solid var(--border); border-radius: 12px; text-align: left; }
+.cartao .nome { display: flex; align-items: center; gap: var(--s2); font: var(--t16); font-weight: 600; }
+.cartao .nome .ui-icon { color: var(--muted); }
+.cartao .repo { color: var(--muted); }
+.cartao .pe { display: flex; align-items: center; gap: var(--s2); min-height: var(--h-m); margin-top: auto; color: var(--muted); }
+
+/* o que gira e o que espera */
+.gira { flex: none; display: block; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #3a4150; border-top-color: var(--accent); animation: gira 1s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.ponto { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.chave { flex: none; width: 36px; height: 20px; padding: 0; border-radius: 999px; border: var(--b) solid #3a4150; background: var(--panel-2); position: relative; }
+.chave::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--muted); transition: transform .15s; }
+.chave[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+.chave[aria-checked="true"]::after { background: #0b0d12; transform: translateX(16px); }
+@media (prefers-reduced-motion: reduce) { .chave::after { transition: none; } .gira { animation-duration: 3s; } }
+
+/* fora da moldura: os atalhos do mockup (não são do app, e a medida não os conta) */
+.momentos { flex: none; height: 30px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.momentos button { background: none; border: 0; padding: 3px 6px; border-radius: 6px; font-size: 11px; color: #4d5364; white-space: nowrap; }
+.momentos button:hover, .momentos button[aria-current="true"] { color: var(--muted); }
+.momentos i { width: 1px; height: 12px; margin: 0 8px; background: var(--border); }
+@media (max-width: 1100px) { .momentos { gap: 0; } .momentos button { padding: 3px 3px; font-size: 10px; } .momentos i { margin: 0 3px; } }
+
+/* só desta página: a folha onde o componente é mostrado. O componente é src/pergunta.js + src/oraculo.js, sem nada daqui */
+body { padding: 0; }
+.app { display: block; overflow: auto; border: 0; border-radius: 0; padding: var(--s8); }
+.folha { max-width: 1104px; margin: 0 auto; }
+.folha > h1 + p { margin-top: var(--s2); max-width: 720px; color: var(--muted); }
+.caso { margin-top: var(--s12); }
+.caso > h2 { font: var(--t16); font-weight: 600; }
+.caso > p { margin-top: var(--s1); max-width: 720px; color: var(--muted); }
+.caso > .larg { margin-top: var(--s4); color: var(--muted); font: var(--t11); letter-spacing: .08em; text-transform: uppercase; }
+.q-area { margin-top: var(--s2); padding: 0 var(--s8); background: var(--bg); box-shadow: 0 0 0 1px var(--border); border-radius: 12px; }
+.q-area.larga { width: 1104px; }
+.q-area.estreita { width: 688px; }
+.q-area .col.q { margin: 0; }
+.op .pasta { font-family: var(--mono); }
+.aviso-b { display: flex; align-items: center; gap: var(--s2); color: #d3a85c; font: var(--t12); }
+.aviso-b .ic { --i: 12px; }
+/* o uso num documento: o trecho com a dúvida, e a pergunta na margem dele */
+.doc { padding: var(--s4) 0 0; max-width: 624px; color: #c9cedb; font: var(--t16); }
+.doc mark { background: rgba(124,156,255,.18); color: inherit; border-radius: 4px; }
+.run { display: flex; align-items: center; gap: var(--s2); padding: var(--s4) 0 0; color: var(--muted); }
+.run .ic { color: #d3a85c; }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+'use strict';
+const ICONS = {"document":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 1.333H4a1.333 1.333 0 0 0-1.333 1.333v10.667a1.333 1.333 0 0 0 1.333 1.333h8a1.333 1.333 0 0 0 1.333-1.333V4.667Z\"/><path d=\"M9.333 1.333v2.667a1.333 1.333 0 0 0 1.333 1.333h2.667\"/><path d=\"M6.667 6H5.333\"/><path d=\"M10.667 8.667H5.333\"/><path d=\"M10.667 11.333H5.333\"/></svg>","circle-play":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><polygon points=\"6.667 5.333 10.667 8 6.667 10.667 6.667 5.333\"/></svg>","pause":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"9.333\" y=\"2.667\" width=\"2.667\" height=\"10.667\" rx=\"0.667\"/><rect x=\"4\" y=\"2.667\" width=\"2.667\" height=\"10.667\" rx=\"0.667\"/></svg>","refresh":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 8a6 6 0 0 1 6-6 6.5 6.5 0 0 1 4.493 1.827L14 5.333\"/><path d=\"M14 2v3.333h-3.333\"/><path d=\"M14 8a6 6 0 0 1-6 6 6.5 6.5 0 0 1-4.493-1.827L2 10.667\"/><path d=\"M5.333 10.667H2v3.333\"/></svg>","undo":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9.333 2.667 6l3.333-3.333\"/><path d=\"M2.667 6h7a3.667 3.667 0 0 1 3.667 3.667a3.667 3.667 0 0 1-3.667 3.667H7.333\"/></svg>","bug":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5.333 1.333 1.253 1.253\"/><path d=\"M9.413 2.587 10.667 1.333\"/><path d=\"M6 4.753v-0.667a2.002 2.002 0 1 1 4 0v0.667\"/><path d=\"M8 13.333c-2.2 0-4-1.8-4-4v-2a2.667 2.667 0 0 1 2.667-2.667h2.667a2.667 2.667 0 0 1 2.667 2.667v2c0 2.2-1.8 4-4 4\"/><path d=\"M8 13.333v-6\"/><path d=\"M4.353 6C3.067 5.867 2 4.733 2 3.333\"/><path d=\"M4 8.667H1.333\"/><path d=\"M2 14c0-1.4 1.133-2.6 2.533-2.667\"/><path d=\"M13.98 3.333c0 1.4-1.067 2.533-2.333 2.667\"/><path d=\"M14.667 8.667h-2.667\"/><path d=\"M11.467 11.333c1.4 0.067 2.533 1.267 2.533 2.667\"/></svg>","wrench":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9.8 4.2a0.667 0.667 0 0 0 0 0.933l1.067 1.067a0.667 0.667 0 0 0 0.933 0l2.513-2.513a4 4 0 0 1-5.293 5.293l-4.607 4.607a1.413 1.413 0 0 1-2-2l4.607-4.607a4 4 0 0 1 5.293-5.293l-2.507 2.507z\"/></svg>","arrow-left":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m8 12.667-4.667-4.667 4.667-4.667\"/><path d=\"M12.667 8H3.333\"/></svg>","arrow-right":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.333 8h9.333\"/><path d=\"m8 3.333 4.667 4.667-4.667 4.667\"/></svg>","check":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M13.333 4 6 11.333l-3.333-3.333\"/></svg>","chevron-right":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 12 4-4-4-4\"/></svg>","chevron-down":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4 6 4 4 4-4\"/></svg>","circle-alert":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><line x1=\"8\" x2=\"8\" y1=\"5.333\" y2=\"8\"/><line x1=\"8\" x2=\"8.007\" y1=\"10.667\" y2=\"10.667\"/></svg>","folder":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M13.333 13.333a1.333 1.333 0 0 0 1.333-1.333V5.333a1.333 1.333 0 0 0-1.333-1.333h-5.267a1.333 1.333 0 0 1-1.127-0.6L6.4 2.6A1.333 1.333 0 0 0 5.287 2H2.667a1.333 1.333 0 0 0-1.333 1.333v8.667a1.333 1.333 0 0 0 1.333 1.333Z\"/></svg>","plus":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.333 8h9.333\"/><path d=\"M8 3.333v9.333\"/></svg>","mark-github":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 14.667v-2.667a3.2 3.2 0 0 0-0.667-2.333c2 0 4-1.333 4-3.667 0.053-0.833-0.18-1.653-0.667-2.333 0.187-0.767 0.187-1.567 0-2.333 0 0-0.667 0-2 1-1.76-0.333-3.573-0.333-5.333 0C4 1.333 3.333 1.333 3.333 1.333c-0.2 0.767-0.2 1.567 0 2.333A3.602 3.602 0 0 0 2.667 6c0 2.333 2 3.667 4 3.667-0.26 0.327-0.453 0.7-0.567 1.1-0.113 0.4-0.147 0.82-0.1 1.233v2.667\"/><path d=\"M6 12c-3.007 1.333-3.333-1.333-4.667-1.333\"/></svg>","mark-gitlab":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m14.667 8.86-2.22-6.667a0.28 0.28 0 0 0-0.093-0.12 0.253 0.253 0 0 0-0.147-0.073 0.26 0.26 0 0 0-0.153 0.047 0.28 0.28 0 0 0-0.093 0.12l-1.507 4.447H5.547L4.067 2.173a0.28 0.28 0 0 0-0.067-0.12 0.253 0.253 0 0 0-0.173-0.053 0.26 0.26 0 0 0-0.153 0.047 0.28 0.28 0 0 0-0.093 0.12L1.333 8.86a0.493 0.493 0 0 0 0.18 0.553L8 14l6.46-4.587a0.473 0.473 0 0 0 0.207-0.553Z\"/></svg>","search":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"7.333\" cy=\"7.333\" r=\"5.333\"/><path d=\"m14 14-2.867-2.867\"/></svg>","pencil":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M14.116 4.541a0.667 0.667 0 0 0-2.657-2.658L2.561 10.783a1.333 1.333 0 0 0-0.333 0.553l-0.881 2.901a0.333 0.333 0 0 0 0.415 0.415l2.902-0.88a1.333 1.333 0 0 0 0.553-0.331z\"/><path d=\"m10 3.333 2.667 2.667\"/></svg>","code":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><polyline points=\"10.667 12 14.667 8 10.667 4\"/><polyline points=\"5.333 4 1.333 8 5.333 12\"/></svg>","eye":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1.375 8.232a0.667 0.667 0 0 1 0-0.464 7.167 7.167 0 0 1 13.251 0 0.667 0.667 0 0 1 0 0.464 7.167 7.167 0 0 1-13.251 0\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/></svg>","flow":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"5.333\" height=\"5.333\" x=\"2\" y=\"2\" rx=\"1.333\"/><path d=\"M4.667 7.333v2.667a1.333 1.333 0 0 0 1.333 1.333h2.667\"/><rect width=\"5.333\" height=\"5.333\" x=\"8.667\" y=\"8.667\" rx=\"1.333\"/></svg>","terminal":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><polyline points=\"2.667 11.333 6.667 7.333 2.667 3.333\"/><line x1=\"8\" x2=\"13.333\" y1=\"12.667\" y2=\"12.667\"/></svg>","bell":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 5.333a4 4 0 0 1 8 0c0 4.667 2 6 2 6H2s2-1.333 2-6\"/><path d=\"M6.867 14a1.293 1.293 0 0 0 2.267 0\"/></svg>","settings":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.147 1.333h-0.293a1.333 1.333 0 0 0-1.333 1.333v0.12a1.333 1.333 0 0 1-0.667 1.153l-0.287 0.167a1.333 1.333 0 0 1-1.333 0l-0.1-0.053a1.333 1.333 0 0 0-1.82 0.487l-0.147 0.253a1.333 1.333 0 0 0 0.487 1.82l0.1 0.067a1.333 1.333 0 0 1 0.667 1.147v0.34a1.333 1.333 0 0 1-0.667 1.16l-0.1 0.06a1.333 1.333 0 0 0-0.487 1.82l0.147 0.253a1.333 1.333 0 0 0 1.82 0.487l0.1-0.053a1.333 1.333 0 0 1 1.333 0l0.287 0.167a1.333 1.333 0 0 1 0.667 1.153V13.333a1.333 1.333 0 0 0 1.333 1.333h0.293a1.333 1.333 0 0 0 1.333-1.333v-0.12a1.333 1.333 0 0 1 0.667-1.153l0.287-0.167a1.333 1.333 0 0 1 1.333 0l0.1 0.053a1.333 1.333 0 0 0 1.82-0.487l0.147-0.26a1.333 1.333 0 0 0-0.487-1.82l-0.1-0.053a1.333 1.333 0 0 1-0.667-1.16v-0.333a1.333 1.333 0 0 1 0.667-1.16l0.1-0.06a1.333 1.333 0 0 0 0.487-1.82l-0.147-0.253a1.333 1.333 0 0 0-1.82-0.487l-0.1 0.053a1.333 1.333 0 0 1-1.333 0l-0.287-0.167a1.333 1.333 0 0 1-0.667-1.153V2.667a1.333 1.333 0 0 0-1.333-1.333z\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/></svg>","user":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12.667 14v-1.333a2.667 2.667 0 0 0-2.667-2.667H6a2.667 2.667 0 0 0-2.667 2.667v1.333\"/><circle cx=\"8\" cy=\"4.667\" r=\"2.667\"/></svg>","users":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10.667 14v-1.333a2.667 2.667 0 0 0-2.667-2.667H4a2.667 2.667 0 0 0-2.667 2.667v1.333\"/><circle cx=\"6\" cy=\"4.667\" r=\"2.667\"/><path d=\"M14.667 14v-1.333a2.667 2.667 0 0 0-2-2.58\"/><path d=\"M10.667 2.087a2.667 2.667 0 0 1 0 5.167\"/></svg>","route":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"4\" cy=\"12.667\" r=\"2\"/><path d=\"M6 12.667h5.667a2.333 2.333 0 0 0 0-4.667h-7.333a2.333 2.333 0 0 1 0-4.667H10\"/><circle cx=\"12\" cy=\"3.333\" r=\"2\"/></svg>","server":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"13.333\" height=\"5.333\" x=\"1.333\" y=\"1.333\" rx=\"1.333\" ry=\"1.333\"/><rect width=\"13.333\" height=\"5.333\" x=\"1.333\" y=\"9.333\" rx=\"1.333\" ry=\"1.333\"/><line x1=\"4\" x2=\"4.007\" y1=\"4\" y2=\"4\"/><line x1=\"4\" x2=\"4.007\" y1=\"12\" y2=\"12\"/></svg>","pull-request":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"4\" cy=\"4\" r=\"2\"/><path d=\"M8.667 4h2a1.333 1.333 0 0 1 1.333 1.333v4.667\"/><line x1=\"4\" x2=\"4\" y1=\"6\" y2=\"14\"/></svg>","desktop":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"13.333\" height=\"9.333\" x=\"1.333\" y=\"2\" rx=\"1.333\"/><line x1=\"5.333\" x2=\"10.667\" y1=\"14\" y2=\"14\"/><line x1=\"8\" x2=\"8\" y1=\"11.333\" y2=\"14\"/></svg>","minus":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.333 8h9.333\"/></svg>","tag":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.391 1.724A1.333 1.333 0 0 0 7.448 1.333H2.667a1.333 1.333 0 0 0-1.333 1.333v4.781a1.333 1.333 0 0 0 0.391 0.943l5.803 5.803a1.617 1.617 0 0 0 2.28 0l4.387-4.387a1.617 1.617 0 0 0 0-2.28z\"/><circle cx=\"5\" cy=\"5\" r=\"0.333\" fill=\"currentColor\"/></svg>","list-checks":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m2 11.333 1.333 1.333 2.667-2.667\"/><path d=\"m2 4.667 1.333 1.333 2.667-2.667\"/><path d=\"M8.667 4h5.333\"/><path d=\"M8.667 8h5.333\"/><path d=\"M8.667 12h5.333\"/></svg>","git-merge":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"4\" cy=\"4\" r=\"2\"/><path d=\"M4 14V6a6 6 0 0 0 6 6\"/></svg>","calendar":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5.333 1.333v2.667\"/><path d=\"M10.667 1.333v2.667\"/><rect width=\"12\" height=\"12\" x=\"2\" y=\"2.667\" rx=\"1.333\"/><path d=\"M2 6.667h12\"/></svg>","arrow-up":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m3.333 8 4.667-4.667 4.667 4.667\"/><path d=\"M8 12.667V3.333\"/></svg>","branch":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><line x1=\"4\" x2=\"4\" y1=\"2\" y2=\"10\"/><circle cx=\"12\" cy=\"4\" r=\"2\"/><circle cx=\"4\" cy=\"12\" r=\"2\"/><path d=\"M12 6a6 6 0 0 1-6 6\"/></svg>","zap":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2.667 9.333a0.667 0.667 0 0 1-0.52-1.087l6.6-6.8a0.333 0.333 0 0 1 0.573 0.307l-1.28 4.013A0.667 0.667 0 0 0 8.667 6.667h4.667a0.667 0.667 0 0 1 0.52 1.087l-6.6 6.8a0.333 0.333 0 0 1-0.573-0.307l1.28-4.013A0.667 0.667 0 0 0 7.333 9.333z\"/></svg>","bot":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 5.333V2.667H5.333\"/><rect width=\"10.667\" height=\"8\" x=\"2.667\" y=\"5.333\" rx=\"1.333\"/><path d=\"M1.333 9.333h1.333\"/><path d=\"M13.333 9.333h1.333\"/><path d=\"M10 8.667v1.333\"/><path d=\"M6 8.667v1.333\"/></svg>","circle-check":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"m6 8 1.333 1.333 2.667-2.667\"/></svg>","ban":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"m3.267 3.267 9.467 9.467\"/></svg>","help":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"M6.06 6a2 2 0 0 1 3.887 0.667c0 1.333-2 2-2 2\"/><path d=\"M8 11.333h0.007\"/></svg>","play":"<svg class=\"ui-icon\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><polygon points=\"4 2 13.333 8 4 14 4 2\"/></svg>"};
+// O Oráculo: a figura (o desenho escolhido, "Só o visor"), em SVG, em quatro estados (esperando, lendo, falando,
+// contente), com uma cor de destaque; e o bloco onde ele fala: o rosto, um balão com o rabicho apontando para o rosto
+// e, embaixo, a vez da pessoa. O mesmo arquivo entra na importação e no menu, para o bloco ser um só.
+// Na coluna há três tipos de coisa, e um olhar separa os três: o que ele disse (.bal: balão quieto, à esquerda), o que a
+// pessoa disse (.bal.eu: balão em destaque, à direita) e o que ela ainda pode clicar ou escrever (.chip e .vaga: controles).
+// Oraculo.svg(estado, tamanho) devolve o <svg>; o movimento é CSS (classes orc-), pequeno e lento, e para com
+// prefers-reduced-motion. Oraculo.bloco({...}) devolve o bloco; Oraculo.escrita(texto, k) devolve o texto com as k
+// primeiras letras à vista e o resto já ocupando o seu lugar (o balão não cresce enquanto ele escreve).
+// Os dois desenhos não escolhidos ficaram em src/oraculo-registro.js, que só oraculo-personagem.html carrega.
+(function (root) {
+  const A = '#7c9cff'; const L = '#56638f'; const F = '#131826';
+  const ESTADOS = ['esperando', 'lendo', 'falando', 'contente'];
+
+  // o do meio: só o visor dos robôs, de frente, sem corpo nem braços (quem faz o trabalho tem os dois)
+  function visor(e) {
+    const olhos = e === 'contente' ? `<path class="orc-olhos" d="M14.5 27q3.5-5.5 7 0M26.5 27q3.5-5.5 7 0" fill="none" stroke="${A}" stroke-width="2.4" stroke-linecap="round"/>`
+      : e === 'lendo' ? `<g class="orc-olhos" fill="${A}"><rect x="16" y="24.5" width="4" height="5" rx="2"/><rect x="28" y="24.5" width="4" height="5" rx="2"/></g>`
+      : `<g class="orc-olhos" fill="${A}"><rect x="16" y="${e === 'falando' ? 19.5 : 21}" width="4" height="8" rx="2"/><rect x="28" y="${e === 'falando' ? 19.5 : 21}" width="4" height="8" rx="2"/></g>`;
+    const boca = e === 'falando' ? `<rect class="orc-boca" x="19.5" y="32" width="9" height="2.4" rx="1.2" fill="${A}"/>` : '';
+    return ['0 0 48 48', `<g class="orc-corpo"><path d="M24 10.5V7" stroke="${L}" stroke-width="2" stroke-linecap="round"/><circle class="orc-antena" cx="24" cy="5.2" r="2.4" fill="${A}"/>
+      <rect x="6" y="11" width="36" height="30" rx="10" fill="${F}" stroke="${L}" stroke-width="2"/>${olhos}${boca}</g>`];
+  }
+
+  const DESENHOS = { visor };
+  function svg(estado = 'esperando', tamanho = 28, desenho = 'visor') {
+    const e = ESTADOS.includes(estado) ? estado : 'esperando';
+    const [vb, corpo] = (DESENHOS[desenho] || visor)(e);
+    return `<svg class="orc orc-d-${desenho} orc-${e}" data-illustration width="${tamanho}" height="${tamanho}" viewBox="${vb}" aria-hidden="true" focusable="false">${corpo}</svg>`;
+  }
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // `trecho` vira <code>; as letras depois da k-ésima ficam invisíveis, no lugar
+  function escrita(s, k = 1e9) {
+    let n = 0; let a = ''; let b = '';
+    for (const parte of String(s).split(/(`[^`]+`)/)) {
+      const code = parte.length > 2 && parte[0] === '`'; const t = code ? parte.slice(1, -1) : parte;
+      const ate = Math.max(0, Math.min(t.length, k - n)); n += t.length;
+      const w = (x) => (x ? (code ? `<code>${esc(x)}</code>` : esc(x)) : '');
+      a += w(t.slice(0, ate)); b += w(t.slice(ate));
+    }
+    return a + (b ? `<span class="h">${b}</span>` : '');
+  }
+  // o bloco, lido de cima para baixo: o rosto, o balão do que ele diz, e a conversa (a vez da pessoa).
+  // o: { estado, fala (HTML), antes (HTML: uma resposta pronta da pessoa, quando fechado), prontas [HTML], semIA,
+  //      g: null (fechado) | {} (aberto) | { p, pensando } | { p, r, falhou } (p e r já em HTML), marcar: { rotulo, attrs },
+  //      t: { perguntar, outra, deNovo, pensando, semIA, escreva, rotulo } }
+  // À vista ficam, no máximo, a última pergunta e a resposta dela.
+  function bloco(o) {
+    const t = o.t; const g = o.g; let conv;
+    const eu = (rot, attrs) => `<button type="button" class="chip" ${attrs}>${rot}</button>`;
+    const vaga = (rot, act) => `<button type="button" class="vaga" data-act="${act}" data-k="perguntar">${rot}</button>`;
+    if (!g) conv = (o.antes || '') + vaga(t.perguntar, 'perguntar');
+    else if (g.pensando) conv = `<p class="bal eu">${g.p}</p><div class="bal pensa"><p role="status">${t.pensando}</p></div>`;
+    else if (g.r) conv = `<p class="bal eu">${g.p}</p><div class="bal" data-act="resp-toda"><p class="orac-resp" id="resp" role="status">${g.r}</p></div>${o.marcar ? eu(o.marcar.rotulo, o.marcar.attrs) : ''}${vaga(g.falhou ? t.deNovo : t.outra, g.falhou ? 'de-novo' : 'perguntar')}`;
+    else conv = (o.prontas || []).map((p, i) => eu(p, `data-act="pronta" data-arg="${i}"`)).join('')
+      + (o.semIA ? `<p class="orac-sem">${t.semIA}</p>` : `<form id="f-perg"><input id="perg" data-k="perg" type="text" autocomplete="off" aria-label="${t.rotulo}" placeholder="${t.escreva}"></form>`);
+    return `<aside class="orac${o.classe ? ` ${o.classe}` : ''}" aria-label="Oráculo"><span class="orac-face" id="orc">${svg(o.estado, 28)}</span><div class="bal rabo"><p class="orac-fala" role="status">${o.fala}</p></div><div class="orac-conv">${conv}</div></aside>`;
+  }
+
+  const CSS = `
+.orc { display: inline-block; flex: none; vertical-align: middle; overflow: visible; }
+.orc .orc-corpo, .orc .orc-olhos, .orc .orc-boca, .orc .orc-barra, .orc .orc-varre, .orc .orc-antena { transform-box: fill-box; transform-origin: center; }
+.orc-esperando .orc-corpo, .orc-falando .orc-corpo { animation: orc-respira 6s ease-in-out infinite; }
+.orc-esperando .orc-olhos, .orc-falando .orc-olhos { animation: orc-pisca 5.6s ease-in-out infinite; }
+.orc-lendo .orc-olhos { animation: orc-le 3.6s ease-in-out infinite; }
+.orc-lendo .orc-antena { animation: orc-pulso 2.8s ease-in-out infinite; }
+.orc-falando .orc-boca { animation: orc-fala 1.5s ease-in-out infinite; }
+.orc-contente .orc-corpo { animation: orc-aceno 5s ease-in-out infinite; }
+@keyframes orc-respira { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+@keyframes orc-pisca { 0%, 93%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.12); } }
+@keyframes orc-le { 0%, 100% { transform: translateX(-2.2px); } 62% { transform: translateX(2.2px); } 78% { transform: translateX(2.2px); } }
+@keyframes orc-pulso { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes orc-fala { 0%, 100% { transform: scaleX(.5); } 50% { transform: scaleX(1.1); } }
+@keyframes orc-aceno { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.4px); } }
+@media (prefers-reduced-motion: reduce) { .orc, .orc * { animation: none !important; } }
+/* o bloco do Oráculo: o rosto, o balão do que ele diz e a vez da pessoa. As distâncias são os degraus de src/layout.css.
+   Na coluna larga (ao lado das opções): o rosto de 64 no centro da coluna, o balão a 12 dele, com o rabicho apontando
+   para o centro do rosto; o balão e o campo vão de uma borda à outra da coluna. Onde não cabe ao lado (o recipiente tem
+   menos de 980 px): acima das opções, o rosto de 28 à esquerda, o rabicho de lado, no centro do rosto e da primeira linha */
+.orac { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.orac-face { display: flex; width: 64px; height: 64px; margin: 0 auto var(--s3); }
+.orac-face svg { width: 100%; height: 100%; }
+/* o balão dele: uma forma só, quieta. 8 em cima e embaixo, 12 dos lados (com a borda); o texto no par 13/20 */
+.bal { position: relative; margin: 0; padding: calc(var(--s2) - var(--b)) calc(var(--s3) - var(--b)); background: var(--panel); border: var(--b) solid var(--border); border-radius: 12px; color: #b4bac9; font: var(--t13); text-align: left; }
+.bal p { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.bal code { color: var(--text); white-space: normal; overflow-wrap: anywhere; }
+.bal .h { visibility: hidden; }
+/* o rabicho: um quadrado de 8 girado, com o centro em cima da borda do balão e no eixo do rosto */
+.bal.rabo::before { content: ""; position: absolute; left: calc(50% - 4px); top: -5px; width: 8px; height: 8px; background: inherit; border: inherit; border-width: 1px 0 0 1px; border-radius: 2px 0 0 0; transform: rotate(45deg); }
+.bal.rabo.lado::before { left: -5px; top: 13px; border-width: 0 0 1px 1px; border-radius: 0 0 0 2px; }
+/* quando ele fala de onde mora, no pé da barra fina: o mesmo balão, com o rabicho apontando para o rosto da barra */
+.bal.dabarra { position: absolute; z-index: 4; left: 64px; bottom: 112px; transform: translateY(50%); max-width: 440px; }
+.bal.rabo.lado.dabarra::before { top: calc(50% - 4px); }
+/* a vez da pessoa: a 8 do balão dele; o que ela disse e o que pode clicar encostam na borda direita da coluna */
+.orac-conv { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s2); margin-top: var(--s2); }
+.orac-conv > div.bal { flex: 1 1 100%; }
+.bal.pensa { color: var(--muted); }
+/* o que a pessoa disse: o tom do destaque, cheio, sem borda, com o canto de quem fala à direita. Não é a cor do botão principal */
+body { --eu-fundo: #2e3b68; --eu-texto: #eef1ff; }
+body.eu-acento { --eu-fundo: var(--accent); --eu-texto: #0b0d12; }
+.bal.eu { flex: 0 1 auto; max-width: 100%; margin-left: auto; background: var(--eu-fundo); border-color: transparent; border-radius: 12px 12px 4px 12px; color: var(--eu-texto); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.bal.eu code { color: inherit; }
+/* o que ela ainda pode clicar: pílulas vazadas, da altura de um controle (32); e o campo de escrever, de borda a borda */
+.chip { flex: 0 1 auto; display: inline-flex; align-items: center; max-width: 100%; min-height: var(--h-m); padding: calc(var(--s1) - var(--b)) calc(var(--s3) - var(--b)); background: none; border: var(--b) solid #3f475a; border-radius: 16px; color: var(--text); font: var(--t13); text-align: left; }
+.chip:hover { border-color: var(--accent); background: rgba(124,156,255,.08); }
+.chip code { white-space: normal; }
+.vaga, .orac-conv form { flex: 1 1 100%; margin: 0; }
+.vaga, .orac-conv input { display: block; width: 100%; height: var(--h-m); padding: 0 calc(var(--s3) - var(--b)); background: var(--bg); border: var(--b) solid var(--border); border-radius: 8px; color: var(--muted); font: var(--t13); text-align: left; }
+.vaga { cursor: text; }
+.vaga:hover { color: var(--text); border-color: #3a4152; }
+.orac-conv input { color: var(--text); }
+.orac-conv input::placeholder { color: var(--muted); }
+.orac-conv input:focus { outline: none; border-color: var(--accent); }
+.orac-sem { flex: 1 1 100%; margin: 0; color: var(--muted); font: var(--t12); }
+/* estreito: o rosto pequeno à esquerda do balão, o bloco acima das opções, com altura fixa (um balão de duas linhas e o
+   campo) para a primeira opção não mudar de lugar */
+.orac.topo, .orac.lado { grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--s3); }
+:is(.orac.topo, .orac.lado) > .orac-face { width: 28px; height: 28px; margin: var(--s1) 0 0; }
+:is(.orac.topo, .orac.lado) > :not(.orac-face) { grid-column: 2; }
+:is(.orac.topo, .orac.lado) > .bal.rabo::before { left: -5px; top: 13px; border-width: 0 0 1px 1px; border-radius: 0 0 0 2px; }
+:is(.orac.topo, .orac.lado) :is(.vaga, .orac-conv form) { flex: 0 0 320px; }
+@container (max-width: 980px) {
+  .par > .orac { order: -1; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--s3); margin-bottom: var(--s4); min-height: 96px; }
+  .par > .orac > .orac-face { width: 28px; height: 28px; margin: var(--s1) 0 0; }
+  .par > .orac > :not(.orac-face) { grid-column: 2; }
+  .par > .orac > .bal.rabo::before { left: -5px; top: 13px; border-width: 0 0 1px 1px; border-radius: 0 0 0 2px; }
+  .par > .orac :is(.vaga, .orac-conv form) { flex: 0 0 320px; }
+}`;
+  if (typeof document !== 'undefined') { const s = document.createElement('style'); s.textContent = CSS; document.head.insertBefore(s, document.head.querySelector('style')); }
+
+  const api = { svg, bloco, escrita, desenhos: DESENHOS, ESTADOS, COR: A, CSS };
+  if (typeof module === 'object' && module.exports) module.exports = api; else root.Oraculo = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// A pergunta: UM componente, o mesmo na importação, no app e onde mais alguém precise decidir (uma execução parada, uma
+// dúvida num documento). Partes: o título (com uma linha antes e outra depois, se houver), as opções com ícone, o que fica
+// no fim da linha de cada opção ("Recomendado", o nome usual, "Como funciona"), a coluna do Oráculo (src/oraculo.js) e o
+// botão principal. As distâncias são os degraus de src/layout.css; layout.md diz de onde vem cada uma.
+//   Pergunta.cabeca({ antes, titulo, depois, nota })       o título, numa faixa de altura fixa
+//   Pergunta.opcao({ papel, marcado, attrs, icone, titulo, rec, nome, como, texto, aberto, dentro, fim })
+//   Pergunta.opcoes(htmls, { papel, rotuloPor, baixa })     a lista de cartões
+//   Pergunta.botao({ rotulo, attrs, seta, lado })           o botão principal e, ao lado, só ações quietas
+//   Pergunta.tela({ cabeca, corpo, oraculo })               tudo junto: a faixa, a coluna das opções e a do Oráculo
+// icone: o <svg> do kit, 'bola' (uma escolha sem ícone próprio) ou 'caixa' (várias podem ser marcadas).
+(function (root) {
+  const CHECK = '<svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+  const ico = (i) => `<span class="ico">${i === 'bola' ? '<i class="bola"></i>' : i === 'caixa' ? `<i class="caixa">${CHECK}</i>` : i || ''}</span>`;
+  function opcao(o) {
+    const papel = o.papel || (o.icone === 'caixa' ? 'checkbox' : 'radio');
+    const fim = `${o.rec ? `<span class="rec-m">${o.rec}</span>` : ''}${o.nome ? `<span class="nome">${o.nome}</span>` : ''}${o.fim || ''}${o.como ? `<button type="button" class="saiba" ${o.como.attrs || ''} aria-expanded="${!!o.aberto}">${o.como.rotulo || 'Como funciona'}</button>` : ''}`;
+    return `<div class="op${o.icone === 'caixa' ? ' marca' : ''}" role="${papel}" tabindex="0" aria-checked="${!!o.marcado}" ${o.attrs || ''}>${ico(o.icone)}<span class="tit">${o.titulo}</span>${fim ? `<span class="nota">${fim}</span>` : ''}${
+      o.aberto ? `<div class="explica">${o.aberto}</div>` : o.texto ? `<span class="porque">${o.texto}</span>` : ''}${o.dentro || ''}</div>`;
+  }
+  const opcoes = (htmls, { papel = 'radiogroup', rotuloPor = 'h', classe = '' } = {}) => `<div class="ops${classe ? ` ${classe}` : ''}" role="${papel}" aria-labelledby="${rotuloPor}">${htmls.join('')}</div>`;
+  const cabeca = ({ antes = '', titulo, depois = '', nota = '', id = 'h' }) => `<div class="cab">${antes ? `<p class="passo">${antes}</p>` : ''}<h1 id="${id}">${titulo}</h1>${depois ? `<p class="depois">${depois}</p>` : ''}${nota ? `<p class="mudou" role="status">${nota}</p>` : ''}</div>`;
+  const botao = ({ rotulo, attrs = '', seta = '', lado = '', quieto = false }) => `<div class="acoes"><button type="button" class="btn${quieto ? '' : ' primary'}" ${attrs}>${rotulo}${seta}</button>${lado}</div>`;
+  const tela = ({ cabeca: c = '', corpo, oraculo = '' }) => `${c}<div class="par${oraculo ? '' : ' so'}"><div>${corpo}</div>${oraculo}</div>`;
+
+  const CSS = `
+/* a pergunta fica presa no alto, numa área que mede a si mesma: com 980 px ou mais, as opções e o Oráculo lado a lado;
+   com menos, o Oráculo vai para cima das opções */
+.main:has(.col.q), .q-area { container-type: inline-size; }
+.main:has(.col.q) { padding-top: 0; padding-bottom: 0; }
+.col.q { max-width: 976px; margin: 0 auto; padding: var(--s6) 0; }
+/* a faixa do título tem altura fixa (96: duas linhas de título e uma linha antes ou depois) e o título encosta embaixo.
+   Assim a primeira opção começa na mesma linha em todas as perguntas */
+.cab { display: flex; flex-direction: column; justify-content: flex-end; min-height: 96px; max-width: 624px; margin-bottom: var(--s6); }
+.cab .passo { margin-bottom: var(--s1); color: var(--muted); }
+.cab .depois { margin-top: var(--s1); color: var(--muted); font: var(--t13); }
+.cab .depois .saiba { margin-left: var(--s2); }
+.cab .mudou { margin-top: var(--s1); color: var(--muted); }
+.cab code { color: var(--text); }
+/* duas colunas: as opções (até 624) e o Oráculo (320), a 32 uma da outra; as duas começam na mesma linha */
+.par { display: grid; grid-template-columns: minmax(0, 624px) 320px; column-gap: var(--s8); align-items: start; }
+.par.so { grid-template-columns: minmax(0, 624px); }
+.par > div > :first-child { margin-top: 0; }
+/* os cartões: 16 de espaço interno, 12 entre eles. Três colunas: a caixa do ícone (24, a altura da linha do título),
+   o texto, e o fim da linha. A primeira linha é alinhada pela linha de base: o ícone, o título e o que fica no fim */
+.ops { display: grid; gap: var(--s3); }
+.op { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: var(--s3); row-gap: var(--s1); align-items: baseline; width: 100%; padding: calc(var(--s4) - var(--b)); background: var(--panel); border: var(--b) solid var(--border); border-radius: 12px; font: var(--t16); text-align: left; cursor: pointer; }
+.op:hover { border-color: #3a4152; background: var(--panel-2); }
+.op[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: rgba(124,156,255,.08); }
+/* o ícone: uma caixa de 24 × 24 na primeira linha do título, o desenho de 20 (traço de 1,9) no centro óptico dela.
+   Nunca centrado na altura do cartão: quando o cartão cresce, o ícone fica com o título */
+.op > .ico { grid-column: 1; grid-row: 1; display: block; height: 1lh; text-align: center; color: var(--muted); white-space: nowrap; }
+.op > .ico > * { --i: 20px; width: var(--i); height: var(--i); vertical-align: calc((1cap + 1ex) / 4 - var(--i) / 2); }
+.op > .ico > .ic { display: contents; }
+.op > .ico > .ic > svg { --i: 20px; width: var(--i); height: var(--i); vertical-align: calc((1cap + 1ex) / 4 - var(--i) / 2); }
+.op[aria-checked="true"] > .ico { color: var(--accent); }
+.op .bola, .op .caixa { --i: 18px; display: inline-block; position: relative; border: 1.5px solid #3a4150; }
+.op .bola { border-radius: 50%; }
+.op .caixa { border-radius: 4px; color: #0b0d12; }
+.op .caixa svg { position: absolute; left: 1.5px; top: 1.5px; width: 12px; height: 12px; visibility: hidden; }
+.op[aria-checked="true"] .bola { border-color: var(--accent); }
+.op[aria-checked="true"] .bola::after { content: ""; position: absolute; left: 3.5px; top: 3.5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.op.marca[aria-checked="true"] { border-color: var(--border); box-shadow: none; background: var(--panel); }
+.op.marca[aria-checked="true"]:hover { border-color: #3a4152; background: var(--panel-2); }
+.op.marca[aria-checked="true"] .caixa { background: var(--accent); border-color: var(--accent); }
+.op.marca[aria-checked="true"] .caixa svg { visibility: visible; }
+.op > .tit { grid-column: 2; }
+/* o fim da linha: "Recomendado", o nome usual, "Como funciona". Texto menor (12/16), na linha de base do título, com a
+   borda direita no espaço interno do cartão, igual em todos os cartões */
+.op > .nota { grid-column: 3; display: inline-flex; align-items: baseline; gap: var(--s3); color: var(--muted); font: var(--t12); white-space: nowrap; }
+.rec-m { color: var(--accent); }
+/* o texto do cartão começa na borda esquerda do título */
+.op > :not(.ico, .tit, .nota) { grid-column: 2 / -1; }
+.op .porque { color: var(--muted); font: var(--t13); }
+.op code { color: inherit; }
+.op .tit code { color: var(--text); }
+.explica { color: var(--muted); font: var(--t13); }
+.explica code { color: var(--text); }
+.explica .tec b { color: var(--text); font-weight: 600; }
+.explica .pills { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s2) 0 var(--s1); }
+.mini { display: block; max-width: 100%; margin-top: var(--s2); }
+.mini text { font: 10.5px var(--mono); fill: var(--muted); }
+.mini text.v { fill: var(--text); }
+.par .acoes { margin-top: var(--s6); }
+@container (max-width: 980px) {
+  .col.q { max-width: 624px; padding: var(--s4) 0 var(--s1); }
+  .par .grupo { margin: var(--s4) 0 var(--s1); }
+  .par .grupo:first-child { margin-top: 0; }
+  .cab { min-height: 56px; margin-bottom: var(--s4); }
+  .cab h1 { font: var(--t20); font-weight: 600; }
+  .par { grid-template-columns: minmax(0, 1fr); }
+}`;
+  if (typeof document !== 'undefined') { const s = document.createElement('style'); s.textContent = CSS; document.head.insertBefore(s, document.head.querySelector('style')); }
+  const api = { opcao, opcoes, cabeca, botao, tela, ico, CSS };
+  if (typeof module === 'object' && module.exports) module.exports = api; else root.Pergunta = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+const ic = (n) => (ICONS[n] ? `<span class="ic">${ICONS[n]}</span>` : '');
+const T = { perguntar: 'Perguntar ao Oráculo', outra: 'Outra pergunta', deNovo: 'Tentar de novo', pensando: 'Pensando…', semIA: 'Sem IA ligada, eu respondo só as perguntas prontas.', escreva: 'Escreva a sua pergunta', rotulo: 'Sua pergunta ao Oráculo' };
+const orac = (fala, o = {}) => Oraculo.bloco({ estado: 'esperando', fala, t: T, g: null, ...o });
+const como = { attrs: '' };
+// as opções de exemplo: a pergunta "sozinho ou em time", como na importação
+const time = (marcada, { aberta = false, dentro = '' } = {}) => Pergunta.opcoes([
+  Pergunta.opcao({ marcado: marcada === 0, icone: ICONS.user, titulo: 'Sozinho', texto: 'Só eu mexo no código. Ninguém precisa aprovar.', como }),
+  Pergunta.opcao({ marcado: marcada === 1, icone: ICONS.users, titulo: 'Em time', rec: 'Recomendado', nome: 'GitHub Flow', como, dentro,
+    texto: 'Cada mudança vira um pull request, e alguém do time aprova.',
+    aberto: aberta ? '<p>Cada mudança nasce numa branch curta, só dela.</p><p>A IA abre o pull request, os testes rodam e alguém do time aprova. Aprovado, o merge é na <code>main</code>.</p>' : '' }),
+  Pergunta.opcao({ marcado: marcada === 2, icone: ICONS.route, titulo: 'Contribuo com um projeto que não é meu', nome: 'Fork', como, texto: 'A IA trabalha numa cópia sua e manda cada mudança como pull request.' }),
+]);
+const pergunta = (corpo, oraculo, cab = {}) => `<div class="col q">${Pergunta.tela({ cabeca: Pergunta.cabeca({ titulo: 'Como vocês trabalham neste projeto?', ...cab }), corpo, oraculo })}</div>`;
+const usar = (rotulo = 'Usar o recomendado', lado = '') => Pergunta.botao({ rotulo, seta: ic('arrow-right'), lado });
+const CASOS = [
+  ['Em repouso, com a recomendada marcada', 'O título; as opções com ícone, título e uma linha; no fim da linha de cada cartão, “Recomendado”, o nome usual e “Como funciona”; a coluna do Oráculo; o botão principal.',
+    () => pergunta(`${time(1)}${usar()}`, orac('Recomendo “Em time”: vi 4 pessoas, e as mudanças entram por pull request.'))],
+  ['Outra opção marcada', 'O Oráculo diz o que muda, sem julgar; o botão deixa de dizer “recomendado”.',
+    () => pergunta(`${time(0)}${usar('Continuar')}`, orac('Assim cada mudança pronta entra direto na <code>main</code>, sem ninguém aprovar.', { estado: 'falando' }))],
+  ['“Como funciona” aberto', 'O cartão cresce para baixo; o ícone fica com o título, na primeira linha.',
+    () => pergunta(`${time(1, { aberta: true })}${usar()}`, orac('Recomendo “Em time”: vi 4 pessoas, e as mudanças entram por pull request.'))],
+  ['Um aviso dentro do cartão marcado', 'O que só vale para a opção marcada aparece dentro dela, na borda esquerda do título.',
+    () => pergunta(`${time(1, { dentro: `<span class="aviso-b" role="status">${ic('circle-alert')}<span>A <code>main</code> não recebe nada há 7 meses.</span></span>` })}${usar()}`, orac('Recomendo “Em time”: vi 4 pessoas, e as mudanças entram por pull request.'))],
+  ['Opções sem ícone próprio, com uma linha antes do título', 'Uma bola no lugar do ícone; a linha de antes diz de onde a pergunta veio.',
+    () => pergunta(`${Pergunta.opcoes(['Com <code>pytest</code>, na pasta <code>api/</code>', 'Com <code>make test</code>', 'A API não tem testes'].map((t, i) => Pergunta.opcao({ icone: 'bola', marcado: i === 0, titulo: t, rec: i === 0 ? 'Recomendado' : '' })))}${usar('Usar o recomendado', '<button type="button" class="quiet">Outra resposta</button>')}`,
+      orac('Recomendo “Com <code>pytest</code>, na pasta <code>api/</code>”: achei o pytest na lista do que a API usa.'), { antes: 'Só isto os arquivos não disseram', titulo: 'Como rodo os testes da API?' })],
+  ['Várias podem ser marcadas', 'Uma caixa no lugar da bola; no fim da linha, a pasta.',
+    () => pergunta(`${Pergunta.opcoes([['Pagamentos', 'api/pagamentos/', true], ['Login e senhas', 'api/auth/', true], ['Infraestrutura', 'infra/', false]].map(([t, p, on]) => Pergunta.opcao({ icone: 'caixa', marcado: on, titulo: t, fim: `<span class="pasta">${p}</span>` })), { papel: 'group' })}${usar('Continuar')}`,
+      orac('Achei três partes delicadas e marquei duas. Nelas, a IA pergunta antes de mexer.'), { titulo: 'Onde a IA não mexe sem falar com vocês?' })],
+  ['A pessoa abriu a conversa', 'As perguntas prontas da tela, em pílulas, e o campo de escrever.',
+    () => pergunta(`${time(1)}${usar()}`, orac('Recomendo “Em time”: vi 4 pessoas, e as mudanças entram por pull request.', { g: {}, prontas: ['O que é um pull request?', 'Posso mudar depois?'] }))],
+  ['A resposta do Oráculo', 'O que a pessoa perguntou encosta à direita; a resposta ocupa a coluna; embaixo, o que ela pode fazer em seguida.',
+    () => pergunta(`${time(1)}${usar()}`, orac('Recomendo “Em time”: vi 4 pessoas, e as mudanças entram por pull request.', { estado: 'falando', g: { p: 'O que é um pull request?', r: 'É um pedido para a mudança entrar: alguém do time olha, comenta e aprova antes do merge.' } }))],
+  ['Pensando, e sem IA', 'Enquanto ele pensa, o balão dele diz isso. Sem IA ligada, só as perguntas prontas.',
+    () => pergunta(`${time(1)}${usar()}`, orac('Recomendo “Em time”: vi 4 pessoas, e as mudanças entram por pull request.', { estado: 'lendo', g: { p: 'Quanto custa cada mudança?', pensando: true } })),
+    () => pergunta(`${time(1)}${usar()}`, orac('Recomendo “Em time”: vi 4 pessoas, e as mudanças entram por pull request.', { g: {}, semIA: true, prontas: ['O que é um pull request?'] }))],
+  ['Fora da importação: uma execução parada', 'O mesmo componente, numa execução que parou e espera a pessoa.',
+    () => `<p class="run">${ic('pause')}<span>Corrigir o total do frete · parou na etapa “Testar”, há 4 minutos</span></p>${pergunta(`${Pergunta.opcoes([
+      Pergunta.opcao({ marcado: true, icone: ICONS.refresh, titulo: 'Corrigir e tentar de novo', rec: 'Recomendado', texto: 'A IA lê o erro, corrige e roda os testes outra vez.' }),
+      Pergunta.opcao({ icone: ICONS.eye, titulo: 'Me mostra o erro', texto: 'Abre o que falhou. Você decide depois.' }),
+      Pergunta.opcao({ icone: ICONS.undo, titulo: 'Desfazer a mudança', texto: 'A branch é apagada. Nada é mergeado.' })])}${usar()}`,
+    orac('Recomendo “Corrigir e tentar de novo”: 2 de 214 testes falharam, os dois no cálculo do frete, que esta mudança tocou.'), { titulo: 'Os testes falharam. E agora?' })}`],
+  ['Fora da importação: a dúvida de quem escreve um documento', 'O mesmo componente, ao lado do trecho que levantou a dúvida.',
+    () => `<p class="doc">“O cupom vale por tempo limitado. <mark>O prazo aparece para o cliente no carrinho e para o time no painel de vendas.</mark> Depois do prazo, o cupom some.”</p>${pergunta(`${Pergunta.opcoes([
+      Pergunta.opcao({ marcado: true, icone: ICONS.document, titulo: 'Separar em duas partes', rec: 'Recomendado', texto: 'Uma parte para o que o cliente vê, outra para o painel do time.' }),
+      Pergunta.opcao({ icone: ICONS.user, titulo: 'Ficar só com o cliente', texto: 'O painel de vendas vira outra tarefa.' }),
+      Pergunta.opcao({ icone: ICONS.users, titulo: 'Deixar como está', texto: 'Quem for construir decide a ordem.' })])}${usar('Usar o recomendado', '<button type="button" class="quiet">Responder depois</button>')}`,
+    orac('Recomendo “Separar em duas partes”: este trecho pede duas telas diferentes, e cada uma vira uma tarefa.'), { antes: 'Uma dúvida neste trecho', titulo: 'Este trecho fala de duas telas. Como ele segue?' })}`],
+];
+document.querySelector('#app').innerHTML = `<div class="folha"><h1>A pergunta, um componente só</h1>
+  <p>O título, as opções com ícone, “Recomendado”, o nome usual, “Como funciona”, a coluna do Oráculo e o botão principal. É montado uma vez (src/pergunta.js e src/oraculo.js, sobre src/layout.css) e usado na importação, no app e nos dois usos do fim desta página. Cada estado aparece nas duas larguras: com o Oráculo ao lado, e com ele acima das opções.</p>
+  ${CASOS.map(([t, d, ...fs]) => `<section class="caso"><h2>${t}</h2><p>${d}</p>${fs.map((f) => `<p class="larg">Largo: o Oráculo ao lado</p><div class="q-area larga">${f()}</div><p class="larg">Estreito: o Oráculo acima</p><div class="q-area estreita">${f()}</div>`).join('')}</section>`).join('')}</div>`;
+// os identificadores repetidos (h, orc, resp) só existem porque a página mostra o componente muitas vezes
+document.querySelectorAll('[id]').forEach((e, i) => { if (e.id !== 'app') e.id = `${e.id}-${i}`; });
+document.querySelectorAll('[aria-labelledby]').forEach((e) => e.removeAttribute('aria-labelledby'));
+</script>
+</body>
+</html>

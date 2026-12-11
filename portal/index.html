@@ -2725,7 +2725,7 @@ function depDraw(e,pts,A){var P=val(e.dep.p),L=[],tot=0,i;for(i=1;i<pts.length;i
   train(0,q,GRAPH,a,diag,T.green);if(!diag){ctx.globalAlpha=a;if(vert)tx(e.c.n.join('+'),q[0]-16,q[1]-6,'600 10.5px '+MONO,T.text,'right','middle');else trainNum(e.c.n.join('+'),q[0],q[1]-17,T.text);}
   ctx.globalAlpha=A;}
 function depart(){
-  var m=M,F=FACTORY,PL=D.plInfo||planOf(F),now=NOWMS()/EPM,n=Math.max(NL,1),hz=D.plH?val(D.plH):planHorizon(PL),A=val(D.yA[2]),k,i,OR=LAMP;
+  var m=M,F=FACTORY,PL=D.plInfo||planOf(F),now=NOWMS()/EPM,n=Math.min(Math.max(NL,1),3),named=NL<=3,hz=D.plH?val(D.plH):planHorizon(PL),A=val(D.yA[2]),k,i,OR=LAMP;
   var list=[],deps=[];for(k in D.pl){var e=D.pl[k];
     if(e.dep){if(settled(e.dep.p)&&val(e.dep.p)>=1){delete D.pl[k];continue;}deps.push(e);continue;}
     if(e.gone&&settled(e.al)){delete D.pl[k];continue;}list.push(e);}
@@ -2759,8 +2759,8 @@ function depart(){
     for(i=0;i<n;i++){var y=ty(i),dy=Math.abs(y-cy),pts=[[OS,cy],[OS+dy,y],[EX-dy,y],[EX,cy]];
       /* same strokes as the map: an occupied track is a rail (7 px); a track with nothing planned is dashed and gray */
       if(onTrack[i])poly(pts,T.rail,7,null,'butt');else poly(pts,T.rail,3.5,OFF?null:[9,8],'butt');
-      ctx.globalAlpha=A*(n>1?val(LMs):1);if(hf)tx('Slot '+(i+1),XL-18,y+((i===n-1)?21:-13),'600 11px '+SANS,LC[i]||SLOTC[i],'right');else tx('Slot '+(i+1),OS+8,y-13,'600 11px '+SANS,LC[i]||SLOTC[i]);ctx.globalAlpha=A;
-      if(!onTrack[i]&&total){var sl0=(F.slots||[])[i],fl=sl0&&sl0.n?F_('nada previsto depois de {0}',sl0.n):T_('livre: nada previsto'),fw=tW(fl,'11.5px '+SANS),fx=(XL+X0)/2;rr(fx-fw/2-6,y-9,fw+12,18,4,'#141821');tx(fl,fx,y+0.5,'11.5px '+SANS,T.muted,'center','middle');}}
+      ctx.globalAlpha=A*(n>1?val(LMs):1);if(!named);else if(hf)tx('Slot '+(i+1),XL-18,y+((i===n-1)?21:-13),'600 11px '+SANS,LC[i]||SLOTC[i],'right');else tx('Slot '+(i+1),OS+8,y-13,'600 11px '+SANS,LC[i]||SLOTC[i]);ctx.globalAlpha=A;
+      if(named&&!onTrack[i]&&total){var sl0=(F.slots||[])[i],fl=sl0&&sl0.n?F_('nada previsto depois de {0}',sl0.n):T_('livre: nada previsto'),fw=tW(fl,'11.5px '+SANS),fx=(XL+X0)/2;rr(fx-fw/2-6,y-9,fw+12,18,4,'#141821');tx(fl,fx,y+0.5,'11.5px '+SANS,T.muted,'center','middle');}}
     /* trains at least 40 px apart (34 px wide + room for a coupler); a time label that would touch the one before it
        drops to a second row, so the trains can stay at their real time (owner 2026-12-09) */
     var lastX={},over={},SP=40,row1={},row2={};
@@ -2800,8 +2800,8 @@ function depart(){
       var vnw=tW(vnT,vnF);rr(vcol-vnw/2-6,Y0-10,vnw+12,20,4,'#141821');tx(vnT,vcol,Y0+0.5,vnF,T.text,'center','middle');}
     for(i=0;i<n;i++){var x=vx(i),dx=Math.abs(x-cx),pv=[[cx,OY],[x,OY+dx],[x,JY-dx],[cx,JY]];
       if(onTrack[i])poly(pv,T.rail,7,null,'butt');else poly(pv,T.rail,3.5,OFF?null:[9,8],'butt');
-      ctx.globalAlpha=A*(n>1?val(LMs):1);if(i===n-1&&n>1)tx('Slot '+(i+1),x+12,YT-14,'600 11px '+SANS,LC[i]||SLOTC[i],'left','middle');else tx('Slot '+(i+1),x-12,YT-14,'600 11px '+SANS,LC[i]||SLOTC[i],'right','middle');ctx.globalAlpha=A;
-      if(!onTrack[i]&&total){var sl1=(F.slots||[])[i],fl2=sl1&&sl1.n?T_('nada previsto'):T_('livre'),fw2=tW(fl2,'11px '+SANS),fy=(YT+Y0)/2;rr(x-fw2/2-5,fy-9,fw2+10,18,4,'#141821');tx(fl2,x,fy+0.5,'11px '+SANS,T.muted,'center','middle');}}
+      ctx.globalAlpha=A*(n>1?val(LMs):1);if(!named);else if(i===n-1&&n>1)tx('Slot '+(i+1),x+12,YT-14,'600 11px '+SANS,LC[i]||SLOTC[i],'left','middle');else tx('Slot '+(i+1),x-12,YT-14,'600 11px '+SANS,LC[i]||SLOTC[i],'right','middle');ctx.globalAlpha=A;
+      if(named&&!onTrack[i]&&total){var sl1=(F.slots||[])[i],fl2=sl1&&sl1.n?T_('nada previsto'):T_('livre'),fw2=tW(fl2,'11px '+SANS),fy=(YT+Y0)/2;rr(x-fw2/2-5,fy-9,fw2+10,18,4,'#141821');tx(fl2,x,fy+0.5,'11px '+SANS,T.muted,'center','middle');}}
     poly([[cx,JY],[cx,m.As]],T.rail,7);
     var lastY={},over2={},SPV=46;
     list.forEach(function(e){var c=e.c,al=val(e.al);if(al<=0.01)return;var r=val(e.s),x=vx(r),k2=Math.round(r),

@@ -54,6 +54,7 @@ code { font-family: var(--mono); font-size: .88em; padding: 0; border: 0; backgr
 
 /* as mensagens: as dele à esquerda, com o rosto na margem; as da pessoa à direita */
 .msg { position: relative; margin-top: 12px; }
+#col > .msg:first-child { margin-top: 0; }
 .msg.novo { animation: chega .28s ease-out; }
 @keyframes chega { from { opacity: 0; transform: translateY(8px); } }
 .msg.apagada { opacity: .38; }
@@ -130,7 +131,7 @@ code { font-family: var(--mono); font-size: .88em; padding: 0; border: 0; backgr
 
 /* as frases: o que entendi, a conferência */
 .lista { list-style: none; margin: 0; padding: 0; }
-.lista li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; min-height: 36px; padding: 5px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.lista li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; min-height: 35px; padding: 4px 0; border-top: 1px solid var(--border); font-size: 14px; }
 .lista li:last-child { border-bottom: 1px solid var(--border); }
 .lista .nota { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
 .lista .nota .saiba { margin-left: 8px; }
@@ -211,8 +212,8 @@ code { font-family: var(--mono); font-size: .88em; padding: 0; border: 0; backgr
 
 /* a caixa: sempre no mesmo lugar. Em cima dela, as perguntas prontas deste passo */
 .perguntar { flex: none; width: 620px; max-width: calc(100% - 120px); margin: 0 auto; padding: 6px 0 14px; }
-.prontas { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; margin-bottom: 8px; align-content: flex-end; }
-.prontas .bal.eu { padding: 4px 10px; border-radius: 12px; font-size: 12px; white-space: nowrap; }
+.prontas { display: flex; flex-wrap: wrap; gap: 5px; min-height: 30px; margin-bottom: 8px; align-content: flex-end; }
+.prontas .bal.eu { padding: 4px 9px; border-radius: 12px; font-size: 12px; white-space: nowrap; }
 .perguntar form { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 6px 0 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
 .perguntar form:focus-within { border-color: var(--accent); }
 .perguntar input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: none; font-size: 14px; }
@@ -764,9 +765,9 @@ function ancora(s) {
 const MARGEM = 28;
 const cabe = () => { const e = msg(`a-${ativo()}`); const f = rolo(); if (!e || !f) return true; const r = e.getBoundingClientRect(); const fr = f.getBoundingClientRect(); return r.bottom <= fr.bottom + 1 && r.top >= fr.top - 1; };
 function folga() {
-  const f = rolo(); const e = $('#folga'); if (!f || !e) return; e.style.height = '0px';
+  const f = rolo(); const e = $('#folga'); if (!f || !e) return;
   const a = ancora(pendente()); if (!a) return;
-  e.style.height = `${Math.max(0, Math.ceil(topoDe(a) - MARGEM + f.clientHeight - f.scrollHeight))}px`;
+  e.style.height = `${Math.max(0, Math.ceil(topoDe(a) - MARGEM + f.clientHeight - (e.parentElement.offsetHeight - e.offsetHeight)))}px`;
 }
 function rolar(top, suave = true) { const f = rolo(); f.scrollTo({ top: Math.max(0, top), behavior: suave && window.mock.suave && !parado() ? 'smooth' : 'auto' }); }
 const irPara = (s, suave) => { const a = ancora(s); if (a) rolar(topoDe(a) - MARGEM, suave); };
@@ -901,7 +902,7 @@ document.addEventListener('click', (e) => {
   else if (act === 'repo') escolher(n, 'nao');
   else if (act === 'pasta') escolher(S.p > 1 ? 1 : S.p, 'com-remoto');
   else if (act === 'vazio') escolher(2, 'nao');
-  else if (act === 'trocar') { S.pasta = S.pasta === 'com-remoto' ? 'sem-remoto' : 'com-remoto'; desenhar(); }
+  else if (act === 'trocar') { S.pasta = S.pasta === 'com-remoto' ? 'sem-remoto' : 'com-remoto'; desenhar({ ir: ativo(), foco: ativo() }); }
   else if (act === 'prov') { S.prov = n; desenhar(); }
   else if (act === 'sair') sair();
   else if (act === 'seguir') seguir();

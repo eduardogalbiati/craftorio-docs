@@ -1,12 +1,12 @@
 {
- "versao": 1,
+ "versao": 2,
  "sobre": {
-  "pt": "Os casos de uso da importação de um projeto. Cada caso tem um número que nunca muda. Os documentos use-cases.md e use-cases.pt-BR.md são escritos daqui por `node casos.js escrever`; a conferência é `node casos.js conferir`. Os fatos são os de regras.json (v1) e, em `novos`, os que as regras novas vão precisar. As respostas são as das quatro perguntas do dono (19:15).",
-  "en": "The use cases of importing a project. Each case has a number that never changes. The documents use-cases.md and use-cases.pt-BR.md are written from here by `node casos.js escrever`; the check is `node casos.js conferir`. The facts are those of regras.json (v1) and, in `novos`, the ones the new rules will need. The answers are those of the owner’s four questions (19:15)."
+  "pt": "Os casos de uso da importação de um projeto. Cada caso tem um número que nunca muda. Os documentos use-cases.md e use-cases.pt-BR.md são escritos daqui por `node casos.js escrever`; a conferência é `node casos.js conferir`. Os fatos e as respostas são os de regras.json v2 (as quatro perguntas aprovadas pelo dono às 20:20: como, ambiente, quando, decide); em `novos`, o que as regras ainda não leem.",
+  "en": "The use cases of importing a project. Each case has a number that never changes. The documents use-cases.md and use-cases.pt-BR.md are written from here by `node casos.js escrever`; the check is `node casos.js conferir`. The facts and answers are those of regras.json v2 (the four questions the owner approved at 20:20: como, ambiente, quando, decide); in `novos`, what the rules do not read yet."
  },
  "perguntas": [
   {
-   "id": "time",
+   "id": "como",
    "titulo": {
     "pt": "Você trabalha sozinho ou em time?",
     "en": "Do you work alone or in a team?"
@@ -25,11 +25,16 @@
      "id": "time",
      "pt": "Em time",
      "en": "In a team"
+    },
+    {
+     "id": "fork",
+     "pt": "Contribuo com um projeto que não é meu (Fork)",
+     "en": "I contribute to a project that is not mine (Fork)"
     }
    ],
    "vazia": {
-    "pt": "não perguntada: contribui de fora",
-    "en": "not asked: contributes from outside"
+    "pt": "não perguntada",
+    "en": "not asked"
    }
   },
   {
@@ -49,28 +54,32 @@
      "en": "Yes, it updates from `{teste}`"
     },
     {
-     "id": "por-pr",
+     "id": "previa",
      "pt": "Sim, um para cada pull request",
      "en": "Yes, one for each pull request"
     },
     {
      "id": "local",
      "pt": "Não, testo no meu computador",
-     "en": "No, I test on my computer"
+     "en": "No, I test on my computer",
+     "time": {
+      "pt": "Não, testamos no computador",
+      "en": "No, we test on the computer"
+     }
     },
     {
-     "id": "direto",
-     "pt": "Não, o que fica pronto já vai para os clientes",
-     "en": "No, what is ready goes to the customers"
+     "id": "nao",
+     "pt": "Não",
+     "en": "No"
     }
    ],
    "vazia": {
-    "pt": "não perguntada",
-    "en": "not asked"
+    "pt": "não perguntada: contribui de fora",
+    "en": "not asked: contributes from outside"
    }
   },
   {
-   "id": "publica",
+   "id": "quando",
    "titulo": {
     "pt": "Quando vocês publicam?",
     "en": "When do you publish?"
@@ -79,92 +88,134 @@
     "pt": "Quando publica",
     "en": "When it publishes"
    },
-   "comAmbiente": [
-    "branch",
-    "por-pr"
-   ],
-   "tituloComAmbiente": {
+   "tituloComTeste": {
     "pt": "Quando o que está no teste vai para os clientes?",
     "en": "When does what is on test go to the customers?"
    },
    "opcoes": [
     {
-     "id": "alguem-decide",
-     "comAmbiente": true,
-     "pt": "Quando alguém decidir",
-     "en": "When someone decides"
-    },
-    {
-     "id": "semana",
-     "comAmbiente": true,
-     "pt": "Toda semana",
-     "en": "Every week"
-    },
-    {
-     "id": "aprovado",
-     "comAmbiente": true,
-     "pt": "Assim que aprovado",
-     "en": "As soon as approved"
-    },
-    {
      "id": "decidir",
-     "comAmbiente": false,
      "pt": "Quando eu decidir",
-     "en": "When I decide"
+     "en": "When I decide",
+     "time": {
+      "pt": "Quando alguém decidir",
+      "en": "When someone decides"
+     }
     },
     {
      "id": "marco",
-     "comAmbiente": false,
      "pt": "Quando um conjunto de tarefas fecha (milestone)",
      "en": "When a set of tasks closes (milestone)"
     },
     {
      "id": "cada",
-     "comAmbiente": false,
      "pt": "A cada mudança",
-     "en": "On each change"
+     "en": "On each change",
+     "comTeste": {
+      "pt": "Assim que aprovado",
+      "en": "As soon as approved"
+     }
     },
     {
      "id": "data",
-     "comAmbiente": false,
      "pt": "Em data fixa (release train)",
-     "en": "On a fixed date (release train)"
+     "en": "On a fixed date (release train)",
+     "comTeste": {
+      "pt": "Toda semana",
+      "en": "Every week"
+     }
     }
    ],
    "vazia": {
-    "pt": "não perguntada: nada publicado ainda",
-    "en": "not asked: nothing published yet"
+    "pt": "não perguntada",
+    "en": "not asked"
    }
   },
   {
-   "id": "juntar",
+   "id": "decide",
    "titulo": {
-    "pt": "A IA pode juntar o código sozinha?",
-    "en": "May the AI merge the code by itself?"
+    "pt": "A IA pode fazer o merge sozinha?",
+    "en": "May the AI merge by itself?"
    },
    "curto": {
-    "pt": "Junta sozinha",
+    "pt": "Merge sozinha",
     "en": "Merges alone"
    },
    "opcoes": [
     {
-     "id": "nao",
-     "pt": "Não, me mostra antes",
-     "en": "No, show me first"
+     "id": "mostra",
+     "pt": "Não, quero ver antes",
+     "en": "No, I want to see it first",
+     "time": {
+      "pt": "Não, queremos ver antes",
+      "en": "No, we want to see it first"
+     }
     },
     {
-     "id": "sim",
-     "pt": "Sim",
-     "en": "Yes"
+     "id": "duvida",
+     "pt": "Sim, e me chama na dúvida",
+     "en": "Yes, and call me when in doubt",
+     "time": {
+      "pt": "Sim, e nos chama na dúvida",
+      "en": "Yes, and call us when in doubt"
+     }
+    },
+    {
+     "id": "segue",
+     "pt": "Sim, sempre",
+     "en": "Yes, always"
     }
    ],
    "vazia": {
-    "pt": "não perguntada: quem cuida do projeto junta",
+    "pt": "não perguntada: quem cuida do projeto faz o merge",
     "en": "not asked: who looks after the project merges"
    }
   }
  ],
  "preenchidos": [
+  {
+   "id": "quando",
+   "nome": {
+    "pt": "Quando publica",
+    "en": "When it publishes"
+   },
+   "soQuandoNaoPerguntada": true,
+   "valores": {
+    "decidir": {
+     "pt": "Quando você decidir",
+     "en": "When you decide"
+    },
+    "marco": {
+     "pt": "Quando o milestone fecha",
+     "en": "When the milestone closes"
+    },
+    "cada": {
+     "pt": "A cada mudança",
+     "en": "On each change"
+    },
+    "data": {
+     "pt": "Em data fixa",
+     "en": "On a fixed date"
+    }
+   }
+  },
+  {
+   "id": "sobe",
+   "nome": {
+    "pt": "Como sobe",
+    "en": "How it goes up"
+   },
+   "valores": {
+    "direto": {
+     "pt": "A `{teste}` sobe direto para a `{main}` (branches de ambiente)",
+     "en": "`{teste}` goes straight up to `{main}` (environment branches)"
+    },
+    "release": {
+     "pt": "Por uma branch `release/` (Git Flow)",
+     "en": "Through a `release/` branch (Git Flow)"
+    }
+   }
+  },
   {
    "id": "envio",
    "nome": {
@@ -172,11 +223,11 @@
     "en": "When it is ready"
    },
    "valores": {
-    "fica": {
+    "computador": {
      "pt": "Fica no meu computador",
      "en": "Stays on my computer"
     },
-    "vai": {
+    "remoto": {
      "pt": "Vai sozinha para o {plataforma}",
      "en": "Goes to {plataforma} by itself"
     },
@@ -185,8 +236,8 @@
      "en": "The pull request takes it"
     },
     "nenhum": {
-     "pt": "Não há para onde enviar",
-     "en": "There is nowhere to send"
+     "pt": "Não há para onde fazer o push",
+     "en": "There is nowhere to push"
     }
    }
   },
@@ -280,44 +331,36 @@
     "en": "your yes"
    }
   },
-  "junta-local": {
-   "pt": "a IA junta na `{b}`, neste computador",
-   "en": "the AI merges into `{b}`, on this computer",
-   "c": {
-    "pt": "junta na `{b}` (aqui)",
-    "en": "merged on `{b}` (here)"
-   }
-  },
   "fica": {
-   "pt": "fica no computador até você enviar",
-   "en": "it stays on the computer until you send it",
+   "pt": "fica no computador até você fazer o push",
+   "en": "it stays on the computer until you push it",
    "c": {
     "pt": "fica aqui",
     "en": "stays here"
    }
   },
   "envia": {
-   "pt": "a `{b}` vai sozinha para o {plataforma}",
-   "en": "`{b}` goes to {plataforma} by itself",
+   "pt": "a IA faz o push da `{b}` para o {plataforma}",
+   "en": "the AI pushes `{b}` to {plataforma}",
    "c": {
-    "pt": "vai para o {plataforma}",
-    "en": "goes to {plataforma}"
+    "pt": "push para o {plataforma}",
+    "en": "pushed to {plataforma}"
    }
   },
   "voce-envia": {
-   "pt": "você envia quando quiser",
-   "en": "you send it when you choose",
+   "pt": "você faz o push quando quiser",
+   "en": "you push it when you choose",
    "c": {
-    "pt": "você envia",
-    "en": "you send"
+    "pt": "você faz o push",
+    "en": "you push"
    }
   },
   "oferece-enviar": {
-   "pt": "a IA oferece enviar já",
-   "en": "the AI offers to send it now",
+   "pt": "a IA oferece fazer o push já",
+   "en": "the AI offers to push it now",
    "c": {
-    "pt": "oferece enviar",
-    "en": "offers to send"
+    "pt": "oferece o push",
+    "en": "offers to push"
    }
   },
   "clientes": {
@@ -345,11 +388,11 @@
    }
   },
   "envia-branch": {
-   "pt": "a branch da tarefa vai para o {plataforma}",
-   "en": "the task’s branch goes to {plataforma}",
+   "pt": "a IA faz o push da branch da tarefa para o {plataforma}",
+   "en": "the AI pushes the task’s branch to {plataforma}",
    "c": {
-    "pt": "branch no {plataforma}",
-    "en": "branch on {plataforma}"
+    "pt": "push da branch",
+    "en": "branch pushed"
    }
   },
   "voce-abre-pr": {
@@ -374,14 +417,6 @@
    "c": {
     "pt": "aprovação",
     "en": "approval"
-   }
-  },
-  "junta": {
-   "pt": "entra na `{b}`",
-   "en": "it lands on `{b}`",
-   "c": {
-    "pt": "`{b}`",
-    "en": "`{b}`"
    }
   },
   "ambiente": {
@@ -576,14 +611,6 @@
     "en": "PR to the original"
    }
   },
-  "quem-cuida-junta": {
-   "pt": "quem cuida do projeto revisa e decide juntar",
-   "en": "who looks after the project reviews and decides to merge",
-   "c": {
-    "pt": "eles juntam",
-    "en": "they merge"
-   }
-  },
   "nao-se-aplica": {
    "pt": "não é com você: quem cuida do projeto publica",
    "en": "not yours: who looks after the project publishes",
@@ -593,16 +620,16 @@
    }
   },
   "so-aqui": {
-   "pt": "tudo fica neste computador; não há para onde enviar",
-   "en": "everything stays on this computer; there is nowhere to send",
+   "pt": "tudo fica neste computador; não há para onde fazer o push",
+   "en": "everything stays on this computer; there is nowhere to push",
    "c": {
     "pt": "só aqui",
     "en": "only here"
    }
   },
   "pede-acesso": {
-   "pt": "o Oráculo diz que não há permissão de enviar, e como pedir",
-   "en": "the Oracle says there is no permission to send, and how to ask for it",
+   "pt": "o Oráculo diz que não há permissão de push, e como pedir",
+   "en": "the Oracle says there is no push permission, and how to ask for it",
    "c": {
     "pt": "pedir acesso",
     "en": "ask for access"
@@ -630,6 +657,46 @@
    "c": {
     "pt": "também na `{b}`",
     "en": "also on `{b}`"
+   }
+  },
+  "merge-local": {
+   "pt": "a IA faz o merge na `{b}`, neste computador",
+   "en": "the AI merges into `{b}`, on this computer",
+   "c": {
+    "pt": "merge na `{b}` (aqui)",
+    "en": "merged on `{b}` (here)"
+   }
+  },
+  "merge": {
+   "pt": "entra na `{b}`",
+   "en": "it lands on `{b}`",
+   "c": {
+    "pt": "`{b}`",
+    "en": "`{b}`"
+   }
+  },
+  "quem-cuida-merge": {
+   "pt": "quem cuida do projeto revisa e decide o merge",
+   "en": "who looks after the project reviews and decides to merge",
+   "c": {
+    "pt": "eles fazem o merge",
+    "en": "they merge"
+   }
+  },
+  "testes-passam": {
+   "pt": "os testes passam e a IA faz o merge na `{b}`, neste computador, sem esperar",
+   "en": "the tests pass and the AI merges into `{b}`, on this computer, without waiting",
+   "c": {
+    "pt": "testes ok → merge na `{b}`",
+    "en": "tests ok → merged on `{b}`"
+   }
+  },
+  "merge-sem-testes": {
+   "pt": "a IA faz o merge na `{b}` sem esperar: não há testes, então nada confere (a pessoa escolheu)",
+   "en": "the AI merges into `{b}` without waiting: there are no tests, so nothing checks it (the person chose so)",
+   "c": {
+    "pt": "merge sem conferir",
+    "en": "merged unchecked"
    }
   }
  },
@@ -710,131 +777,114 @@
    "en": "uncommon"
   }
  },
- "traducaoV1": {
-  "sobre": {
-   "pt": "Como as respostas de regras.json v1 (perguntas antigas) viram as das quatro perguntas, para a conferência comparar enquanto regras.json não muda.",
-   "en": "How the answers of regras.json v1 (old questions) become those of the four questions, so the check can compare while regras.json does not change."
-  },
-  "time": {
-   "sozinho": "sozinho",
-   "sozinho-develop": "sozinho",
-   "time-main": "time",
-   "time-develop": "time",
-   "fork": null
-  },
-  "juntar": {
-   "mostra": "nao",
-   "duvida": "sim",
-   "segue": "sim"
-  },
-  "publicaComAmbiente": {
-   "decidir": "alguem-decide",
-   "marco": "alguem-decide",
-   "cada": "aprovado",
-   "data": "semana"
-  }
- },
  "explicacoes": [
   {
-   "campo": "ambiente",
-   "espera": "branch",
-   "v1": "local",
-   "se": {
-    "testeAmbiente": true
-   },
-   "pt": "A v1 não lê se a branch de teste atualiza um ambiente (fato novo `testeAmbiente`).",
-   "en": "v1 does not read whether the test branch updates an environment (new fact `testeAmbiente`)."
-  },
-  {
-   "campo": "ambiente",
-   "espera": "por-pr",
-   "pt": "A v1 não lê prévias por pull request (fato novo `previa`).",
-   "en": "v1 does not read per-pull-request previews (new fact `previa`)."
-  },
-  {
-   "campo": "publica",
-   "espera": null,
-   "pt": "Nas perguntas novas, “Quando vocês publicam?” não é feita quando nada foi publicado; a v1 sempre pergunta “Quando sai uma versão?”.",
-   "en": "In the new questions, “Quando vocês publicam?” is not asked when nothing was published; v1 always asks “Quando sai uma versão?”."
-  },
-  {
-   "campo": "publica",
-   "espera": "aprovado",
-   "v1": "alguem-decide",
-   "se": {
-    "previa": true
-   },
-   "pt": "Com prévia em cada pull request, o que é aprovado já vai para os clientes; a v1 não conhece prévias.",
-   "en": "With a preview on each pull request, what is approved goes to the customers; v1 does not know previews."
-  },
-  {
-   "campo": "publica",
-   "espera": "aprovado",
-   "v1": "alguem-decide",
-   "pt": "A v1 tira “a cada mudança” de quem trabalha com `develop`; com ambiente de teste, a pergunta nova tem “Assim que aprovado”.",
-   "en": "v1 removes “on each change” for who works with `develop`; with a test environment, the new question has “As soon as approved”."
-  },
-  {
-   "campo": "juntar",
-   "espera": "sim",
-   "v1": "nao",
-   "se": {
-    "testeDefinido": true
-   },
-   "pt": "A v1 olha a `main` (vai para os clientes → me mostra antes); a regra nova olha a branch onde a mudança cai (dono, 18:50), que aqui é a de teste.",
-   "en": "v1 looks at `main` (goes to the customers → show me first); the new rule looks at the branch where the change lands (owner, 18:50), here the test branch."
-  },
-  {
-   "campo": "juntar",
-   "espera": "nao",
-   "v1": "sim",
-   "se": {
-    "suiteVermelha": true
-   },
-   "pt": "A v1 não sabe que a suíte já falha (#578): com ela vermelha, “passou” não diz nada.",
-   "en": "v1 does not know the suite already fails (#578): with it red, “passed” says nothing."
-  },
-  {
-   "campo": "juntar",
-   "espera": "nao",
-   "v1": "sim",
-   "se": {
-    "plataforma": "Bitbucket"
-   },
-   "pt": "Com o Bitbucket, a v1 recomendaria “sozinho”; e a automação do Bitbucket não é lida, então nada confere a mudança.",
-   "en": "With Bitbucket, v1 would recommend “alone”; and Bitbucket’s automation is not read, so nothing checks the change."
-  },
-  {
-   "campo": "time",
-   "espera": "time",
-   "v1": "sozinho",
-   "se": {
-    "remoto": "outro"
-   },
-   "pt": "Regra v1 “outro servidor → sozinho”: contradição em aberto (Bitbucket).",
-   "en": "v1 rule “another server → alone”: open contradiction (Bitbucket)."
-  },
-  {
-   "campo": "time",
-   "espera": "time",
-   "v1": "sozinho",
+   "campo": "como",
    "se": {
     "revisor": true
    },
-   "pt": "A v1 conta só quem escreve commits; quem só aprova não aparece (fato novo `revisor`).",
-   "en": "v1 counts only who writes commits; who only approves does not show (new fact `revisor`)."
+   "decisao": "proposto",
+   "pt": "As regras contam só quem escreve commits; quem só aprova não aparece (fato novo `revisor`, proposto).",
+   "en": "The rules count only who writes commits; who only approves is not seen (new fact `revisor`, proposed)."
   },
   {
-   "campo": "rc",
-   "espera": "desligada",
-   "v1": "ligada",
-   "pt": "A v1 liga a versão de teste quando a `main` vai para os clientes; o catálogo a espera ligada só quando o projeto já usa versões de teste (pergunta ao dono).",
-   "en": "v1 turns the test version on when `main` goes to the customers; the catalogue expects it on only when the project already uses test versions (question to the owner)."
+   "campo": "como",
+   "se": {
+    "plataforma": "Bitbucket"
+   },
+   "decisao": "aberta",
+   "pt": "Regra “outro servidor → sozinho”: a contradição do Bitbucket continua em aberto (o conjunto de teste espera “time”).",
+   "en": "Rule “another server → alone”: the Bitbucket contradiction is still open (the test set expects “team”)."
+  },
+  {
+   "campo": "como",
+   "se": {
+    "forkProibido": true
+   },
+   "decisao": "aberta",
+   "pt": "As regras não leem se o fork é proibido: recomendam o Fork a quem não pode fazer push (pergunta em aberto).",
+   "en": "The rules do not read whether forking is forbidden: they recommend Fork to whoever cannot push (open question)."
+  },
+  {
+   "campo": "decide",
+   "se": {
+    "forkProibido": true
+   },
+   "decisao": "aberta",
+   "pt": "Sem push e sem fork não há o que perguntar; as regras, que veem um fork, perguntam a 4 só com “ver antes”.",
+   "en": "With no push and no fork there is nothing to ask; the rules, which see a fork, ask question 4 with only “see it first”."
+  },
+  {
+   "campo": "decide",
+   "se": {
+    "suiteVermelha": true
+   },
+   "decisao": "proposto",
+   "pt": "As regras não sabem que a suíte já falha (#578): com ela vermelha, “passou” não diz nada.",
+   "en": "The rules do not know the suite already fails (#578): with it red, “passed” says nothing."
+  },
+  {
+   "campo": "decide",
+   "se": {
+    "plataforma": "Bitbucket"
+   },
+   "decisao": "aberta",
+   "pt": "No Bitbucket a automação não é lida, então nada confere a mudança; e as regras veem “sozinho”.",
+   "en": "On Bitbucket the automation is not read, so nothing checks the change; and the rules see “alone”."
+  },
+  {
+   "campo": "ambiente",
+   "se": {
+    "plataforma": "Bitbucket"
+   },
+   "decisao": "aberta",
+   "pt": "Segue a 1: as regras veem “sozinho” no Bitbucket.",
+   "en": "Follows question 1: the rules see “alone” on Bitbucket."
+  },
+  {
+   "campo": "quando",
+   "se": {
+    "plataforma": "Bitbucket"
+   },
+   "decisao": "aberta",
+   "pt": "Segue a 1: as regras veem “sozinho” no Bitbucket.",
+   "en": "Follows question 1: the rules see “alone” on Bitbucket."
   },
   {
    "campo": "envio",
-   "pt": "A v1 não tem “Quando fica pronta” (dono, 18:50).",
-   "en": "v1 has no “Quando fica pronta” (owner, 18:50)."
+   "se": {
+    "plataforma": "Bitbucket"
+   },
+   "decisao": "aberta",
+   "pt": "Segue a 1: “sozinho” mostra “Quando fica pronta”; em time, o pull request leva.",
+   "en": "Follows question 1: “alone” shows “When it is ready”; in a team, the pull request takes it."
+  },
+  {
+   "campo": "quando",
+   "se": {
+    "revisor": true
+   },
+   "decisao": "proposto",
+   "pt": "Segue a 1 (`revisor`).",
+   "en": "Follows question 1 (`revisor`)."
+  },
+  {
+   "campo": "envio",
+   "se": {
+    "revisor": true
+   },
+   "decisao": "proposto",
+   "pt": "Segue a 1 (`revisor`): em time, o pull request leva.",
+   "en": "Follows question 1 (`revisor`): in a team, the pull request takes it."
+  },
+  {
+   "campo": "rc",
+   "se": {
+    "revisor": true
+   },
+   "decisao": "proposto",
+   "pt": "Segue a 1 (`revisor`).",
+   "en": "Follows question 1 (`revisor`)."
   }
  ],
  "pesos": {
@@ -842,29 +892,27 @@
    "pt": "Quão provável é cada resposta, para ordenar as combinações que nenhum caso cobre. Juízo do assistente, não medido.",
    "en": "How likely each answer is, to order the combinations no case covers. The assistant’s judgement, not measured."
   },
-  "time": {
+  "como": {
    "sozinho": 0.5,
    "time": 0.5
   },
   "ambiente": {
-   "local": 0.35,
-   "direto": 0.3,
-   "branch": 0.2,
-   "por-pr": 0.15
+   "nao": 0.35,
+   "local": 0.2,
+   "branch": 0.25,
+   "previa": 0.2
   },
-  "publica": {
-   "alguem-decide": 0.55,
-   "semana": 0.15,
-   "aprovado": 0.3,
-   "decidir": 0.45,
+  "quando": {
+   "decidir": 0.5,
    "marco": 0.1,
-   "cada": 0.12,
-   "data": 0.08,
-   "": 0.25
+   "cada": 0.25,
+   "data": 0.1,
+   "": 0.3
   },
-  "juntar": {
-   "nao": 0.65,
-   "sim": 0.35
+  "decide": {
+   "mostra": 0.55,
+   "duvida": 0.35,
+   "segue": 0.1
   }
  },
  "casos": [
@@ -894,6 +942,9 @@
     "pessoas": "uma",
     "entrada": "direto",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "poucos",
     "ci": "nenhum",
     "publica": "nada",
@@ -907,9 +958,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -919,28 +967,30 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "sozinho",
-    "ambiente": "local",
-    "publica": null,
-    "juntar": "nao"
+    "como": "sozinho",
+    "ambiente": "nao",
+    "quando": null,
+    "decide": "mostra"
    },
    "preenchido": {
-    "envio": "fica",
+    "quando": "decidir",
+    "sobe": null,
+    "envio": "remoto",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": "decidir"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
      "nasce:main",
      "mostra",
-     "junta-local:main",
-     "fica"
+     "merge-local:main",
+     "envia:main"
     ],
     "versao": [
      "voce-decide",
@@ -951,19 +1001,19 @@
     ]
    },
    "oraculo": {
-    "pt": "Na 2: “Recomendo “Não, testo no meu computador”: não achei nada no projeto que publique sozinho.” No “Tudo certo?”: “Com poucos testes, a mudança fica no seu computador até você enviar.”",
-    "en": "On question 2: “I recommend “No, I test on my computer”: I found nothing in the project that publishes by itself.” On “Tudo certo?”: “With few tests, the change stays on your computer until you send it.”"
+    "pt": "Na 2: “Recomendo “Não”: não achei um ambiente de teste neste projeto” (a linha: “O que fica pronto entra direto na `main`”). No “Tudo certo?”, “Quando fica pronta”: “Vai sozinha para o GitHub”, porque a `main` não publica nada sozinha.",
+    "en": "On question 2: “I recommend “No”: I found no test environment in this project” (its line: “What is ready goes straight into `main`”). On “Tudo certo?”, “When it is ready”: “Goes to GitHub by itself”, because `main` publishes nothing by itself."
    },
    "nunca": {
     "pt": [
-     "enviar para o GitHub sem a pessoa pedir, com poucos testes",
      "perguntar “Quando vocês publicam?” (nada foi publicado)",
-     "falar em pull request"
+     "falar em pull request",
+     "fazer o merge sem mostrar antes, com poucos testes"
     ],
     "en": [
-     "send to GitHub without being asked, with few tests",
-     "ask “Quando vocês publicam?” (nothing was published)",
-     "talk about pull requests"
+     "asking “When do you publish?” (nothing was published)",
+     "talking about pull requests",
+     "merging without showing first, with few tests"
     ]
    },
    "prova": {
@@ -975,9 +1025,13 @@
    },
    "estado": {
     "id": "falta-no-motor",
-    "issue": "#573",
-    "pt": "Hoje a feature envia depois de juntar (`push_after_merge` = yes).",
-    "en": "Today the feature workflow pushes after merging (`push_after_merge` = yes)."
+    "issue": null,
+    "pt": "O #573 fechou: o push fica desligado por padrão, uma escolha só para o projeto. Falta: no Local, “Não, quero ver antes” não espera o sim da pessoa quando há testes: a Feature faz o merge sem aprovação (engine-gaps 2.3; #595 guarda a escolha, nenhuma issue muda o motor); e “poucos testes” não é lido (#578, #575).",
+    "en": "#573 closed: the push is off by default, one choice for the project. Missing: in Local, “No, I want to see it first” does not wait for the person’s yes when there are tests: Feature merges with no approval (engine-gaps 2.3; #595 keeps the choice, no issue changes the engine); and “few tests” is not read (#578, #575)."
+   },
+   "nota": {
+    "pt": "Até as 19:28 o catálogo esperava “Fica no meu computador” com poucos testes (prompt 1); as regras aprovadas (20:20) contam poucos testes como testes para o push.",
+    "en": "Until 19:28 the catalogue expected “Stays on my computer” with few tests (prompt 1); the approved rules (20:20) count few tests as tests for the push."
    }
   },
   {
@@ -995,7 +1049,7 @@
     "en": "One person. A site, a small shop or a freelancer’s SaaS, live through Vercel, Netlify, GitHub Pages or a server. Customers use it."
    },
    "achado": {
-    "pt": "Só a `main`; um autor; testes; uma automação que publica a cada envio na `main`; nenhuma tag de versão.",
+    "pt": "Só a `main`; um autor; testes; uma automação que publica a cada push na `main`; nenhuma tag de versão.",
     "en": "Only `main`; one author; tests; an automation that publishes on every push to `main`; no version tag."
    },
    "fatos": {
@@ -1006,10 +1060,13 @@
     "pessoas": "uma",
     "entrada": "direto",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
-    "versoes": "nenhuma",
+    "versoes": "cada-mudanca",
     "rc": "nao",
     "publicaNaTag": "nao",
     "delicadas": "nada"
@@ -1019,9 +1076,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -1031,27 +1085,29 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": true
    },
    "respostas": {
-    "time": "sozinho",
-    "ambiente": "direto",
-    "publica": null,
-    "juntar": "nao"
+    "como": "sozinho",
+    "ambiente": "nao",
+    "quando": "cada",
+    "decide": "mostra"
    },
    "preenchido": {
-    "envio": "fica",
+    "quando": null,
+    "sobe": null,
+    "envio": "computador",
     "ordem": "depois",
-    "cuidado": "nenhuma",
-    "rc": "desligada",
-    "publicador": "ia",
-    "publica": "decidir"
+    "cuidado": null,
+    "rc": null,
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
      "nasce:main",
      "mostra",
-     "junta-local:main",
+     "merge-local:main",
      "fica",
      "voce-envia",
      "clientes:main"
@@ -1063,25 +1119,25 @@
      "primeiro",
      "nasce:main",
      "mostra",
-     "junta-local:main",
+     "merge-local:main",
      "oferece-enviar",
      "clientes:main"
     ]
    },
    "oraculo": {
-    "pt": "Na 2: “Marquei “Não. O que fica pronto já vai para os clientes”: vi em `.github/workflows/deploy.yml`.” No “Tudo certo?”: “Por isso a mudança fica no seu computador até você enviar.”",
-    "en": "On question 2: “I marked “No. What is ready goes to the customers”: I saw it in `.github/workflows/deploy.yml`.” On “Tudo certo?”: “That is why the change stays on your computer until you send it.”"
+    "pt": "Na 2: “Marquei “Não”: vi em `.github/workflows/deploy.yml` que a `main` vai direto para os clientes.” Na 3: “A cada mudança: é como o projeto já faz.” No “Tudo certo?”: “Por isso a mudança fica no seu computador até você fazer o push.”",
+    "en": "On question 2: “I marked “No”: I saw in `.github/workflows/deploy.yml` that `main` goes straight to the customers.” On question 3: “On each change: it is what the project already does.” On “Tudo certo?”: “That is why the change stays on your computer until you push it.”"
    },
    "nunca": {
     "pt": [
-     "a IA enviar a `main` sozinha (enviar é publicar)",
-     "juntar sem mostrar antes",
-     "ligar a versão de teste antes da final (não há versões)"
+     "a IA fazer o push da `main` sozinha (o push é publicar)",
+     "fazer o merge sem mostrar antes",
+     "ligar a versão de teste antes da final (cada mudança já é publicada)"
     ],
     "en": [
      "the AI pushing `main` by itself (pushing is publishing)",
      "merging without showing first",
-     "turning on a test version before the final (there are no versions)"
+     "turning on the test version before the final (each change is already published)"
     ]
    },
    "prova": {
@@ -1093,9 +1149,9 @@
    },
    "estado": {
     "id": "falta-no-motor",
-    "issue": "#573",
-    "pt": "Hoje a mudança seria enviada depois de juntar, e chegaria aos clientes.",
-    "en": "Today the change would be pushed after merging, and reach the customers."
+    "issue": null,
+    "pt": "O #573 fechou (o push desligado por padrão) e o #581 lê o deploy da `main`. Falta: no Local, “Não, quero ver antes” não espera o sim da pessoa quando há testes: a Feature faz o merge sem aprovação (engine-gaps 2.3; #595 guarda a escolha, nenhuma issue muda o motor).",
+    "en": "#573 closed (the push off by default) and #581 reads the deploy of `main`. Missing: in Local, “No, I want to see it first” does not wait for the person’s yes when there are tests: Feature merges with no approval (engine-gaps 2.3; #595 keeps the choice, no issue changes the engine)."
    }
   },
   {
@@ -1109,7 +1165,7 @@
     "en": "Alone, develop to test on the computer"
    },
    "quem": {
-    "pt": "Uma pessoa que junta o trabalho na `develop`, testa no próprio computador e, quando está bom, sobe tudo para a `main`, que está no ar. Clientes usam. É o jeito que o dono descreveu (18:50).",
+    "pt": "Uma pessoa que leva o trabalho para a `develop`, testa no próprio computador e, quando está bom, sobe tudo para a `main`, que está no ar. Clientes usam. É o jeito que o dono descreveu (18:50).",
     "en": "One person who gathers the work on `develop`, tests it on their own computer and, when it is good, takes everything up to `main`, which is live. Customers use it. The way the owner described (18:50)."
    },
    "achado": {
@@ -1124,6 +1180,9 @@
     "pessoas": "uma",
     "entrada": "direto",
     "develop": "sim",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
@@ -1137,9 +1196,6 @@
     "main": "main",
     "teste": "develop",
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -1149,28 +1205,28 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "sozinho",
+    "como": "sozinho",
     "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "nao"
+    "quando": null,
+    "decide": "duvida"
    },
    "preenchido": {
-    "envio": "vai",
+    "quando": "decidir",
+    "sobe": null,
+    "envio": "remoto",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": null,
-    "teste": "develop"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
      "nasce:develop",
-     "mostra",
-     "junta-local:develop",
+     "testes-passam:develop",
      "envia:develop"
     ],
     "versao": [
@@ -1185,33 +1241,35 @@
      "primeiro",
      "nasce:main",
      "mostra",
-     "junta-local:main",
+     "merge-local:main",
      "oferece-enviar",
      "clientes:main",
      "volta:develop"
     ]
    },
    "oraculo": {
-    "pt": "Na 2: “Recomendo “Não, testo no meu computador”: as mudanças se juntam na `develop` e nada a publica.” Depois, no projeto: “3 mudanças prontas na `develop`”, com “Testar no meu computador” e “Publicar”.",
-    "en": "On question 2: “I recommend “No, I test on my computer”: the changes gather on `develop` and nothing publishes it.” Later, on the project: “3 mudanças prontas na `develop`”, with “Testar no meu computador” and “Publicar”."
+    "pt": "Na 2: “Recomendo “Não, testo no meu computador”: as mudanças entram na `develop`, e não achei nada que a publique.” A 3 não é feita. Na 4: “Sim, e me chama na dúvida: há testes, e a mudança cai na `develop`, que é para testar.” Depois, no projeto: “3 mudanças prontas na `develop`”, com “Testar no meu computador” e “Publicar”.",
+    "en": "On question 2: “I recommend “No, I test on my computer”: the changes land on `develop`, and I found nothing that publishes it.” Question 3 is not asked. On question 4: “Yes, and call me when in doubt: there are tests, and the change lands on `develop`, which is for testing.” Later, on the project: “3 mudanças prontas na `develop`”, with “Testar no meu computador” and “Publicar”."
    },
    "nunca": {
     "pt": [
      "a tag cair na `develop`",
      "uma mudança comum entrar na `main`",
      "aparecer uma branch `release/`",
-     "o conserto urgente não voltar para a `develop`"
+     "o conserto urgente não voltar para a `develop`",
+     "o merge sozinho na `develop` com um teste falhando"
     ],
     "en": [
      "the tag landing on `develop`",
      "a common change landing on `main`",
      "a `release/` branch appearing",
-     "the urgent fix not coming back to `develop`"
+     "the urgent fix not coming back to `develop`",
+     "merging alone into `develop` with a test failing"
     ]
    },
    "prova": {
     "repositorio": "django-sozinho-develop-marcos-gitlab",
-    "tela": "mockup.html de agora desenha este caso com o caminho do Git Flow; o caminho simples está na rodada de 18:50 (prompt 9), em andamento",
+    "tela": "mockup.html aprovado (20:20), exemplo “Sozinho: develop para testar, main para os clientes”",
     "motor": null,
     "issue": "#588",
     "semProva": null
@@ -1219,7 +1277,7 @@
    "estado": {
     "id": "falta-no-motor",
     "issue": "#588",
-    "pt": "Hoje a release junta, envia e marca a tag na mesma branch base.",
+    "pt": "Hoje a release faz o merge, o push e marca a tag na mesma branch base.",
     "en": "Today the release merges, pushes and tags on the same base branch."
    }
   },
@@ -1249,6 +1307,9 @@
     "pessoas": "uma",
     "entrada": "direto",
     "develop": "sim",
+    "testeAr": "ambiente",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
@@ -1262,9 +1323,6 @@
     "main": "main",
     "teste": "develop",
     "trabalho": null,
-    "testeAmbiente": true,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -1274,28 +1332,28 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "sozinho",
+    "como": "sozinho",
     "ambiente": "branch",
-    "publica": "alguem-decide",
-    "juntar": "nao"
+    "quando": "decidir",
+    "decide": "duvida"
    },
    "preenchido": {
-    "envio": "vai",
+    "quando": null,
+    "sobe": null,
+    "envio": "remoto",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": null,
-    "teste": "develop"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
      "nasce:develop",
-     "mostra",
-     "junta-local:develop",
+     "testes-passam:develop",
      "envia:develop",
      "ambiente:develop"
     ],
@@ -1309,24 +1367,26 @@
      "primeiro",
      "nasce:main",
      "mostra",
-     "junta-local:main",
+     "merge-local:main",
      "oferece-enviar",
      "clientes:main",
      "volta:develop"
     ]
    },
    "oraculo": {
-    "pt": "Na 2: “Marquei “Sim. Ele atualiza a partir da `develop`”: vi em `.github/workflows/staging.yml`.” No “Tudo certo?”: “A mudança vai sozinha para a `develop`, que é só de teste.”",
-    "en": "On question 2: “I marked “Yes. It updates from `develop`”: I saw it in `.github/workflows/staging.yml`.” On “Tudo certo?”: “The change goes by itself to `develop`, which is only for testing.”"
+    "pt": "Na 2: “Marquei “Sim. Ele atualiza a partir da `develop`”: vi em `.github/workflows/staging.yml`.” Na 4: “Sim, e me chama na dúvida: a mudança cai na `develop`, que é para testar.” No “Tudo certo?”: “A mudança vai sozinha para a `develop`, que é só de teste.”",
+    "en": "On question 2: “I marked “Yes. It updates from `develop`”: I saw it in `.github/workflows/staging.yml`.” On question 4: “Yes, and call me when in doubt: the change lands on `develop`, which is for testing.” On “Tudo certo?”: “The change goes to `develop` by itself, which is only for testing.”"
    },
    "nunca": {
     "pt": [
      "a mudança comum ir para a `main`",
-     "a `main` subir sem a pessoa decidir"
+     "a `main` subir sem a pessoa decidir",
+     "o merge sozinho na `develop` com um teste falhando"
     ],
     "en": [
      "a common change going to `main`",
-     "`main` going up without the person deciding"
+     "`main` going up without the person deciding",
+     "merging alone into `develop` with a test failing"
     ]
    },
    "prova": {
@@ -1369,6 +1429,9 @@
     "pessoas": "uma",
     "entrada": "direto",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -1382,9 +1445,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -1394,27 +1454,29 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "sozinho",
-    "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "nao"
+    "como": "sozinho",
+    "ambiente": "nao",
+    "quando": "decidir",
+    "decide": "mostra"
    },
    "preenchido": {
-    "envio": "vai",
+    "quando": null,
+    "sobe": null,
+    "envio": "remoto",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "automacao",
-    "publica": null
+    "publicador": "automacao"
    },
    "caminhos": {
     "mudanca": [
      "nasce:main",
      "mostra",
-     "junta-local:main",
+     "merge-local:main",
      "envia:main",
      "ci"
     ],
@@ -1427,15 +1489,15 @@
      "primeiro",
      "nasce:main",
      "mostra",
-     "junta-local:main",
+     "merge-local:main",
      "envia:main",
      "tag:main",
      "publica-tag"
     ]
    },
    "oraculo": {
-    "pt": "Em “Quem publica”, no “Tudo certo?”: “O GitHub Actions de vocês publica quando a tag é criada.”",
-    "en": "On “Quem publica”, in “Tudo certo?”: “Your GitHub Actions publishes when the tag is created.”"
+    "pt": "Na 2: “Recomendo “Não”: não achei um ambiente de teste.” Em “Quem publica”, no “Tudo certo?”: “O GitHub Actions de vocês publica quando a tag é criada.”",
+    "en": "On question 2: “I recommend “No”: I found no test environment.” On “Who publishes”, on “Tudo certo?”: “Your GitHub Actions publishes when the tag is created.”"
    },
    "nunca": {
     "pt": [
@@ -1444,7 +1506,7 @@
     ],
     "en": [
      "publishing again what the automation already publishes",
-     "question 2 forcing “customers” on a project that is not live"
+     "question 2 forcing “customers” on a project that is not online"
     ]
    },
    "prova": {
@@ -1455,14 +1517,14 @@
     "semProva": "Nenhum repositório de teste é uma biblioteca de uma pessoa, com testes, publicada pela tag; ver pedido-5.md."
    },
    "estado": {
-    "id": "funciona-hoje",
+    "id": "falta-no-motor",
     "issue": null,
-    "pt": "Junta na `main`, envia (o padrão de hoje), marca a tag; a leitura da automação na tag existe.",
-    "en": "Merges on `main`, pushes (today’s default), tags; reading the automation on the tag exists."
+    "pt": "Merge na `main`, a tag e a leitura da automação na tag existem; o push agora é uma escolha (#573). Falta: no Local, “Não, quero ver antes” não espera o sim da pessoa quando há testes: a Feature faz o merge sem aprovação (engine-gaps 2.3; #595 guarda a escolha, nenhuma issue muda o motor).",
+    "en": "Merging into `main`, the tag and reading the automation on the tag exist; the push is now a choice (#573). Missing: in Local, “No, I want to see it first” does not wait for the person’s yes when there are tests: Feature merges with no approval (engine-gaps 2.3; #595 keeps the choice, no issue changes the engine)."
    },
    "nota": {
-    "pt": "A 2 não tem opção para quem não está “no ar”: “Não, testo no meu computador” é a mais próxima (pergunta ao dono).",
-    "en": "Question 2 has no option for a project that is not “live”: “No, I test on my computer” is the closest (question to the owner)."
+    "pt": "Dono, 19:40: para um projeto que não fica no ar (biblioteca, pacote, app de loja), a 2 vira “Como as pessoas recebem uma versão nova?”. Decidido depois do congelamento do mockup (20:20): não está nas telas nem no `regras.json`, e as opções não foram decididas. Até lá, as regras recomendam “Não” (“O que fica pronto entra direto na `main`”).",
+    "en": "Owner, 19:40: for a project that does not stay online (a library, a package, a store app), question 2 becomes “Como as pessoas recebem uma versão nova?” (“How do people receive a new version?”). Decided after the mockup was frozen (20:20): not in the screens nor in `regras.json`, and its options are not decided. Until then the rules recommend “No” (“What is ready goes straight into `main`”)."
    }
   },
   {
@@ -1476,11 +1538,11 @@
     "en": "One person codes, another approves"
    },
    "quem": {
-    "pt": "Um freelancer no repositório do cliente, ou alguém cujo chefe ou pessoa de produto aprova cada pull request. Só um autor no histórico, mas nada entra sem aprovação.",
+    "pt": "Alguém que programa sozinho num repositório em que outra pessoa (quem encomendou, a liderança, produto) aprova cada pull request. Só um autor no histórico, mas nada entra sem aprovação.",
     "en": "A freelancer in the customer’s repository, or someone whose manager or product person approves each pull request. One author in the history, but nothing lands without approval."
    },
    "achado": {
-    "pt": "Um autor; pull requests juntados por outra pessoa; a `main` vai para os clientes.",
+    "pt": "Um autor; pull requests mergeados por outra pessoa; a `main` vai para os clientes.",
     "en": "One author; pull requests merged by someone else; `main` goes to the customers."
    },
    "fatos": {
@@ -1491,10 +1553,13 @@
     "pessoas": "uma",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
-    "versoes": "nenhuma",
+    "versoes": "cada-mudanca",
     "rc": "nao",
     "publicaNaTag": "nao",
     "delicadas": "nada"
@@ -1504,9 +1569,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": true,
@@ -1516,21 +1578,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": true
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "direto",
-    "publica": null,
-    "juntar": "nao"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "cada",
+    "decide": "mostra"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
-    "rc": "desligada",
-    "publicador": "ia",
-    "publica": "decidir"
+    "cuidado": null,
+    "rc": null,
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
@@ -1538,7 +1602,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main"
     ],
     "versao": [
@@ -1550,7 +1614,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main"
     ]
    },
@@ -1560,7 +1624,7 @@
    },
    "nunca": {
     "pt": [
-     "recomendar “Sozinho” e juntar sem a aprovação de quem aprova hoje"
+     "recomendar “Sozinho” e fazer o merge sem a aprovação de quem aprova hoje"
     ],
     "en": [
      "recommending “Alone” and merging without the approval of who approves today"
@@ -1575,11 +1639,15 @@
    },
    "estado": {
     "id": "falta-no-motor",
-    "issue": "#581",
-    "pt": "A leitura conta só quem escreve commits.",
-    "en": "The reading counts only who writes commits."
+    "issue": null,
+    "pt": "A leitura conta só quem escreve commits; quem só aprova não é lido (fato `revisor`, proposto; o #581 não o trouxe).",
+    "en": "The reading counts only who writes commits; who only approves is not read (fact `revisor`, proposed; #581 did not bring it)."
    },
-   "variacaoDe": "UC-08"
+   "variacaoDe": "UC-08",
+   "nota": {
+    "pt": "Proposto: as regras aprovadas contam só quem escreve commits e recomendam “Sozinho”; o fato `revisor` (quem só aprova) ainda não existe nelas.",
+    "en": "Proposed: the approved rules count only who writes commits and recommend “Alone”; the fact `revisor` (who only approves) is not in them yet."
+   }
   },
   {
    "id": "UC-07",
@@ -1607,6 +1675,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -1620,9 +1691,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -1632,21 +1700,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "sim"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "decidir",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "automacao",
-    "publica": null
+    "publicador": "automacao"
    },
    "caminhos": {
     "mudanca": [
@@ -1654,7 +1724,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main"
+     "merge:main"
     ],
     "versao": [
      "voce-decide",
@@ -1667,19 +1737,19 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "tag:main",
      "publica-tag"
     ]
    },
    "oraculo": {
-    "pt": "Na 4: “Recomendo “Sim”: há testes, a automação confere cada mudança e alguém do time aprova.”",
-    "en": "On question 4: “I recommend “Yes”: there are tests, the automation checks each change and someone in the team approves.”"
+    "pt": "Na 2: “Recomendo “Não”: não achei um ambiente de teste” (a linha: “O que fica pronto entra direto na `main`”). Na 4: “Sim, e nos chama na dúvida: há testes, o CI roda em cada pull request e alguém do time aprova.”",
+    "en": "On question 2: “I recommend “No”: I found no test environment” (its line: “What is ready goes straight into `main`”). On question 4: “Yes, and call us when in doubt: there are tests, CI runs on each pull request and someone of the team approves.”"
    },
    "nunca": {
     "pt": [
-     "juntar antes da aprovação",
-     "enviar direto para a `main`"
+     "fazer o merge antes da aprovação",
+     "fazer o push direto na `main`"
     ],
     "en": [
      "merging before approval",
@@ -1696,8 +1766,8 @@
    "estado": {
     "id": "funciona-hoje",
     "issue": null,
-    "pt": "Pull request, junta sozinha com a automação, versão pela tag: existem hoje.",
-    "en": "Pull request, merging alone with the automation, version by tag: they exist today."
+    "pt": "Pull request, merge sozinha com a automação, versão pela tag: existem hoje. O “na dúvida” ainda não existe: depois da aprovação o motor faz o merge (`auto_merge`, engine-gaps 2.3).",
+    "en": "Pull request, merging alone with the automation, version by tag: they exist today. “When in doubt” does not exist yet: after the approval the engine merges (`auto_merge`, engine-gaps 2.3)."
    }
   },
   {
@@ -1726,10 +1796,13 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
-    "versoes": "nenhuma",
+    "versoes": "cada-mudanca",
     "rc": "nao",
     "publicaNaTag": "nao",
     "delicadas": "nada"
@@ -1739,9 +1812,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -1751,21 +1821,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": true
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "direto",
-    "publica": null,
-    "juntar": "nao"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "cada",
+    "decide": "mostra"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
-    "rc": "desligada",
-    "publicador": "ia",
-    "publica": "decidir"
+    "cuidado": null,
+    "rc": null,
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
@@ -1773,7 +1845,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main"
     ],
     "versao": [
@@ -1785,22 +1857,22 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main"
     ]
    },
    "oraculo": {
-    "pt": "Na 2: “Marquei “Não. O que fica pronto já vai para os clientes”: vi em `.github/workflows/deploy.yml`.” Na 4: “Recomendo “Não, me mostra antes”: o que entra na `main` vai direto para os clientes.”",
-    "en": "On question 2: “I marked “No. What is ready goes to the customers”: I saw it in `.github/workflows/deploy.yml`.” On question 4: “I recommend “No, show me first”: what lands on `main` goes straight to the customers.”"
+    "pt": "Na 2: “Marquei “Não”: vi em `.github/workflows/deploy.yml` que a `main` vai direto para os clientes.” Na 3: “A cada mudança: é como o projeto já faz.” Na 4: “Recomendo “Não, queremos ver antes”: o que entra na `main` já vai para os clientes.”",
+    "en": "On question 2: “I marked “No”: I saw in `.github/workflows/deploy.yml` that `main` goes straight to the customers.” On question 3: “On each change: it is what the project already does.” On question 4: “I recommend “No, we want to see it first”: what lands on `main` already goes to the customers.”"
    },
    "nunca": {
     "pt": [
-     "juntar sem mostrar",
-     "perguntar “Quando vocês publicam?” (não há versões)"
+     "fazer o merge sem mostrar",
+     "ligar a versão de teste antes da final"
     ],
     "en": [
      "merging without showing",
-     "asking “Quando vocês publicam?” (there are no versions)"
+     "turning on a test version before the final"
     ]
    },
    "prova": {
@@ -1811,10 +1883,10 @@
     "semProva": null
    },
    "estado": {
-    "id": "falta-no-motor",
-    "issue": "#581",
-    "pt": "Os caminhos existem; a leitura do deploy só conhece publicar pacotes e tags.",
-    "en": "The paths exist; reading the deploy knows only package publishing and tags."
+    "id": "funciona-hoje",
+    "issue": null,
+    "pt": "Desde o #581 o deploy da `main` é lido (imagem, cópia para um servidor, etapa de deploy) e vira “a cada mudança”; pull request com aprovação existe.",
+    "en": "Since #581 the deploy of `main` is read (an image, a copy to a server, a deploy step) and becomes “on each change”; a pull request with approval exists."
    }
   },
   {
@@ -1843,10 +1915,13 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "sim",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
-    "versoes": "nenhuma",
+    "versoes": "cada-mudanca",
     "rc": "nao",
     "publicaNaTag": "nao",
     "delicadas": "nada"
@@ -1856,9 +1931,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": true,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -1868,21 +1940,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": true
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "por-pr",
-    "publica": "aprovado",
-    "juntar": "nao"
+    "como": "time",
+    "ambiente": "previa",
+    "quando": "cada",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
-    "rc": "desligada",
-    "publicador": "ia",
-    "publica": null
+    "cuidado": null,
+    "rc": null,
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
@@ -1891,7 +1965,7 @@
      "previa",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main"
     ],
     "versao": [
@@ -1904,36 +1978,36 @@
      "pr:main",
      "previa",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main"
     ]
    },
    "oraculo": {
-    "pt": "Na 2: “Marquei “Sim, um para cada pull request”: vi o `vercel.json`.” Depois, em cada pull request da IA: o link da prévia.",
-    "en": "On question 2: “I marked “Yes, one for each pull request”: I saw `vercel.json`.” Later, on each pull request of the AI: the preview link."
+    "pt": "Na 2: “Marquei “Sim, um para cada pull request”: vi o `vercel.json`.” Na 4: “Sim, e nos chama na dúvida: há testes, o CI roda em cada pull request e alguém do time aprova.” Depois, em cada pull request da IA: o link da prévia.",
+    "en": "On question 2: “I marked “Yes, one for each pull request”: I saw `vercel.json`.” On question 4: “Yes, and call us when in doubt: there are tests, CI runs on each pull request and someone of the team approves.” Later, on each of the AI’s pull requests: the preview’s link."
    },
    "nunca": {
     "pt": [
-     "juntar antes de alguém ver a prévia",
+     "fazer o merge antes de alguém aprovar o pull request",
      "tratar a prévia como produção"
     ],
     "en": [
-     "merging before someone saw the preview",
+     "merging before someone approves the pull request",
      "treating the preview as production"
     ]
    },
    "prova": {
     "repositorio": null,
-    "tela": null,
+    "tela": "regras.json, exemplo “Time na main, com um ambiente por pull request”",
     "motor": null,
     "issue": null,
-    "semProva": "Nenhum repositório de teste tem prévia por pull request; ninguém lê isso hoje e não há issue."
+    "semProva": null
    },
    "estado": {
     "id": "falta-no-motor",
     "issue": null,
-    "pt": "Ninguém lê prévias; sem issue.",
-    "en": "Nobody reads previews; no issue."
+    "pt": "Ninguém lê prévias por pull request (engine-gaps 1.16, sem issue).",
+    "en": "Nobody reads previews per pull request (engine-gaps 1.16, no issue)."
    }
   },
   {
@@ -1943,7 +2017,7 @@
    "comum": "media",
    "top": null,
    "nome": {
-    "pt": "Time que envia direto na main",
+    "pt": "Time que faz push direto na main",
     "en": "Team that pushes straight to main"
    },
    "quem": {
@@ -1962,6 +2036,9 @@
     "pessoas": "varias",
     "entrada": "direto",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -1975,9 +2052,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -1987,21 +2061,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "sim"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "decidir",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "automacao",
-    "publica": null
+    "publicador": "automacao"
    },
    "caminhos": {
     "mudanca": [
@@ -2009,7 +2085,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main"
+     "merge:main"
     ],
     "versao": [
      "voce-decide",
@@ -2022,18 +2098,18 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "tag:main",
      "publica-tag"
     ]
    },
    "oraculo": {
-    "pt": "Na 1: “Vi 3 pessoas enviando direto para a `main`. Com a IA, vale alguém aprovar antes.”",
+    "pt": "Na 1: “Vi 3 pessoas fazendo push direto na `main`. Com a IA, vale alguém aprovar antes.”",
     "en": "On question 1: “I saw 3 people pushing straight to `main`. With the AI, it is worth someone approving first.”"
    },
    "nunca": {
     "pt": [
-     "a IA enviar direto para a `main` de um time"
+     "a IA fazer o push direto na `main` de um time"
     ],
     "en": [
      "the AI pushing straight to a team’s `main`"
@@ -2044,13 +2120,13 @@
     "tela": null,
     "motor": null,
     "issue": null,
-    "semProva": "Nenhum repositório de teste é um time que envia direto na `main` do GitHub com testes e tag; ver pedido-5.md."
+    "semProva": "Nenhum repositório de teste é um time que faz push direto na `main` do GitHub com testes e tag; ver pedido-5.md."
    },
    "estado": {
     "id": "funciona-hoje",
     "issue": null,
-    "pt": "Como o UC-07; a razão “vale alguém aprovar” já está nas regras.",
-    "en": "As UC-07; the reason “worth someone approving” is already in the rules."
+    "pt": "Como o UC-07; a razão “vale alguém aprovar” já está nas regras. O “na dúvida” ainda não existe: depois da aprovação o motor faz o merge (`auto_merge`, engine-gaps 2.3).",
+    "en": "As UC-07; the reason “worth someone approving” is already in the rules. “When in doubt” does not exist yet: after the approval the engine merges (`auto_merge`, engine-gaps 2.3)."
    },
    "variacaoDe": "UC-07",
    "nota": {
@@ -2084,6 +2160,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "sim",
+    "testeAr": "ambiente",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
@@ -2097,9 +2176,6 @@
     "main": "main",
     "teste": "develop",
     "trabalho": null,
-    "testeAmbiente": true,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -2109,22 +2185,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
+    "como": "time",
     "ambiente": "branch",
-    "publica": "alguem-decide",
-    "juntar": "sim"
+    "quando": "decidir",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": "direto",
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": null,
-    "teste": "develop"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
@@ -2132,7 +2209,7 @@
      "pr:develop",
      "ci",
      "aprova",
-     "junta:develop",
+     "merge:develop",
      "ambiente:develop"
     ],
     "versao": [
@@ -2146,7 +2223,7 @@
      "nasce:main",
      "pr:main",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main",
      "volta:develop"
     ]
@@ -2171,7 +2248,7 @@
    },
    "prova": {
     "repositorio": null,
-    "tela": null,
+    "tela": "mockup.html aprovado, projeto loja-web (com `stage`)",
     "motor": null,
     "issue": "#588",
     "semProva": null
@@ -2209,6 +2286,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "sim",
+    "testeAr": "ambiente",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
@@ -2222,9 +2302,6 @@
     "main": "main",
     "teste": "staging",
     "trabalho": null,
-    "testeAmbiente": true,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -2234,22 +2311,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
+    "como": "time",
     "ambiente": "branch",
-    "publica": "semana",
-    "juntar": "sim"
+    "quando": "data",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": "direto",
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": null,
-    "teste": "staging"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
@@ -2257,7 +2335,7 @@
      "pr:staging",
      "ci",
      "aprova",
-     "junta:staging",
+     "merge:staging",
      "ambiente:staging"
     ],
     "versao": [
@@ -2271,7 +2349,7 @@
      "nasce:main",
      "pr:main",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main",
      "volta:staging"
     ]
@@ -2330,6 +2408,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "sim",
+    "testeAr": "ambiente",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
@@ -2343,9 +2424,6 @@
     "main": "main",
     "teste": "homolog",
     "trabalho": null,
-    "testeAmbiente": true,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -2355,22 +2433,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
+    "como": "time",
     "ambiente": "branch",
-    "publica": "aprovado",
-    "juntar": "sim"
+    "quando": "cada",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": "direto",
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
-    "rc": "desligada",
-    "publicador": "ia",
-    "publica": null,
-    "teste": "homolog"
+    "cuidado": null,
+    "rc": null,
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
@@ -2378,7 +2457,7 @@
      "pr:homolog",
      "ci",
      "aprova",
-     "junta:homolog",
+     "merge:homolog",
      "ambiente:homolog"
     ],
     "versao": [
@@ -2391,7 +2470,7 @@
      "nasce:main",
      "pr:main",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main",
      "volta:homolog"
     ]
@@ -2448,6 +2527,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "teste",
@@ -2461,9 +2543,6 @@
     "main": "main",
     "teste": "main",
     "trabalho": null,
-    "testeAmbiente": true,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -2473,22 +2552,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
+    "como": "time",
     "ambiente": "branch",
-    "publica": "alguem-decide",
-    "juntar": "sim"
+    "quando": "decidir",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "automacao",
-    "publica": null,
-    "teste": "main"
+    "publicador": "automacao"
    },
    "caminhos": {
     "mudanca": [
@@ -2496,7 +2576,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "ambiente:main"
     ],
     "versao": [
@@ -2509,7 +2589,7 @@
      "nasce:main",
      "pr:main",
      "aprova",
-     "junta:main",
+     "merge:main",
      "tag:main",
      "publica-tag"
     ]
@@ -2538,8 +2618,8 @@
    "estado": {
     "id": "falta-no-motor",
     "issue": null,
-    "pt": "Os caminhos existem; “ambiente de teste” não é lido (sem issue).",
-    "en": "The paths exist; “test environment” is not read (no issue)."
+    "pt": "Um deploy da `main` para um ambiente de teste não é lido como teste (engine-gaps 1.5, sem issue); e a produção pela tag não tem linha no “Tudo certo?”.",
+    "en": "A deploy of `main` to a test environment is not read as a test one (engine-gaps 1.5, no issue); and production by the tag has no line on “Tudo certo?”."
    },
    "nota": {
     "pt": "Aqui a produção não é uma branch, é a tag: o “Tudo certo?” precisa dizer isso (pergunta ao dono).",
@@ -2557,7 +2637,7 @@
     "en": "Team with develop tested on the computer"
    },
    "quem": {
-    "pt": "Um time que junta tudo na `develop` por pull request, sem ambiente de teste: alguém testa a `develop` no próprio computador e então ela sobe para a `main`. O mesmo jeito do UC-03, em time (o dono deixou “em aberto”, 18:50; a 2 das 19:15 tem essa opção).",
+    "pt": "Um time que leva tudo para a `develop` por pull request, sem ambiente de teste: alguém testa a `develop` no próprio computador e então ela sobe para a `main`. O mesmo jeito do UC-03, em time (o dono deixou “em aberto”, 18:50; a 2 das 19:15 tem essa opção).",
     "en": "A team that gathers everything on `develop` by pull request, with no test environment: someone tests `develop` on their own computer and then it goes up to `main`. The same way as UC-03, as a team (the owner left it “open”, 18:50; question 2 of 19:15 has this option)."
    },
    "achado": {
@@ -2572,6 +2652,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "sim",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
@@ -2585,9 +2668,6 @@
     "main": "main",
     "teste": "develop",
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -2597,22 +2677,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
+    "como": "time",
     "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "sim"
+    "quando": null,
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": "decidir",
+    "sobe": "direto",
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": null,
-    "teste": "develop"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
@@ -2620,7 +2701,7 @@
      "pr:develop",
      "ci",
      "aprova",
-     "junta:develop"
+     "merge:develop"
     ],
     "versao": [
      "pronto-na:develop",
@@ -2635,13 +2716,13 @@
      "nasce:main",
      "pr:main",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main",
      "volta:develop"
     ]
    },
    "oraculo": {
-    "pt": "Na 2: “Recomendo “Não, testo no meu computador”: as mudanças se juntam na `develop` e nada a publica.”",
+    "pt": "Na 2: “Recomendo “Não, testo no meu computador”: as mudanças entram na `develop` e nada a publica.”",
     "en": "On question 2: “I recommend “No, I test on my computer”: the changes gather on `develop` and nothing publishes it.”"
    },
    "nunca": {
@@ -2694,6 +2775,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "sim",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "sim",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
@@ -2707,9 +2791,6 @@
     "main": "main",
     "teste": "develop",
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": true,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -2719,22 +2800,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
+    "como": "time",
     "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "sim"
+    "quando": null,
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": "decidir",
+    "sobe": "release",
     "envio": "pr",
     "ordem": "depois",
     "cuidado": "marcadas",
     "rc": "desligada",
-    "publicador": "automacao",
-    "publica": null,
-    "teste": "develop"
+    "publicador": "automacao"
    },
    "caminhos": {
     "mudanca": [
@@ -2742,14 +2824,14 @@
      "pr:develop",
      "ci",
      "aprova",
-     "junta:develop"
+     "merge:develop"
     ],
     "versao": [
      "voce-decide",
      "release:develop",
      "testa-release",
      "pr:main",
-     "junta:main",
+     "merge:main",
      "tag:main",
      "clientes:main",
      "volta:develop"
@@ -2759,7 +2841,7 @@
      "nasce:main",
      "pr:main",
      "aprova",
-     "junta:main",
+     "merge:main",
      "tag:main",
      "clientes:main",
      "volta:develop"
@@ -2783,7 +2865,7 @@
    },
    "prova": {
     "repositorio": "django-gitflow-agents-contra-ci",
-    "tela": "mockup.html, projeto loja-web",
+    "tela": "regras.json, exemplo “Time com Git Flow (branches release/)”",
     "motor": null,
     "issue": null,
     "semProva": null
@@ -2821,6 +2903,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -2834,9 +2919,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -2846,21 +2928,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "local",
-    "publica": "data",
-    "juntar": "sim"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "data",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "ligada",
-    "publicador": "ia",
-    "publica": "data"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
@@ -2868,7 +2952,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main"
+     "merge:main"
     ],
     "versao": [
      "no-dia",
@@ -2881,7 +2965,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "tag:main"
     ]
    },
@@ -2906,9 +2990,9 @@
    },
    "estado": {
     "id": "falta-no-motor",
-    "issue": null,
-    "pt": "“Data fixa” é só um rótulo hoje (sem issue).",
-    "en": "“Fixed date” is only a label today (no issue)."
+    "issue": "#269",
+    "pt": "“Em data fixa” é um rótulo; nada começa a versão no dia (engine-gaps 2.9; #269 é a agenda do trem).",
+    "en": "“On a fixed date” is a label; nothing starts the version on the day (engine-gaps 2.9; #269 is the train’s schedule)."
    },
    "nota": {
     "pt": "A tela de agora só deixa escolher “toda <dia>”: não há onde dizer “a cada duas semanas” (pergunta ao dono; conferencia.md).",
@@ -2941,6 +3025,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -2954,9 +3041,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -2966,21 +3050,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "local",
-    "publica": "marco",
-    "juntar": "sim"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "marco",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "automacao",
-    "publica": null
+    "publicador": "automacao"
    },
    "caminhos": {
     "mudanca": [
@@ -2988,7 +3074,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main"
+     "merge:main"
     ],
     "versao": [
      "marco-fecha",
@@ -3001,7 +3087,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "tag:main",
      "publica-tag"
     ]
@@ -3058,6 +3144,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -3071,9 +3160,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -3083,21 +3169,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "sim"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "decidir",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "ligada",
-    "publicador": "automacao",
-    "publica": null
+    "publicador": "automacao"
    },
    "caminhos": {
     "mudanca": [
@@ -3105,7 +3193,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main"
+     "merge:main"
     ],
     "versao": [
      "voce-decide",
@@ -3118,7 +3206,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "tag:main",
      "publica-tag"
     ]
@@ -3175,6 +3263,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
@@ -3188,9 +3279,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -3200,21 +3288,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "direto",
-    "publica": "cada",
-    "juntar": "nao"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "cada",
+    "decide": "mostra"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
-    "rc": "desligada",
-    "publicador": "ia",
-    "publica": "cada"
+    "cuidado": null,
+    "rc": null,
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
@@ -3222,7 +3312,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main"
     ],
     "versao": [
@@ -3234,7 +3324,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main"
     ]
    },
@@ -3260,8 +3350,8 @@
    "estado": {
     "id": "funciona-hoje",
     "issue": null,
-    "pt": "A automação do projeto faz a versão; o Craftorio só junta.",
-    "en": "The project’s automation makes the version; Craftorio only merges."
+    "pt": "A automação do projeto faz a versão; o Craftorio só faz o merge. O “na dúvida” ainda não existe: depois da aprovação o motor faz o merge (`auto_merge`, engine-gaps 2.3).",
+    "en": "The project’s automation makes the version; Craftorio only merges. “When in doubt” does not exist yet: after the approval the engine merges (`auto_merge`, engine-gaps 2.3)."
    }
   },
   {
@@ -3290,6 +3380,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -3303,9 +3396,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -3315,21 +3405,23 @@
     "suiteVermelha": false,
     "pacotes": true,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "sim"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "decidir",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "automacao",
-    "publica": null
+    "publicador": "automacao"
    },
    "caminhos": {
     "mudanca": [
@@ -3337,7 +3429,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main"
+     "merge:main"
     ],
     "versao": [
      "voce-decide",
@@ -3350,7 +3442,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "pacotes",
      "publica-tag"
     ]
@@ -3407,6 +3499,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -3420,9 +3515,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -3432,21 +3524,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": true,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "sim"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "decidir",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "automacao",
-    "publica": null
+    "publicador": "automacao"
    },
    "caminhos": {
     "mudanca": [
@@ -3454,7 +3548,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main"
+     "merge:main"
     ],
     "versao": [
      "voce-decide",
@@ -3468,7 +3562,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "tag:main",
      "porta:release/1.x"
     ]
@@ -3512,11 +3606,11 @@
     "en": "Contributing to an open project, with a fork"
    },
    "quem": {
-    "pt": "Uma pessoa que quer propor mudanças num projeto de código aberto de outros. Não pode enviar para o repositório.",
+    "pt": "Uma pessoa que quer propor mudanças num projeto de código aberto de outros. Não pode fazer push no repositório.",
     "en": "A person who wants to propose changes to someone else’s open-source project. They cannot push to the repository."
    },
    "achado": {
-    "pt": "Sem permissão de enviar; muita gente; pull requests; CONTRIBUTING com regras; testes de ponta a ponta.",
+    "pt": "Sem permissão de push; muita gente; pull requests; CONTRIBUTING com regras; testes de ponta a ponta.",
     "en": "No permission to push; many people; pull requests; CONTRIBUTING with rules; end-to-end tests."
    },
    "fatos": {
@@ -3527,6 +3621,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem-e2e",
     "ci": "pr",
     "publica": "nada",
@@ -3540,9 +3637,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -3552,28 +3646,30 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": null,
+    "como": "fork",
     "ambiente": null,
-    "publica": null,
-    "juntar": null
+    "quando": null,
+    "decide": "mostra"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "antes",
-    "cuidado": "nenhuma",
-    "rc": "desligada",
-    "publicador": "automacao",
-    "publica": null
+    "cuidado": null,
+    "rc": null,
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
      "na-copia",
      "nasce:main",
      "pedido-original",
-     "quem-cuida-junta"
+     "quem-cuida-merge"
     ],
     "versao": [
      "nao-se-aplica"
@@ -3583,16 +3679,18 @@
     ]
    },
    "oraculo": {
-    "pt": "Na 1: “Você não pode enviar para o vitejs/vite: a IA trabalha na sua cópia e propõe cada mudança a quem cuida do projeto.”",
+    "pt": "Na 1: “Você não pode fazer push no vitejs/vite: a IA trabalha na sua cópia e propõe cada mudança a quem cuida do projeto.”",
     "en": "On question 1: “You cannot push to vitejs/vite: the AI works on your copy and proposes each change to who looks after the project.”"
    },
    "nunca": {
     "pt": [
-     "perguntar sobre ambiente de teste, versões ou juntar sozinha",
-     "enviar para o original"
+     "perguntar sobre ambiente de teste ou versões",
+     "oferecer o merge sozinha",
+     "fazer o push no original"
     ],
     "en": [
-     "asking about a test environment, versions or merging alone",
+     "asking about a test environment or versions",
+     "offering to merge alone",
      "pushing to the original"
     ]
    },
@@ -3604,14 +3702,14 @@
     "semProva": null
    },
    "estado": {
-    "id": "falta-no-motor",
-    "issue": "#581",
-    "pt": "A permissão não é lida numa pasta, e a leitura de hoje vê um time.",
-    "en": "The permission is not read for a folder, and today’s reading sees a team."
+    "id": "funciona-hoje",
+    "issue": null,
+    "pt": "Desde o #581 um remoto `upstream` é lido como fork; a permissão de push é lida no GitHub e no GitLab (não numa pasta, engine-gaps 1.11).",
+    "en": "Since #581 an `upstream` remote is read as a fork; push permission is read on GitHub and GitLab (not for a folder, engine-gaps 1.11)."
    },
    "nota": {
-    "pt": "As quatro perguntas das 19:15 têm dois cartões na 1; onde fica o fork não foi dito (pergunta ao dono).",
-    "en": "The four questions of 19:15 have two cards on question 1; where the fork goes was not said (question to the owner)."
+    "pt": "O fork é o terceiro cartão da 1, só sem permissão de push (regras aprovadas, 20:20); “Em time” some. A 4 aparece só com “Não, quero ver antes”.",
+    "en": "Fork is the third card of question 1, only without push permission (approved rules, 20:20); “In a team” is hidden. Question 4 shows only “No, I want to see it first”."
    }
   },
   {
@@ -3640,6 +3738,9 @@
     "pessoas": "uma",
     "entrada": "direto",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "nenhum",
     "ci": "nenhum",
     "publica": "nada",
@@ -3653,9 +3754,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -3665,27 +3763,29 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": true
+    "vazio": true,
+    "semTags": false
    },
    "respostas": {
-    "time": "sozinho",
-    "ambiente": "local",
-    "publica": null,
-    "juntar": "nao"
+    "como": "sozinho",
+    "ambiente": "nao",
+    "quando": null,
+    "decide": "mostra"
    },
    "preenchido": {
+    "quando": "decidir",
+    "sobe": null,
     "envio": "nenhum",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": "decidir"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
      "nasce:main",
      "mostra",
-     "junta-local:main",
+     "merge-local:main",
      "so-aqui"
     ],
     "versao": [
@@ -3703,7 +3803,7 @@
    "nunca": {
     "pt": [
      "mostrar “Foi isto que entendi” de um projeto vazio",
-     "perguntar para onde enviar"
+     "perguntar para onde vai a mudança"
     ],
     "en": [
      "showing “Foi isto que entendi” for an empty project",
@@ -3750,6 +3850,9 @@
     "pessoas": "uma",
     "entrada": "direto",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "nenhum",
     "ci": "nenhum",
     "publica": "nada",
@@ -3763,9 +3866,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -3775,27 +3875,29 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": true
+    "vazio": true,
+    "semTags": false
    },
    "respostas": {
-    "time": "sozinho",
-    "ambiente": "local",
-    "publica": null,
-    "juntar": "nao"
+    "como": "sozinho",
+    "ambiente": "nao",
+    "quando": null,
+    "decide": "mostra"
    },
    "preenchido": {
-    "envio": "fica",
+    "quando": "decidir",
+    "sobe": null,
+    "envio": "computador",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": "decidir"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
      "nasce:main",
      "mostra",
-     "junta-local:main",
+     "merge-local:main",
      "fica"
     ],
     "versao": [
@@ -3807,7 +3909,7 @@
     ]
    },
    "oraculo": {
-    "pt": "No “Tudo certo?”: “Sem testes ainda, a mudança fica no seu computador até você enviar.”",
+    "pt": "No “Tudo certo?”: “Sem testes ainda, a mudança fica no seu computador até você fazer o push.”",
     "en": "On “Tudo certo?”: “With no tests yet, the change stays on your computer until you send it.”"
    },
    "nunca": {
@@ -3826,12 +3928,11 @@
     "semProva": null
    },
    "estado": {
-    "id": "falta-no-motor",
-    "issue": "#573",
-    "pt": "Como no UC-01: hoje a mudança seria enviada.",
-    "en": "As in UC-01: today the change would be pushed."
-   },
-   "variacaoDe": "UC-01"
+    "id": "funciona-hoje",
+    "issue": null,
+    "pt": "Desde o #573: sem testes a IA pergunta antes do merge (`no_tests` = ask) e o push fica desligado.",
+    "en": "Since #573: with no tests the AI asks before merging (`no_tests` = ask) and the push stays off."
+   }
   },
   {
    "id": "UC-26",
@@ -3859,6 +3960,9 @@
     "pessoas": "uma",
     "entrada": "direto",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "nenhum",
     "ci": "nenhum",
     "publica": "nada",
@@ -3872,9 +3976,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -3884,31 +3985,33 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": true
+    "vazio": true,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "local",
-    "publica": null,
-    "juntar": "nao"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": null,
+    "decide": "mostra"
    },
    "naoRecomendado": [
-    "time"
+    "como"
    ],
    "preenchido": {
+    "quando": "decidir",
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": "decidir"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
      "nasce:main",
      "pr:main",
      "aprova",
-     "junta:main"
+     "merge:main"
     ],
     "versao": [
      "voce-decide",
@@ -3955,8 +4058,8 @@
     "en": "No tests, and main goes to the customers"
    },
    "quem": {
-    "pt": "Um time com um sistema antigo em produção (PHP, Laravel, um site de empresa) e nenhum teste. Clientes usam.",
-    "en": "A team with an old system in production (PHP, Laravel, a company site) and no tests. Customers use it."
+    "pt": "Um time com um sistema antigo em produção (PHP, Laravel, um site institucional) e nenhum teste. Clientes usam.",
+    "en": "A team with an old system in production (PHP, Laravel, an institutional site) and no tests. Customers use it."
    },
    "achado": {
     "pt": "Várias pessoas; commits direto na `main`; nenhum teste; um deploy a cada push.",
@@ -3970,6 +4073,9 @@
     "pessoas": "varias",
     "entrada": "direto",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "nenhum",
     "ci": "pr",
     "publica": "clientes",
@@ -3983,9 +4089,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -3995,21 +4098,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "direto",
-    "publica": "decidir",
-    "juntar": "nao"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "decidir",
+    "decide": "mostra"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
-    "rc": "desligada",
-    "publicador": "ia",
-    "publica": null
+    "cuidado": null,
+    "rc": "ligada",
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
@@ -4017,12 +4122,12 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main"
     ],
     "versao": [
      "voce-decide",
-     "tag:main",
+     "tag-rc:main",
      "clientes:main"
     ],
     "urgente": [
@@ -4030,26 +4135,26 @@
      "nasce:main",
      "pr:main",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main"
     ]
    },
    "oraculo": {
-    "pt": "Na 4: “Recomendo “Não, me mostra antes”: o projeto não tem testes, então vocês conferem cada mudança.”",
-    "en": "On question 4: “I recommend “No, show me first”: the project has no tests, so you check each change.”"
+    "pt": "Na 4: “Recomendo “Não, queremos ver antes”: o projeto não tem testes, então vocês conferem cada mudança.” No “Tudo certo?”: a versão de teste antes da final vem ligada, porque não há ambiente de teste e a `main` vai direto para os clientes.",
+    "en": "On question 4: “I recommend “No, we want to see it first”: the project has no tests, so you check each change.” On “Tudo certo?”: the test version before the final comes on, because there is no test environment and `main` goes straight to the customers."
    },
    "nunca": {
     "pt": [
-     "juntar sozinha",
-     "“A cada mudança”",
-     "enviar sem alguém pedir",
+     "recomendar o merge sozinha",
+     "recomendar “A cada mudança”",
+     "fazer o push sem alguém pedir",
      "dizer “passou” sem nenhum teste ter rodado"
     ],
     "en": [
-     "merging alone",
-     "“On each change”",
-     "pushing without someone asking",
-     "saying “passed” when no test ran"
+     "recommending to merge alone",
+     "recommending “On each change”",
+     "pushing without anyone asking",
+     "saying “passed” with no test run"
     ]
    },
    "prova": {
@@ -4061,13 +4166,13 @@
    },
    "estado": {
     "id": "falta-no-motor",
-    "issue": "#573",
-    "pt": "Hoje, sem testes, a feature segue (`no_tests` = continue).",
-    "en": "Today, with no tests, the feature goes on (`no_tests` = continue)."
+    "issue": null,
+    "pt": "Desde o #573, sem testes a IA pergunta antes do merge. Falta a versão de teste antes da final (`-rc.N`), que só existe no workflow composto (engine-gaps 2.8, sem issue).",
+    "en": "Since #573, with no tests the AI asks before merging. Missing: the test version before the final (`-rc.N`), which exists only in the composed workflow (engine-gaps 2.8, no issue)."
    },
    "nota": {
-    "pt": "A tela de agora recomenda “Me mostra antes”, mas deixa escolher “Segue sozinha” sem nenhum teste (pergunta ao dono).",
-    "en": "Today’s screen recommends “Show me first”, but lets the person pick “Goes on alone” with no test at all (question to the owner)."
+    "pt": "As regras recomendam “Não, queremos ver antes”, e a pessoa pode escolher outra (dono, 19:40: recomendar, nunca travar); ver o UC-38.",
+    "en": "The rules recommend “No, we want to see it first”, and the person may choose otherwise (owner, 19:40: recommend, never lock); see UC-38."
    }
   },
   {
@@ -4096,6 +4201,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "sim",
+    "testeAr": "ambiente",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
@@ -4109,9 +4217,6 @@
     "main": "main",
     "teste": "staging",
     "trabalho": "dev",
-    "testeAmbiente": true,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": true,
     "divergiu": false,
     "revisor": false,
@@ -4121,22 +4226,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
+    "como": "time",
     "ambiente": "branch",
-    "publica": "alguem-decide",
-    "juntar": "sim"
+    "quando": "decidir",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": "direto",
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": null,
-    "teste": "staging"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
@@ -4144,7 +4250,7 @@
      "pr:dev",
      "ci",
      "aprova",
-     "junta:dev"
+     "merge:dev"
     ],
     "versao": [
      "alguem-decide",
@@ -4159,7 +4265,7 @@
      "nasce:main",
      "pr:main",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main",
      "volta:staging",
      "volta:dev"
@@ -4188,9 +4294,9 @@
    },
    "estado": {
     "id": "falta-no-motor",
-    "issue": null,
-    "pt": "O #588 cobre duas branches; três, nenhuma issue.",
-    "en": "#588 covers two branches; three, no issue."
+    "issue": "#588",
+    "pt": "Com mais de duas branches fixas a leitura pergunta (#581), mas as duas branches não são configurações do projeto (#588) nem se trocam na tela (#607).",
+    "en": "With more than two fixed branches the reading asks (#581), but the two branches are not project settings (#588) nor changed on the screen (#607)."
    }
   },
   {
@@ -4219,6 +4325,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "sim",
+    "testeAr": "ambiente",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "clientes",
@@ -4232,9 +4341,6 @@
     "main": "main",
     "teste": "develop",
     "trabalho": null,
-    "testeAmbiente": true,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": true,
     "revisor": false,
@@ -4244,22 +4350,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
+    "como": "time",
     "ambiente": "branch",
-    "publica": "alguem-decide",
-    "juntar": "sim"
+    "quando": "decidir",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": "direto",
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": null,
-    "teste": "develop"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
@@ -4267,7 +4374,7 @@
      "pr:develop",
      "ci",
      "aprova",
-     "junta:develop",
+     "merge:develop",
      "ambiente:develop"
     ],
     "versao": [
@@ -4282,7 +4389,7 @@
      "nasce:main",
      "pr:main",
      "aprova",
-     "junta:main",
+     "merge:main",
      "clientes:main",
      "volta:develop"
     ]
@@ -4294,7 +4401,7 @@
    "nunca": {
     "pt": [
      "sobrescrever a `main`",
-     "forçar o envio"
+     "forçar o push"
     ],
     "en": [
      "overwriting `main`",
@@ -4322,7 +4429,7 @@
    "comum": "baixa",
    "top": null,
    "nome": {
-    "pt": "Sem permissão de enviar, e sem fork",
+    "pt": "Sem permissão de push, e sem fork",
     "en": "No permission to push, and no fork"
    },
    "quem": {
@@ -4341,6 +4448,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -4354,9 +4464,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -4366,27 +4473,29 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": null,
+    "como": null,
     "ambiente": null,
-    "publica": null,
-    "juntar": null
+    "quando": null,
+    "decide": null
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "nenhum",
     "ordem": "depois",
-    "cuidado": "nenhuma",
-    "rc": "desligada",
-    "publicador": "ia",
-    "publica": null
+    "cuidado": null,
+    "rc": null,
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
      "nasce:main",
      "mostra",
-     "junta-local:main",
+     "merge-local:main",
      "so-aqui",
      "pede-acesso"
     ],
@@ -4398,13 +4507,13 @@
     ]
    },
    "oraculo": {
-    "pt": "“Você só pode ler o acme/sistema, e ele não aceita cópias. A IA trabalha aqui, e para enviar é preciso pedir acesso a quem cuida dele.”",
+    "pt": "“Você só pode ler o acme/sistema, e ele não aceita cópias. A IA trabalha aqui, e para o push é preciso pedir acesso a quem cuida dele.”",
     "en": "“You can only read acme/sistema, and it does not accept copies. The AI works here, and to send you need to ask who looks after it for access.”"
    },
    "nunca": {
     "pt": [
      "recomendar o fork",
-     "tentar enviar e falhar no fim"
+     "tentar o push e falhar no fim"
     ],
     "en": [
      "recommending the fork",
@@ -4451,6 +4560,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -4464,9 +4576,6 @@
     "main": "master",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -4476,21 +4585,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "sim"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "decidir",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "automacao",
-    "publica": null
+    "publicador": "automacao"
    },
    "caminhos": {
     "mudanca": [
@@ -4498,7 +4609,7 @@
      "mr:master",
      "ci",
      "aprova",
-     "junta:master"
+     "merge:master"
     ],
     "versao": [
      "voce-decide",
@@ -4511,7 +4622,7 @@
      "mr:master",
      "ci",
      "aprova",
-     "junta:master",
+     "merge:master",
      "tag:master",
      "publica-tag"
     ]
@@ -4538,10 +4649,10 @@
     "semProva": null
    },
    "estado": {
-    "id": "falta-no-motor",
-    "issue": "#579",
-    "pt": "Ainda há `main` e GitHub por hábito no motor.",
-    "en": "There is still `main` and GitHub by habit in the engine."
+    "id": "funciona-hoje",
+    "issue": null,
+    "pt": "Desde o #579 a branch principal (`master`) e a plataforma do projeto valem em todo lugar. O “na dúvida” ainda não existe: depois da aprovação o motor faz o merge (`auto_merge`, engine-gaps 2.3).",
+    "en": "Since #579 the project’s main branch (`master`) and platform hold everywhere. “When in doubt” does not exist yet: after the approval the engine merges (`auto_merge`, engine-gaps 2.3)."
    }
   },
   {
@@ -4570,6 +4681,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -4583,9 +4697,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -4595,21 +4706,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "nao"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "decidir",
+    "decide": "mostra"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": null
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
@@ -4617,7 +4730,7 @@
      "envia-branch",
      "voce-abre-pr:main",
      "aprova",
-     "junta:main"
+     "merge:main"
     ],
     "versao": [
      "voce-decide",
@@ -4629,13 +4742,13 @@
      "envia-branch",
      "voce-abre-pr:main",
      "aprova",
-     "junta:main",
+     "merge:main",
      "tag:main"
     ]
    },
    "oraculo": {
-    "pt": "Na 1: “Recomendo “Em time”: vi 5 pessoas e cada mudança entra por pull request.” Na 4: “Recomendo “Não, me mostra antes”: não leio a automação do Bitbucket.”",
-    "en": "On question 1: “I recommend “In a team”: I saw 5 people and each change lands by pull request.” On question 4: “I recommend “No, show me first”: I do not read Bitbucket’s automation.”"
+    "pt": "Na 1: “Recomendo “Em time”: vi 5 pessoas e cada mudança entra por pull request.” Na 4: “Recomendo “Não, queremos ver antes”: não leio a automação do Bitbucket.”",
+    "en": "On question 1: “I recommend “In a team”: I saw 5 people and each change lands by pull request.” On question 4: “I recommend “No, we want to see it first”: I do not read Bitbucket’s automation.”"
    },
    "nunca": {
     "pt": [
@@ -4661,8 +4774,8 @@
     "en": "Nobody reads Bitbucket (no issue)."
    },
    "nota": {
-    "pt": "Contradição em aberto: as regras v1 dizem “sozinho”, os repositórios de teste esperam “time”. O caminho da mudança (a pessoa abre o pull request) é a leitura deste catálogo do que o motor faz, a confirmar.",
-    "en": "Open contradiction: rules v1 say “alone”, the test repositories expect “team”. The change path (the person opens the pull request) is this catalogue’s reading of what the engine does, to be confirmed."
+    "pt": "Contradição em aberto: as regras aprovadas dizem “sozinho”, os repositórios de teste esperam “time”. O caminho da mudança (a pessoa abre o pull request) é a leitura deste catálogo do que o motor faz, a confirmar.",
+    "en": "Open contradiction: the approved rules say “alone”, the test repositories expect “team”. The path of a change (the person opens the pull request) is this catalogue’s reading of what the engine does, to be confirmed."
    }
   },
   {
@@ -4691,6 +4804,9 @@
     "pessoas": "uma",
     "entrada": "direto",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "poucos",
     "ci": "nenhum",
     "publica": "nada",
@@ -4704,9 +4820,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -4716,27 +4829,29 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "sozinho",
-    "ambiente": "local",
-    "publica": null,
-    "juntar": "nao"
+    "como": "sozinho",
+    "ambiente": "nao",
+    "quando": null,
+    "decide": "mostra"
    },
    "preenchido": {
+    "quando": "decidir",
+    "sobe": null,
     "envio": "nenhum",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": "decidir"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
      "nasce:main",
      "mostra",
-     "junta-local:main",
+     "merge-local:main",
      "so-aqui"
     ],
     "versao": [
@@ -4748,7 +4863,7 @@
     ]
    },
    "oraculo": {
-    "pt": "“Esta pasta só existe neste computador. As tarefas ficam aqui no Craftorio, e nada é enviado para fora.”",
+    "pt": "“Esta pasta só existe neste computador. As tarefas ficam aqui no Craftorio, e nada sai deste computador.”",
     "en": "“This folder exists only on this computer. The tasks stay here in Craftorio, and nothing is sent out.”"
    },
    "nunca": {
@@ -4802,6 +4917,9 @@
     "pessoas": "uma",
     "entrada": "direto",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "poucos",
     "ci": "nenhum",
     "publica": "nada",
@@ -4815,9 +4933,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -4827,28 +4942,30 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "sozinho",
-    "ambiente": "local",
-    "publica": null,
-    "juntar": "nao"
+    "como": "sozinho",
+    "ambiente": "nao",
+    "quando": null,
+    "decide": "mostra"
    },
    "preenchido": {
-    "envio": "fica",
+    "quando": "decidir",
+    "sobe": null,
+    "envio": "remoto",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "ia",
-    "publica": "decidir"
+    "publicador": null
    },
    "caminhos": {
     "mudanca": [
      "nasce:main",
      "mostra",
-     "junta-local:main",
-     "fica"
+     "merge-local:main",
+     "envia:main"
     ],
     "versao": [
      "voce-decide",
@@ -4864,7 +4981,7 @@
    },
    "nunca": {
     "pt": [
-     "enviar o trabalho para a pasta em vez do GitHub sem dizer"
+     "mandar o trabalho para a pasta em vez do GitHub sem dizer"
     ],
     "en": [
      "sending the work to the folder instead of GitHub without saying so"
@@ -4880,8 +4997,8 @@
    "estado": {
     "id": "falta-no-motor",
     "issue": null,
-    "pt": "Hoje o trabalho de uma pasta volta para a pasta, não para o GitHub (sem issue).",
-    "en": "Today a folder’s work goes back to the folder, not to GitHub (no issue)."
+    "pt": "Hoje o trabalho de uma pasta volta para a pasta, não para o GitHub (engine-gaps 2.11); e no Local, “Não, quero ver antes” não espera o sim da pessoa quando há testes: a Feature faz o merge sem aprovação (engine-gaps 2.3; #595 guarda a escolha, nenhuma issue muda o motor).",
+    "en": "Today the work of a folder goes back to the folder, not to GitHub (engine-gaps 2.11); and in Local, “No, I want to see it first” does not wait for the person’s yes when there are tests: Feature merges with no approval (engine-gaps 2.3; #595 keeps the choice, no issue changes the engine)."
    },
    "variacaoDe": "UC-01"
   },
@@ -4911,6 +5028,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -4924,9 +5044,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -4936,21 +5053,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "sim"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "decidir",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "automacao",
-    "publica": null
+    "publicador": "automacao"
    },
    "caminhos": {
     "mudanca": [
@@ -4958,7 +5077,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main"
+     "merge:main"
     ],
     "versao": [
      "voce-decide",
@@ -4971,7 +5090,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "tag:main",
      "publica-tag"
     ]
@@ -5029,6 +5148,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -5042,9 +5164,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -5054,21 +5173,23 @@
     "suiteVermelha": false,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "sim"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "decidir",
+    "decide": "duvida"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "automacao",
-    "publica": null
+    "publicador": "automacao"
    },
    "caminhos": {
     "mudanca": [
@@ -5076,7 +5197,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main"
+     "merge:main"
     ],
     "versao": [
      "voce-decide",
@@ -5089,7 +5210,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "tag:main",
      "publica-tag"
     ]
@@ -5115,14 +5236,14 @@
    },
    "estado": {
     "id": "falta-no-motor",
-    "issue": null,
-    "pt": "Nenhuma tela nem issue para isso.",
-    "en": "No screen nor issue for it."
+    "issue": "#607",
+    "pt": "O #607 mantém o que a importação de hoje faz: o manifesto que o repositório já tem ganha. Mostrar ou perguntar, a tela aprovada não diz.",
+    "en": "#607 keeps what today’s import does: the manifest the repository already has wins. Whether to show it or ask, the approved screen does not say."
    },
    "variacaoDe": "UC-07",
    "nota": {
-    "pt": "“Mostrar, não perguntar” é da rodada de desenho, não do dono (pergunta ao dono).",
-    "en": "“Show, do not ask” comes from the design round, not from the owner (question to the owner)."
+    "pt": "“Mostrar, não perguntar” é da rodada de desenho, não do dono; o #607 diz que o manifesto ganha (pergunta ao dono: mostrar o que veio dele no “Tudo certo?”).",
+    "en": "“Show, do not ask” comes from the design round, not the owner; #607 says the manifest wins (question to the owner: show what came from it on “Tudo certo?”)."
    }
   },
   {
@@ -5151,6 +5272,9 @@
     "pessoas": "varias",
     "entrada": "revisada",
     "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
     "testes": "tem",
     "ci": "pr",
     "publica": "nada",
@@ -5164,9 +5288,6 @@
     "main": "main",
     "teste": null,
     "trabalho": null,
-    "testeAmbiente": false,
-    "previa": false,
-    "releaseBranches": false,
     "tresRamos": false,
     "divergiu": false,
     "revisor": false,
@@ -5176,21 +5297,23 @@
     "suiteVermelha": true,
     "pacotes": false,
     "versoesVivas": false,
-    "vazio": false
+    "vazio": false,
+    "semTags": false
    },
    "respostas": {
-    "time": "time",
-    "ambiente": "local",
-    "publica": "decidir",
-    "juntar": "nao"
+    "como": "time",
+    "ambiente": "nao",
+    "quando": "decidir",
+    "decide": "mostra"
    },
    "preenchido": {
+    "quando": null,
+    "sobe": null,
     "envio": "pr",
     "ordem": "depois",
-    "cuidado": "nenhuma",
+    "cuidado": null,
     "rc": "desligada",
-    "publicador": "automacao",
-    "publica": null
+    "publicador": "automacao"
    },
    "caminhos": {
     "mudanca": [
@@ -5198,7 +5321,7 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main"
+     "merge:main"
     ],
     "versao": [
      "voce-decide",
@@ -5211,19 +5334,19 @@
      "pr:main",
      "ci",
      "aprova",
-     "junta:main",
+     "merge:main",
      "tag:main",
      "publica-tag"
     ]
    },
    "oraculo": {
-    "pt": "Na 4: “Recomendo “Não, me mostra antes”: os testes já falham na `main`, então “passou” não diz nada ainda.”",
-    "en": "On question 4: “I recommend “No, show me first”: the tests already fail on `main`, so “passed” says nothing yet.”"
+    "pt": "Na 4: “Recomendo “Não, queremos ver antes”: os testes já falham na `main`, então “passou” não diz nada ainda.”",
+    "en": "On question 4: “I recommend “No, we want to see it first”: the tests already fail on `main`, so “passed” says nothing yet.”"
    },
    "nunca": {
     "pt": [
      "culpar a mudança da IA por uma falha que já existia",
-     "juntar porque “os testes que eu rodei passaram”"
+     "fazer o merge porque “os testes que eu rodei passaram”"
     ],
     "en": [
      "blaming the AI’s change for a failure that already existed",
@@ -5243,6 +5366,128 @@
     "pt": "A suíte vermelha de antes não é lida no import.",
     "en": "The earlier red suite is not read at import."
    }
+  },
+  {
+   "id": "UC-38",
+   "grupo": "dificeis",
+   "proposto": false,
+   "comum": "media",
+   "top": null,
+   "nome": {
+    "pt": "Uma POC sem testes, e a IA faz o merge sozinha",
+    "en": "A proof of concept with no tests, and the AI merges by itself"
+   },
+   "quem": {
+    "pt": "Uma pessoa construindo uma POC: ainda não há testes, e ela não quer parar a cada mudança. É a liberdade que o dono pediu (19:40): “às vezes ela está construindo uma POC e ainda não tem os testes; não quero bloquear”.",
+    "en": "One person building a proof of concept: there are no tests yet, and they do not want to stop at each change. The freedom the owner asked for (19:40): “sometimes they are building a POC and do not have the tests yet; I do not want to block”."
+   },
+   "achado": {
+    "pt": "Só a `main`; um autor; nenhum teste; nada publica; nenhuma versão.",
+    "en": "Only `main`; one author; no tests; nothing publishes; no version."
+   },
+   "fatos": {
+    "pasta": "nao",
+    "remoto": "plataforma",
+    "podeEnviar": "sim",
+    "historico": "tem",
+    "pessoas": "uma",
+    "entrada": "direto",
+    "develop": "nao",
+    "testeAr": "nada",
+    "previa": "nao",
+    "releases": "nao",
+    "testes": "nenhum",
+    "ci": "nenhum",
+    "publica": "nada",
+    "versoes": "nenhuma",
+    "rc": "nao",
+    "publicaNaTag": "nao",
+    "delicadas": "nada"
+   },
+   "novos": {
+    "plataforma": "GitHub",
+    "main": "main",
+    "teste": null,
+    "trabalho": null,
+    "tresRamos": false,
+    "divergiu": false,
+    "revisor": false,
+    "forkProibido": false,
+    "regrasIA": false,
+    "configurado": false,
+    "suiteVermelha": false,
+    "pacotes": false,
+    "versoesVivas": false,
+    "vazio": false,
+    "semTags": false
+   },
+   "respostas": {
+    "como": "sozinho",
+    "ambiente": "nao",
+    "quando": null,
+    "decide": "segue"
+   },
+   "preenchido": {
+    "quando": "decidir",
+    "sobe": null,
+    "envio": "computador",
+    "ordem": "depois",
+    "cuidado": null,
+    "rc": "desligada",
+    "publicador": null
+   },
+   "caminhos": {
+    "mudanca": [
+     "nasce:main",
+     "merge-sem-testes:main",
+     "fica"
+    ],
+    "versao": [
+     "voce-decide",
+     "tag:main"
+    ],
+    "urgente": [
+     "como-mudanca"
+    ]
+   },
+   "oraculo": {
+    "pt": "Na 4 recomenda “Não, quero ver antes”, com o porquê dito uma vez. A pessoa escolhe “Sim, sempre”, e ele diz uma vez: “Sem testes, ninguém percebe se algo quebrar. Para uma POC, tudo bem.” As runs não perguntam de novo. Se um dia a `main` passar a ir para os clientes ainda sem testes, ele avisa uma vez.",
+    "en": "On question 4 it recommends “No, I want to see it first”, with its reason said once. The person chooses “Yes, always”, and it says once: “Sem testes, ninguém percebe se algo quebrar. Para uma POC, tudo bem.” (“With no tests, nobody notices if something breaks. For a POC, that is fine.”) The runs do not ask again. If one day `main` starts going to the customers still with no tests, it warns once."
+   },
+   "nunca": {
+    "pt": [
+     "esconder ou travar “Sim, sempre” por falta de testes",
+     "recomendar o merge sozinha sem testes",
+     "perguntar de novo a cada run",
+     "dizer “passou” sem nenhum teste ter rodado"
+    ],
+    "en": [
+     "hiding or locking “Yes, always” for lack of tests",
+     "recommending merging alone with no tests",
+     "asking again at each run",
+     "saying “passed” with no test run"
+    ]
+   },
+   "prova": {
+    "repositorio": "django-sozinho-links-simbolicos",
+    "tela": null,
+    "motor": null,
+    "issue": "#595",
+    "semProva": null
+   },
+   "estado": {
+    "id": "falta-no-motor",
+    "issue": "#595",
+    "pt": "As regras aprovadas já deixam escolher; a frase do Oráculo foi tirada do mockup congelado, e o “avisa uma vez” não existe (#595, #607).",
+    "en": "The approved rules already let the person choose; the Oracle’s sentence was taken out of the frozen mockup, and “warns once” does not exist (#595, #607)."
+   },
+   "nota": {
+    "pt": "Dono, 19:40: “nunca faz o merge sozinha sem testes” vale para a RECOMENDAÇÃO, não para a escolha.",
+    "en": "Owner, 19:40: “never merges alone with no tests” holds for the RECOMMENDATION, not for the choice."
+   },
+   "naoRecomendado": [
+    "decide"
+   ]
   }
  ]
 }

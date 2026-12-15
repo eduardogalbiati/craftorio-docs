@@ -52,7 +52,11 @@ Premissa: Remover é recusado enquanto houver execução ou uso exclusivo na con
 
 **R15. A Inteligente (Beta) prioriza a cota próxima da renovação sem sacrificar a semana.** Com os números da referência, ela escolhe Trabalho em vez de Pessoal e explica o motivo. Sem dados suficientes, segue a Prioridade. O selo diz Beta, não "Recomendada" como na referência. [Normal-distribuicao-desktop.png]
 
-**R16. O limiar de troca começa em 90% e pode ser definido para todas as contas ou para uma.** Vale a primeira janela que o atingir. Com a reserva ligada, o uso vai até 100% só quando todas as assinaturas compatíveis atingiram o limiar. Com ela desligada, o limiar é o limite. [Normal-distribuicao-desktop.png]
+**R16. O limiar de troca começa em 90% e pode ser definido para todas as contas ou para uma.** Vale a primeira janela que o atingir. A primeira passagem escolhe só assinaturas abaixo do limiar, o da própria conta ou o global, em todas as janelas aplicáveis. [Normal-distribuicao-desktop.png]
+
+Se nenhuma assinatura compatível e apta estiver abaixo do limiar e a reserva estiver ligada, uma segunda passagem aceita as que estão abaixo de 100% em todas as janelas. Os demais bloqueios continuam valendo. Com a reserva desligada, o limiar é o limite. Em uso exclusivo, só a conta escolhida é considerada.
+
+Exemplo: as duas únicas assinaturas aptas estão em 92% e 94%, com limiar de 90%. Com a reserva ligada, as duas podem ser escolhidas, com 8 e 6 pontos livres. Com ela desligada, nenhuma pode.
 
 **R17. Uma política decide quando a API pode ser usada.** Somente assinaturas nunca escolhe uma conta de API. API como reserva só escolhe uma depois que se esgotam as assinaturas compatíveis e a reserva delas, se ligada. Assinaturas e API usa ambas desde o início. [Normal-distribuicao-desktop.png]
 
@@ -61,6 +65,10 @@ Premissa: Remover é recusado enquanto houver execução ou uso exclusivo na con
 **Limites**
 
 **R19. Uma conta pré-paga mostra o saldo e protege um mínimo.** Com mínimo de US$ 5, um saldo de US$ 5 bloqueia novas chamadas. Elas voltam depois de uma recarga ou de um mínimo menor. [Normal-contas-desktop.png, Normal-distribuicao-desktop.png]
+
+Uma conta sem saldo conhecido continua visível, mas não recebe chamada nova. Ela precisa de um saldo oficial ou de um informado pelo dono em Atualizar saldo. O app então confere o mínimo e as demais condições antes de liberá-la, inclusive em uso exclusivo.
+
+O saldo informado pelo dono é identificado como estimativa, e cada chamada seguinte é descontada dele.
 
 **R20. Uma conta pós-paga precisa de pelo menos um teto diário, semanal ou mensal.** Cada gasto entra em todos os períodos ativos. O teto diário renova todos os dias, o semanal na segunda-feira e o mensal no dia 1, à meia-noite. Mudar um teto nunca zera o gasto. [Ciclos-cadastro.png, Ciclos-editar.png]
 
@@ -137,8 +145,8 @@ As três flags ficam em `settings.json`. Elas precisam estar em `DEFAULT_SETTING
 
 **Como a Inteligente decide**
 
-1. Ela mantém só as contas elegíveis com todas as janelas abaixo do limiar.
-2. Para cada uma, divide a cota que falta até o limiar pelas horas até a renovação. Usa a janela semanal, ou a de 5 horas quando não há limite semanal.
+1. Ela mantém só as assinaturas elegíveis abaixo do limiar em todas as janelas aplicáveis. Se não houver nenhuma e a reserva estiver ligada, confere de novo e mantém as que estão abaixo de 100% em todas as janelas (R16).
+2. Para cada uma, divide a cota que falta até o limite da passagem em vigor, o limiar ou 100%, pelas horas até a renovação. Usa a janela semanal, ou a de 5 horas quando não há limite semanal.
 3. Desconta o consumo previsto da fila e das execuções em andamento, quando conhecido.
 4. O maior resultado vence, e um empate segue a ordem do dono.
 

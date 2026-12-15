@@ -52,7 +52,11 @@ Assumption: Remove is refused while a run or exclusive use is on the account.
 
 **R15. Smart (Beta) favours quota close to renewal without sacrificing the week.** With the reference's figures, it picks Trabalho over Pessoal and says why. Without enough data it follows Priority. The badge reads Beta, not "Recommended" as in the reference. [Normal-distribuicao-desktop.png]
 
-**R16. The switching threshold starts at 90% and can be set for all accounts or for one.** The first window to reach it counts. With the reserve on, use goes up to 100% only when every compatible subscription has reached its threshold. With it off, the threshold is the limit. [Normal-distribuicao-desktop.png]
+**R16. The switching threshold starts at 90% and can be set for all accounts or for one.** The first window to reach it counts. A first pass picks only subscriptions below their threshold, their own or the global one, in every window that applies. [Normal-distribuicao-desktop.png]
+
+If no compatible, usable subscription is below its threshold and the reserve is on, a second pass accepts those below 100% in every window. All other blocks still apply. With the reserve off, the threshold is the limit. In exclusive use, only the chosen account is considered.
+
+Example: the only two usable subscriptions are at 92% and 94%, with a 90% threshold. With the reserve on, both can be picked, with 8 and 6 points left. With it off, neither can.
 
 **R17. One policy decides when API may be used.** Subscriptions only never picks an API account. API as reserve picks one only after the compatible subscriptions and their enabled reserve run out. Subscriptions and API uses both from the start. [Normal-distribuicao-desktop.png]
 
@@ -61,6 +65,10 @@ Assumption: Remove is refused while a run or exclusive use is on the account.
 **Limits**
 
 **R19. A prepaid account shows its balance and protects a minimum.** With a US$ 5 minimum, a balance of US$ 5 blocks new calls. They resume after a top-up or a lower minimum. [Normal-contas-desktop.png, Normal-distribuicao-desktop.png]
+
+An account with no known balance stays visible but gets no new call. It needs an official balance or one the owner enters with Update balance. The app then checks the minimum and every other condition before releasing it, in exclusive use too.
+
+A balance entered by the owner is labelled as an estimate, and each later call is subtracted from it.
 
 **R20. A postpaid account needs at least one daily, weekly or monthly cap.** Each expense counts in every active period. The daily cap renews every day, the weekly on Monday and the monthly on day 1, at midnight. Changing a cap never clears spending. [Ciclos-cadastro.png, Ciclos-editar.png]
 
@@ -137,8 +145,8 @@ The three flags go in `settings.json`. They must be declared in `DEFAULT_SETTING
 
 **How Smart decides**
 
-1. It keeps only eligible accounts whose windows are all below the threshold.
-2. For each one, it divides the quota left up to the threshold by the hours until renewal. It uses the weekly window, or the 5-hour one when there is no weekly limit.
+1. It keeps only eligible subscriptions below their threshold in every window that applies. If there is none and the reserve is on, it checks again and keeps those below 100% in every window (R16).
+2. For each one, it divides the quota left up to the limit of the current pass, the threshold or 100%, by the hours until renewal. It uses the weekly window, or the 5-hour one when there is no weekly limit.
 3. It subtracts the expected use of the queue and of runs in progress, when known.
 4. The highest result wins, and a tie follows the owner's order.
 

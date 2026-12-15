@@ -15,7 +15,7 @@ Os caminhos são do repositório do Craftório. Os nomes dos arquivos novos são
 **Novos**
 
 - **`packages/engine/domains/accounts/store.js`**: lê e grava `config.json` e `state.json`, com conferência de revisão e gravação atômica.
-- **`packages/engine/domains/accounts/import.js`**: copia as contas atuais quando a flag é ligada pela primeira vez.
+- **`packages/engine/domains/accounts/import.js`**: importa os cadastros existentes quando a flag é ligada pela primeira vez e inclui por referência o perfil padrão de cada CLI com login feito, identificado como Padrão do sistema. Nunca copia nem move credenciais.
 - **`packages/engine/domains/accounts/readings.js`**: janelas, saldo, origem e estado de cada conta.
 - **`packages/engine/domains/accounts/ledger.js`** e **`limits.js`**: consumo registrado, saldo mínimo e tetos.
 - **`packages/engine/domains/accounts/choice.js`** e **`smart.js`**: elegibilidade, política e as três estratégias.
@@ -55,9 +55,9 @@ Cada passo é uma issue. Todo passo mantém passando os testes de R1 com a flag 
 
 **Base**
 
-1. **Flags, armazenamento e importação** (R1, R2). Declarar as flags, criar os arquivos de `accounts/` e copiar as contas atuais com ids estáveis.
+1. **Flags, armazenamento e importação** (R1, R2). Declarar as flags, criar os arquivos de `accounts/` e reutilizar os cadastros existentes com ids estáveis. Importar por referência o perfil padrão de cada CLI com login feito, identificado como Padrão do sistema.
    - Depende de: nada.
-   - Pronto quando: o serviço recusa uma revisão desatualizada, e desligar a flag deixa a lista atual intacta.
+   - Pronto quando: o serviço recusa uma revisão desatualizada, e desligar a flag deixa a lista atual intacta. Repetir a importação mantém os mesmos ids, não cria duplicata e deixa as credenciais onde estão. Uma conta de modalidade incerta fica fora da distribuição até o dono confirmar.
 2. **Conferir o que cada provedor oferece de fato** (R6, R7, R9, R12). Testar login de API, saldo, percentual usado, modalidade da conta e erro de login. Testar duas contas Claude no macOS.
    - Depende de: nada.
    - Pronto quando: `providers.md` traz o resultado por provedor, e uma modalidade que falhou no teste não é oferecida.
@@ -111,7 +111,7 @@ Cada passo é uma issue. Todo passo mantém passando os testes de R1 com a flag 
 
 15. **Uso exclusivo no serviço** (R8, R26, R27, R29, R30). Aplicar as quatro durações, a confirmação de cobranças, a recusa de mudanças e a volta às regras salvas.
     - Depende de: 6, 7 e 12.
-    - Pronto quando: termina na hora certa com o app fechado, e é recusado para API em Somente assinaturas.
+    - Pronto quando: termina na hora certa com o app fechado, e é recusado para API em Somente assinaturas. Enquanto está ativo, o serviço recusa desligar Contas v2, a partir de qualquer janela. Depois do fim, desligar é permitido, mas nunca automático.
 16. **Uso exclusivo na tela** (R8, R18, R26, R27, R28, R29). Criar o diálogo, a confirmação, a faixa nas duas abas e a Distribuição somente para leitura.
     - Depende de: 9, 11, 13 e 15.
     - Pronto quando: o diálogo lista os agentes que vão esperar, e o cartão da próxima execução some.
@@ -120,7 +120,7 @@ Cada passo é uma issue. Todo passo mantém passando os testes de R1 com a flag 
     - Pronto quando: toda ação da janela larga funciona na estreita.
 18. **Conferência completa e liberação dos controles** (R1, R2, R6). Rodar a jornada inteira, procurar uma chave de teste e incluir os controles das flags de D3.
     - Depende de: todos os outros.
-    - Pronto quando: as suítes passam com as flags desligadas e ligadas, e a documentação está atualizada.
+    - Pronto quando: as suítes passam com as flags desligadas e ligadas, e a documentação está atualizada. Durante o uso exclusivo, o controle de Contas v2 fica bloqueado em todas as janelas e diz que é preciso encerrá-lo ou aguardar a expiração. Depois, o controle é liberado e continua ligado até o dono desligar.
 
 ## Riscos
 
@@ -152,7 +152,7 @@ Cada passo é uma issue. Todo passo mantém passando os testes de R1 com a flag 
 - **As imagens de referência podem se perder**: existem só como anexos. Mitigação: versioná-las antes do passo 8.
 - **A flag é ligada antes de o trabalho terminar**. Mitigação: D3 mantém os controles fora da tela até o passo 18.
 
-Premissa: desligar Contas v2 durante o uso exclusivo volta na hora ao comportamento atual. O prazo escolhido continua correndo.
+Contas v2 não pode ser desligada durante o uso exclusivo. A tela e o serviço recusam, também a partir de outra janela, e explicam que o dono precisa encerrar o uso exclusivo ou aguardar a expiração. Quando ele termina, desligar a flag volta a ser permitido, mas Contas v2 continua ligada até o dono fazer isso.
 
 **D1. O que acontece com quem usa só o login normal do computador, sem conta cadastrada?**
 
@@ -197,20 +197,20 @@ Cada issue roda `npm test` e `npm run typecheck`. Os passos com tela também rod
 | R14 | Teste unitário: A, B pausada e C resultam em A, C, A, C; Prioridade resulta em A |
 | R15 | Teste unitário: Trabalho, com 80 por hora, vence Pessoal, com 16; sem dados, segue a Prioridade |
 | R16 | Teste unitário: 92% e 94% com a reserva ligada e desligada, e uma conta com limiar próprio |
-| R17 | Teste unitário de cada política e do exemplo A, B e C da Spec |
+| R17 | Teste unitário de cada política e do exemplo A, B e C da Spec; com a Inteligente em Assinaturas e API, uma assinatura e uma conta pré-paga empatadas em execuções em curso resultam na assinatura |
 | R18 | E2E com e sem fila; a conta muda entre a previsão e o início |
 | R19 | Teste unitário: US$ 5 bloqueia com mínimo de US$ 5; a recarga libera; saldo desconhecido bloqueia |
-| R20 | Teste unitário do dia, da segunda-feira e do dia 1 no fuso do workspace, e de valores inválidos |
-| R21 | Teste de chamada bloqueada em uma execução e em cada um dos oito arquivos de agentes; duas execuções simultâneas |
+| R20 | Teste unitário do dia, da segunda-feira e do dia 1 no fuso do workspace, e de valores inválidos; mudar um teto mantém o gasto registrado |
+| R21 | Teste de chamada bloqueada em uma execução e em cada um dos oito arquivos de agentes; duas execuções simultâneas, com duas chamadas ao mesmo tempo registradas uma vez cada, sem perda nem duplicação; o limite é conferido antes de cada chamada e, no teto, novas chamadas são bloqueadas, enquanto as já iniciadas podem terminar acima dele |
 | R22 | Execução simulada: uma conta até o limite, depois uma troca com resumo |
 | R23 | Execução simulada: o fallback vem só depois de todas as contas, com os mesmos limites |
 | R24 | Execução simulada com relógio falso: esperas de 30 minutos, 1 hora e 2 horas, depois nova conferência |
 | R25 | E2E da tela da execução antes e depois de renomear e de remover |
 | R26 | Teste unitário dos quatro fins; o primeiro é recusado sem renovação conhecida |
-| R27 | Teste do serviço: recusado sem confirmação e em Somente assinaturas; captura do texto |
+| R27 | Teste do serviço: recusado sem confirmação e em Somente assinaturas; com assinaturas disponíveis, aceito após a confirmação em API como reserva e em Assinaturas e API, com saldo mínimo, tetos e demais proteções ainda valendo; captura do texto |
 | R28 | E2E: faixa nas duas abas, Encerrar funciona, cartão da próxima execução ausente |
 | R29 | E2E com duas janelas: campos desabilitados e mudança da segunda janela recusada |
-| R30 | Execução simulada: espera no limite sem fallback; o prazo termina com o app fechado |
+| R30 | Execução simulada: espera no limite sem fallback; o prazo termina com o app fechado. Teste do serviço e E2E com duas janelas: desligar Contas v2 é recusado com o motivo durante o uso exclusivo e permitido depois que ele é encerrado ou expira, com a flag ainda ligada até o dono desligar |
 | R31 | E2E e capturas na web estreita e no desktop com menu lateral e Oráculo abertos. Conferir as ações principais abaixo de 900 px de conteúdo e ao recuperar espaço |
 
 **Capturas**

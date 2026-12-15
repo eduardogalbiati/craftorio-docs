@@ -15,7 +15,7 @@ Paths are in the Craftorio repository. Names of new files are proposals.
 **New**
 
 - **`packages/engine/domains/accounts/store.js`**: reads and writes `config.json` and `state.json`, with revision check and atomic writes.
-- **`packages/engine/domains/accounts/import.js`**: copies today's accounts when the flag is first turned on.
+- **`packages/engine/domains/accounts/import.js`**: imports existing account records when the flag is first turned on, and adds the default profile of each signed-in CLI by reference, labelled System default. It never copies or moves credentials.
 - **`packages/engine/domains/accounts/readings.js`**: windows, balance, source and state of each account.
 - **`packages/engine/domains/accounts/ledger.js`** and **`limits.js`**: recorded use, minimum balance and caps.
 - **`packages/engine/domains/accounts/choice.js`** and **`smart.js`**: eligibility, policy and the three strategies.
@@ -55,9 +55,9 @@ Each step is one issue. Every step keeps the flag-off tests of R1 passing. Befor
 
 **Base**
 
-1. **Flags, storage and import** (R1, R2). Declare the flags, create the `accounts/` files and copy today's accounts with stable ids.
+1. **Flags, storage and import** (R1, R2). Declare the flags, create the `accounts/` files and reuse existing account records with stable ids. Import the default profile of each signed-in CLI by reference, labelled System default.
    - Needs: nothing.
-   - Done when: the service refuses an outdated revision, and turning the flag off leaves today's list untouched.
+   - Done when: the service refuses an outdated revision, and turning the flag off leaves today's list untouched. Repeating the import keeps the same ids, creates no duplicate and leaves credentials where they are. An account of uncertain type stays out of distribution until the owner confirms it.
 2. **Check what each provider really offers** (R6, R7, R9, R12). Test API sign-in, balance, percentage used, account type and the sign-in error. Test two Claude accounts on macOS.
    - Needs: nothing.
    - Done when: `providers.md` has the result per provider, and a type that failed the test is not offered.
@@ -111,7 +111,7 @@ Each step is one issue. Every step keeps the flag-off tests of R1 passing. Befor
 
 15. **Exclusive use in the service** (R8, R26, R27, R29, R30). Apply the four durations, the confirmation of charges, the refusal of changes and the return to the saved rules.
     - Needs: 6, 7 and 12.
-    - Done when: it ends on time with the app closed, and is refused for API under Subscriptions only.
+    - Done when: it ends on time with the app closed, and is refused for API under Subscriptions only. While it is on, the service refuses to turn Accounts v2 off, from any window. After it ends, turning it off is allowed but never automatic.
 16. **Exclusive use on screen** (R8, R18, R26, R27, R28, R29). Build the dialog, the confirmation, the banner in both tabs and the read-only Distribution.
     - Needs: 9, 11, 13 and 15.
     - Done when: the dialog lists the agents that will wait, and the next-run card disappears.
@@ -120,7 +120,7 @@ Each step is one issue. Every step keeps the flag-off tests of R1 passing. Befor
     - Done when: every action of the wide window works in the narrow one.
 18. **Full check and release of the switches** (R1, R2, R6). Run the whole journey, search for a test key and add the flag switches of D3.
     - Needs: all the others.
-    - Done when: the suites pass with the flags off and on, and the docs are updated.
+    - Done when: the suites pass with the flags off and on, and the docs are updated. During exclusive use, the Accounts v2 switch is blocked in every window and says to end it or wait for it to expire. Afterwards the switch is released and stays on until the owner turns it off.
 
 ## Risks
 
@@ -152,7 +152,7 @@ Each step is one issue. Every step keeps the flag-off tests of R1 passing. Befor
 - **The reference images may be lost**: they exist only as attachments. Mitigation: commit them before step 8.
 - **The flag is turned on before the work is finished**. Mitigation: D3 keeps the switches off the screen until step 18.
 
-Assumption: turning Accounts v2 off during exclusive use returns to today's behaviour at once. The chosen end time keeps counting.
+Accounts v2 cannot be turned off during exclusive use. The screen and the service both refuse it, from another window too, and explain that the owner must end exclusive use or wait for it to expire. When it ends, turning the flag off is allowed again, but Accounts v2 stays on until the owner does it.
 
 **D1. What happens to people who use only the computer's normal sign-in, with no account registered?**
 
@@ -197,20 +197,20 @@ Each issue runs `npm test` and `npm run typecheck`. Steps with a screen also run
 | R14 | Unit test: A, B paused and C give A, C, A, C; Priority gives A |
 | R15 | Unit test: Trabalho at 80 per hour beats Pessoal at 16; missing data follows Priority |
 | R16 | Unit test: 92% and 94% with the reserve on and off, and an account with its own threshold |
-| R17 | Unit test of each policy and of the spec's A, B and C example |
+| R17 | Unit test of each policy and of the spec's A, B and C example; with Smart under Subscriptions and API, a subscription and a prepaid account tied on runs in progress give the subscription |
 | R18 | E2E with and without a queue; the account changes between forecast and start |
 | R19 | Unit test: US$ 5 blocks at a US$ 5 minimum; a top-up releases; an unknown balance blocks |
-| R20 | Unit test of day, Monday and day 1 in the workspace time zone, and of invalid amounts |
-| R21 | Test of a blocked call in a run and in each of the eight agent files; two concurrent runs |
+| R20 | Unit test of day, Monday and day 1 in the workspace time zone, and of invalid amounts; changing a cap keeps the recorded spending |
+| R21 | Test of a blocked call in a run and in each of the eight agent files; two concurrent runs, with two simultaneous calls each recorded once, none lost or duplicated; the limit is checked before each call, and at the cap new calls are blocked while those already started may finish above it |
 | R22 | Simulated run: one account until the limit, then a switch with a summary |
 | R23 | Simulated run: the fallback comes only after every account, under the same limits |
 | R24 | Simulated run with a fake clock: waits of 30 minutes, 1 hour and 2 hours, then a new check |
 | R25 | E2E of the run screen before and after a rename and a removal |
 | R26 | Unit test of the four ends; the first is refused with no known renewal |
-| R27 | Service test: refused without confirmation and under Subscriptions only; capture of the text |
+| R27 | Service test: refused without confirmation and under Subscriptions only; with subscriptions available, accepted after confirmation under API as reserve and under Subscriptions and API, with the minimum balance, caps and other safeguards still applied; capture of the text |
 | R28 | E2E: banner in both tabs, End works, next-run card absent |
 | R29 | E2E with two windows: fields disabled and the second window's change refused |
-| R30 | Simulated run: waits at the limit with no fallback; the period ends with the app closed |
+| R30 | Simulated run: waits at the limit with no fallback; the period ends with the app closed. Service test and E2E with two windows: turning Accounts v2 off is refused with the reason during exclusive use, and allowed after it is ended or expires, with the flag still on until the owner turns it off |
 | R31 | E2E and screenshots on narrow web and desktop with sidebar and Oracle open. Check the main actions below 900 px of content width and after restoring space |
 
 **Captures**

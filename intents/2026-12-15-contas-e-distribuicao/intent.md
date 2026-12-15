@@ -23,26 +23,55 @@ How it works today:
 
 The owner connects subscriptions and API accounts, and the factory picks an account of the agent's provider for each run. The owner chooses how it picks and when it may spend on API.
 
+**Accounts**
+
+- **One list**: every account of every provider, tied to no project. Each shows its name, logo, type, sign-in, use and how much is left of the total.
+- **Managing accounts**: the owner can rename an account, or remove it after confirming. The list keeps a stable order, and priority changes only in Distribution.
+- **Clear state**: the list tells apart a paused account, a lost sign-in, a used-up quota, a protected balance, a spending cap and an unavailable provider. An expired sign-in offers Sign in on the right profile.
+- **Pause an account**: the factory stops picking it, and runs already on it can finish. Its settings and recorded use are kept, and a quota renewal does not undo the pause.
+- **Resume an account**: only the owner does it. The app checks the sign-in, the quotas and the balance again before the account can be picked.
+
 **How it picks (strategy)**
+
+Every strategy picks only from eligible accounts: those that support the requested model, are signed in, available and not paused, and fit the quotas, the policy and the limits.
 
 - **Priority**, the default: the first available account in the owner's order.
 - **Alternating** (Beta): takes turns between the available accounts, run by run.
-- **Smart** (Beta): balances use and favours quota close to renewal. It considers the five-hour and weekly windows, the remaining capacity and the configured limits.
+- **Smart** (Beta): balances use and favours quota close to renewal. It weighs the five-hour and weekly windows together, the remaining capacity, the configured limits, the queue and the expected use when known.
+- **Smart's safeguards**: it does not sacrifice the week to use up five hours, assume a full renewal, or push API spending because a budget is about to renew. Without enough data, it follows Priority.
+- **Switching threshold**: starts at 90%, adjustable for all accounts and for each one. The first applicable window to reach it guides the distribution.
+- **Subscription reserve**: when no compatible subscription is below the threshold, use goes up to 100% only if the owner enabled the reserve (D4).
 
 **When it may use API (policy)**
 
 - **Subscriptions only**, the default on new installations: never uses API credits.
-- **API as reserve**: uses API when the compatible subscriptions run out, following the reserve settings.
+- **API as reserve**: uses API only when the usable subscriptions run out, including their reserve if the owner enabled it.
 - **Subscriptions and API**: shares the work between both from the start.
+
+**Limits per account**
+
+- **Prepaid**: shows the balance and protects a minimum. At the minimum, new calls stop until the owner tops up or changes it.
+- **Postpaid**: daily, weekly and monthly caps in US dollars, in any combination. Each expense counts in every active period, and the first cap reached blocks new calls until all of them allow it.
+- **Changing a cap**: never clears what was spent. A cap set below the current spending blocks new calls.
+- **At a limit**: only that account stops taking new calls. The factory looks for another eligible one, except under exclusive use (D1), and waits for a renewal if there is none.
+- **General budgets**: they apply together with the limits per account, for every agent, inside and outside runs.
 
 **What the owner sees**
 
-- **Limits per account**: a minimum balance for prepaid accounts; daily, weekly and monthly caps for postpaid ones.
-- **At a limit**: only that account stops taking new calls. The factory looks for another eligible one, except under exclusive use (D1), and waits for a renewal if there is none.
-- **Pause an account**: the factory stops picking it, and runs already on it can finish. Its settings and recorded use are kept, and a quota renewal does not undo the pause.
-- **Resume an account**: only the owner does it. The app checks the sign-in, the quotas and the balance again before the account can be picked.
+- **Subscription use**: the real five-hour and weekly windows, each with its own start, end, remaining quota, tokens and models ordered by use. The current week opens first. An account with no weekly limit shows only the five hours, once that is confirmed.
+- **API use**: today's tokens, dollars and share of spending per model, with the use and cap of each active period. The period with the least left in dollars comes first.
 - **Real API spending**: shown apart from the estimated value of subscriptions.
-- **The account used**: each run shows which account it ran on and why it was picked.
+- **Honest data**: official data first, then labelled estimates, then "unknown". Missing or outdated data never reads as zero or unlimited. A model's share of local tokens is not presented as provider quota, which may include use outside Craftorio.
+- **The next run**: with a queue, its model, the expected account and why, checked again at the start. With no queue, no forecast is shown.
+- **The account used**: each run shows which account it ran on, why it was picked, and any switch with its reason.
+- **No eligible account**: the reason and the next attempt. When no renewal time is known, the owner chooses a wait of 30 minutes, 1 hour or 2 hours, and the app checks again before releasing work.
+
+**Exclusive use (D1)**
+
+- **One account for the whole factory**: until its five-hour window renews, for five hours, until midnight, or until the owner ends it. Other accounts are not paused.
+- **Always visible**: Accounts and Distribution both show the account, the time left, the suspended strategy and how to leave. Use stays accessible.
+- **Distribution is read-only**: strategy, order, threshold, reserve, API policy, minimum balances and caps cannot change, even from another open window.
+- **No automatic switch**: if the account becomes unavailable, work waits. When exclusive use ends, the previous rules return and are applied to the current use.
 
 ## Affected users and systems
 

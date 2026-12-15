@@ -23,26 +23,55 @@ Como funciona hoje:
 
 O dono conecta assinaturas e contas de API, e a fábrica escolhe uma conta do provedor do agente para cada execução. O dono define como ela escolhe e quando pode gastar com API.
 
+**Contas**
+
+- **Uma só lista**: todas as contas de todos os provedores, sem vínculo com projeto. Cada uma mostra nome, logo, modalidade, login, consumo e quanto resta do total.
+- **Gerenciar contas**: o dono pode renomear uma conta, ou removê-la depois de confirmar. A lista mantém uma ordem estável, e a prioridade só muda em Distribuição.
+- **Estado claro**: a lista diferencia conta pausada, login perdido, cota esgotada, saldo protegido, teto de gasto e provedor indisponível. Um login expirado oferece Entrar no perfil correto.
+- **Pausar uma conta**: a fábrica deixa de escolhê-la, e as execuções que já estão nela podem terminar. A configuração e o consumo registrado são preservados, e a renovação da cota não desfaz a pausa.
+- **Retomar uma conta**: só o dono faz isso. O app reavalia o login, as cotas e o saldo antes que a conta possa ser escolhida.
+
 **Como ela escolhe (estratégia)**
+
+Toda estratégia escolhe só entre contas elegíveis: as que aceitam o modelo solicitado, têm login ativo, estão disponíveis e sem pausa, e respeitam as cotas, a política e os limites.
 
 - **Prioridade**, o padrão: a primeira conta disponível na ordem definida pelo dono.
 - **Alternada** (Beta): intercala as contas disponíveis a cada execução.
-- **Inteligente** (Beta): equilibra o consumo e prioriza cotas próximas da renovação. Considera as janelas de cinco horas e semanal, a capacidade restante e os limites configurados.
+- **Inteligente** (Beta): equilibra o consumo e prioriza cotas próximas da renovação. Avalia em conjunto as janelas de cinco horas e semanal, a capacidade restante, os limites configurados, a fila e o consumo previsto, quando conhecido.
+- **Proteções da Inteligente**: ela não sacrifica a semana para aproveitar cinco horas, não supõe renovação integral e não incentiva gasto de API porque um orçamento vai renovar. Sem dados suficientes, segue a Prioridade.
+- **Limiar de troca**: começa em 90%, ajustável para todas as contas e para cada uma. A primeira janela aplicável a atingi-lo orienta a distribuição.
+- **Reserva das assinaturas**: quando nenhuma assinatura compatível está abaixo do limiar, o uso vai até 100% somente se o dono tiver habilitado a reserva (D4).
 
 **Quando pode usar API (política)**
 
 - **Somente assinaturas**, o padrão de novas instalações: nunca usa créditos de API.
-- **API como reserva**: usa API quando as assinaturas compatíveis se esgotam, respeitando a configuração de reserva.
+- **API como reserva**: usa API só quando as assinaturas utilizáveis se esgotam, incluindo a reserva delas, se o dono a habilitou.
 - **Assinaturas e API**: distribui o trabalho entre ambas desde o início.
+
+**Limites por conta**
+
+- **Pré-paga**: mostra o saldo e protege um mínimo. Ao chegar ao mínimo, novas chamadas param até o dono recarregar ou ajustar o valor.
+- **Pós-paga**: tetos diário, semanal e mensal em dólares, em qualquer combinação. Cada gasto entra em todos os períodos ativos, e o primeiro teto atingido bloqueia novas chamadas até que todos permitam.
+- **Mudar um teto**: nunca zera o que foi gasto. Um teto abaixo do gasto atual bloqueia novas chamadas.
+- **No limite**: só aquela conta deixa de receber novas chamadas. A fábrica procura outra elegível, exceto no uso exclusivo (D1), e espera a renovação se não houver nenhuma.
+- **Orçamentos gerais**: valem junto com os limites por conta, para todos os agentes, dentro e fora das execuções.
 
 **O que o dono vê**
 
-- **Limites por conta**: saldo mínimo nas contas pré-pagas; tetos diário, semanal e mensal nas pós-pagas.
-- **No limite**: só aquela conta deixa de receber novas chamadas. A fábrica procura outra elegível, exceto no uso exclusivo (D1), e espera a renovação se não houver nenhuma.
-- **Pausar uma conta**: a fábrica deixa de escolhê-la, e as execuções que já estão nela podem terminar. A configuração e o consumo registrado são preservados, e a renovação da cota não desfaz a pausa.
-- **Retomar uma conta**: só o dono faz isso. O app reavalia o login, as cotas e o saldo antes que a conta possa ser escolhida.
+- **Consumo das assinaturas**: as janelas reais de cinco horas e semanal, cada uma com início, fim, cota restante, tokens e modelos em ordem de consumo. A semana vigente abre primeiro. Uma conta sem limite semanal mostra só as cinco horas, quando isso estiver confirmado.
+- **Consumo de API**: tokens, dólares e participação no gasto de hoje por modelo, com o uso e o teto de cada período ativo. O período com menor margem em dólares vem primeiro.
 - **Gasto real com API**: mostrado separado do valor estimado das assinaturas.
-- **Conta usada**: cada execução mostra em qual conta rodou e por que ela foi escolhida.
+- **Dados honestos**: primeiro os oficiais, depois estimativas identificadas, depois "desconhecido". Dado ausente ou desatualizado nunca aparece como zero nem ilimitado. A participação de um modelo nos tokens locais não é apresentada como cota do provedor, que pode incluir uso fora do Craftório.
+- **Próxima execução**: com fila, o modelo, a conta prevista e o motivo, conferidos de novo no início. Sem fila, nenhuma previsão é mostrada.
+- **Conta usada**: cada execução mostra em qual conta rodou, por que ela foi escolhida e cada troca com seu motivo.
+- **Sem conta elegível**: o motivo e a próxima tentativa. Quando não há horário de renovação conhecido, o dono escolhe uma espera de 30 minutos, 1 hora ou 2 horas, e o app consulta de novo antes de liberar o trabalho.
+
+**Uso exclusivo (D1)**
+
+- **Uma conta para toda a fábrica**: até a renovação da janela de cinco horas, por cinco horas corridas, até a meia-noite ou até o dono encerrar. As outras contas não são pausadas.
+- **Sempre visível**: Contas e Distribuição mostram a conta, o prazo, a estratégia suspensa e como sair. O consumo continua acessível.
+- **Distribuição somente para leitura**: estratégia, ordem, limiar, reserva, política de API, saldos mínimos e tetos não podem mudar, nem por outra janela aberta.
+- **Sem troca automática**: se a conta ficar indisponível, o trabalho aguarda. Ao encerrar, as regras anteriores voltam e são aplicadas ao consumo atual.
 
 ## Usuários e sistemas afetados
 

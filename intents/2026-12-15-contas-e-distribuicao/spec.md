@@ -237,6 +237,7 @@ The numbers below belong to this spec. Decisions of the intent are cited as "int
 **Recommended:** Threshold from 50% to 95%, in steps of 5. Minimum balance: any amount from zero, entered by the owner. The references show only 90% and US$ 5.
 
 - Alternatives: any whole percentage from 1 to 99; a short fixed list for both
+**Chosen:** The switching threshold defaults to 90% and can be set from 50% to 95% in increments of 5 percentage points. The owner can enter any minimum balance in US dollars from zero upward.
 
 **D11. How does the owner change the Priority order, and for which accounts?**
 

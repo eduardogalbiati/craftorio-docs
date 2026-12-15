@@ -237,6 +237,7 @@ Os números abaixo são desta especificação. As decisões da intenção são c
 **Recomendado:** Limiar de 50% a 95%, de 5 em 5. Saldo mínimo: qualquer valor a partir de zero, digitado pelo dono. As referências mostram só 90% e US$ 5.
 
 - Alternativas: qualquer percentual inteiro de 1 a 99; uma lista curta e fixa para os dois
+**Escolhido:** O limiar de troca é de 90% por padrão e pode ser ajustado de 50% a 95%, em intervalos de 5 pontos percentuais. O dono pode digitar qualquer saldo mínimo em dólares a partir de zero.
 
 **D11. Como o dono muda a ordem da Prioridade, e para quais contas?**
 

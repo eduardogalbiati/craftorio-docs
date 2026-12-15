@@ -39,6 +39,8 @@ O dono conecta assinaturas e contas de API, e a fábrica escolhe uma conta do pr
 
 - **Limites por conta**: saldo mínimo nas contas pré-pagas; tetos diário, semanal e mensal nas pós-pagas.
 - **No limite**: só aquela conta deixa de receber novas chamadas. A fábrica procura outra elegível, exceto no uso exclusivo (D1), e espera a renovação se não houver nenhuma.
+- **Pausar uma conta**: a fábrica deixa de escolhê-la, e as execuções que já estão nela podem terminar. A configuração e o consumo registrado são preservados, e a renovação da cota não desfaz a pausa.
+- **Retomar uma conta**: só o dono faz isso. O app reavalia o login, as cotas e o saldo antes que a conta possa ser escolhida.
 - **Gasto real com API**: mostrado separado do valor estimado das assinaturas.
 - **Conta usada**: cada execução mostra em qual conta rodou e por que ela foi escolhida.
 

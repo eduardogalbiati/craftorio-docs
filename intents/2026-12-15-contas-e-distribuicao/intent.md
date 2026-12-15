@@ -39,6 +39,8 @@ The owner connects subscriptions and API accounts, and the factory picks an acco
 
 - **Limits per account**: a minimum balance for prepaid accounts; daily, weekly and monthly caps for postpaid ones.
 - **At a limit**: only that account stops taking new calls. The factory looks for another eligible one, except under exclusive use (D1), and waits for a renewal if there is none.
+- **Pause an account**: the factory stops picking it, and runs already on it can finish. Its settings and recorded use are kept, and a quota renewal does not undo the pause.
+- **Resume an account**: only the owner does it. The app checks the sign-in, the quotas and the balance again before the account can be picked.
 - **Real API spending**: shown apart from the estimated value of subscriptions.
 - **The account used**: each run shows which account it ran on and why it was picked.
 

@@ -94,6 +94,7 @@ Não verificado: se cada provedor permite que o app leia o saldo pré-pago. As a
 **Recomendado:** Uma lista ordenada das contas de API permitidas como reserva, vazia até o dono preencher. Elas entram assim que as assinaturas compatíveis se esgotam, o que evita a parada sem gasto inesperado.
 
 - Alternativas: esperar também um tempo definido pela renovação antes de usar API; perguntar ao dono a cada vez antes de usar API
+**Escolhido:** Nenhuma conta terá classificação individual de Principal ou Reserva. A reserva das assinaturas corresponde à capacidade restante após o limiar de troca, definido inicialmente em 90%. O usuário poderá permitir que essa capacidade seja consumida até 100% quando todas as assinaturas compatíveis atingirem o limiar. A utilização de API como reserva será determinada pela política global de distribuição, respeitando os limites financeiros individuais.
 
 **D5. Por quanto tempo uma execução fica na conta que recebeu?**
 

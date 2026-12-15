@@ -94,6 +94,7 @@ Not verified: whether each provider lets the app read a prepaid balance. Subscri
 **Recommended:** An ordered list of the API accounts allowed as reserve, empty until the owner fills it. They come in as soon as the compatible subscriptions run out, which avoids a stop without surprise spending.
 
 - Alternatives: also wait a set time for a renewal before using API; ask the owner each time before using API
+**Chosen:** No account will be individually classified as Primary or Reserve. Subscription reserve means the capacity remaining after the switching threshold, initially set at 90%. The user may allow usage up to 100% when all compatible subscriptions reach the threshold. The global distribution policy determines whether to use API accounts as a fallback, respecting each account's financial limits.
 
 **D5. How long does a run stay on the account it was given?**
 

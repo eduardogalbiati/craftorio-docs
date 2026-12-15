@@ -108,6 +108,7 @@ Not verified: whether each provider lets the app read a prepaid balance. Subscri
 **Recommended:** Yes, as the last resort, after every eligible account of the same provider. The owner wrote that list, so the factory is not changing provider on its own.
 
 - Alternatives: turn them off while automatic choice is on; ask the owner before each change of provider
+**Chosen:** Automatic distribution stays within the same provider. Only after all eligible accounts of that provider are exhausted may Craftorio switch providers, and only through a fallback explicitly configured by the user.
 
 **D7. Does Grok take part in this first version?**
 

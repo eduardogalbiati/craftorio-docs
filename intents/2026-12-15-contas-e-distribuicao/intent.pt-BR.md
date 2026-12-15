@@ -108,6 +108,7 @@ Não verificado: se cada provedor permite que o app leia o saldo pré-pago. As a
 **Recomendado:** Sim, como último recurso, depois de todas as contas elegíveis do mesmo provedor. Foi o dono quem escreveu essa lista, então a fábrica não está trocando de provedor por conta própria.
 
 - Alternativas: desligá-los enquanto a escolha automática estiver ativa; perguntar ao dono antes de cada troca de provedor
+**Escolhido:** A distribuição automática ocorre entre contas do mesmo provedor. Somente após esgotar todas as contas elegíveis desse provedor, o Craftório poderá trocar de provedor por meio de um fallback explicitamente configurado pelo usuário.
 
 **D7. O Grok participa desta primeira versão?**
 

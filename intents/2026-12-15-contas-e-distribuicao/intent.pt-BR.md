@@ -80,6 +80,7 @@ Não verificado: se cada provedor permite que o app leia o saldo pré-pago. As a
 **Recomendado:** Manter o comportamento de hoje até o dono escolher uma política, e perguntar uma vez depois da atualização. Mudar para Somente assinaturas sem perguntar poderia parar uma instalação que já depende de API.
 
 - Alternativas: mudar todos para Somente assinaturas; mudar só quem não tem conta de API
+**Escolhido:** A nova gestão de contas e distribuição será desenvolvida como um módulo independente, Contas v2, protegido por uma feature flag. Com a flag desabilitada, o Craftório manterá integralmente o comportamento atual. Com ela habilitada, o novo módulo estará disponível para uso e validação. Flags separadas controlarão a disponibilidade das estratégias Alternada e Inteligente. A migração definitiva será definida após a estabilização do módulo.
 
 **D3. O que acontece quando o app não consegue ler a cota ou o saldo restante de uma conta?**
 

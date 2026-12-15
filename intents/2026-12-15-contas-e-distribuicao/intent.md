@@ -80,6 +80,7 @@ Not verified: whether each provider lets the app read a prepaid balance. Subscri
 **Recommended:** Keep today's behaviour until the owner chooses a policy, and ask once after the update. Switching to Subscriptions only without asking could stop a setup that already relies on API.
 
 - Alternatives: switch everyone to Subscriptions only; switch only those with no API account
+**Chosen:** Build Accounts v2 as a separate module behind a feature flag. With the flag off, Craftorio retains all current behavior. With it on, the new account management and distribution features are available for use and validation. Separate feature flags control the availability of the Alternating and Intelligent strategies. Decide on the permanent migration only after the module has stabilized.
 
 **D3. What happens when the app cannot read an account's remaining quota or balance?**
 

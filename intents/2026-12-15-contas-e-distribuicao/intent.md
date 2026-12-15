@@ -87,6 +87,7 @@ Not verified: whether each provider lets the app read a prepaid balance. Subscri
 **Recommended:** Estimate it from the use recorded on this computer and label it as an estimate. For prepaid accounts, the owner enters the balance and the app subtracts what it spends. With no data at all, Smart follows the Priority order.
 
 - Alternatives: leave accounts that cannot be read out of Smart; offer Smart only for providers that report their quota
+**Chosen:** Prioritize official provider data. When unavailable, show a clearly labeled estimate based on usage recorded by Craftorio. When there is insufficient data, indicate that usage is unknown. The Intelligent strategy may fall back to Priority while preserving financial safeguards.
 
 **D4. What do the reserve settings contain?**
 

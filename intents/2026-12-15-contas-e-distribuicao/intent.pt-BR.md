@@ -87,6 +87,7 @@ Não verificado: se cada provedor permite que o app leia o saldo pré-pago. As a
 **Recomendado:** Estimar pelo uso registrado neste computador e identificar o valor como estimativa. Nas contas pré-pagas, o dono informa o saldo e o app desconta o que gastar. Sem nenhum dado, a Inteligente segue a ordem da Prioridade.
 
 - Alternativas: deixar fora da Inteligente as contas que não podem ser lidas; oferecer a Inteligente só para provedores que informam a cota
+**Escolhido:** Priorizar os dados oficiais do provedor. Quando indisponíveis, apresentar uma estimativa claramente identificada, baseada no consumo registrado pelo Craftório. Quando não houver dados suficientes, indicar consumo desconhecido. A estratégia Inteligente poderá recorrer à Prioridade, preservando as proteções financeiras.
 
 **D4. O que entra na configuração de reserva?**
 

@@ -160,3 +160,4 @@ Not verified: whether each provider lets the app read a prepaid balance. Subscri
 **Recommended:** Only when no subscription of the same provider is usable, including its reserve if enabled, and after the owner confirms the API spending. The confirmation says that this spending continues even if a subscription renews before exclusive use ends. The minimum balance and the caps still apply, and work waits when one is reached.
 
 - Alternatives: allow it at any time, with the same confirmation and limits; never allow it under this policy, so the owner must first change to Subscriptions and API
+**Chosen:** Under API as reserve, the owner may activate exclusive use of an API account at any time after explicitly confirming the charges. The confirmation explains that API charges may continue even when subscriptions are available or renew during exclusive use. The minimum balance and spending caps remain in force.

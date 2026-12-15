@@ -160,3 +160,4 @@ Não verificado: se cada provedor permite que o app leia o saldo pré-pago. As a
 **Recomendado:** Só quando nenhuma assinatura do mesmo provedor puder ser usada, incluindo a reserva dela, se habilitada, e depois que o dono confirmar o gasto com API. A confirmação avisa que esse gasto continua mesmo se uma assinatura renovar antes do fim do uso exclusivo. O saldo mínimo e os tetos continuam valendo, e o trabalho espera quando um deles é atingido.
 
 - Alternativas: permitir a qualquer momento, com a mesma confirmação e os mesmos limites; nunca permitir nesta política, e o dono precisa antes mudar para Assinaturas e API
+**Escolhido:** Na política API como reserva, o dono pode ativar o uso exclusivo de uma conta de API a qualquer momento, após confirmar expressamente o gasto. A confirmação avisa que a cobrança pode continuar mesmo com assinaturas disponíveis ou renovadas durante o uso exclusivo. O saldo mínimo e os tetos de gasto continuam valendo.

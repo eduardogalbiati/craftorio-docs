@@ -173,6 +173,7 @@ Assumption: turning Accounts v2 off during exclusive use returns to today's beha
 **Recommended:** In Settings › Execution, with switches that appear only in step 18. Until then, the flags are set in `settings.json`, so nobody turns on unfinished work by accident.
 
 - Alternatives: show the switches from step 1 with a warning; keep the flags only in `settings.json`
+**Chosen:** In step 18, add the Experimental features section to Settings. Until then, configure the flags only in `settings.json`. Accounts v2, Alternating and Smart are all off by default. While Accounts v2 is off, disable the Alternating and Smart controls.
 
 ## Proof
 

@@ -173,6 +173,7 @@ Premissa: desligar Contas v2 durante o uso exclusivo volta na hora ao comportame
 **Recomendado:** Em Configurações › Execução, com controles que só aparecem no passo 18. Até lá, as flags são definidas em `settings.json`, para ninguém ligar por acidente um trabalho inacabado.
 
 - Alternativas: mostrar os controles desde o passo 1 com um aviso; manter as flags só em `settings.json`
+**Escolhido:** No passo 18, disponibilizar a seção Funcionalidades experimentais em Configurações. Até lá, configurar as flags apenas em `settings.json`. Contas v2, Alternada e Inteligente começam desligadas. Enquanto Contas v2 estiver desligada, manter os controles de Alternada e Inteligente bloqueados.
 
 ## Prova
 

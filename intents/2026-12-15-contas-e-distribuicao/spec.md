@@ -201,6 +201,7 @@ The numbers below belong to this spec. Decisions of the intent are cited as "int
 **Recommended:** Under Subscriptions and API, alternate runs between the two groups. Inside each group, pick the best subscription by the Smart rule, or the API account with the largest share of its limit free. This spends on API from the start, as the policy says.
 
 - Alternatives: prefer subscriptions and use API only when they are falling behind the queue; let the owner set a percentage for API
+**Chosen:** With the Intelligent strategy and the Subscriptions and API policy, all eligible accounts participate from the start. The strategy prioritizes subscription usage, considering capacity, renewal times and queue demand, and uses API accounts when doing so improves factory throughput. There is no mandatory alternation or fixed percentage between the groups.
 
 **D6. Can an API account be used when the cost of a model is unknown?**
 

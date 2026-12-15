@@ -201,6 +201,7 @@ Os números abaixo são desta especificação. As decisões da intenção são c
 **Recomendado:** Em Assinaturas e API, alternar as execuções entre os dois grupos. Dentro de cada grupo, escolher a melhor assinatura pela regra da Inteligente, ou a conta de API com a maior parte do limite livre. Isso gasta com API desde o início, como a política prevê.
 
 - Alternativas: preferir assinaturas e usar API só quando elas não derem conta da fila; deixar o dono definir um percentual para API
+**Escolhido:** Na estratégia Inteligente com a política Assinaturas e API, todas as contas elegíveis participam desde o início. A estratégia prioriza o aproveitamento das assinaturas, considerando capacidade, renovação e demanda da fila, utilizando API quando houver benefício para a vazão da fábrica. Não existe alternância obrigatória nem percentual fixo entre os grupos.
 
 **D6. Uma conta de API pode ser usada quando o custo de um modelo é desconhecido?**
 

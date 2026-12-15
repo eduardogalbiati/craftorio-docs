@@ -1,9 +1,10 @@
 ---
 item: 2026-12-15-contas-e-distribuicao
 stage: spec
-status: draft
+status: signed off
 date: 2026-12-15
 translation: spec.pt-BR.md
+approver: Eduardo Galbiati
 ---
 
 # Spec: Contas e distribuição de execuções

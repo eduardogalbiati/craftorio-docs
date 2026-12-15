@@ -160,6 +160,7 @@ Assumption: turning Accounts v2 off during exclusive use returns to today's beha
 **Recommended:** The import adds one account for each signed-in CLI, using its default folder as today. Otherwise the new list would start empty and no run could start. Its type follows spec D12.
 
 - Alternatives: start with an empty list and ask the owner to add each account; keep using the normal sign-in outside the list, with no limits
+**Chosen:** When Accounts v2 is enabled, automatically import each signed-in CLI using its default folder. Reuse existing accounts without duplicates. Never copy or move credentials. Label these accounts “System default”. Detect the provider and account type automatically from reliable data. If the type is unclear, keep the account visible and out of distribution until the owner confirms subscription or API, as required by Spec D12.
 
 **D2. How does the desktop app reach the narrow layout, if its window cannot go below 1100 px?**
 

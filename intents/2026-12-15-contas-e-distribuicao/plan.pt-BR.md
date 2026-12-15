@@ -160,6 +160,7 @@ Premissa: desligar Contas v2 durante o uso exclusivo volta na hora ao comportame
 **Recomendado:** A importação cria uma conta para cada CLI com login feito, usando a pasta padrão como hoje. Sem isso, a lista nova nasceria vazia e nenhuma execução poderia começar. A modalidade segue D12 da Spec.
 
 - Alternativas: começar com a lista vazia e pedir que o dono adicione cada conta; continuar usando o login normal fora da lista, sem limites
+**Escolhido:** Ao ativar Contas v2, importar automaticamente cada CLI autenticado usando a pasta padrão. Reutilizar contas existentes sem duplicá-las. Não copiar nem mover credenciais. Identificar essas contas como “Padrão do sistema”. Detectar o provedor e a modalidade automaticamente com dados confiáveis. Em caso de dúvida sobre a modalidade, manter a conta visível e fora da distribuição até o dono confirmar se é assinatura ou API, conforme D12 da Spec.
 
 **D2. Como o app de desktop chega ao layout estreito, se a janela não fica menor que 1100 px?**
 

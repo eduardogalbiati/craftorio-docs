@@ -73,6 +73,7 @@ Not verified: whether each provider lets the app read a prepaid balance. Subscri
 **Recommended:** The owner ties an agent or a run to one account. At that account's limit the work waits and never moves to another, because the owner chose the account on purpose.
 
 - Alternatives: the account is reserved for one project; the account is used by one run at a time
+**Chosen:** The owner can temporarily select one account for the entire factory. Automatic distribution is suspended and its settings are read-only until the current five-hour window resets, five hours have elapsed, midnight arrives, or the owner ends exclusive use manually, depending on the selected duration. If the account reaches a limit, work waits. The saved distribution settings are restored when exclusive use ends.
 
 **D2. Which policy applies to people who already use Craftorio?**
 

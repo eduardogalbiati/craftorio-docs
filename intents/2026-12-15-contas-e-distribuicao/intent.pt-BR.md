@@ -73,6 +73,7 @@ Não verificado: se cada provedor permite que o app leia o saldo pré-pago. As a
 **Recomendado:** O dono vincula um agente ou uma execução a uma conta. No limite dessa conta o trabalho espera e nunca passa para outra, porque o dono a escolheu de propósito.
 
 - Alternativas: a conta fica reservada para um projeto; a conta é usada por uma execução de cada vez
+**Escolhido:** O dono pode definir temporariamente uma única conta para toda a fábrica. A distribuição automática fica suspensa e sua configuração fica somente para leitura até a renovação da janela de cinco horas, por cinco horas corridas, até a meia-noite ou até o dono encerrar o uso exclusivo, conforme a duração escolhida. Se a conta atingir um limite, o trabalho aguarda. Ao encerrar o uso exclusivo, a configuração anterior é restaurada.
 
 **D2. Qual política vale para quem já usa o Craftório?**
 

@@ -1,9 +1,10 @@
 ---
 item: 2026-12-15-contas-e-distribuicao
 stage: intent
-status: draft
+status: accepted
 date: 2026-12-15
 source: intent.md
+approver: Eduardo Galbiati
 ---
 
 # Intenção: Contas e distribuição de execuções

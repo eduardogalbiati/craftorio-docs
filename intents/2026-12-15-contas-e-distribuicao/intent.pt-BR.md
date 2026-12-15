@@ -101,6 +101,7 @@ Não verificado: se cada provedor permite que o app leia o saldo pré-pago. As a
 **Recomendado:** Durante toda a execução, uma conta por provedor, com troca só no limite. Assim o gasto fica fácil de acompanhar. Fora de uma execução, a escolha é feita a cada nova conversa.
 
 - Alternativas: escolher de novo a cada sessão de agente; escolher de novo a cada etapa
+**Escolhido:** Manter uma conta por provedor durante toda a execução. Trocar somente quando a conta atingir o limite. Se a conta se esgotar durante uma sessão, preservar o contexto por meio de um resumo e continuar em outra conta elegível, respeitando a política de distribuição. Fora de uma execução, escolher a conta a cada nova conversa.
 
 **D6. Os fallbacks para outro provedor que o dono já configurou continuam valendo?**
 

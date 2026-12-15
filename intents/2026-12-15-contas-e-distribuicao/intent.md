@@ -101,6 +101,7 @@ Not verified: whether each provider lets the app read a prepaid balance. Subscri
 **Recommended:** For the whole run, one account per provider, changing only at a limit. This keeps the spending easy to follow. Outside a run, the choice is made for each new conversation.
 
 - Alternatives: choose again for each agent session; choose again for each step
+**Chosen:** Keep one account per provider throughout the run. Switch only when the account reaches its limit. If the account is exhausted mid-session, preserve context through a summary and continue on another eligible account under the distribution policy. Outside a run, choose an account for each new conversation.
 
 **D6. Do the fallbacks to another provider that the owner already configured still apply?**
 

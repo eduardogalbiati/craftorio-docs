@@ -153,6 +153,7 @@ Not verified: whether each provider lets the app read a prepaid balance. Subscri
 **Recommended:** Treat the threshold as the account's limit. No new run starts on it, and a call in progress finishes. Before its next call, the run moves to another eligible account with a summary (D5), or waits if there is none.
 
 - Alternatives: block only new runs and let the current one continue on the account up to 100%; let the current run finish its step on the account, then switch or wait
+**Chosen:** Treat the threshold as the account's limit. No new run starts on it, and a call in progress finishes. Before its next call, the run moves to another eligible account with a summary (D5), or waits if there is none
 
 **D9. Under API as reserve, when can the owner turn on exclusive use of an API account?**
 

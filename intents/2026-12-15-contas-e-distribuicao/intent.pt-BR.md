@@ -153,6 +153,7 @@ Não verificado: se cada provedor permite que o app leia o saldo pré-pago. As a
 **Recomendado:** Tratar o limiar como o limite da conta. Nenhuma execução nova começa nela, e a chamada em curso termina. Antes da próxima chamada, a execução passa para outra conta elegível com um resumo (D5), ou espera se não houver nenhuma.
 
 - Alternativas: bloquear só novas execuções e deixar a atual continuar na conta até 100%; deixar a execução atual terminar a etapa na conta e depois trocar ou esperar
+**Escolhido:** Tratar o limiar como o limite da conta. Nenhuma execução nova começa nela, e a chamada em curso termina. Antes da próxima chamada, a execução passa para outra conta elegível com um resumo (D5), ou espera se não houver nenhuma
 
 **D9. Com a política API como reserva, quando o dono pode ativar o uso exclusivo de uma conta de API?**
 

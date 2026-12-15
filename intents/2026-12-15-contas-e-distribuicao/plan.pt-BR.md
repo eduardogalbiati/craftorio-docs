@@ -46,7 +46,6 @@ Os caminhos são do repositório do Craftório. Os nomes dos arquivos novos são
 - **`apps/desktop/renderer/index.html`** e **`apps/web/renderer/index.html`**: carregam as telas novas.
 - **`fronts/build/views/run/run-activity-model.js`**, **`run-overview.js`** e **`views/runchat/run-chat-model.js`**: a conta usada, o motivo e cada troca.
 - **`packages/shared/i18n/en.json`** e **`pt-BR.json`**: todos os textos novos.
-- **`apps/desktop/host/main.js`**: a largura mínima da janela, se D2 for aceita.
 - **`scripts/screenshot/views/settings.js`**: contas de exemplo para as capturas.
 - **`docs/agents/engine/providers.md`** e **`gates-and-run-end.md`**: as novas regras de escolha e de espera.
 
@@ -116,7 +115,7 @@ Cada passo é uma issue. Todo passo mantém passando os testes de R1 com a flag 
 16. **Uso exclusivo na tela** (R8, R18, R26, R27, R28, R29). Criar o diálogo, a confirmação, a faixa nas duas abas e a Distribuição somente para leitura.
     - Depende de: 9, 11, 13 e 15.
     - Pronto quando: o diálogo lista os agentes que vão esperar, e o cartão da próxima execução some.
-17. **Janela estreita** (R31). Empilhar os cartões das contas e levar três abas para Mais.
+17. **Janela estreita** (R31). Empilhar os cartões das contas e levar três abas para Mais. Usar a largura do conteúdo conforme D2.
     - Depende de: 10, 11 e 16.
     - Pronto quando: toda ação da janela larga funciona na estreita.
 18. **Conferência completa e liberação dos controles** (R1, R2, R6). Rodar a jornada inteira, procurar uma chave de teste e incluir os controles das flags de D3.
@@ -167,6 +166,7 @@ Premissa: desligar Contas v2 durante o uso exclusivo volta na hora ao comportame
 **Recomendado:** Com Contas v2 ligada, baixar o mínimo para 720 px e usar o layout empilhado quando a página tiver menos de 900 px. Com a flag desligada, continua em 1100 px. As outras telas não foram conferidas em 720 px, então o passo 17 as confere.
 
 - Alternativas: manter 1100 px e oferecer o layout estreito só no app web; baixar o mínimo para todos, o que muda o comportamento atual
+**Escolhido:** Manter a largura mínima do desktop em 1100 px, independentemente de Contas v2. Na web e no desktop, empilhar os cartões quando a área disponível para Contas tiver menos de 900 px, inclusive quando o menu lateral e o Oráculo reduzirem esse espaço. Tratar qualquer redução da largura mínima global em uma iniciativa separada.
 
 **D3. Onde o dono liga as três flags?**
 
@@ -210,7 +210,7 @@ Cada issue roda `npm test` e `npm run typecheck`. Os passos com tela também rod
 | R28 | E2E: faixa nas duas abas, Encerrar funciona, cartão da próxima execução ausente |
 | R29 | E2E com duas janelas: campos desabilitados e mudança da segunda janela recusada |
 | R30 | Execução simulada: espera no limite sem fallback; o prazo termina com o app fechado |
-| R31 | E2E e capturas na largura estreita de D2, repetindo as ações principais |
+| R31 | E2E e capturas na web estreita e no desktop com menu lateral e Oráculo abertos. Conferir as ações principais abaixo de 900 px de conteúdo e ao recuperar espaço |
 
 **Capturas**
 

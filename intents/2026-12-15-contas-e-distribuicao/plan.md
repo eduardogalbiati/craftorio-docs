@@ -46,7 +46,6 @@ Paths are in the Craftorio repository. Names of new files are proposals.
 - **`apps/desktop/renderer/index.html`** and **`apps/web/renderer/index.html`**: load the new views.
 - **`fronts/build/views/run/run-activity-model.js`**, **`run-overview.js`** and **`views/runchat/run-chat-model.js`**: the account used, why, and each switch.
 - **`packages/shared/i18n/en.json`** and **`pt-BR.json`**: every new text.
-- **`apps/desktop/host/main.js`**: the minimum window width, if D2 is accepted.
 - **`scripts/screenshot/views/settings.js`**: sample accounts for the captures.
 - **`docs/agents/engine/providers.md`** and **`gates-and-run-end.md`**: the new choice and wait rules.
 
@@ -116,7 +115,7 @@ Each step is one issue. Every step keeps the flag-off tests of R1 passing. Befor
 16. **Exclusive use on screen** (R8, R18, R26, R27, R28, R29). Build the dialog, the confirmation, the banner in both tabs and the read-only Distribution.
     - Needs: 9, 11, 13 and 15.
     - Done when: the dialog lists the agents that will wait, and the next-run card disappears.
-17. **Narrow window** (R31). Stack the account cards and move three tabs under More.
+17. **Narrow window** (R31). Stack the account cards and move three tabs under More. Use the content width as specified in D2.
     - Needs: 10, 11 and 16.
     - Done when: every action of the wide window works in the narrow one.
 18. **Full check and release of the switches** (R1, R2, R6). Run the whole journey, search for a test key and add the flag switches of D3.
@@ -167,6 +166,7 @@ Assumption: turning Accounts v2 off during exclusive use returns to today's beha
 **Recommended:** With Accounts v2 on, lower the minimum to 720 px, and use the stacked layout when the page is under 900 px. With the flag off, it stays at 1100 px. Other screens were not checked at 720 px, so step 17 checks them.
 
 - Alternatives: keep 1100 px and offer the narrow layout only in the web app; lower the minimum for everyone, which changes today's behaviour
+**Chosen:** Keep the desktop minimum width at 1100 px regardless of Accounts v2. On web and desktop, stack the cards when the space available to Accounts is below 900 px, including when the sidebar and Oracle reduce it. Handle any reduction of the global minimum width separately.
 
 **D3. Where does the owner turn the three flags on?**
 
@@ -210,7 +210,7 @@ Each issue runs `npm test` and `npm run typecheck`. Steps with a screen also run
 | R28 | E2E: banner in both tabs, End works, next-run card absent |
 | R29 | E2E with two windows: fields disabled and the second window's change refused |
 | R30 | Simulated run: waits at the limit with no fallback; the period ends with the app closed |
-| R31 | E2E and captures at the narrow width of D2, repeating the main actions |
+| R31 | E2E and screenshots on narrow web and desktop with sidebar and Oracle open. Check the main actions below 900 px of content width and after restoring space |
 
 **Captures**
 

@@ -1,9 +1,10 @@
 ---
 item: 2026-12-15-contas-e-distribuicao
 stage: plan
-status: draft
+status: accepted
 date: 2026-12-15
 translation: plan.pt-BR.md
+approver: Eduardo Galbiati
 ---
 
 # Plan: Contas e distribuição de execuções

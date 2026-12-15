@@ -230,6 +230,7 @@ Os números abaixo são desta especificação. As decisões da intenção são c
 **Recomendado:** Com uma ação Atualizar saldo na conta expandida, disponível também durante o uso exclusivo. Ela muda o saldo registrado, não o mínimo protegido. Depois disso, o app desconta cada chamada e identifica o resultado como estimativa.
 
 - Alternativas: colocar a ação no menu da conta; aceitar só provedores que informam o saldo
+**Escolhido:** Quando o provedor não informar o saldo pré-pago, exibir a ação Atualizar saldo na conta expandida, inclusive durante o uso exclusivo. A ação altera apenas o saldo registrado. O saldo mínimo protegido continua bloqueado durante o uso exclusivo. Descontar o custo de cada chamada seguinte e identificar o saldo resultante como estimado.
 
 **D10. Quais valores o dono pode escolher para o limiar e para o saldo mínimo?**
 

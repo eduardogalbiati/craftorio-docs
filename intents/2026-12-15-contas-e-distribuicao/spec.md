@@ -230,6 +230,7 @@ The numbers below belong to this spec. Decisions of the intent are cited as "int
 **Recommended:** With an Update balance action in the expanded account, available during exclusive use too. It changes the recorded balance, not the protected minimum. The app then subtracts each call and labels the result as an estimate.
 
 - Alternatives: place it in the account menu; accept only providers that report the balance
+**Chosen:** When the provider does not report a prepaid balance, show Update balance in the expanded account, including during exclusive use. The action updates only the recorded balance. The protected minimum remains locked during exclusive use. Deduct the cost of each subsequent call and label the resulting balance as an estimate.
 
 **D10. Which values can the owner choose for the threshold and the minimum balance?**
 

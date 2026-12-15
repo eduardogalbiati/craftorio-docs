@@ -244,6 +244,7 @@ Os números abaixo são desta especificação. As decisões da intenção são c
 **Recomendado:** Arrastando as linhas em Limites por conta, com Mover para cima e Mover para baixo pelo teclado. A lista mostra todas as contas, inclusive pausadas e expiradas, para que a ordem e os limites delas possam ser preparados. A referência omite essas contas.
 
 - Alternativas: uma janela separada para ordenar; listar só as contas que podem ser usadas agora
+**Escolhido:** Na aba Distribuição, permitir reordenar somente com a estratégia Prioridade selecionada e o uso exclusivo inativo. Em Limites por conta, o dono pode arrastar e soltar as linhas ou usar Mover para cima e Mover para baixo pelo teclado. Mostrar todas as contas, inclusive as pausadas e as com login expirado, para configurar a prioridade e os limites sem torná-las elegíveis. Preservar a ordem da lista na aba Contas.
 
 **D12. Como as contas já cadastradas recebem a modalidade quando a flag é ligada?**
 

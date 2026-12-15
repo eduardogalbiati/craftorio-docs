@@ -244,6 +244,7 @@ The numbers below belong to this spec. Decisions of the intent are cited as "int
 **Recommended:** By dragging the rows under Limits per account, with Move up and Move down for the keyboard. The list shows every account, including paused and expired ones, so their order and limits can be prepared. The reference omits those.
 
 - Alternatives: a separate ordering dialog; list only the accounts that can be used now
+**Chosen:** In Distribution, allow reordering only when Priority is selected and exclusive use is inactive. In Limits per account, let the owner drag and drop rows or use Move up and Move down with the keyboard. Show all accounts, including paused accounts and those with expired sign-ins, so the owner can prepare their priority and limits without making them eligible. Keep the Accounts list order unchanged.
 
 **D12. How do accounts already registered get their type when the flag is turned on?**
 

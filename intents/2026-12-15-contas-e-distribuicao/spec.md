@@ -251,6 +251,7 @@ The numbers below belong to this spec. Decisions of the intent are cited as "int
 **Recommended:** The owner confirms Subscription or API for each one. An unconfirmed account is listed but not picked, which avoids unexpected charges.
 
 - Alternatives: treat all as subscriptions; detect the type and ask only when unsure
+**Chosen:** When Accounts v2 is enabled, automatically identify each existing account as a subscription or API account only if the provider supplies reliable evidence of its type. Ask the owner to confirm only when the type is uncertain. Keep unconfirmed accounts visible but exclude them from distribution until confirmed to prevent unintended API charges.
 
 **D13. Can an API account have exclusive use under the other two policies?**
 

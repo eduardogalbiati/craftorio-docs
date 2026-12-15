@@ -251,6 +251,7 @@ Os números abaixo são desta especificação. As decisões da intenção são c
 **Recomendado:** O dono confirma Assinatura ou API para cada uma. Uma conta sem confirmação aparece na lista, mas não é escolhida, o que evita cobrança inesperada.
 
 - Alternativas: tratar todas como assinaturas; detectar a modalidade e perguntar só em caso de dúvida
+**Escolhido:** Ao ativar o Contas v2, identificar automaticamente se cada conta existente é assinatura ou API apenas quando o provedor fornecer dados confiáveis sobre a modalidade. Pedir confirmação ao dono somente em caso de dúvida. Manter as contas de modalidade incerta visíveis e fora da distribuição até a confirmação, para evitar cobranças de API por engano.
 
 **D13. Uma conta de API pode ter uso exclusivo nas outras duas políticas?**
 

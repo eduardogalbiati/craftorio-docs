@@ -50,7 +50,7 @@ Assumption: Remove is refused while a run or exclusive use is on the account.
 
 **R14. Priority and Alternating follow the owner's order.** Priority takes the first eligible account. Alternating (Beta) takes the next eligible one after the last used, run by run. With accounts A, B and C and B paused, four runs go to A, C, A, C. [Normal-distribuicao-desktop.png]
 
-**R15. Smart (Beta) favours quota close to renewal without sacrificing the week.** With the reference's figures, it picks Trabalho over Pessoal and says why. Without enough data it follows Priority. The badge reads Beta, not "Recommended" as in the reference. [Normal-distribuicao-desktop.png]
+**R15. Smart (Beta) favours quota close to renewal without sacrificing the week.** With the reference's figures, it picks Trabalho over Pessoal and says why. Without enough data it follows Priority. Under Subscriptions and API, prepaid accounts take part from the start and postpaid ones are the last resort (R17). The badge reads Beta, not "Recommended" as in the reference. [Normal-distribuicao-desktop.png]
 
 **R16. The switching threshold starts at 90% and can be set for all accounts or for one.** The first window to reach it counts. A first pass picks only subscriptions below their threshold, their own or the global one, in every window that applies. [Normal-distribuicao-desktop.png]
 
@@ -58,7 +58,7 @@ If no compatible, usable subscription is below its threshold and the reserve is 
 
 Example: the only two usable subscriptions are at 92% and 94%, with a 90% threshold. With the reserve on, both can be picked, with 8 and 6 points left. With it off, neither can.
 
-**R17. One policy decides when API may be used.** Subscriptions only never picks an API account. In automatic distribution, API as reserve picks one only after the compatible subscriptions and their enabled reserve run out. Subscriptions and API uses both from the start. Exclusive use, which the owner turns on by hand, follows R27. [Normal-distribuicao-desktop.png]
+**R17. One policy decides when API may be used.** Subscriptions only never picks an API account. In automatic distribution, API as reserve picks one only after the compatible subscriptions and their enabled reserve run out. Subscriptions and API uses both from the start. With Smart, this second group starts with prepaid accounts only. A postpaid account is picked only when no subscription, enabled reserve included, and no prepaid account is eligible. Exclusive use, which the owner turns on by hand, follows R27. [Normal-distribuicao-desktop.png]
 
 **R18. With work in the queue, Distribution shows the next run.** It shows the model, the expected account and the reason, and the choice is checked again at the start. With no queue, the card is absent. [Normal-distribuicao-desktop.png]
 
@@ -154,6 +154,19 @@ In the reference, Trabalho has 20 points left and renews in 15 minutes: 80 per h
 
 Enough data means every eligible subscription has an official or estimated reading, with its renewal time, for each window. Otherwise that choice follows Priority.
 
+Under Subscriptions and API, the choice has two more steps:
+
+1. The subscription picked above competes with every eligible prepaid account. The one with the fewest runs in progress wins. If the number of runs in progress is tied, the subscription wins. Ties between prepaid accounts follow the owner’s order. Dollars are never compared with quota percentages.
+2. If no subscription and no prepaid account is eligible, it picks an eligible postpaid account, in the owner's order. If there is none, work waits (R24).
+
+An API account is eligible only with a compatible model, a known price (D6) and free limits. A prepaid one also needs a known balance above its minimum (R19). Without enough data, Priority applies among subscriptions and prepaid accounts, and postpaid ones still come last.
+
+Example, with three accounts that support the model: subscription A has one run in progress, prepaid B has none, and postpaid C is within its caps.
+
+- **With B available**: B gets the run. If A had no run in progress either, A would win the tie as a subscription.
+- **With B at its minimum balance**: A gets the run, and C is not used.
+- **With A and B both blocked**: C gets the run. If C has reached a cap, work waits.
+
 **Choices that are hard to reverse**
 
 - **Stable account id**: names can change, while today's records identify an account by its name.
@@ -210,7 +223,7 @@ The numbers below belong to this spec. Decisions of the intent are cited as "int
 **Recommended:** Under Subscriptions and API, alternate runs between the two groups. Inside each group, pick the best subscription by the Smart rule, or the API account with the largest share of its limit free. This spends on API from the start, as the policy says.
 
 - Alternatives: prefer subscriptions and use API only when they are falling behind the queue; let the owner set a percentage for API
-**Chosen:** With the Intelligent strategy and the Subscriptions and API policy, all eligible accounts participate from the start. The strategy prioritizes subscription usage, considering capacity, renewal times and queue demand, and uses API accounts when doing so improves factory throughput. There is no mandatory alternation or fixed percentage between the groups.
+**Chosen:** In automatic distribution, with the Smart strategy and the Subscriptions and API policy, eligible subscriptions and prepaid API accounts participate together from the start. A prepaid account must have a known balance above its protected minimum. Postpaid accounts are the last resort, used only when no subscription, enabled reserve included, and no prepaid account is eligible. Limits, known prices and model compatibility always apply, and work waits when no account is eligible. There is no mandatory alternation or fixed percentage, and dollars are not compared with quota percentages.Between the selected subscription and prepaid accounts, the account with the fewest runs in progress wins. If the number of runs in progress is tied, the subscription wins. Ties between prepaid accounts follow the owner’s order.
 
 **D6. Can an API account be used when the cost of a model is unknown?**
 

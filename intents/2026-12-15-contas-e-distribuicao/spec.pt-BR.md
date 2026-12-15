@@ -50,7 +50,7 @@ Premissa: Remover é recusado enquanto houver execução ou uso exclusivo na con
 
 **R14. Prioridade e Alternada seguem a ordem do dono.** Prioridade usa a primeira conta elegível. Alternada (Beta) usa a próxima elegível depois da última usada, a cada execução. Com as contas A, B e C e a B pausada, quatro execuções vão para A, C, A, C. [Normal-distribuicao-desktop.png]
 
-**R15. A Inteligente (Beta) prioriza a cota próxima da renovação sem sacrificar a semana.** Com os números da referência, ela escolhe Trabalho em vez de Pessoal e explica o motivo. Sem dados suficientes, segue a Prioridade. O selo diz Beta, não "Recomendada" como na referência. [Normal-distribuicao-desktop.png]
+**R15. A Inteligente (Beta) prioriza a cota próxima da renovação sem sacrificar a semana.** Com os números da referência, ela escolhe Trabalho em vez de Pessoal e explica o motivo. Sem dados suficientes, segue a Prioridade. Em Assinaturas e API, as contas pré-pagas participam desde o início e as pós-pagas são o último recurso (R17). O selo diz Beta, não "Recomendada" como na referência. [Normal-distribuicao-desktop.png]
 
 **R16. O limiar de troca começa em 90% e pode ser definido para todas as contas ou para uma.** Vale a primeira janela que o atingir. A primeira passagem escolhe só assinaturas abaixo do limiar, o da própria conta ou o global, em todas as janelas aplicáveis. [Normal-distribuicao-desktop.png]
 
@@ -58,7 +58,7 @@ Se nenhuma assinatura compatível e apta estiver abaixo do limiar e a reserva es
 
 Exemplo: as duas únicas assinaturas aptas estão em 92% e 94%, com limiar de 90%. Com a reserva ligada, as duas podem ser escolhidas, com 8 e 6 pontos livres. Com ela desligada, nenhuma pode.
 
-**R17. Uma política decide quando a API pode ser usada.** Somente assinaturas nunca escolhe uma conta de API. Na distribuição automática, API como reserva só escolhe uma depois que se esgotam as assinaturas compatíveis e a reserva delas, se ligada. Assinaturas e API usa ambas desde o início. O uso exclusivo, que o dono ativa manualmente, segue o R27. [Normal-distribuicao-desktop.png]
+**R17. Uma política decide quando a API pode ser usada.** Somente assinaturas nunca escolhe uma conta de API. Na distribuição automática, API como reserva só escolhe uma depois que se esgotam as assinaturas compatíveis e a reserva delas, se ligada. Assinaturas e API usa ambas desde o início. Com a Inteligente, esse segundo grupo começa só com as contas pré-pagas. Uma conta pós-paga só é escolhida quando não há assinatura elegível, incluída a reserva ligada, nem conta pré-paga elegível. O uso exclusivo, que o dono ativa manualmente, segue o R27. [Normal-distribuicao-desktop.png]
 
 **R18. Com trabalho na fila, Distribuição mostra a próxima execução.** Ela mostra o modelo, a conta prevista e o motivo, e a escolha é conferida de novo no início. Sem fila, o cartão não aparece. [Normal-distribuicao-desktop.png]
 
@@ -154,6 +154,19 @@ Na referência, Trabalho tem 20 pontos livres e renova em 15 minutos: 80 por hor
 
 Há dados suficientes quando cada assinatura elegível tem leitura oficial ou estimada, com horário de renovação, para cada janela. Caso contrário, aquela escolha segue a Prioridade.
 
+Em Assinaturas e API, a escolha tem mais dois passos:
+
+1. A assinatura escolhida acima concorre com todas as contas pré-pagas elegíveis. Vence a que tem menos execuções em andamento. Em caso de empate no número de execuções em andamento, a assinatura vence. Entre pré-pagas empatadas, vale a ordem do dono. Dólares nunca são comparados com percentuais de cota.
+2. Se não houver assinatura nem conta pré-paga elegível, ela escolhe uma conta pós-paga elegível, na ordem do dono. Se não houver nenhuma, o trabalho espera (R24).
+
+Uma conta de API só é elegível com modelo compatível, preço conhecido (D6) e limites livres. A pré-paga também precisa de saldo conhecido acima do mínimo (R19). Sem dados suficientes, a Prioridade vale entre assinaturas e pré-pagas, e as pós-pagas continuam por último.
+
+Exemplo, com três contas que atendem o modelo: a assinatura A tem uma execução em andamento, a pré-paga B não tem nenhuma e a pós-paga C está dentro dos tetos.
+
+- **Com B disponível**: B recebe a execução. Se A também não tivesse execução em andamento, A venceria o empate por ser assinatura.
+- **Com B no saldo mínimo**: A recebe a execução, e C não é usada.
+- **Com A e B bloqueadas**: C recebe a execução. Se C tiver atingido um teto, o trabalho espera.
+
 **Escolhas difíceis de reverter**
 
 - **Id estável da conta**: os nomes podem mudar, e hoje os registros identificam a conta pelo nome.
@@ -210,7 +223,7 @@ Os números abaixo são desta especificação. As decisões da intenção são c
 **Recomendado:** Em Assinaturas e API, alternar as execuções entre os dois grupos. Dentro de cada grupo, escolher a melhor assinatura pela regra da Inteligente, ou a conta de API com a maior parte do limite livre. Isso gasta com API desde o início, como a política prevê.
 
 - Alternativas: preferir assinaturas e usar API só quando elas não derem conta da fila; deixar o dono definir um percentual para API
-**Escolhido:** Na estratégia Inteligente com a política Assinaturas e API, todas as contas elegíveis participam desde o início. A estratégia prioriza o aproveitamento das assinaturas, considerando capacidade, renovação e demanda da fila, utilizando API quando houver benefício para a vazão da fábrica. Não existe alternância obrigatória nem percentual fixo entre os grupos.
+**Escolhido:** Na distribuição automática, com a estratégia Inteligente e a política Assinaturas e API, as assinaturas e as contas de API pré-pagas elegíveis participam juntas desde o início. Uma conta pré-paga precisa ter saldo conhecido acima do mínimo protegido. As contas pós-pagas são o último recurso, usadas só quando não há assinatura elegível, incluída a reserva ligada, nem conta pré-paga elegível. Limites, preço conhecido e compatibilidade com o modelo sempre valem, e o trabalho espera quando nenhuma conta está apta. Não existe alternância obrigatória nem percentual fixo, e dólares não são comparados com percentuais de cota. Entre a assinatura selecionada e as pré-pagas, vence a conta com menos execuções em andamento. Em caso de empate no número de execuções em andamento, a assinatura vence. Entre pré-pagas empatadas, vale a ordem do dono.
 
 **D6. Uma conta de API pode ser usada quando o custo de um modelo é desconhecido?**
 

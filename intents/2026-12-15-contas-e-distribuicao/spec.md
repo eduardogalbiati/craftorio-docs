@@ -195,6 +195,7 @@ The numbers below belong to this spec. Decisions of the intent are cited as "int
 **Recommended:** Use the tokens recorded in the last window that reached the limit as the estimated total. Until that happens once, show the tokens and "unknown", and let the provider's limit message stop the account.
 
 - Alternatives: the owner enters an estimated total for each account; show only tokens, with no percentage
+**Chosen:** When the provider does not report a percentage, use the tokens recorded in the last comparable window that reached its limit as the reference. Clearly label the percentage as an estimate. Until there is enough history, show only the tokens consumed and mark capacity as unknown. Honor the provider’s limit notification.
 
 **D5. How does Smart share work between subscriptions and API?**
 

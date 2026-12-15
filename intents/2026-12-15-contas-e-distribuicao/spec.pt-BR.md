@@ -195,6 +195,7 @@ Os números abaixo são desta especificação. As decisões da intenção são c
 **Recomendado:** Usar como total estimado os tokens registrados na última janela que atingiu o limite. Até isso acontecer uma vez, mostrar os tokens e "desconhecido", e deixar a mensagem de limite do provedor parar a conta.
 
 - Alternativas: o dono informa um total estimado para cada conta; mostrar só os tokens, sem percentual
+**Escolhido:** Quando o provedor não informar o percentual, usar como referência os tokens registrados na última janela equivalente que atingiu o limite. Identificar o percentual como estimativa. Até haver histórico suficiente, mostrar apenas os tokens consumidos e indicar capacidade desconhecida. Respeitar o aviso de limite do provedor.
 
 **D5. Como a Inteligente divide o trabalho entre assinaturas e API?**
 

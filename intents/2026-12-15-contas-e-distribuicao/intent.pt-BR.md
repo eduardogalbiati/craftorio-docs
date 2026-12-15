@@ -147,3 +147,15 @@ Não verificado: se cada provedor permite que o app leia o saldo pré-pago. As a
 
 - Alternativas: deixar o Grok fora da primeira versão; segurar a entrega até o Grok aceitar várias contas
 **Escolhido:** Manter uma única conta Grok na primeira versão, com seus limites e consumo visíveis. Deixar o suporte a múltiplas contas Grok para depois.
+
+**D8. Quando uma assinatura atinge o limiar de troca e a reserva dela está desativada, o que acontece com a execução já em andamento?**
+
+**Recomendado:** Tratar o limiar como o limite da conta. Nenhuma execução nova começa nela, e a chamada em curso termina. Antes da próxima chamada, a execução passa para outra conta elegível com um resumo (D5), ou espera se não houver nenhuma.
+
+- Alternativas: bloquear só novas execuções e deixar a atual continuar na conta até 100%; deixar a execução atual terminar a etapa na conta e depois trocar ou esperar
+
+**D9. Com a política API como reserva, quando o dono pode ativar o uso exclusivo de uma conta de API?**
+
+**Recomendado:** Só quando nenhuma assinatura do mesmo provedor puder ser usada, incluindo a reserva dela, se habilitada, e depois que o dono confirmar o gasto com API. A confirmação avisa que esse gasto continua mesmo se uma assinatura renovar antes do fim do uso exclusivo. O saldo mínimo e os tetos continuam valendo, e o trabalho espera quando um deles é atingido.
+
+- Alternativas: permitir a qualquer momento, com a mesma confirmação e os mesmos limites; nunca permitir nesta política, e o dono precisa antes mudar para Assinaturas e API

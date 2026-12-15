@@ -147,3 +147,15 @@ Not verified: whether each provider lets the app read a prepaid balance. Subscri
 
 - Alternatives: leave Grok out of the first version; hold the delivery until Grok accepts several accounts
 **Chosen:** Support a single Grok account in the first version, showing its limits and usage. Defer support for multiple Grok accounts.
+
+**D8. When a subscription reaches the switching threshold and its reserve is off, what happens to a run already in progress?**
+
+**Recommended:** Treat the threshold as the account's limit. No new run starts on it, and a call in progress finishes. Before its next call, the run moves to another eligible account with a summary (D5), or waits if there is none.
+
+- Alternatives: block only new runs and let the current one continue on the account up to 100%; let the current run finish its step on the account, then switch or wait
+
+**D9. Under API as reserve, when can the owner turn on exclusive use of an API account?**
+
+**Recommended:** Only when no subscription of the same provider is usable, including its reserve if enabled, and after the owner confirms the API spending. The confirmation says that this spending continues even if a subscription renews before exclusive use ends. The minimum balance and the caps still apply, and work waits when one is reached.
+
+- Alternatives: allow it at any time, with the same confirmation and limits; never allow it under this policy, so the owner must first change to Subscriptions and API

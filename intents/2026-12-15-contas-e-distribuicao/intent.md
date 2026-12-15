@@ -115,3 +115,4 @@ Not verified: whether each provider lets the app read a prepaid balance. Subscri
 **Recommended:** With a single account, its limits and its spending. Craftorio has no separate config folder for Grok today, so it cannot isolate two accounts.
 
 - Alternatives: leave Grok out of the first version; hold the delivery until Grok accepts several accounts
+**Chosen:** Support a single Grok account in the first version, showing its limits and usage. Defer support for multiple Grok accounts.

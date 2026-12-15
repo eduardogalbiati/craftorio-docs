@@ -115,3 +115,4 @@ Não verificado: se cada provedor permite que o app leia o saldo pré-pago. As a
 **Recomendado:** Com uma única conta, seus limites e seu gasto. Hoje o Craftório não tem uma pasta de configuração separada para o Grok, então não consegue isolar duas contas.
 
 - Alternativas: deixar o Grok fora da primeira versão; segurar a entrega até o Grok aceitar várias contas
+**Escolhido:** Manter uma única conta Grok na primeira versão, com seus limites e consumo visíveis. Deixar o suporte a múltiplas contas Grok para depois.

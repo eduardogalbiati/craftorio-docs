@@ -84,7 +84,7 @@ Valores inválidos são recusados antes de salvar: vazio sem outro teto, negativ
 
 Premissa: a janela abre em "Pelas próximas 5 horas", como na referência. Uma conta pausada ou sem login não pode ser escolhida.
 
-**R27. O uso exclusivo de uma conta de API exige confirmação expressa do gasto.** O texto avisa que a cobrança pode continuar mesmo com assinaturas disponíveis ou renovadas. O serviço recusa a ativação sem ela. O saldo mínimo e os tetos continuam valendo. Nenhuma referência cobre esta etapa.
+**R27. O uso exclusivo de uma conta de API exige confirmação expressa do gasto.** O texto avisa que a cobrança pode continuar mesmo com assinaturas disponíveis ou renovadas. O serviço recusa a ativação sem essa confirmação. O saldo mínimo e os tetos continuam valendo. Nenhuma referência cobre esta etapa.
 
 **R28. Contas e Distribuição mostram que o uso exclusivo está ativo.** Uma faixa mostra a conta, o prazo, a estratégia suspensa e Voltar à distribuição. A linha oferece Encerrar, e o consumo continua acessível. O cartão da próxima execução não aparece. [Exclusiva-contas-desktop.png, Exclusiva-distribuicao-desktop.png]
 
@@ -132,7 +132,7 @@ As três flags ficam em `settings.json`. Elas precisam estar em `DEFAULT_SETTING
 **De onde vêm os dados**
 
 - **Codex**: os registros locais trazem as janelas, o percentual usado e a renovação. O leitor atual, `local-usage.js`, só examina a pasta padrão, então precisa ler também a pasta de cada conta.
-- **Claude Code**: o app lê o horário de retorno na mensagem de limite. Não encontrei no código uma leitura do percentual usado, então isso depende da D4.
+- **Claude Code**: o app lê o horário de retorno na mensagem de limite. Nenhuma leitura do percentual usado foi encontrada no código, então esse número depende da D4.
 - **Custo**: Claude Code e Grok informam. O Codex não, então precisa de um preço por modelo (D6).
 
 **Como a Inteligente decide**

@@ -84,7 +84,7 @@ Invalid amounts are refused before saving: empty with no other cap, negative, ze
 
 Assumption: the dialog opens on "for the next 5 hours", as in the reference. A paused or signed-out account cannot be chosen.
 
-**R27. Exclusive use of an API account needs explicit confirmation of the charges.** The text says charges may continue even when subscriptions are available or renew. The service refuses activation without it. The minimum balance and caps still apply. No reference covers this step.
+**R27. Exclusive use of an API account needs explicit confirmation of the charges.** The text says charges may continue even when subscriptions are available or renew. The service refuses activation without that confirmation. The minimum balance and caps still apply. No reference covers this step.
 
 **R28. Accounts and Distribution both show that exclusive use is on.** A banner shows the account, the end, the suspended strategy and Return to distribution. The row offers End, and use stays accessible. The next-run card is absent. [Exclusiva-contas-desktop.png, Exclusiva-distribuicao-desktop.png]
 
@@ -132,7 +132,7 @@ The three flags go in `settings.json`. They must be declared in `DEFAULT_SETTING
 **Where the data comes from**
 
 - **Codex**: its local logs carry the windows, percentage used and renewal time. Today's reader, `local-usage.js`, scans only the default folder, so it must also read each account's folder.
-- **Claude Code**: the app reads the reset time from the limit message. I found no reading of the percentage used in the code, so it depends on D4.
+- **Claude Code**: the app reads the reset time from the limit message. No reading of the used percentage was found in the code, so that figure depends on D4.
 - **Cost**: Claude Code and Grok report it. Codex does not, so it needs a price per model (D6).
 
 **How Smart decides**

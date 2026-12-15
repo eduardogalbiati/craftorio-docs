@@ -180,7 +180,7 @@ Each issue runs `npm test` and `npm run typecheck`. Steps with a screen also run
 | Requirement | How it is shown done |
 |---|---|
 | R1 | The four existing tests pass unchanged with the flag off; capture of today's page |
-| R2 | Service test: each flag off refuses its strategy, and Priority applies |
+| R2 | Service test: with the Alternating or Smart flag off, the service refuses that strategy, and Priority applies if it was the saved one |
 | R3 | E2E: accounts of three providers, 4 of 8 available, same order after a pause |
 | R4 | Unit test and capture of the eight states |
 | R5 | E2E: a paused account gets no run, its current one finishes, resume checks again |
@@ -189,7 +189,7 @@ Each issue runs `npm test` and `npm run typecheck`. Steps with a screen also run
 | R8 | E2E: rename keeps the history; remove confirms and the folder still exists |
 | R9 | Service test refuses a second Grok account; capture of its row |
 | R10 | E2E: Weekly opens first, 5 hours switches, and an account with no weekly limit shows one window |
-| R11 | E2E: three periods, with the one with the fewest dollars left in the row |
+| R11 | E2E: three active periods; the account row shows the period with the fewest dollars left |
 | R12 | Unit test of official, estimate, unknown and outdated readings |
 | R13 | One unit test per reason for exclusion |
 | R14 | Unit test: A, B paused and C give A, C, A, C; Priority gives A |
@@ -214,7 +214,7 @@ Each issue runs `npm test` and `npm run typecheck`. Steps with a screen also run
 **Captures**
 
 - **Screens**: Accounts, Distribution, both in exclusive use, the two expanded windows, the dialogs and the narrow window. Each one is compared with its reference image.
-- **Command**: `npm run screenshot -- --view settings`, with the samples that step 8 starts.
+- **Command**: `npm run screenshot -- --view settings`, with the sample accounts in `scripts/screenshot/views/settings.js`, first added in step 8.
 - **Not verified**: the capture of the new screens. This plan has no screenshots attached.
 
 **Final simulated run**: two subscriptions, one prepaid and one postpaid account. Work goes through a switch, a wait and exclusive use, then returns to the saved rules.

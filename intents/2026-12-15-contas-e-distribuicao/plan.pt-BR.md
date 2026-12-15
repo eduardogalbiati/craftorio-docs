@@ -180,7 +180,7 @@ Cada issue roda `npm test` e `npm run typecheck`. Os passos com tela também rod
 | Requisito | Como se mostra pronto |
 |---|---|
 | R1 | Os quatro testes existentes passam sem alteração com a flag desligada; captura da página atual |
-| R2 | Teste do serviço: cada flag desligada recusa sua estratégia, e vale a Prioridade |
+| R2 | Teste do serviço: com a flag da Alternada ou da Inteligente desligada, o serviço recusa essa estratégia, e vale a Prioridade se ela era a salva |
 | R3 | E2E: contas de três provedores, 4 de 8 disponíveis, mesma ordem depois de uma pausa |
 | R4 | Teste unitário e captura dos oito estados |
 | R5 | E2E: a conta pausada não recebe execução, a atual termina, e retomar confere de novo |
@@ -189,7 +189,7 @@ Cada issue roda `npm test` e `npm run typecheck`. Os passos com tela também rod
 | R8 | E2E: renomear mantém o histórico; remover pede confirmação e a pasta continua lá |
 | R9 | Teste do serviço recusa uma segunda conta Grok; captura da linha dela |
 | R10 | E2E: Semanal abre primeiro, 5 horas alterna, e uma conta sem limite semanal mostra uma só janela |
-| R11 | E2E: três períodos, com o de menos dólares livres na linha |
+| R11 | E2E: três períodos ativos; a linha da conta mostra o período com menos dólares livres |
 | R12 | Teste unitário de leitura oficial, estimada, desconhecida e desatualizada |
 | R13 | Um teste unitário por motivo de exclusão |
 | R14 | Teste unitário: A, B pausada e C resultam em A, C, A, C; Prioridade resulta em A |
@@ -214,7 +214,7 @@ Cada issue roda `npm test` e `npm run typecheck`. Os passos com tela também rod
 **Capturas**
 
 - **Telas**: Contas, Distribuição, as duas em uso exclusivo, as duas janelas expandidas, os diálogos e a janela estreita. Cada uma é comparada com sua imagem de referência.
-- **Comando**: `npm run screenshot -- --view settings`, com os exemplos que o passo 8 começa.
+- **Comando**: `npm run screenshot -- --view settings`, com as contas de exemplo de `scripts/screenshot/views/settings.js`, incluídas a partir do passo 8.
 - **Não verificado**: a captura das telas novas. Este plano não tem capturas anexadas.
 
 **Execução simulada final**: duas assinaturas, uma conta pré-paga e uma pós-paga. O trabalho passa por uma troca, uma espera e o uso exclusivo, e depois volta às regras salvas.

@@ -174,18 +174,21 @@ Os números abaixo são desta especificação. As decisões da intenção são c
 **Recomendado:** Eles esperam, e a janela lista os agentes afetados antes da ativação. A intenção define uma única conta para toda a fábrica e proíbe trocar de provedor automaticamente.
 
 - Alternativas: eles continuam nas contas do próprio provedor; a ativação é recusada enquanto esses agentes tiverem trabalho
+**Escolhido:** Eles esperam, e a janela lista os agentes afetados antes da ativação. A intenção define uma única conta para toda a fábrica e proíbe trocar de provedor automaticamente
 
 **D2. O que acontece com as execuções já em andamento quando o uso exclusivo começa?**
 
 **Recomendado:** Elas terminam na conta atual, e as novas usam a conta escolhida. Isso mantém uma conta por execução (D5 da intenção). Se atingirem um limite, passam só para a conta exclusiva, ou esperam.
 
 - Alternativas: passá-las para a conta escolhida antes da próxima chamada; deixá-las esperando até o fim do uso exclusivo
+**Escolhido:** Elas terminam na conta atual, e as novas usam a conta escolhida. Isso mantém uma conta por execução (D5 da intenção). Se atingirem um limite, passam só para a conta exclusiva, ou esperam
 
 **D3. O limiar de troca interrompe uma assinatura em uso exclusivo?**
 
 **Recomendado:** Vale a configuração de reserva salva. Com a reserva ligada, o uso vai até 100%. Com ela desligada, o trabalho espera no limiar (D8 da intenção).
 
 - Alternativas: ir sempre até 100%; parar sempre no limiar
+**Escolhido:** Vale a configuração de reserva salva. Com a reserva ligada, o uso vai até 100%. Com ela desligada, o trabalho espera no limiar (D8 da intenção)
 
 **D4. Como estimar o percentual quando o provedor não o informa?**
 
@@ -204,18 +207,21 @@ Os números abaixo são desta especificação. As decisões da intenção são c
 **Recomendado:** Não. A conta não é elegível para aquele modelo até o dono definir um preço, porque não seria possível aplicar o teto.
 
 - Alternativas: permitir com um teto em tokens; permitir depois que o dono aceitar o risco
+**Escolhido:** A conta de API fica inelegível para esse modelo até que o preço seja conhecido e seja possível aplicar os limites de gasto.
 
 **D7. Com a flag ligada, uma execução sem créditos deve esperar em vez de falhar?**
 
 **Recomendado:** Sim. Ela espera e confere de novo no intervalo do dono, como a intenção pede. Com a flag desligada, continua falhando como hoje.
 
 - Alternativas: continuar falhando nos dois casos; esperar só durante o uso exclusivo
+**Escolhido:** Sim. Ela espera e confere de novo no intervalo do dono, como a intenção pede. Com a flag desligada, continua falhando como hoje
 
 **D8. Qual fuso horário vale para os tetos e para a meia-noite?**
 
 **Recomendado:** O fuso do workspace, que já está em Configurações e é usado pelos orçamentos atuais, com o nome dele na tela. Para São Paulo, ele coincide com o horário de Brasília das referências.
 
 - Alternativas: sempre Brasília; o fuso do computador
+**Escolhido:** O fuso do workspace, que já está em Configurações e é usado pelos orçamentos atuais, com o nome dele na tela. Para São Paulo, ele coincide com o horário de Brasília das referências
 
 **D9. Como o dono atualiza um saldo pré-pago que o app não consegue ler?**
 
@@ -246,3 +252,4 @@ Os números abaixo são desta especificação. As decisões da intenção são c
 **Recomendado:** Não em Somente assinaturas, que nunca usa créditos de API. Em Assinaturas e API, sim, com a mesma confirmação da D9 da intenção.
 
 - Alternativas: permitir em todas as políticas com a confirmação; dispensar a confirmação em Assinaturas e API
+**Escolhido:** Não em Somente assinaturas, que nunca usa créditos de API. Em Assinaturas e API, sim, com a mesma confirmação da D9 da intenção

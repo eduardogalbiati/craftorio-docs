@@ -174,18 +174,21 @@ The numbers below belong to this spec. Decisions of the intent are cited as "int
 **Recommended:** They wait, and the dialog lists the affected agents before activation. The intent selects one account for the entire factory and forbids changing provider automatically.
 
 - Alternatives: they continue on their own provider's accounts; activation is refused while such agents have work
+**Chosen:** They wait, and the dialog lists the affected agents before activation. The intent selects one account for the entire factory and forbids changing provider automatically
 
 **D2. What happens to runs already in progress when exclusive use starts?**
 
 **Recommended:** They finish on their current account, and new runs use the chosen one. This keeps one account per run (intent D5). If they reach a limit, they move only to the exclusive account, or wait.
 
 - Alternatives: move them to the chosen account before their next call; make them wait until exclusive use ends
+**Chosen:** They finish on their current account, and new runs use the chosen one. This keeps one account per run (intent D5). If they reach a limit, they move only to the exclusive account, or wait
 
 **D3. Does the switching threshold stop a subscription under exclusive use?**
 
 **Recommended:** It follows the saved reserve setting. With the reserve on, use goes up to 100%. With it off, work waits at the threshold (intent D8).
 
 - Alternatives: always go up to 100%; always stop at the threshold
+**Chosen:** It follows the saved reserve setting. With the reserve on, use goes up to 100%. With it off, work waits at the threshold (intent D8)
 
 **D4. How is the percentage estimated when the provider does not report it?**
 
@@ -204,18 +207,21 @@ The numbers below belong to this spec. Decisions of the intent are cited as "int
 **Recommended:** No. The account is not eligible for that model until the owner sets a price, because the cap could not be enforced.
 
 - Alternatives: allow it with a token cap; allow it after the owner accepts the risk
+**Chosen:** The API account is ineligible for that model until its price is known and spending limits can be enforced.
 
 **D7. With the flag on, should a run that is out of credits wait instead of failing?**
 
 **Recommended:** Yes. It waits and checks again at the owner's interval, as the intent asks. With the flag off, it still fails as it does today.
 
 - Alternatives: keep failing in both cases; wait only during exclusive use
+**Chosen:** Yes. It waits and checks again at the owner's interval, as the intent asks. With the flag off, it still fails as it does today
 
 **D8. Which time zone do caps and midnight use?**
 
 **Recommended:** The workspace time zone already in Settings, which the current budgets use, with its name on screen. For São Paulo it matches the Brasília time in the references.
 
 - Alternatives: always Brasília; the computer's time zone
+**Chosen:** The workspace time zone already in Settings, which the current budgets use, with its name on screen. For São Paulo it matches the Brasília time in the references
 
 **D9. How does the owner update a prepaid balance the app cannot read?**
 
@@ -246,3 +252,4 @@ The numbers below belong to this spec. Decisions of the intent are cited as "int
 **Recommended:** Not under Subscriptions only, which never uses API credits. Under Subscriptions and API, yes, with the same confirmation as intent D9.
 
 - Alternatives: allow it under every policy with the confirmation; skip the confirmation under Subscriptions and API
+**Chosen:** Not under Subscriptions only, which never uses API credits. Under Subscriptions and API, yes, with the same confirmation as intent D9

@@ -10,20 +10,102 @@ source: intent.md
 
 ## Problema
 
-A escrever com o Escritor.
+O dono paga assinaturas de IA, mas o Craftório só passa para outra conta depois que uma bate no limite. A cota de uma conta pode renovar sem uso enquanto o trabalho se acumula em outra.
+
+Como funciona hoje:
+
+- **Ordem fixa**: Configurações › Agentes & CLIs aceita várias contas de Claude Code e Codex. Uma nova sessão sempre usa a primeira conta habilitada que não esteja no limite.
+- **Paradas**: quando todas as contas do provedor estão no limite e não há fallback configurado, a execução espera a renovação.
+- **Sem escolha sobre API**: uma conta é um nome e uma pasta de configuração. Nada indica se ela é assinatura ou API paga, nem quando a API pode ser usada.
+- **Gasto misturado**: os orçamentos somam o custo real de API com o valor equivalente de API do uso das assinaturas. O dono não consegue limitar só o dinheiro cobrado de fato.
 
 ## Resultado proposto
 
-A escrever com o Escritor.
+O dono conecta assinaturas e contas de API, e a fábrica escolhe uma conta do provedor do agente para cada execução. O dono define como ela escolhe e quando pode gastar com API.
+
+**Como ela escolhe (estratégia)**
+
+- **Prioridade**, o padrão: a primeira conta disponível na ordem definida pelo dono.
+- **Alternada** (Beta): intercala as contas disponíveis a cada execução.
+- **Inteligente** (Beta): equilibra o consumo e prioriza cotas próximas da renovação. Considera as janelas de cinco horas e semanal, a capacidade restante e os limites configurados.
+
+**Quando pode usar API (política)**
+
+- **Somente assinaturas**, o padrão de novas instalações: nunca usa créditos de API.
+- **API como reserva**: usa API quando as assinaturas compatíveis se esgotam, respeitando a configuração de reserva.
+- **Assinaturas e API**: distribui o trabalho entre ambas desde o início.
+
+**O que o dono vê**
+
+- **Limites por conta**: saldo mínimo nas contas pré-pagas; tetos diário, semanal e mensal nas pós-pagas.
+- **No limite**: só aquela conta deixa de receber novas chamadas. A fábrica procura outra elegível, exceto no uso exclusivo (D1), e espera a renovação se não houver nenhuma.
+- **Gasto real com API**: mostrado separado do valor estimado das assinaturas.
+- **Conta usada**: cada execução mostra em qual conta rodou e por que ela foi escolhida.
 
 ## Usuários e sistemas afetados
 
-A escrever com o Escritor.
+- **O dono**: conecta as contas e escolhe a estratégia, a política e os limites.
+- **Todos os agentes que gastam**: os agentes de uma execução e os que trabalham fora dela, como o Oráculo, o Product Owner e o chat do Supervisor.
+- **Configurações › Agentes & CLIs**: contas, login, ordem, estratégia e política.
+- **Configurações › Orçamento e Uso**: limites por conta e gasto com API separado das assinaturas.
+- **Execuções**: a escolha da conta, a passagem para outra, a espera pela renovação e o registro da execução.
+- **Roadmap e vigia noturna**: ambos iniciam execuções sem o dono presente, por isso seguem os mesmos limites.
+- **Provedores**: Claude Code e Codex. O Grok depende da D7.
 
 ## Restrições
 
-A escrever com o Escritor.
+- **Mesmo provedor**: a fábrica nunca passa de um provedor para outro por conta própria. Ela escolhe só entre contas do mesmo provedor.
+- **Sem credenciais guardadas**: o Craftório não armazena chaves de API nem credenciais. O login é feito no terminal integrado, pelo mecanismo do próprio provedor ou por um gerenciador externo de segredos.
+- **Perfis isolados**: cada conta tem o próprio perfil, e o login de uma nunca serve para outra.
+- **Os limites sempre prevalecem**: toda estratégia e toda política respeitam os limites financeiros de cada conta.
+- **Chamadas em andamento**: o limite bloqueia novas chamadas, então uma chamada já iniciada pode terminar um pouco acima dele.
+- **O que continua**: os fluxos de trabalho, as aprovações humanas e a escolha manual do provedor e do modelo de cada agente.
+- **Termos dos provedores**: o dono continua responsável por seguir os termos de cada provedor sobre o uso de mais de uma conta.
+
+Premissa: os orçamentos atuais, diário, noturno e mensal, continuam valendo junto com os novos limites por conta.
+
+Não verificado: se cada provedor permite que o app leia o saldo pré-pago. As assinaturas não têm API pública de uso, segundo a documentação do projeto (D3).
 
 ## Perguntas em aberto
 
-A escrever com o Escritor.
+**D1. O que significa o uso exclusivo de uma conta?**
+
+**Recomendado:** O dono vincula um agente ou uma execução a uma conta. No limite dessa conta o trabalho espera e nunca passa para outra, porque o dono a escolheu de propósito.
+
+- Alternativas: a conta fica reservada para um projeto; a conta é usada por uma execução de cada vez
+
+**D2. Qual política vale para quem já usa o Craftório?**
+
+**Recomendado:** Manter o comportamento de hoje até o dono escolher uma política, e perguntar uma vez depois da atualização. Mudar para Somente assinaturas sem perguntar poderia parar uma instalação que já depende de API.
+
+- Alternativas: mudar todos para Somente assinaturas; mudar só quem não tem conta de API
+
+**D3. O que acontece quando o app não consegue ler a cota ou o saldo restante de uma conta?**
+
+**Recomendado:** Estimar pelo uso registrado neste computador e identificar o valor como estimativa. Nas contas pré-pagas, o dono informa o saldo e o app desconta o que gastar. Sem nenhum dado, a Inteligente segue a ordem da Prioridade.
+
+- Alternativas: deixar fora da Inteligente as contas que não podem ser lidas; oferecer a Inteligente só para provedores que informam a cota
+
+**D4. O que entra na configuração de reserva?**
+
+**Recomendado:** Uma lista ordenada das contas de API permitidas como reserva, vazia até o dono preencher. Elas entram assim que as assinaturas compatíveis se esgotam, o que evita a parada sem gasto inesperado.
+
+- Alternativas: esperar também um tempo definido pela renovação antes de usar API; perguntar ao dono a cada vez antes de usar API
+
+**D5. Por quanto tempo uma execução fica na conta que recebeu?**
+
+**Recomendado:** Durante toda a execução, uma conta por provedor, com troca só no limite. Assim o gasto fica fácil de acompanhar. Fora de uma execução, a escolha é feita a cada nova conversa.
+
+- Alternativas: escolher de novo a cada sessão de agente; escolher de novo a cada etapa
+
+**D6. Os fallbacks para outro provedor que o dono já configurou continuam valendo?**
+
+**Recomendado:** Sim, como último recurso, depois de todas as contas elegíveis do mesmo provedor. Foi o dono quem escreveu essa lista, então a fábrica não está trocando de provedor por conta própria.
+
+- Alternativas: desligá-los enquanto a escolha automática estiver ativa; perguntar ao dono antes de cada troca de provedor
+
+**D7. O Grok participa desta primeira versão?**
+
+**Recomendado:** Com uma única conta, seus limites e seu gasto. Hoje o Craftório não tem uma pasta de configuração separada para o Grok, então não consegue isolar duas contas.
+
+- Alternativas: deixar o Grok fora da primeira versão; segurar a entrega até o Grok aceitar várias contas

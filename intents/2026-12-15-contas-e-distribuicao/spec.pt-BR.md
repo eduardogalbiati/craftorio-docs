@@ -58,7 +58,7 @@ Se nenhuma assinatura compatível e apta estiver abaixo do limiar e a reserva es
 
 Exemplo: as duas únicas assinaturas aptas estão em 92% e 94%, com limiar de 90%. Com a reserva ligada, as duas podem ser escolhidas, com 8 e 6 pontos livres. Com ela desligada, nenhuma pode.
 
-**R17. Uma política decide quando a API pode ser usada.** Somente assinaturas nunca escolhe uma conta de API. API como reserva só escolhe uma depois que se esgotam as assinaturas compatíveis e a reserva delas, se ligada. Assinaturas e API usa ambas desde o início. [Normal-distribuicao-desktop.png]
+**R17. Uma política decide quando a API pode ser usada.** Somente assinaturas nunca escolhe uma conta de API. Na distribuição automática, API como reserva só escolhe uma depois que se esgotam as assinaturas compatíveis e a reserva delas, se ligada. Assinaturas e API usa ambas desde o início. O uso exclusivo, que o dono ativa manualmente, segue o R27. [Normal-distribuicao-desktop.png]
 
 **R18. Com trabalho na fila, Distribuição mostra a próxima execução.** Ela mostra o modelo, a conta prevista e o motivo, e a escolha é conferida de novo no início. Sem fila, o cartão não aparece. [Normal-distribuicao-desktop.png]
 
@@ -92,7 +92,7 @@ Valores inválidos são recusados antes de salvar: vazio sem outro teto, negativ
 
 Premissa: a janela abre em "Pelas próximas 5 horas", como na referência. Uma conta pausada ou sem login não pode ser escolhida.
 
-**R27. O uso exclusivo de uma conta de API exige confirmação expressa do gasto.** O texto avisa que a cobrança pode continuar mesmo com assinaturas disponíveis ou renovadas. O serviço recusa a ativação sem essa confirmação. O saldo mínimo e os tetos continuam valendo. Nenhuma referência cobre esta etapa.
+**R27. O uso exclusivo de uma conta de API exige confirmação expressa do gasto.** Com ela, o dono pode escolher uma conta de API elegível a qualquer momento em API como reserva ou em Assinaturas e API, mesmo com assinaturas disponíveis. Somente assinaturas proíbe esse uso. O texto avisa que a cobrança pode continuar mesmo com assinaturas disponíveis ou renovadas. O serviço recusa a ativação sem essa confirmação ou em Somente assinaturas. O saldo mínimo, os tetos e as demais proteções continuam valendo. Nenhuma referência cobre esta etapa.
 
 **R28. Contas e Distribuição mostram que o uso exclusivo está ativo.** Uma faixa mostra a conta, o prazo, a estratégia suspensa e Voltar à distribuição. A linha oferece Encerrar, e o consumo continua acessível. O cartão da próxima execução não aparece. [Exclusiva-contas-desktop.png, Exclusiva-distribuicao-desktop.png]
 

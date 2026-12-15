@@ -58,7 +58,7 @@ If no compatible, usable subscription is below its threshold and the reserve is 
 
 Example: the only two usable subscriptions are at 92% and 94%, with a 90% threshold. With the reserve on, both can be picked, with 8 and 6 points left. With it off, neither can.
 
-**R17. One policy decides when API may be used.** Subscriptions only never picks an API account. API as reserve picks one only after the compatible subscriptions and their enabled reserve run out. Subscriptions and API uses both from the start. [Normal-distribuicao-desktop.png]
+**R17. One policy decides when API may be used.** Subscriptions only never picks an API account. In automatic distribution, API as reserve picks one only after the compatible subscriptions and their enabled reserve run out. Subscriptions and API uses both from the start. Exclusive use, which the owner turns on by hand, follows R27. [Normal-distribuicao-desktop.png]
 
 **R18. With work in the queue, Distribution shows the next run.** It shows the model, the expected account and the reason, and the choice is checked again at the start. With no queue, the card is absent. [Normal-distribuicao-desktop.png]
 
@@ -92,7 +92,7 @@ Invalid amounts are refused before saving: empty with no other cap, negative, ze
 
 Assumption: the dialog opens on "for the next 5 hours", as in the reference. A paused or signed-out account cannot be chosen.
 
-**R27. Exclusive use of an API account needs explicit confirmation of the charges.** The text says charges may continue even when subscriptions are available or renew. The service refuses activation without that confirmation. The minimum balance and caps still apply. No reference covers this step.
+**R27. Exclusive use of an API account needs explicit confirmation of the charges.** With it, the owner can choose an eligible API account at any time under API as reserve or Subscriptions and API, even with subscriptions available. Subscriptions only forbids it. The text says charges may continue even when subscriptions are available or renew. The service refuses activation without that confirmation or under Subscriptions only. The minimum balance, the caps and the other safeguards still apply. No reference covers this step.
 
 **R28. Accounts and Distribution both show that exclusive use is on.** A banner shows the account, the end, the suspended strategy and Return to distribution. The row offers End, and use stays accessible. The next-run card is absent. [Exclusiva-contas-desktop.png, Exclusiva-distribuicao-desktop.png]
 

@@ -395,12 +395,14 @@ The intent asks for quiet waits, but the app already sends this notice to the be
 **Recommended:** No. The code states why it is expected, and the check refuses a case with no reason. These happen in normal work, and recording them would hide the real errors.
 
 - Alternatives: record all of them, with no notice and no model; keep only a count per module
+**Chosen:** No. The code states why it is expected, and the check refuses a case with no reason. These happen in normal work, and recording them would hide the real errors
 
 **D6. Where is an error saved when no workspace is open?**
 
 **Recommended:** In `~/.craftorio/events/`, already cleaned, and shown as global. The server already keeps its account file in `~/.craftorio/`. The events are not moved into a workspace, because nobody knows which one they belong to.
 
 - Alternatives: move them to the next workspace that opens; write them only to the error output
+**Chosen:** Store sanitized global events under ~/.craftorio/events/<instanceId>/ with owner-only access. Use a stable instance ID, independent of the process ID. Never mix personal and enterprise engines or assign events to the next workspace. Without a safe instance identity use only sanitized standard error.
 
 **D7. Which errors with no notice today get one in the first version?**
 

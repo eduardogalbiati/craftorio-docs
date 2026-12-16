@@ -395,12 +395,14 @@ A intenção pede esperas silenciosas, mas o app já manda esse aviso ao sino um
 **Recomendado:** Não. O código diz por que ela é esperada, e a verificação recusa um caso sem motivo. Elas acontecem no trabalho normal, e registrá-las esconderia os erros reais.
 
 - Alternativas: registrar todas, sem aviso e sem modelo; guardar só uma contagem por módulo
+**Escolhido:** Não. O código diz por que ela é esperada, e a verificação recusa um caso sem motivo. Elas acontecem no trabalho normal, e registrá-las esconderia os erros reais
 
 **D6. Onde um erro é salvo quando nenhum workspace está aberto?**
 
 **Recomendado:** Em `~/.craftorio/events/`, já limpo, e mostrado como global. O servidor já guarda o arquivo da conta em `~/.craftorio/`. Os eventos não são movidos para um workspace, porque ninguém sabe a qual pertencem.
 
 - Alternativas: mover para o próximo workspace que abrir; escrever só na saída de erro
+**Escolhido:** Salvar eventos globais já sanitizados em ~/.craftorio/events/<instanceId>/ com acesso restrito ao dono. O identificador da instância é estável e independente do PID. Nunca misturar os motores pessoal e empresarial nem atribuir eventos ao próximo workspace. Sem identidade segura, usar apenas a saída de erro sanitizada.
 
 **D7. Quais erros sem aviso hoje ganham um na primeira versão?**
 

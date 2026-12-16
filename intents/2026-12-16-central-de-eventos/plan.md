@@ -75,7 +75,7 @@ Steps 1 to 6 build the hub and its boundaries. Steps 8 to 13 can then run in par
 
 5. **Channels, HTTP and notices.** Adds the correlation id and the shared failure-injection helper. Serves R15, R17, R18, R28.
 6. **Processes and background work.** Subprocesses, workers, MCP outbox, timers, providers and runs by reference. Serves R15, R18, R28.
-7. **Coverage check in report mode.** The syntax check, the module contracts and the report. `--module <name>` fails on that module's gaps. Serves R24, R26, R27.
+7. **Coverage check in report mode.** The syntax check, the module contracts and the report. `--module <name>` fails on that module's gaps. Serves R19, R24, R26, R27.
 
 **The flows**
 
@@ -165,7 +165,7 @@ Every requirement has a test that runs with no network and no model. The command
 | R3 | Repeats raise the count; changed facts or a retry open a new occurrence |
 | R4 | Each kind of wait leaves one entry with start and end, and no call or new notice |
 | R13 | A sample of each known secret is not found in any saved text; only waits expire |
-| R14 | A real `git clone` of a missing folder and a real `npm install` on a closed local port fail |
+| R14 | A real `git clone` of a missing folder and a real `npm install` on a closed local port fail, and each leaves one record with no run and the retry the app already offers |
 | R20 | An unknown event survives a restart as `unmapped`, then gets a consumer with no change in its emitter |
 | R21 | A project query never returns a global event, and the global file has no project data |
 

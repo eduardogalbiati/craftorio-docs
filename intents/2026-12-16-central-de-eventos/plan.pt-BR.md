@@ -75,7 +75,7 @@ Os passos 1 a 6 constroem a central e suas fronteiras. Depois, os passos 8 a 13 
 
 5. **Canais, HTTP e avisos.** Inclui o identificador de correlação e o auxiliar de falhas injetadas. Atende R15, R17, R18, R28.
 6. **Processos e trabalho em segundo plano.** Subprocessos, threads, caixa de saída do MCP, temporizadores, provedores e execuções por referência. Atende R15, R18, R28.
-7. **Verificação de cobertura em modo relatório.** A leitura da sintaxe, os contratos dos módulos e o relatório. `--module <name>` reprova as lacunas daquele módulo. Atende R24, R26, R27.
+7. **Verificação de cobertura em modo relatório.** A leitura da sintaxe, os contratos dos módulos e o relatório. `--module <name>` reprova as lacunas daquele módulo. Atende R19, R24, R26, R27.
 
 **Os fluxos**
 
@@ -165,7 +165,7 @@ Cada requisito tem um teste que roda sem rede e sem modelo. Os comandos são `np
 | R3 | Repetições aumentam a contagem; fatos diferentes ou nova tentativa abrem outra ocorrência |
 | R4 | Cada tipo de espera deixa uma entrada com início e fim, sem chamada e sem aviso novo |
 | R13 | Um exemplo de cada segredo conhecido não aparece em nenhum texto salvo; só as esperas expiram |
-| R14 | Um `git clone` real de uma pasta ausente e um `npm install` real em uma porta local fechada falham |
+| R14 | Um `git clone` real de uma pasta ausente e um `npm install` real em uma porta local fechada falham, e cada um deixa um registro sem execução e com a nova tentativa que o app já oferece |
 | R20 | Um evento desconhecido sobrevive ao reinício como `unmapped` e depois ganha um consumidor, sem mudar quem o emite |
 | R21 | A consulta de um projeto nunca devolve um evento global, e o arquivo global não tem dados de projeto |
 

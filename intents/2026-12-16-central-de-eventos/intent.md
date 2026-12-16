@@ -88,9 +88,11 @@ After 20 comparisons with a real result, the owner evaluates the Oracle's advice
 **Recommended:** Yes, with the results shown separately for Roadmap errors and review returns. Seeing the advice can influence the owner's choice, so the two groups should not be mixed.
 
 - Alternatives: count only review returns; require 20 comparisons from each source
+**Chosen:** count only review returns
 
 **D2. How long does the history stay?**
 
 **Recommended:** Normal waits follow the retention period already set for notifications. Failures, opinions and comparisons stay at least until the evaluation, so no evidence is lost before it.
 
 - Alternatives: keep everything with no limit; use the notification period for everything
+**Chosen:** Normal waits follow the retention period already set for notifications. Failures, opinions and comparisons stay at least until the evaluation, so no evidence is lost before it

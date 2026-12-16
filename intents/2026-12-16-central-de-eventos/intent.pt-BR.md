@@ -88,9 +88,11 @@ Depois de 20 comparações com resultado real, o dono avalia os conselhos do Or�
 **Recomendado:** Sim, com os resultados mostrados separadamente para erros do Roadmap e devoluções da revisão. Ver o conselho pode influenciar a escolha do dono, então os dois grupos não devem ser misturados.
 
 - Alternativas: contar só as devoluções da revisão; exigir 20 comparações de cada fonte
+**Escolhido:** contar só as devoluções da revisão
 
 **D2. Por quanto tempo o histórico fica guardado?**
 
 **Recomendado:** As esperas normais seguem o prazo de retenção já definido para as notificações. Falhas, pareceres e comparações ficam pelo menos até a avaliação, para nenhuma evidência se perder antes dela.
 
 - Alternativas: guardar tudo sem limite; usar o prazo das notificações para tudo
+**Escolhido:** As esperas normais seguem o prazo de retenção já definido para as notificações. Falhas, pareceres e comparações ficam pelo menos até a avaliação, para nenhuma evidência se perder antes dela

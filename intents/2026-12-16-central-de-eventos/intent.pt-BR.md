@@ -1,9 +1,10 @@
 ---
 item: 2026-12-16-central-de-eventos
 stage: intent
-status: draft
+status: accepted
 date: 2026-12-16
 source: intent.md
+approver: Eduardo Galbiati
 ---
 
 # Intenção: Central de eventos e supervisão do Oráculo em modo Shadow

@@ -69,7 +69,7 @@ A central lê os eventos `step.transition`. Uma devolução vai do passo de revi
 | `perf` | `review` | `optimize` |
 | `refactor` | `review` | `refactor` |
 
-Transições causadas por erro, por passo pulado ou pelo supervisor não contam. No `feature`, as três devoluções da revisão contam, inclusive a que traz só problemas de tela.
+Transições causadas por erro, por passo pulado ou pelo supervisor não contam. No `feature`, qualquer uma das três transições de `code_review` para `develop` é uma devolução da revisão, inclusive a que traz só problemas de tela. O R2 continua registrando só a primeira devolução de cada execução.
 
 **Premissa:** os outros workflows ficam fora desta entrega.
 

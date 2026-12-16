@@ -69,7 +69,7 @@ The hub reads `step.transition` events. A return goes from the review step back 
 | `perf` | `review` | `optimize` |
 | `refactor` | `review` | `refactor` |
 
-Transitions caused by an error, a skip or the supervisor do not count. In `feature`, all three review returns count, including the one for UI findings alone.
+Transitions caused by an error, a skip or the supervisor do not count. In `feature`, any of the three transitions from `code_review` to `develop` is a review return, including the one for UI findings alone. R2 still records only the first return of each run.
 
 **Assumption:** other workflows stay out of this delivery.
 

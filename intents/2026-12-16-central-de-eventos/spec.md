@@ -8,9 +8,23 @@ translation: spec.pt-BR.md
 
 # Spec: Central de eventos e supervisão do Oráculo em modo Shadow
 
+**Scope addendum, 2026-12-16**
+
+The owner widened the scope after accepting the intent. The signed intent stays unedited as the historical baseline, and it was not signed again. Where the two differ, this addendum applies.
+
+| Topic | Signed intent | Owner's later decision |
+| --- | --- | --- |
+| Sources | Roadmap errors, then the first review return | Every error of every engine module, from the first version |
+| Project imports | A later stage | First version, with real clone and dependency install |
+| Start | Not stated | The hub starts with the engine |
+| Shadow | First review return | First review return and CI failures |
+| Alerts | The hub adds no entry to the bell | A policy per event decides; D7 asks which new notices to send |
+
+The rest of the intent stays: the Shadow opinion only observes, there is no new screen, and only review returns count towards the 20 comparisons.
+
 ## Requirements
 
-The first delivery covers Roadmap errors, then the first review return. Project imports come in a later stage.
+One hub receives every engine error from the first version. #951 is the first case proven end to end, not the limit of what is captured.
 
 **Every stop has a record**
 
@@ -46,18 +60,176 @@ The first delivery covers Roadmap errors, then the first review return. Project 
 
 **R13. Records are separate, clean and kept.** Each project has its own files. A test with a sample of each known secret finds none in the saved text. Only waits expire, after `notificationRetentionDays` (30 by default, 0 keeps all).
 
-**R14. Project imports fit the same contract later.** A test reports a made-up import failure with no run and gets a record. In this delivery, the onboarding code does not call the hub.
+**Every module reports**
+
+**R14. Project imports report real failures.** In tests with no network, a real `git clone` and a real `npm install` fail. Each leaves one record with no run and the retry the app already offers.
+
+**R15. Every engine module is covered from the first version.** Each module of `packages/engine/modules.json` has a test that forces a failure and finds its record. The tests cover synchronous and asynchronous channels, handled failure results, internal tasks, workflows, subprocesses and startup.
+
+**R16. The hub starts first.** Each host starts it before loading the service. A failure before the workspace opens has a record with no project and no run.
+
+**R17. Capture never changes the result.** With the hub working, slow or broken, a channel returns the same value or the same error object, and a process exits with the same code. Outside a fatal exit, reporting does no disk work in the caller.
+
+**R18. One failure is one occurrence across layers.** An error that crosses a subprocess, a domain and a channel leaves one record. A failed run is linked to its own files, without a second diagnosis.
+
+**R19. Event names are stable and belong to a module.** Names follow `module.action.result`. Each catalog entry names its engine module, and `release.deploy.failed` names `releases`. A name with no valid module fails the check.
+
+**R20. A policy decides what follows a record.** Recording always happens. Notifying and calling the Oracle are two separate choices, kept outside the code that reports. An unknown event is recorded, with no notice and no model call.
+
+**R21. Global events stay apart.** An event with no project goes to a global file. It carries no project name, path or content, and it never appears in a project's query.
+
+**R22. A process that died is noticed later.** If the engine ends without an orderly stop, the next start records one `engine.process.interrupted`, with the last heartbeat and the cause as unknown.
+
+**R23. A CI failure gets a hidden opinion.** The first CI failure of a run follows R5 to R8 and R10. It changes nothing in the run and does not count towards the 20.
+
+**R24. New code cannot skip the hub.** `npm run check` fails for a module with no catalog entry, or for a failure path that neither reports, passes the error on nor states why it is expected. The hub's whole test suite runs with zero model calls.
 
 ## Design
 
-Extend the single hub defined by #951. Reuse its Roadmap records and advice, without a second store or paid turn for the same error. Review events use a separate listener alongside ordinary wake-ups. Proposed names may change.
+Extend the single hub defined by #951. Reuse its Roadmap records and advice, without a second store or paid turn for the same error. `createWake` and its `WAKE_KINDS` do not change. File names marked *new* are proposals.
 
 **Modules**
 
-- **Hub** (`packages/engine/domains/errors/error-hub.js`, proposed by #951) owns identity, records, deduplication and resolution.
+- **Reporter** (*new* `packages/engine/domains/errors/error-report.js`): the small `report()` every module calls. It holds events in memory until the hub is ready.
+- **Hub** (`packages/engine/domains/errors/error-hub.js`, proposed by #951): owns identity, records, deduplication and resolution.
+- **Catalog** (*new* `packages/engine/domains/errors/event-catalog.js`): names, modules and allowed facts.
+- **Policies** (*new* `packages/engine/domains/errors/event-policies.js`): notice and Oracle per event.
 - **Opinion** (*new* `packages/engine/domains/oracle/oracle-shadow.js`): builds the question and reads the answer with `parseAdvice` and `normalizeAdvice`.
-- **Wiring** (*new* `packages/engine/service/areas/oracle-hub.js`): listens to `run:event` and offers `report()` to the Roadmap.
-- **Reporters**: `service/issue-refresh.js` and `service/areas/roadmap.js`, both in `packages/engine`.
+- **Wiring** (*new* `packages/engine/service/areas/oracle-hub.js`): connects the hub to `run:event`, notices and the Oracle.
+
+The reporter is a separate file because of the layer rule. Code in `packages/engine/engine/` may not require a domain, only the utilities listed in `scripts/layers.js`.
+
+**How the hub starts**
+
+1. `packages/engine/bin/craftorio-engine.js` and `apps/desktop/host/main.js` load the reporter before the service.
+2. Events wait in memory, with no project assumed.
+3. When the workspace opens, the hub cleans the waiting events and writes them.
+4. If the process must exit first, it writes the cleaned events to the place D6 decides.
+
+**Where errors are captured**
+
+| Source | Capture point |
+| --- | --- |
+| Channels, synchronous or not | `guarded()` in `service/index.js`, which every `api` channel crosses |
+| Channels with no reply | The `notifications` map in the same file, which has no guard today |
+| Handled failures, such as `{ ok: false }` or `status: 'failed'` | The code that builds the result |
+| Internal tasks | Each timer and each background promise |
+| Workflows | The run's events, by reference |
+| Subprocesses | Each place that starts one; 36 engine files load `child_process` today |
+| Worker threads | `worker-client.js` |
+| Fatal errors | Node's `uncaughtExceptionMonitor`, which observes without stopping the exit |
+
+A module may know more than the channel above it. The deepest report wins, and outer layers only add context.
+
+**Assumption:** "every module" means the engine modules of `modules.json`. An error that stays inside a screen and never reaches the engine is out of scope.
+
+**What cannot be captured**
+
+No code inside a process can report when that process cannot run. These cases are found only at the next start, or not at all:
+
+- **Sudden end**: a forced kill, a power cut, or the system killing the process for lack of memory.
+- **Native crash**: a failure inside Node, Electron or a native library.
+- **Before the first line**: Node is missing, or the reporter's own file cannot load.
+- **Blocked engine**: code that never gives control back. The record is written only if it returns.
+- **No place to write**: a full or read-only disk. The hub uses the error output and memory.
+
+The next start compares the `.lock` heartbeat of `run-owner.js`, refreshed every 5 seconds. That gives an approximate time, never a cause.
+
+**Catalog**
+
+The module comes from `packages/engine/modules.json`, where the longest path wins. It does not come from the folder name: `releases`, for example, also holds `domains/local/local-push.js`.
+
+- **Name**: `module.action.result`, in lower case. The first part may be a short alias, as `release` is for `releases`.
+- **Link**: the entry always states the module. Nothing guesses it from the name.
+- **Stability**: a published name is never reused with another meaning.
+- **Screen**: optional context, never part of the name.
+- **Unknown**: the event is saved as `<module>.unclassified.failed`.
+
+**An event as it is read**
+
+The values are illustrative. `ciRunOf` in `release-production.js` already reads the result of the CI run a tag started.
+
+```json
+{
+  "schema": 1,
+  "id": "evt_01",
+  "name": "release.deploy.failed",
+  "module": "releases",
+  "scope": { "kind": "project", "projectId": "shop", "itemId": null, "runId": null },
+  "correlation": { "id": "cor_01", "parentEventId": null, "channel": null },
+  "time": {
+    "occurredAt": "2026-12-16T15:04:05.120Z",
+    "recordedAt": "2026-12-16T15:04:05.310Z",
+    "lastSeenAt": "2026-12-16T15:04:05.120Z"
+  },
+  "count": 1,
+  "cause": "The CI run of tag v1.4.0 failed.",
+  "evidence": {
+    "facts": { "tag": "v1.4.0", "status": "completed", "conclusion": "failure" },
+    "refs": [{ "kind": "ci_run", "url": "https://example.com/ci/42" }],
+    "truncated": false,
+    "redacted": false
+  },
+  "actions": [],
+  "context": { "screen": null },
+  "resolution": { "state": "open", "by": null, "at": null, "previousId": null }
+}
+```
+
+A global event has `"kind": "global"` and a null `projectId`.
+
+**Life of an event**
+
+- **`open`**: the problem still stands, and repeats raise `count`.
+- **`resolved`**: the same action succeeded, or the owner started, skipped or removed the item.
+- **`superseded`**: the facts changed or the owner tried again. The new event points back through `previousId`.
+- **`noted`**: a single failure with nothing to fix later, such as a refused argument.
+
+**Policies by event**
+
+Code that reports an event never names its policy. "Existing" means what the app already does today, if anything, and the hub adds nothing.
+
+| Event | Module | Notice | Oracle |
+| --- | --- | --- | --- |
+| `roadmap.refine.failed` | `service` | Existing | Recommends |
+| `roadmap.start.failed` | `service-backlog` | Existing | Recommends |
+| `roadmap.refine.question` | `service` | Existing | None (D2) |
+| `roadmap.memory.waiting` | `service-backlog` | Existing (D4) | None |
+| `project.clone.failed` | `project` | D7 | Recommends |
+| `project.install.failed` | `service-projects` | D7 | Recommends |
+| `run.review.returned` | `run-kernel` | None | Shadow |
+| `ci.check.failed` | `run-git` | Existing | Shadow |
+| `run.workflow.failed` | `run-kernel` | Existing | Existing |
+| `provider.auth.failed` | `providers` | Existing | None |
+| `release.deploy.failed` | `releases` | D7 | None |
+| `engine.process.interrupted` | `transport` | D7 | None |
+| Any unknown event | Its file's module | None | None |
+
+If #951 already fixed a code for a Roadmap failure, that code is the one used.
+
+**How an event flows**
+
+1. `report()` copies only the facts the catalog allows and returns at once.
+2. The hub removes secrets, joins repeats and writes the event in the background.
+3. It applies the policy. Only eligible events start a turn. Reuse #951 advice regardless of selected wake categories. Respect the global off switch, budget and #956.
+4. For an eligible Shadow event, it saves the unique claim before the tool-free turn, limited to 3 minutes.
+5. It saves the opinion, or the reason there is none.
+6. When the outcome arrives, it saves the outcome and the comparison.
+
+Nothing waits for the hub. A failure to write goes to the app log and never reaches the caller.
+
+**One failure, one record**
+
+- **Same error object**: the hub remembers what was reported, without changing the object.
+- **New error for the same failure**: a correlation id follows the call through its asynchronous work.
+- **Runs**: the record keeps the run id and a reference. The run's files keep the detail.
+- **Analysis**: if a gate or a failed run's banner already has the Oracle's advice for that failure, the hub links it and asks nothing.
+
+**No loops**
+
+- **The hub's own failure**: goes to the error output and to a counter, never to `report()`.
+- **The Oracle's failure**: has a record, and its policy never calls the Oracle.
+- **Work started by the hub**: carries a mark, and an error under that mark starts no notice and no turn.
 
 **What counts as a review return**
 
@@ -71,21 +243,13 @@ The hub reads `step.transition` events. A return goes from the review step back 
 
 Transitions caused by an error, a skip or the supervisor do not count. In `feature`, any of the three transitions from `code_review` to `develop` is a review return, including the one for UI findings alone. R2 still records only the first return of each run.
 
-**Assumption:** other workflows stay out of this delivery.
-
-**How an event flows**
-
-1. The hub saves the event with its evidence, already cleaned of secrets.
-2. Only eligible events start a turn. Reuse #951 advice regardless of selected wake categories. Respect the global off switch, budget and #956. Never call a model for normal waits, owner questions or simulations. For an eligible review, persist the unique claim before the tool-free turn, limited to 3 minutes.
-3. It saves the opinion, or the reason there is none.
-4. When the outcome arrives, it saves the outcome and the comparison.
-
-Nothing waits for the hub. A failure to write goes to the app log and never reaches the run.
+**Assumption:** review comparisons cover these five workflows. Errors of every workflow are recorded.
 
 **The opinion's turn**
 
 - **No tools**: it reads only the evidence saved at the time of the event. It cannot act, and it cannot read what happened next.
 - **Evidence of a return**: the findings, the issue text, the changed files, the review round and the cost so far.
+- **Evidence of a CI failure**: the commit, the failed checks and the failure class `pr-watcher.js` already finds.
 - **Budget**: it counts in the Oracle's daily budget, recorded in `usage.jsonl` with the reason `shadow`.
 - **Scope**: a muted run, or wake-ups turned off, gets a record and no opinion.
 
@@ -104,11 +268,17 @@ These cases have their own rule:
 - **Run failed or cancelled before the next review**: inconclusive.
 - **Run paused or interrupted**: the record stays open and follows the resumed run.
 
-**Comparing a Roadmap error**
+**Comparing a CI failure**
 
-Recommend only actions offered on the item. For a failed refinement, retry refinement or start as is. For a refused start, retry or skip. Agreement means the owner chose that action. Skipping or removing an item without an observable result leaves correctness inconclusive.
+**Assumption:** it uses the same table and special cases, with the next CI result of the same run in place of the next review. If the run does not go on by itself, the case is inconclusive.
 
-| What the owner did | Item starts | Item fails again |
+A CI failure with no run comes from a trigger, and that code reads only failures. It gets a record and no opinion, because no later success would be seen.
+
+**Comparing a Roadmap or import error**
+
+Recommend only actions offered on the item. For a failed refinement, retry refinement or start as is. For a refused start, retry or skip. For an import, retry the clone or the install. Agreement means the owner chose that action. Skipping or removing an item without an observable result leaves correctness inconclusive.
+
+| What the owner did | The step works | The step fails again |
 | --- | --- | --- |
 | The same as the advice | right | wrong |
 | Something else | inconclusive | inconclusive |
@@ -117,45 +287,78 @@ Recommend only actions offered on the item. For a failed refinement, retry refin
 
 Each project gets two files in `<workspace>/oracle/events/`:
 
-- **`<projectId>.jsonl`**: stops, opinions, outcomes and corrections. Lines are only added, so their order proves which came first.
+- **`<projectId>.jsonl`**: errors, stops, opinions, outcomes and corrections. Lines are only added, so their order proves which came first.
 - **`<projectId>.waits.jsonl`**: normal waits. Only this file is pruned.
+
+Global events go to `<workspace>/oracle/global-events.jsonl`, outside that folder, so no project id can take its name.
 
 The records do not go into `index.db`, because the app tells the owner to delete that file to rebuild it.
 
 **Channels and screen**
 
-- **`oracle:events`** reads only authorized projects, including for combined queries. Filter before returning any records, counts or evidence.
+- **`oracle:events`** reads only authorized projects, including for combined queries. Filter before returning any records, counts or evidence. Global events are a separate query.
 - **`oracle:correctComparison`** verifies owner access to the event project before recording a correction.
 - **`oracle:changed`**, which exists today, tells the screen to refresh.
 - **The Updates tab** of the Oracle's panel gains three filters: Stops, Waits and Comparisons. Its unread counter does not count them.
 
-No screenshots: the project has no screenshot command and no local preview. They must be attached by hand.
+There is no new screen. No screenshots: the project has no screenshot command and no local preview. They must be attached by hand.
+
+**How coverage is checked**
+
+- **Modules**: the check reads `modules.json`. A new module fails until it has catalog entries, or a written reason why it cannot fail on its own.
+- **Channels**: a test reads the service manifest and makes every channel fail, so a new channel is included without editing the test.
+- **Failure paths**: the check reads each `catch`, each promise failure and each new subprocess, thread or timer.
+- **Limit**: a check cannot see code that turns a failure into a normal value in silence. Review covers that case.
+
+**How it is tested without a model**
+
+- **Oracle**: a fake one returns fixed answers, late answers, no answer or an error. The test fails if a real provider is called.
+- **Import**: the clone points to a missing local folder, and the install to a closed local port.
+- **#951**: one test goes from the failure to the item, the panel, the retry and the resolution, with the Oracle off.
+- **Interrupted process**: a test kills a child engine and starts it again.
 
 ## Areas of concern
 
-**Alignment with [#951](https://github.com/eduardogalbiati/craftorio/issues/951).** Checked against its requirements. Test the same occurrence on the item and in the panel, with one analysis and no duplicate alert. Verify that owner actions remain unchanged.
+**Alignment with [#951](https://github.com/eduardogalbiati/craftorio/issues/951).** Test the same occurrence on the item and in the panel, with one analysis and no duplicate alert. Verify that owner actions remain unchanged.
+
+**The first version touches many files.** Every module changes, and a wrong edit could alter a result. Mitigation: R17 has a test for each kind of capture, and the existing tests must pass without changes.
+
+**Capture could slow the engine.** Mitigation: the caller only copies a few facts, with evidence limited to 16 KB. Proposed target: `report()` under 1 ms for 95% of 10,000 calls. `engine:load` already measures each channel.
+
+**A burst of errors could fill memory or disk.** Mitigation: repeats share one record, and their count is written at most once a minute. If the memory queue fills, the hub records how many events it lost.
+
+**Files grow with no automatic deletion.** This follows D3. Mitigation: grouped repeats, limited evidence, and references instead of copied run logs.
+
+**Fatal errors in Electron were not verified.** In Node, the monitor also sees rejected promises that end the process. Electron may treat them differently. Mitigation: test both hosts, and never add a listener that stops the normal exit.
 
 **"Was right" is an estimate.** If the Oracle says `stop` and the next review fails, nobody knows that stopping would have helped. Mitigation: the screen shows the rule used, and the owner can correct the result.
 
 **Secrets can escape the current filter.** `redactBaseline` covers known token formats, but not a password inside a URL or written as `password: value`. Mitigation: the hub uses `scrub` from `findings.js` and adds those two patterns, with a test for each.
 
+**Secrets must go before any write.** That includes the file used before the workspace opens. Mitigation: only allowed facts enter, home paths become `~`, and links lose their user, password and query. If cleaning fails, the event is saved without evidence.
+
 **The opinion could leak early.** Agents can read a run's events, and the chat history is sent to the screen. Mitigation: the opinion is stored only in the hub's file. A test checks the channel's answer before the outcome.
 
-**Text in the evidence could try to give orders.** Findings and issues are written by others. Mitigation: the prompt treats them as data, and the turn has no tools.
+**Text in the evidence could try to give orders.** Findings, issues and command output are written by others. Mitigation: the prompt treats them as data, and the turn has no tools.
 
 **Two app processes can share a workspace.** Mitigation: the process that runs the event writes it. Only the process that owns the Oracle asks for opinions and prunes waits.
 
 **The app can close before an outcome.** Mitigation: at start-up, the hub reads the events of runs with an open record and completes it.
 
-**Cost grows with each returned run.** Mitigation: one analysis per event, inside the daily budget, which is US$ 20 by default.
+**Cost grows with more sources.** Mitigation: unknown events never call a model, and there is one analysis per event inside the daily budget, which is US$ 20 by default.
+
+**A future outside watcher.** A separate service on the server may later receive events and watch the engine from outside. It is not part of this work. The `schema` field and the added-only files leave room for it.
 
 **Existing tests a reviewer must check**
 
 - **Channel contract**: `channels-without-fixture.js` may only shrink, so both new channels need a fixture.
 - **Wake-ups**: the tests of `createWake` must pass without changes.
+- **Layers**: the new files need their place in `scripts/layers.js`, and `modules.json` is generated from it.
 - **Updates tab**: today it lists only `system` messages. The three filters are the one exception.
 
 ## Open questions
+
+D1 to D4 are decided. D5 to D7 are new and come from the wider scope.
 
 **D1. When is the real result of a review return known?**
 
@@ -186,3 +389,21 @@ The intent asks for quiet waits, but the app already sends this notice to the be
 
 - Alternatives: remove the notice and keep only the history; keep it on the desktop and take it out of the bell
 **Chosen:** Yes. The hub adds no notice of its own, and the existing one keeps working. Removing it would change a behaviour the intent does not mention
+
+**D5. Is a failure the code expects, such as looking for an optional file, recorded as an error?**
+
+**Recommended:** No. The code states why it is expected, and the check refuses a case with no reason. These happen in normal work, and recording them would hide the real errors.
+
+- Alternatives: record all of them, with no notice and no model; keep only a count per module
+
+**D6. Where is an error saved when no workspace is open?**
+
+**Recommended:** In `~/.craftorio/events/`, already cleaned, and shown as global. The server already keeps its account file in `~/.craftorio/`. The events are not moved into a workspace, because nobody knows which one they belong to.
+
+- Alternatives: move them to the next workspace that opens; write them only to the error output
+
+**D7. Which errors with no notice today get one in the first version?**
+
+**Recommended:** Failed clone, failed install, failed deploy and interrupted engine. Each sends one notice per occurrence, through the existing notifications. They stop the owner's work or a delivery, and can happen while nobody is watching. Until this is answered, the hub sends none.
+
+- Alternatives: no new notice in the first version; import failures only

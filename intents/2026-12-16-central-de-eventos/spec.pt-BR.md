@@ -22,6 +22,13 @@ O dono ampliou o escopo depois de aceitar a intenção. A intenção assinada co
 
 O resto da intenção continua: o parecer em Shadow só observa, não há tela nova, e só devoluções da revisão contam para as 20 comparações.
 
+O dono também aprovou estes ajustes nesta spec:
+
+- **Central genérica**: qualquer módulo de qualquer camada pode usá-la, e ela não depende do Oráculo.
+- **Contrato de falha**: nenhum caminho de falha é descartado em silêncio.
+- **Auditoria**: todo o código existente é conferido, módulo por módulo, e a verificação fica no `npm run check` e no CI.
+- **Prova**: falhas injetadas mostram a cobertura, sem rede e sem modelo.
+
 ## Requisitos
 
 Uma só central recebe todos os erros do engine desde a primeira versão. A #951 é o primeiro caso provado de ponta a ponta, não o limite do que é capturado.
@@ -66,6 +73,14 @@ Uma só central recebe todos os erros do engine desde a primeira versão. A #951
 
 **R15. Todo módulo do engine é coberto desde a primeira versão.** Cada módulo de `packages/engine/modules.json` tem um teste que força uma falha e encontra o registro dela. Os testes cobrem canais síncronos e assíncronos, retornos de falha tratados, tarefas internas, workflows, subprocessos e inicialização.
 
+Todo caminho de falha de um módulo faz uma de três coisas, e nada é descartado em silêncio:
+
+- **Registra**: salva a falha na central.
+- **Repassa**: a falha chega a uma fronteira que um teste prova estar instrumentada.
+- **É esperado**: o código cita a condição exata e um motivo que pode ser conferido.
+
+Isso também vale para chamadas MCP, notificações, provedores, erros assíncronos tardios e falhas devolvidas como valor.
+
 **R16. A central começa primeiro.** Cada hospedeiro do engine a inicia antes de carregar o serviço. Uma falha antes de o workspace abrir tem registro, sem projeto e sem execução.
 
 **R17. A captura nunca muda o resultado.** Com a central funcionando, lenta ou quebrada, um canal devolve o mesmo valor ou o mesmo objeto de erro, e um processo termina com o mesmo código. Fora de uma saída fatal, informar um erro não usa o disco em quem chamou.
@@ -84,44 +99,102 @@ Uma só central recebe todos os erros do engine desde a primeira versão. A #951
 
 **R24. Código novo não consegue pular a central.** O `npm run check` reprova um módulo sem entrada no catálogo, ou um caminho de falha que não informa, não repassa o erro nem diz por que ele é esperado. Todos os testes da central rodam com zero chamadas de modelo.
 
+A verificação lê a árvore sintática do código (AST) e segue o contrato do R15:
+
+- **Não basta para passar**: um `catch` vazio, uma promessa engolida, só uma linha de log ou um `false` devolvido em silêncio.
+- **Repassar o erro**: só conta quando ele chega a uma fronteira provada.
+- **Um caso que ela não consegue decidir**: reprova, igual a uma lacuna.
+- **Sem exceções genéricas**: nenhuma lista, pasta ou módulo pode ser dispensado.
+- **Onde ela roda**: no `npm run check` e no CI.
+
+**Uma central genérica e provada**
+
+**R25. Qualquer módulo de qualquer camada pode registrar um evento.** A mesma chamada aceita sucesso, progresso, decisão, espera ou falha. Com os arquivos do Oráculo removidos em um teste, a central ainda inicia, registra e responde. Nenhum módulo precisa cadastrar seus sucessos nesta entrega.
+
+**R26. Todo o código existente é auditado.** A auditoria cobre cada arquivo de cada módulo de `modules.json` e cada fronteira. A primeira versão só está pronta com zero lacunas e zero casos indecisos. Um arquivo que a verificação não consegue ler reprova.
+
+**R27. A cobertura é um relatório com contagens reais.** Para cada módulo e fronteira, ele conta os caminhos registrados, repassados, esperados com motivo, indecisos e ausentes. Cada caminho tem arquivo e linha, e as partes somam o total. Não há tela nova.
+
+**R28. Falhas injetadas provam cada fronteira.** Cada fronteira de cada módulo passa nos casos listados no Design, sem rede e sem modelo. Uma fronteira sem o teste dela reprova na verificação.
+
 ## Design
 
-Ampliar a central única definida na #951. Reutilizar os registros e pareceres do Roadmap sem outra cópia do erro ou nova análise paga. `createWake` e seus `WAKE_KINDS` não mudam. Os nomes de arquivo marcados como *novo* são propostas.
+Ampliar a central única definida na #951 para uma central genérica. Reutilizar os registros e pareceres do Roadmap sem outra cópia do erro ou nova análise paga. `createWake` e seus `WAKE_KINDS` não mudam. Os nomes de arquivo marcados como *novo* são propostas.
+
+**Três partes separadas**
+
+1. **Captura e armazenamento** conhecem módulos, eventos e arquivos. Não sabem nada de avisos nem do Oráculo.
+2. **Políticas** dizem quais consumidores recebem cada evento.
+3. **Consumidores** agem sobre ele: hoje, as notificações e o Oráculo.
+
+Cada parte depende só da que está acima dela nesta lista. O Oráculo depende da central, nunca o contrário.
 
 **Módulos**
 
-- **Emissor** (*novo* `packages/engine/domains/errors/error-report.js`): o pequeno `report()` que todo módulo chama. Ele guarda os eventos na memória até a central ficar pronta.
-- **Central** (`packages/engine/domains/errors/error-hub.js`, proposta na #951): cuida de identidade, registros, agrupamento e resolução.
-- **Catálogo** (*novo* `packages/engine/domains/errors/event-catalog.js`): nomes, módulos e fatos permitidos.
-- **Políticas** (*novo* `packages/engine/domains/errors/event-policies.js`): aviso e Oráculo por evento.
-- **Parecer** (*novo* `packages/engine/domains/oracle/oracle-shadow.js`): monta a pergunta e lê a resposta com `parseAdvice` e `normalizeAdvice`.
-- **Ligação** (*novo* `packages/engine/service/areas/oracle-hub.js`): conecta a central a `run:event`, aos avisos e ao Oráculo.
+- **Registrador** (*novo* `packages/shared/event-record.js`): as pequenas funções que todo módulo chama. Ele não grava em disco e guarda os eventos até a central ficar pronta.
+- **Central** (*novo* `packages/engine/domains/events/event-hub.js`): cuida de identidade, registros, agrupamento e resolução. Ocupa o lugar do `error-hub.js` proposto na #951.
+- **Catálogo** (*novo* `packages/engine/domains/events/event-catalog.js`): nomes, módulos e fatos permitidos.
+- **Roteador** (*novo* `packages/engine/domains/events/event-router.js`): entrega um evento aos consumidores registrados por nome.
+- **Políticas** (*novo* `packages/engine/service/event-policies.js`): a tabela de consumidores por evento.
+- **Ligação da central** (*novo* `packages/engine/service/areas/events.js`): conecta a central ao workspace e a `run:event`.
+- **Consumidor do Oráculo** (*novo* `packages/engine/domains/oracle/oracle-shadow.js`): pede o parecer, lê com `parseAdvice` e `normalizeAdvice`, e compara.
 
-O emissor é um arquivo separado por causa da regra de camadas. O código em `packages/engine/engine/` não pode exigir um domínio, só os utilitários listados em `scripts/layers.js`.
+O registrador fica em `packages/shared/` por causa da regra de camadas. É o único lugar que todo módulo pode exigir, inclusive o próprio `shared`.
+
+**As chamadas que um módulo usa**
+
+- **`recordEvent(event)`**: qualquer tipo de evento.
+- **`recordFailure(error, event)`**: uma falha. Devolve o mesmo objeto de erro, para o código poder lançá-lo de novo.
+- **`expectedFailure(error, { code, reason })`**: uma condição esperada. Aceita só o código que cita e registra qualquer outro erro como falha.
+
+**Tipos de evento**
+
+| Tipo | Exemplo | Nesta entrega |
+| --- | --- | --- |
+| `failure` (falha) | `release.deploy.failed` | Todo caminho de falha, obrigatório |
+| `success` (sucesso) | `release.deploy.completed` | Opcional; útil quando encerra uma falha |
+| `progress` (progresso) | `project.clone.progressed` | Opcional; só o último estado é guardado |
+| `decision` (decisão) | `run.review.returned` | Os casos que esta spec cita |
+| `wait` (espera) | `roadmap.memory.waiting` | As esperas do R4 |
+
+A verificação exige só as falhas. Um sucesso não cadastrado nunca reprova.
 
 **Como a central começa**
 
-1. `packages/engine/bin/craftorio-engine.js` e `apps/desktop/host/main.js` carregam o emissor antes do serviço.
+1. `packages/engine/bin/craftorio-engine.js` e `apps/desktop/host/main.js` carregam o registrador antes do serviço.
 2. Os eventos esperam na memória, sem supor um projeto.
 3. Quando o workspace abre, a central limpa os eventos em espera e os grava.
-4. Se o processo precisar sair antes, ele grava os eventos já limpos no lugar que a D6 decidir.
+4. Se o processo precisar sair antes, ele grava os eventos já limpos em `~/.craftorio/events/<instanceId>/`, como a D6 escolheu.
 
-**Onde os erros são capturados**
+**Premissa:** o engine não tem identificador de instância hoje. O app de desktop cria um na própria pasta de dados, e um servidor o recebe na configuração. Sem ele, só a saída de erro já limpa é usada.
 
-| Origem | Ponto de captura |
+**Fronteiras onde os erros são capturados**
+
+| Fronteira | Ponto de captura |
 | --- | --- |
-| Canais, síncronos ou não | `guarded()` em `service/index.js`, por onde passa todo canal de `api` |
+| Canais da API, síncronos ou não | `guarded()` em `service/index.js`, por onde passa todo canal de `api` |
 | Canais sem resposta | O mapa `notifications` do mesmo arquivo, que hoje não tem proteção |
-| Falhas tratadas, como `{ ok: false }` ou `status: 'failed'` | O código que monta o resultado |
-| Tarefas internas | Cada temporizador e cada promessa em segundo plano |
+| Servidor HTTP e canal de controle | `server/index.js` e `control/index.js` |
+| MCP | `callTool` e a ponte em `supervisor-bridge.js`; o processo separado usa a caixa de saída abaixo |
+| Notificações do desktop | O código que as envia |
+| Falhas devolvidas como valor, como `{ ok: false }` | O código que monta o resultado |
 | Workflows | Os eventos da execução, por referência |
+| Provedores | O fim de cada turno, inclusive a autenticação |
 | Subprocessos | Cada lugar que inicia um; hoje 36 arquivos do engine carregam `child_process` |
-| Threads de trabalho | `worker-client.js` |
+| Threads de trabalho | `worker-client.js`, que repassa ao engine os eventos da thread |
+| Tarefas internas | Cada temporizador e cada promessa em segundo plano |
+| Inicialização | Os dois hospedeiros acima |
 | Erros fatais | `uncaughtExceptionMonitor` do Node, que observa sem impedir a saída |
 
-Um módulo pode saber mais que o canal acima dele. Vale o informe mais interno, e as camadas de fora só acrescentam contexto.
+Um módulo pode saber mais que o canal acima dele. Vale o registro mais interno, e as camadas de fora só acrescentam contexto.
 
-**Premissa:** "todos os módulos" são os módulos do engine em `modules.json`. Um erro que fica dentro de uma tela e nunca chega ao engine está fora do escopo.
+**Processos separados**
+
+Um processo separado não pode usar a memória do engine. O `supervisor-mcp.js` também só carrega módulos do próprio Node. Quando não alcança o engine, ele grava uma linha com um código fixo em um arquivo de caixa de saída daquela instância, sem texto livre. A central lê e não remove nada até o registro estar salvo.
+
+Os programas em `native/`, escritos em Rust, seguem a mesma regra. Eles não estão em `modules.json`, então são cobertos na fronteira, e não pela leitura da sintaxe.
+
+**Premissa:** "todos os módulos" são os módulos do engine em `modules.json`, mais a inicialização dos dois hospedeiros. Um erro que fica dentro de uma tela e nunca chega ao engine está fora do escopo.
 
 **O que não pode ser capturado**
 
@@ -129,7 +202,7 @@ Nenhum código dentro de um processo consegue informar quando esse processo não
 
 - **Fim repentino**: encerramento forçado, queda de energia ou o sistema matando o processo por falta de memória.
 - **Quebra nativa**: falha dentro do Node, do Electron ou de uma biblioteca nativa.
-- **Antes da primeira linha**: falta o Node, ou o próprio arquivo do emissor não carrega.
+- **Antes da primeira linha**: falta o Node, ou o próprio arquivo do registrador não carrega.
 - **Engine travado**: código que nunca devolve o controle. O registro só é gravado se ele voltar.
 - **Sem onde gravar**: disco cheio ou só de leitura. A central usa a saída de erro e a memória.
 
@@ -153,10 +226,11 @@ Os valores são ilustrativos. O `ciRunOf`, em `release-production.js`, já lê o
 {
   "schema": 1,
   "id": "evt_01",
+  "kind": "failure",
   "name": "release.deploy.failed",
   "module": "releases",
   "scope": { "kind": "project", "projectId": "shop", "itemId": null, "runId": null },
-  "correlation": { "id": "cor_01", "parentEventId": null, "channel": null },
+  "correlation": { "id": "cor_01", "subject": "release:v1.4.0", "parentEventId": null, "channel": null },
   "time": {
     "occurredAt": "2026-12-16T15:04:05.120Z",
     "recordedAt": "2026-12-16T15:04:05.310Z",
@@ -172,18 +246,35 @@ Os valores são ilustrativos. O `ciRunOf`, em `release-production.js`, já lê o
   },
   "actions": [],
   "context": { "screen": null },
+  "routing": { "state": "unmapped", "consumers": [] },
   "resolution": { "state": "open", "by": null, "at": null, "previousId": null }
 }
 ```
 
-Um evento global tem `"kind": "global"` e `projectId` nulo.
+Se uma execução de CI posterior da mesma tag passa, o sucesso encerra aquela falha. Estes são os campos que mudam:
+
+```json
+{
+  "id": "evt_02",
+  "kind": "success",
+  "name": "release.deploy.completed",
+  "module": "releases",
+  "correlation": { "id": "cor_02", "subject": "release:v1.4.0", "parentEventId": "evt_01", "channel": null },
+  "cause": null,
+  "evidence": { "facts": { "tag": "v1.4.0", "status": "completed", "conclusion": "success" } },
+  "resolution": { "state": "noted" }
+}
+```
+
+Um evento global tem `"kind": "global"` em `scope` e `projectId` nulo.
 
 **A vida de um evento**
 
-- **`open`** (aberto): o problema continua, e as repetições aumentam `count`.
+- **`open`** (aberto): o problema ou a espera continua, e as repetições aumentam `count`.
 - **`resolved`** (resolvido): a mesma ação deu certo, ou o dono iniciou, pulou ou removeu o item.
 - **`superseded`** (substituído): os fatos mudaram ou o dono tentou de novo. O evento novo aponta para o anterior em `previousId`.
-- **`noted`** (anotado): uma falha única, sem nada a corrigir depois, como um argumento recusado.
+- **`ended`** (terminado): uma espera que acabou.
+- **`noted`** (anotado): nada a acompanhar depois, como um sucesso, uma decisão ou um argumento recusado.
 
 **Políticas por evento**
 
@@ -202,6 +293,7 @@ O emissor desconhece a política. Registrar todos os eventos. Agrupar os tipos n
 | `run.workflow.failed` | `run-kernel` | Existente | Existente |
 | `provider.auth.failed` | `providers` | Existente | Nenhum |
 | `release.deploy.failed` | `releases` | Não mapeado | Nenhum |
+| `release.deploy.completed` | `releases` | Não mapeado | Nenhum |
 | `engine.process.interrupted` | `transport` | Não mapeado | Nenhum |
 | Qualquer evento sem destino | Módulo de origem | Não mapeado | Nenhum |
 
@@ -209,31 +301,35 @@ Se a #951 já fixou um código para uma falha do Roadmap, vale esse código.
 
 **O caminho de um evento**
 
-1. `report()` copia só os fatos que o catálogo permite e volta na hora.
+1. `recordEvent()` copia os fatos permitidos e volta na hora. Um evento fora do catálogo guarda só nome, módulo, tipo, código do erro e um exemplo limpo.
 2. A central remove os segredos, junta as repetições e grava o evento em segundo plano.
-3. Ela aplica a política. Só eventos elegíveis iniciam um turno. Reutilizar o parecer da #951 independentemente das categorias selecionadas. Respeitar a desativação geral, o orçamento e a #956.
-4. Para um evento elegível em Shadow, ela salva a reserva única antes do turno sem ferramentas, limitado a 3 minutos.
-5. Ela salva o parecer, ou o motivo de não haver um.
-6. Quando o desfecho chega, ela salva o desfecho e a comparação.
+3. O roteador aplica a política e entrega o evento salvo a cada consumidor. Sem nenhum, ele fica `unmapped`.
 
-Nada espera pela central. Uma falha de gravação vai para o log do app e nunca chega a quem chamou.
+O consumidor do Oráculo faz então a parte dele:
+
+1. Inicia um turno só para eventos elegíveis. Reutiliza o parecer da #951 independentemente das categorias selecionadas, e respeita a desativação geral, o orçamento e a #956.
+2. Para um evento elegível em Shadow, salva a reserva única antes do turno sem ferramentas, limitado a 3 minutos.
+3. Salva o parecer, ou o motivo de não haver um, como uma nota no evento.
+4. Quando o desfecho chega, salva o desfecho e a comparação.
+
+Nada espera pela central nem por um consumidor. Uma falha de gravação vai para a saída de erro já limpa e nunca chega a quem chamou. O evento continua na memória, e a central tenta de novo.
 
 **Uma falha, um registro**
 
-- **Mesmo objeto de erro**: a central lembra o que já foi informado, sem alterar o objeto.
+- **Mesmo objeto de erro**: a central lembra o que já foi registrado, sem alterar o objeto.
 - **Erro novo para a mesma falha**: um id de correlação acompanha a chamada no trabalho assíncrono dela.
 - **Execuções**: o registro guarda o id da execução e uma referência. O detalhe fica nos arquivos da execução.
-- **Análise**: se uma aprovação pendente ou o aviso de uma execução que falhou já tem o conselho do Oráculo sobre aquela falha, a central o liga e não pergunta nada.
+- **Análise**: se uma aprovação pendente ou o aviso de uma execução que falhou já tem o conselho do Oráculo sobre aquela falha, o consumidor do Oráculo o liga e não pergunta nada.
 
 **Sem ciclos**
 
-- **Falha da própria central**: vai para a saída de erro e para um contador, nunca para `report()`.
+- **Falha da própria central**: vai para a saída de erro e para um contador, nunca de volta ao registrador.
 - **Falha do Oráculo**: tem registro, e a política dela nunca chama o Oráculo.
-- **Trabalho iniciado pela central**: leva uma marca, e um erro sob essa marca não gera aviso nem turno.
+- **Trabalho iniciado pela central ou por um consumidor**: leva uma marca, e um erro sob essa marca não gera aviso nem turno.
 
 **O que conta como devolução da revisão**
 
-A central lê os eventos `step.transition`. Uma devolução vai do passo de revisão de volta ao passo que escreve o código:
+A ligação da central lê os eventos `step.transition` e registra uma decisão neutra. Uma devolução vai do passo de revisão de volta ao passo que escreve o código:
 
 | Workflow | De | Para |
 | --- | --- | --- |
@@ -285,49 +381,137 @@ Recomendar só ações disponíveis no item. Em falha de refinamento, tentar ref
 
 **Arquivos (difícil de reverter)**
 
-Cada projeto ganha dois arquivos em `<workspace>/oracle/events/`:
+Cada projeto ganha a própria pasta, `<workspace>/events/projects/<projectId>/`:
 
-- **`<projectId>.jsonl`**: erros, paradas, pareceres, desfechos e correções. As linhas só são acrescentadas, então a ordem prova o que veio primeiro.
-- **`<projectId>.waits.jsonl`**: esperas normais. Só este arquivo é limpo pelo prazo.
+- **`events.jsonl`**: todos os eventos menos as esperas, com as notas dos consumidores: pareceres, desfechos e correções. As linhas só são acrescentadas, então a ordem prova o que veio primeiro.
+- **`waits.jsonl`**: esperas normais. Só este arquivo é limpo pelo prazo.
 
-Os eventos globais vão para `<workspace>/oracle/global-events.jsonl`, fora dessa pasta, para nenhum id de projeto ocupar esse nome.
+Os eventos globais usam os mesmos dois nomes em `<workspace>/events/global/`, para nenhum id de projeto ocupar o lugar deles.
 
-Os registros não ficam no `index.db`, porque o app orienta o dono a apagar esse arquivo para reconstruí-lo.
+A pasta não fica em `oracle/`, porque os registros são de todos os módulos. Eles não ficam no `index.db`, porque o app orienta o dono a apagar esse arquivo para reconstruí-lo.
 
 **Canais e tela**
 
-- **`oracle:events`** lê somente projetos autorizados, inclusive em consultas agrupadas. Filtrar antes de retornar registros, contagens ou evidências. Os eventos globais são uma consulta separada.
+- **`events:list`** é o canal neutro da central. Lê somente projetos autorizados, inclusive em consultas agrupadas. Filtrar antes de retornar registros, contagens ou evidências. Os eventos globais são uma consulta separada.
+- **`oracle:events`** é a visão do painel do Oráculo sobre os mesmos registros, com a mesma regra. Ele acrescenta pareceres e comparações.
 - **`oracle:correctComparison`** verifica a autorização do dono no projeto do evento antes de salvar uma correção.
 - **`oracle:changed`**, que já existe, avisa a tela para atualizar.
-- **A aba de atualizações** do painel do Oráculo ganha três filtros: Paradas, Esperas e Comparações. O contador de não lidas não os inclui.
+- **A aba de atualizações** do painel do Oráculo ganha três filtros: Paradas, Esperas e Comparações. Falhas não mapeadas aparecem em Paradas. O contador de não lidas não os inclui.
+
+Um parecer é salvo como nota lacrada. Até o desfecho, os dois canais dizem apenas que ele existe.
 
 Não há tela nova. Sem capturas de tela: o projeto não tem comando de captura nem prévia local. Elas precisam ser anexadas à mão.
 
-**Como a cobertura é verificada**
+**O contrato de cada módulo**
 
-- **Módulos**: a verificação lê `modules.json`. Um módulo novo reprova até ter entradas no catálogo, ou um motivo escrito de por que não falha sozinho.
+Cada módulo de `modules.json` tem um arquivo, *novo* `packages/engine/event-contracts/<módulo>.json`. Um módulo sem arquivo reprova na verificação. Ele diz:
+
+- **Fronteiras**: por onde as falhas dele entram ou saem, e o teste que prova cada uma.
+- **Eventos de falha**: os nomes do catálogo que ele usa.
+- **Falhas como valor**: quais resultados significam falha, como `status: 'failed'`.
+- **Condições esperadas**: cada código, o motivo e o teste que a produz.
+- **Sem falha própria**: só é aceito se a verificação não achar nenhum caminho de falha no módulo.
+
+O contrato não pode dispensar um arquivo, uma pasta nem o módulo inteiro.
+
+**A primeira auditoria**
+
+1. Listar cada arquivo de cada módulo pela regra de `modules.json`, mais a inicialização dos dois hospedeiros.
+2. Listar cada fronteira e cada caminho de falha.
+3. Classificar cada caminho como registrado, repassado, esperado, indeciso ou ausente.
+4. Corrigir cada lacuna e resolver cada caso indeciso.
+5. Provar cada fronteira com uma falha injetada.
+
+O tamanho do trabalho hoje é de 43 módulos. Uma busca de texto no engine, sem os testes, encontra 1.411 blocos `catch` em 349 arquivos e 279 chamadas `.catch(` em 110 arquivos. Esses números não são cobertura: a auditoria não foi executada.
+
+**Como o código é verificado**
+
+Um *novo* `scripts/event-coverage.js` vira uma regra de `scripts/check.js`. Ele usa o `acorn`, que o projeto já tem, e segue cada caminho até o fim. Um ramo que registra não cobre os outros.
+
+| Código | Resultado |
+| --- | --- |
+| `recordFailure()` em todos os ramos | Passa |
+| Lança de novo, e todo chamador leva a uma fronteira provada | Passa |
+| `expectedFailure()` com código, motivo e teste | Passa |
+| `catch` vazio, ou só com um comentário | Reprova |
+| `.catch(() => {})`, ou uma promessa que ninguém espera | Reprova |
+| Só `console.error` ou outro log | Reprova |
+| Devolve `false`, `null` ou `{ ok: false }` sem registro | Reprova |
+| Lança de novo, sem fronteira provada acima | Reprova |
+| Registra no `if` e não no `else` | Reprova |
+| `return` dentro de `finally`, que esconde o erro | Reprova |
+| Evento `error`, erro de callback ou código de saída ignorado | Reprova |
+| Módulo novo, ou fronteira nova sem contrato ou teste | Reprova |
+
+Cada linha tem ao menos um exemplo que deve passar ou reprovar nos testes da própria verificação.
+
+**O que a verificação não vê**
+
+- **Chamadas escolhidas durante a execução**: uma função tirada de uma variável, ou um arquivo carregado por nome calculado.
+- **Sentido**: um valor que parece normal e na verdade é falha, quando nenhum contrato diz isso.
+- **Outros códigos**: bibliotecas, comandos dentro dos arquivos de workflow e os programas em Rust.
+
+Quando a verificação encontra um caso que não consegue decidir, ela aponta arquivo e linha, e reprova. O autor torna o código explícito, ou declara a fronteira com um teste que a prova. Um comentário não resolve, e o caso nunca conta como coberto. Um caso que ela não consegue encontrar depende das falhas injetadas e da revisão.
+
+**O relatório de cobertura**
+
+`node scripts/event-coverage.js --report` grava um JSON e uma tabela, com uma linha por módulo e fronteira:
+
+- **Contagens**: registrados, repassados, esperados com motivo, indecisos, ausentes e total.
+- **Detalhe**: cada caminho com arquivo, linha, classe e o teste ou a fronteira que o prova.
+- **Integridade**: arquivos listados e arquivos lidos. Os dois números devem ser iguais.
+
+Os números são sempre calculados do código daquele commit, nunca digitados à mão. O CI anexa o relatório a cada execução, então é fácil comparar uma mudança.
+
+**Falhas injetadas**
+
+Um auxiliar de teste comum roda estes casos em cada fronteira de cada módulo:
+
+| Caso | O que deve ser verdade |
+| --- | --- |
+| Erro conhecido | Um registro, com nome, módulo e escopo certos |
+| Erro desconhecido | Um registro `unclassified`, sem aviso e sem modelo |
+| Central indisponível | Mesmo resultado para quem chamou, e uma linha limpa na saída de erro |
+| Falha de gravação | Mesmo resultado; o registro aparece uma vez quando a gravação volta |
+| Segredo no erro | Não está no arquivo, na saída de erro nem no canal |
+| Original preservado | O mesmo valor, objeto de erro ou código de saída |
+| Passa por várias camadas | Um registro, com as camadas como contexto |
+
+Os testes rodam com `CRAFTORIO_SIMULATION_ONLY` e recusam qualquer conexão para fora do próprio computador. Uma conexão ou chamada de provedor inesperada reprova o teste.
+
+Estes testes cobrem fluxos específicos:
+
 - **Canais**: um teste lê o manifesto do serviço e faz cada canal falhar, então um canal novo entra sem editar o teste.
-- **Caminhos de falha**: a verificação lê cada `catch`, cada falha de promessa e cada subprocesso, thread ou temporizador novo.
-- **Limite**: uma verificação não vê código que transforma uma falha em valor normal em silêncio. A revisão cobre esse caso.
-
-**Como testar sem modelo**
-
-- **Oráculo**: um falso devolve respostas fixas, respostas atrasadas, nenhuma resposta ou um erro. O teste falha se um provedor real for chamado.
+- **Oráculo**: um falso devolve respostas fixas, respostas atrasadas, nenhuma resposta ou um erro.
 - **Importação**: o clone aponta para uma pasta local que não existe, e a instalação para uma porta local fechada.
 - **#951**: um teste vai da falha ao item, ao painel, à nova tentativa e à resolução, com o Oráculo desligado.
-- **Processo interrompido**: um teste mata um engine filho e o inicia de novo.
+- **Processo interrompido**: um teste mata um engine filho e o inicia de novo. Ele prova só o R22, não a captura da causa.
+
+**O que bloqueia uma mudança**
+
+- Uma lacuna ou um caminho indeciso, em qualquer módulo.
+- Um arquivo de um módulo que a verificação não leu.
+- Uma fronteira sem contrato, ou cujas falhas injetadas não rodaram e passaram.
+- Uma dependência da central ou do registrador com o Oráculo.
+- Uma chamada real de modelo ou uma conexão para fora do computador nesses testes.
 
 ## Pontos de atenção
 
-**Integração com a [#951](https://github.com/eduardogalbiati/craftorio/issues/951).** Testar a mesma ocorrência no item e no painel com uma análise e sem aviso duplicado. Verificar que as ações do dono foram preservadas.
+**Integração com a [#951](https://github.com/eduardogalbiati/craftorio/issues/951).** Testar a mesma ocorrência no item e no painel com uma análise e sem aviso duplicado. Verificar que as ações do dono foram preservadas. Os nomes genéricos dos arquivos da central substituem os que a #951 propôs.
 
-**A primeira versão mexe em muitos arquivos.** Todos os módulos mudam, e uma edição errada pode alterar um resultado. Mitigação: o R17 tem um teste para cada tipo de captura, e os testes existentes devem passar sem mudanças.
+**A primeira versão mexe em muitos arquivos.** Todos os módulos mudam, e uma edição errada pode alterar um resultado. Mitigação: o R17 é testado em cada fronteira, e os testes existentes devem passar sem mudanças.
 
-**A captura pode deixar o engine mais lento.** Mitigação: quem chama só copia alguns fatos, com evidência limitada a 16 KB. Meta proposta: `report()` abaixo de 1 ms em 95% de 10.000 chamadas. O `engine:load` já mede cada canal.
+**O CI não roda `npm run check` hoje.** O job `audit` do `ci.yml` roda só algumas verificações, e os merges locais da fábrica não passam pelo CI. Mitigação: acrescentar o comando a esse job. O plano confirma que a verificação de regras de cada workflow de código também o roda.
 
-**Uma rajada de erros pode encher a memória ou o disco.** Mitigação: as repetições dividem um registro, e a contagem é gravada no máximo uma vez por minuto. Se a fila na memória encher, a central registra quantos eventos perdeu.
+**Condições esperadas podem esconder erros reais.** Alguém pode usar uma para calar a verificação. Mitigação: cada uma cita um código exato e tem um teste, qualquer outro erro é registrado, e o relatório as conta por módulo.
 
-**Os arquivos crescem sem exclusão automática.** Isso segue a D3. Mitigação: repetições agrupadas, evidência limitada e referências no lugar de cópias dos logs das execuções.
+**Uma verificação verde não é prova completa.** Ela lê o código, e algumas falhas só existem durante a execução. Mitigação: as falhas injetadas a completam, e o relatório nunca soma casos indecisos aos cobertos.
+
+**A captura pode deixar o engine mais lento.** Mitigação: quem chama só copia alguns fatos, com evidência limitada a 16 KB. Meta proposta: `recordEvent()` abaixo de 1 ms em 95% de 10.000 chamadas. O `engine:load` já mede cada canal.
+
+**Uma rajada de eventos pode encher a memória ou o disco.** Mitigação: as repetições dividem um registro, e a contagem é gravada no máximo uma vez por minuto. Se a fila na memória encher, a central descarta primeiro as evidências e mantém a contagem de cada tipo, então nada some em silêncio.
+
+**Os arquivos crescem sem exclusão automática.** Isso segue a D3. Mitigação: repetições agrupadas, evidência limitada, só o último progresso e referências no lugar de cópias dos logs das execuções.
 
 **Erros fatais no Electron não foram verificados.** No Node, o monitor também vê promessas rejeitadas que encerram o processo. O Electron pode tratá-las de outro jeito. Mitigação: testar os dois hospedeiros e nunca acrescentar um ouvinte que impeça a saída normal.
 
@@ -335,25 +519,28 @@ Não há tela nova. Sem capturas de tela: o projeto não tem comando de captura 
 
 **Segredos podem escapar do filtro atual.** `redactBaseline` cobre formatos conhecidos de token, mas não uma senha dentro de uma URL ou escrita como `password: valor`. Mitigação: a central usa `scrub`, de `findings.js`, e acrescenta esses dois padrões, com um teste para cada.
 
-**Os segredos precisam sair antes de qualquer gravação.** Isso inclui o arquivo usado antes de o workspace abrir. Mitigação: só fatos permitidos entram, caminhos da pasta pessoal viram `~`, e os links perdem usuário, senha e consulta. Se a limpeza falhar, o evento é salvo sem evidência.
+**Os segredos precisam sair antes de qualquer gravação.** Isso inclui a pasta usada antes de o workspace abrir, a caixa de saída e a saída de erro. Mitigação: só fatos permitidos entram, caminhos da pasta pessoal viram `~`, e os links perdem usuário, senha e consulta. Se a limpeza falhar, o evento é salvo sem evidência.
 
-**O parecer poderia vazar antes da hora.** Agentes podem ler os eventos de uma execução, e o histórico do chat vai para a tela. Mitigação: o parecer fica só no arquivo da central. Um teste confere a resposta do canal antes do desfecho.
+**Dois engines podem dividir a mesma pasta pessoal.** Mitigação: o identificador da instância nunca vem do número do processo, e cada pasta só pode ser lida pelo dono. Se outro engine vivo usa o mesmo identificador, só a saída de erro já limpa é usada.
+
+**O parecer poderia vazar antes da hora.** Agentes podem ler os eventos de uma execução, e o histórico do chat vai para a tela. Mitigação: o parecer fica só no arquivo da central, como nota lacrada. Um teste confere a resposta dos dois canais antes do desfecho.
 
 **O texto das evidências pode tentar dar ordens.** Os problemas apontados, as issues e a saída dos comandos são escritos por terceiros. Mitigação: o prompt os trata como dados, e o turno não tem ferramentas.
 
-**Dois processos do app podem usar o mesmo workspace.** Mitigação: o processo em que o evento acontece grava o registro. Só o processo dono do Oráculo pede pareceres e limpa as esperas.
+**Dois processos do app podem usar o mesmo workspace.** Mitigação: o processo em que o evento acontece grava o registro. Só o processo que tem a trava do workspace limpa as esperas, e só o dono do Oráculo pede pareceres.
 
-**O app pode fechar antes de um desfecho.** Mitigação: ao iniciar, a central lê os eventos das execuções com registro aberto e o completa.
+**O app pode fechar antes de um desfecho.** Mitigação: ao iniciar, o consumidor do Oráculo lê os eventos das execuções com registro aberto e o completa.
 
 **O custo cresce com mais origens.** Mitigação: eventos desconhecidos nunca chamam um modelo, e há uma análise por evento dentro do orçamento diário, que é de US$ 20 por padrão.
 
-**Um futuro vigia externo.** Um serviço separado no servidor poderá receber eventos e vigiar o engine de fora. Ele não faz parte deste trabalho. O campo `schema` e os arquivos que só recebem linhas deixam espaço para ele.
+**Um futuro vigia externo.** Um serviço separado no servidor poderá receber eventos e vigiar o engine de fora. Ele não faz parte deste trabalho. O campo `schema`, o canal neutro e os arquivos que só recebem linhas deixam espaço para ele.
 
 **Testes existentes que o revisor deve conferir**
 
-- **Contrato dos canais**: `channels-without-fixture.js` só pode diminuir, então os dois canais novos precisam de uma fixture.
+- **Contrato dos canais**: `channels-without-fixture.js` só pode diminuir, então os três canais novos precisam de uma fixture.
 - **Avisos ao Oráculo**: os testes de `createWake` devem passar sem mudanças.
-- **Camadas**: os arquivos novos precisam do lugar deles em `scripts/layers.js`, que gera o `modules.json`.
+- **Camadas**: o `modules.json` é gerado de `scripts/layers.js`, e o novo módulo `events` precisa aparecer nele.
+- **Contratos dos módulos**: uma nova entrada de módulo precisa do `contract.test.js` dela, como `scripts/module-contracts.js` exige.
 - **Aba de atualizações**: hoje ela lista só mensagens `system`. Os três filtros são a única exceção.
 
 ## Perguntas em aberto

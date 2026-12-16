@@ -8,6 +8,130 @@ translation: plan.pt-BR.md
 
 # Plan: Central de eventos e supervisão do Oráculo em modo Shadow
 
+## Scope addendum: R29–R33
+
+The owner approved R29–R33 after the spec was signed off. The spec has not been signed again, so these requirements still need to enter it and receive their own signoff.
+
+This addendum adds steps A1–A7. Steps 1–21 keep their numbers, and D1–D4 stay pending.
+
+The scope is the event infrastructure and the existing Oracle Shadow scope. It includes no specific external client.
+
+### Added requirements
+
+- **R29, subscriptions:** a caller can subscribe, combine filters and cancel. Filters cover project, module, event, workflow, group and result. Delivery includes operational progress and outcomes.
+- **R30, workflow groups:** events reuse the names and steps in `workflow.groups`, read from the snapshot of the workflow that ran. There is no second list of phases.
+- **R31, order and resumption:** each event has a stable ID and an order within its run. Reading supports pages, a cursor, a snapshot with a watermark, and reconnection.
+- **R32, independent consumers:** a slow or stopped consumer does not delay the engine or other consumers. Queues are bounded, and missed events can be replayed.
+- **R33, authorization:** a caller receives no data, evidence, history, counts or live events from a project they cannot access. Global events stay separate, and Shadow stays sealed.
+
+### Added steps
+
+- **A1. Event identity and order (R31):** save the stable ID, the order within the run and the stream position before publishing. Recovery reuses the same ID.
+- **A2. Group entry (R30):** record entry into a group as its own event, using the executed snapshot. Align equivalent group names across workflows.
+- **A3. Caller authorization (R33):** define a neutral, authenticated caller context that does not depend on the login provider. Without a valid context, access is denied.
+- **A4. History and snapshot (R29, R31, R33):** apply authorization before filters, pages and counts. Return the snapshot with its watermark and cursor.
+- **A5. Live subscriptions (R29, R31, R33):** add subscribe, cancel and resume to the existing WebSocket. Send each event only to authorized, matching subscriptions.
+- **A6. Consumer isolation (R32):** give each consumer a bounded queue outside the engine's write path. On overflow, stop live delivery and replay from the last confirmed cursor.
+- **A7. Audit and load proof (R29–R33):** add the new events module to the audit and run the offline and load tests below.
+
+### Group rules (R30)
+
+The canonical names cover `feature`, `fix` (including `hotfix_review`), `chore`, `test`, `perf`, `refactor` and their applicable variants. Equivalent groups share a name; a workflow without an equivalent does not gain an artificial group.
+
+- **Two distinct events:** `step.started` says a step began. Group entry says the run moved to another group or began a new round.
+- **Event content:** group entry carries the group, previous group, round, run reference and issue reference, when there is an issue.
+- **Return:** going back to a group the run had left starts a new round of that group.
+- **No mapping:** a step outside `workflow.groups` has group `null`. The first group entry has previous group `null`.
+- **Recovery:** resuming a run does not repeat a group entry already saved.
+- **Compatibility:** existing events keep their names, fields and meaning. Past runs keep the group names in their snapshots.
+
+Assumption: moving to an unmapped step records a transition to `null`, so a reader does not keep showing the old group.
+
+### Delivery rules (R29, R31, R32)
+
+- **Filters:** different filters combine with AND; values within one filter combine with OR. This is an assumption.
+- **Cancellation:** cancelling a subscription ends its delivery and clears its queue. It does not cancel the run.
+- **Snapshot to live:** live delivery starts right after the snapshot's watermark, leaving no gap.
+- **Reconnection:** the caller resumes from the last cursor. Redelivery keeps the event ID, so the caller can discard repeats.
+- **Expired cursor:** the server returns an explicit resync response. The caller requests a new snapshot; the server never skips the gap silently.
+- **Repeated errors:** aggregation updates the error's count. It never merges or hides operational transitions, and R14 stays unchanged.
+
+### Access rules (R33)
+
+- **Same limit everywhere:** lists, details, evidence, history, counts, replay and live delivery use the same authorization rule.
+- **No hints:** denied projects do not appear in totals, errors or cursor contents.
+- **Reconnection:** access is checked again; a cursor grants no permission.
+- **Revocation:** delivery stops, and queued events the caller can no longer read are discarded.
+- **Global events:** they need their own permission and never enter a project subscription.
+- **Oracle Shadow:** its sealed content and counts stay out of queries and delivery, under the existing Shadow rules.
+- **WebSocket:** Event Center data never uses an unfiltered broadcast to all connections.
+
+### Targeted files
+
+The new paths are proposals. If the plan already names an events module, use it instead of creating another.
+
+**New**
+
+- `packages/engine/service/events/store.js`: identity, order, pages and snapshot.
+- `packages/engine/service/events/groups.js`: group entry from the executed snapshot.
+- `packages/engine/service/events/access.js`: caller context and authorization.
+- `packages/engine/service/events/subscriptions.js`: filters, cancellation, queues and replay.
+- Tests for each module, plus one load test.
+
+**Changed**
+
+- `packages/engine/service/index.js`: connects history, subscriptions and the existing WebSocket.
+- `packages/engine/bin/engine-server.js`: starts and stops delivery with the server.
+- Workflow definitions with `workflow.groups`: canonical names where groups are equivalent.
+- `scripts/check.js` and `.github/workflows/ci.yml`: include the events module and the offline tests.
+
+Not verified in this addendum: the current WebSocket broadcast, where `workflow.groups` is defined, and the new paths. A1, A2 and A5 start by checking them.
+
+### Adjustments to existing steps
+
+- **Event records:** the step that builds them also receives the A1 fields. D1 still decides where the #951 records are built.
+- **History and filters:** the steps that read events use A4, so the screen and the subscriptions apply the same filters and access rule.
+- **Retention:** the step that removes old events also marks the oldest valid cursor, which A5 needs for resync.
+- **Step 7:** the audit report covers the 43 current modules plus the new events module, 44 in total.
+- **Module audit issues:** the events module joins the matching group. D3 still decides how the issues are split.
+- **Step 21:** it also depends on A7. D2 still decides when the check starts blocking.
+- **Instance identity:** A1 treats the instance identifier as an opaque value. D4 still decides how the server receives it.
+
+### Dependencies
+
+1. The existing event records step comes before A1.
+2. A1 comes before A2 and A4.
+3. A3 comes before A4 and A5. No new reading route or subscription ships without it.
+4. A4 comes before A5, and A5 before A6.
+5. A2 and A6 come before A7. The module enters the step 7 report as soon as it exists, and A7 updates its result.
+6. A7 comes before step 21.
+
+### Added risks
+
+- **Data leak through the shared WebSocket:** authorize each delivery and test two callers on different projects at the same time.
+- **Gap between snapshot and live delivery:** use one watermark for both and write events during the test.
+- **Duplicate after a crash:** save the event before publishing and reuse its ID on recovery.
+- **Unbounded memory:** cap each queue and replay from saved history.
+- **Renamed group breaks a reader:** check who reads `workflow.groups` before aligning names; never rewrite past snapshots.
+- **Unsigned scope:** update the spec with R29–R33 and obtain signoff before filing issues A1–A7.
+
+### Test evidence
+
+No test has been run yet. All tests below run offline, with a temporary store, simulated callers and a local WebSocket.
+
+- **R29:** test each filter alone and in combination. Receive progress, success, failure and cancellation of a run; after unsubscribing, receive nothing more.
+- **R30:** run a snapshot of every listed workflow, including `hotfix_review`. Check names, previous group, return, `null`, references and recovery without duplicates.
+- **R30, compatibility:** compare existing events before and after the change; names, fields and meaning stay the same.
+- **R31:** write events while paging, taking a snapshot and reconnecting. The final set has no gaps, and order holds within each run.
+- **R31, limits:** an expired cursor requests resync. One hundred repeated errors are aggregated without removing any transition between them.
+- **R32:** keep one consumer fast, one slow and one stopped. The engine and the fast consumer continue, queues respect their cap, and the others recover by replay.
+- **R32, load:** use 100,000 saved events and 50 consumers as the initial target. Record memory, delivery delay and engine write time with and without consumers.
+- **R33:** try denied access through lists, details, evidence, history, counts, replay and live delivery. Repeat after reconnection and revocation.
+- **R33, separation:** check that global events require their own permission and that no Shadow content or count leaks.
+- **Audit:** the report lists 44 modules, including the events module, with evidence for each.
+
+The load numbers are an assumption, not a measured limit. A7 records the results and the queue cap used.
+
 ## Files that change
 
 The hub is new code in its own module. Existing files change only where a failure enters or leaves.

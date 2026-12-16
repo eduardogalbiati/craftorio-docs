@@ -8,6 +8,130 @@ source: plan.md
 
 # Plano: Central de eventos e supervisão do Oráculo em modo Shadow
 
+## Adendo de escopo: R29–R33
+
+O dono aprovou R29–R33 depois da assinatura da spec. A spec não foi assinada de novo, então esses requisitos ainda precisam entrar nela e receber a própria assinatura.
+
+Este adendo acrescenta os passos A1–A7. Os passos 1–21 mantêm os números, e D1–D4 continuam pendentes.
+
+O escopo é a infraestrutura de eventos e o escopo já existente do Oracle Shadow. Ele não inclui nenhum cliente externo específico.
+
+### Requisitos acrescentados
+
+- **R29, assinaturas de eventos:** quem chama pode assinar, combinar filtros e cancelar. Os filtros cobrem projeto, módulo, evento, workflow, grupo e resultado. A entrega inclui progresso operacional e resultados.
+- **R30, grupos do workflow:** os eventos reutilizam os nomes e passos de `workflow.groups`, lidos do snapshot do workflow executado. Não existe uma segunda lista de fases.
+- **R31, ordem e retomada:** cada evento tem um ID estável e uma ordem dentro da execução. A leitura oferece páginas, cursor, snapshot com marca d'água e reconexão.
+- **R32, consumidores independentes:** um consumidor lento ou parado não atrasa o motor nem os outros consumidores. As filas têm limite, e os eventos perdidos podem ser reenviados.
+- **R33, autorização:** quem chama não recebe dados, evidências, histórico, contagens nem eventos ao vivo de um projeto que não pode acessar. Eventos globais ficam separados, e o Shadow continua lacrado.
+
+### Passos acrescentados
+
+- **A1. Identidade e ordem dos eventos (R31):** gravar o ID estável, a ordem dentro da execução e a posição no fluxo antes de publicar. A recuperação reutiliza o mesmo ID.
+- **A2. Entrada em grupo (R30):** registrar a entrada em um grupo como evento próprio, a partir do snapshot executado. Alinhar os nomes de grupos equivalentes entre workflows.
+- **A3. Autorização de quem chama (R33):** definir um contexto neutro e autenticado de quem chama, sem depender do provedor de login. Sem contexto válido, o acesso é negado.
+- **A4. Histórico e snapshot (R29, R31, R33):** aplicar a autorização antes de filtros, páginas e contagens. Devolver o snapshot com marca d'água e cursor.
+- **A5. Assinaturas ao vivo (R29, R31, R33):** acrescentar assinar, cancelar e retomar ao WebSocket existente. Enviar cada evento só às assinaturas autorizadas cujos filtros ele atende.
+- **A6. Isolamento dos consumidores (R32):** dar a cada consumidor uma fila com limite, fora do caminho de gravação do motor. Se a fila encher, parar a entrega ao vivo e reenviar desde o último cursor confirmado.
+- **A7. Auditoria e prova de carga (R29–R33):** incluir o novo módulo de eventos na auditoria e rodar os testes offline e de carga abaixo.
+
+### Regras dos grupos (R30)
+
+Os nomes canônicos cobrem `feature`, `fix` (incluindo `hotfix_review`), `chore`, `test`, `perf`, `refactor` e as variantes aplicáveis. Grupos equivalentes usam o mesmo nome; um workflow sem equivalente não ganha um grupo artificial.
+
+- **Dois eventos distintos:** `step.started` diz que um passo começou. A entrada em grupo diz que a execução mudou de grupo ou iniciou uma nova rodada.
+- **Conteúdo do evento:** a entrada em grupo leva o grupo, o grupo anterior, a rodada, a referência da execução e a referência da issue, quando houver issue.
+- **Retorno:** voltar a um grupo do qual a execução já tinha saído inicia uma nova rodada desse grupo.
+- **Sem mapeamento:** um passo fora de `workflow.groups` tem grupo `null`. A primeira entrada em grupo tem grupo anterior `null`.
+- **Recuperação:** retomar uma execução não repete uma entrada em grupo já gravada.
+- **Compatibilidade:** os eventos existentes mantêm nomes, campos e significado. Execuções passadas mantêm os nomes de grupo dos seus snapshots.
+
+Premissa: ir para um passo sem mapeamento registra uma transição para `null`, para que o leitor não continue mostrando o grupo antigo.
+
+### Regras de entrega (R29, R31, R32)
+
+- **Filtros:** filtros diferentes se combinam com E; valores dentro do mesmo filtro se combinam com OU. Esta é uma premissa.
+- **Cancelamento:** cancelar uma assinatura encerra a entrega e limpa a fila. Isso não cancela a execução.
+- **Do snapshot ao vivo:** a entrega ao vivo começa logo depois da marca d'água do snapshot, sem lacuna.
+- **Reconexão:** quem chama retoma do último cursor. O reenvio mantém o ID do evento, o que permite descartar repetições.
+- **Cursor expirado:** o servidor devolve uma resposta explícita de ressincronização. Quem chama pede um novo snapshot; o servidor nunca pula a lacuna em silêncio.
+- **Erros repetidos:** a agregação atualiza a contagem do erro. Ela nunca junta nem esconde transições operacionais, e a R14 não muda.
+
+### Regras de acesso (R33)
+
+- **Mesmo limite em tudo:** listas, detalhes, evidências, histórico, contagens, reenvio e entrega ao vivo usam a mesma regra de autorização.
+- **Sem pistas:** projetos negados não aparecem em totais, erros nem no conteúdo do cursor.
+- **Reconexão:** o acesso é verificado de novo; um cursor não concede permissão.
+- **Revogação:** a entrega para, e os eventos na fila que a pessoa ou o sistema não pode mais ler são descartados.
+- **Eventos globais:** exigem permissão própria e nunca entram em uma assinatura de projeto.
+- **Oracle Shadow:** o conteúdo lacrado e suas contagens ficam fora das consultas e da entrega, pelas regras existentes do Shadow.
+- **WebSocket:** os dados da Central de Eventos nunca usam um envio sem filtro para todas as conexões.
+
+### Arquivos previstos
+
+Os caminhos novos são propostas. Se o plano já nomeia um módulo de eventos, use-o em vez de criar outro.
+
+**Novos**
+
+- `packages/engine/service/events/store.js`: identidade, ordem, páginas e snapshot.
+- `packages/engine/service/events/groups.js`: entrada em grupo a partir do snapshot executado.
+- `packages/engine/service/events/access.js`: contexto de quem chama e autorização.
+- `packages/engine/service/events/subscriptions.js`: filtros, cancelamento, filas e reenvio.
+- Testes de cada módulo, mais um teste de carga.
+
+**Alterados**
+
+- `packages/engine/service/index.js`: conecta o histórico, as assinaturas e o WebSocket existente.
+- `packages/engine/bin/engine-server.js`: inicia e encerra a entrega junto com o servidor.
+- Definições de workflow com `workflow.groups`: nomes canônicos onde os grupos são equivalentes.
+- `scripts/check.js` e `.github/workflows/ci.yml`: incluem o módulo de eventos e os testes offline.
+
+Não verificado neste adendo: o envio atual do WebSocket, onde `workflow.groups` é definido e os caminhos novos. A1, A2 e A5 começam por essa conferência.
+
+### Ajustes nos passos existentes
+
+- **Registros de eventos:** o passo que os constrói também recebe os campos do A1. D1 ainda decide onde os registros da #951 são construídos.
+- **Histórico e filtros:** os passos que leem eventos usam o A4, para que a tela e as assinaturas apliquem os mesmos filtros e a mesma regra de acesso.
+- **Retenção:** o passo que remove eventos antigos também marca o cursor válido mais antigo, de que o A5 precisa para a ressincronização.
+- **Passo 7:** o relatório da auditoria cobre os 43 módulos atuais mais o novo módulo de eventos, 44 no total.
+- **Issues de auditoria dos módulos:** o módulo de eventos entra no grupo correspondente. D3 ainda decide como as issues são divididas.
+- **Passo 21:** também depende do A7. D2 ainda decide quando a verificação começa a bloquear.
+- **Identidade da instância:** o A1 trata o identificador da instância como um valor opaco. D4 ainda decide como o servidor o recebe.
+
+### Dependências
+
+1. O passo existente dos registros de eventos vem antes do A1.
+2. O A1 vem antes do A2 e do A4.
+3. O A3 vem antes do A4 e do A5. Nenhuma rota nova de leitura ou assinatura é entregue sem ele.
+4. O A4 vem antes do A5, e o A5 antes do A6.
+5. O A2 e o A6 vêm antes do A7. O módulo entra no relatório do passo 7 assim que existir, e o A7 atualiza o resultado dele.
+6. O A7 vem antes do passo 21.
+
+### Riscos acrescentados
+
+- **Vazamento de dados pelo WebSocket compartilhado:** autorizar cada entrega e testar ao mesmo tempo dois acessos a projetos diferentes.
+- **Lacuna entre o snapshot e a entrega ao vivo:** usar a mesma marca d'água nos dois e gravar eventos durante o teste.
+- **Duplicata depois de uma queda:** gravar o evento antes de publicar e reutilizar o ID na recuperação.
+- **Memória sem limite:** limitar cada fila e reenviar a partir do histórico gravado.
+- **Grupo renomeado quebra um leitor:** conferir quem lê `workflow.groups` antes de alinhar os nomes; nunca reescrever snapshots passados.
+- **Escopo sem assinatura:** atualizar a spec com R29–R33 e obter a assinatura antes de abrir as issues A1–A7.
+
+### Evidências de teste
+
+Nenhum teste foi executado ainda. Todos os testes abaixo rodam offline, com armazenamento temporário, acessos simulados e um WebSocket local.
+
+- **R29:** testar cada filtro sozinho e em combinação. Receber progresso, sucesso, falha e cancelamento de uma execução; depois de cancelar a assinatura, não receber mais nada.
+- **R30:** executar um snapshot de cada workflow listado, incluindo `hotfix_review`. Conferir nomes, grupo anterior, retorno, `null`, referências e recuperação sem duplicatas.
+- **R30, compatibilidade:** comparar os eventos existentes antes e depois da mudança; nomes, campos e significado continuam iguais.
+- **R31:** gravar eventos durante a paginação, o snapshot e a reconexão. O conjunto final não tem lacunas, e a ordem se mantém dentro de cada execução.
+- **R31, limites:** um cursor expirado pede ressincronização. Cem erros repetidos são agregados sem remover nenhuma transição entre eles.
+- **R32:** manter um consumidor rápido, um lento e um parado. O motor e o consumidor rápido continuam, as filas respeitam o limite, e os outros se recuperam por reenvio.
+- **R32, carga:** usar 100.000 eventos gravados e 50 consumidores como alvo inicial. Registrar memória, atraso da entrega e tempo de gravação do motor com e sem consumidores.
+- **R33:** tentar o acesso negado por listas, detalhes, evidências, histórico, contagens, reenvio e entrega ao vivo. Repetir depois da reconexão e da revogação.
+- **R33, separação:** conferir que eventos globais exigem permissão própria e que nenhum conteúdo ou contagem do Shadow vaza.
+- **Auditoria:** o relatório lista 44 módulos, incluindo o de eventos, com evidência para cada um.
+
+Os números de carga são uma premissa, não um limite medido. O A7 registra os resultados e o limite de fila usado.
+
 ## Arquivos que mudam
 
 A central é código novo, em um módulo próprio. Os arquivos atuais mudam só onde uma falha entra ou sai.

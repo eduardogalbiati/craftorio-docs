@@ -14,11 +14,11 @@ The first delivery covers Roadmap errors, then the first review return. Project 
 
 **Every stop has a record**
 
-**R1. A Roadmap stop is recorded without a run.** When a refinement ends as `failed`, or an item's start throws an error, one record holds the time, project, item, cause and evidence. Its run id is empty.
+**R1. Record Roadmap failures before a run exists.** Reuse #951 for failed refinement and dispatch. Keep a stable dotted code, source, time, state, project, item, issue when known, plain cause, safe facts and available actions. Leave the run ID empty. Show every missing or existing path for #904 and both base commits for #905. A question for the owner is a separate stop with the existing recommendation and no paid call.
 
 **R2. The first review return of each run is recorded once.** A run whose review returns three times, like #967, has one record, for the first return. A resumed run continues the record of the run it came from.
 
-**R3. A repeated error stays one record.** The same item failing twice with the same cause shows a count of 2 and has one analysis. The record closes when the item starts or leaves the Roadmap.
+**R3. Group repeats within one attempt.** The same project, item, code and facts share one open error, a count and one analysis. Changed facts or a fresh owner retry start a new occurrence. Successful refinement, start, skip or removal closes the error. Never display late advice on a closed item.
 
 **R4. Normal waits are quiet.** A wait for a slot, memory, shared files or budget is one history entry with its start and end. It makes no model call and adds no notification.
 
@@ -32,7 +32,7 @@ The first delivery covers Roadmap errors, then the first review return. Project 
 
 **R8. Each event pays for one analysis at most.** A restart in the middle of an analysis does not ask again. While the #956 correction runs, no call is made.
 
-**R9. An event without an opinion says why.** The reasons are: budget reached, Oracle unavailable, answered by another app process, run not followed, interrupted, or simulated. The event is recorded in every case.
+**R9. Always show a next step.** Preserve the Roadmap pause and existing notice. Both item and Oracle panel show cause, next available step supplied by code and reason for no analysis if disabled, over budget, unavailable, owned elsewhere, muted, interrupted or simulated. A busy Oracle preserves pending errors across restarts. Hub and Oracle failures never trigger themselves.
 
 **The comparison comes after**
 
@@ -50,11 +50,11 @@ The first delivery covers Roadmap errors, then the first review return. Project 
 
 ## Design
 
-The hub is a new listener beside the Oracle's wake-ups. `createWake` and its `WAKE_KINDS` do not change. File names marked *new* are proposals.
+Extend the single hub defined by #951. Reuse its Roadmap records and advice, without a second store or paid turn for the same error. Review events use a separate listener alongside ordinary wake-ups. Proposed names may change.
 
 **Modules**
 
-- **Hub** (*new* `packages/engine/domains/oracle/oracle-hub.js`): writes records, joins repeats and compares.
+- **Hub** (`packages/engine/domains/errors/error-hub.js`, proposed by #951) owns identity, records, deduplication and resolution.
 - **Opinion** (*new* `packages/engine/domains/oracle/oracle-shadow.js`): builds the question and reads the answer with `parseAdvice` and `normalizeAdvice`.
 - **Wiring** (*new* `packages/engine/service/areas/oracle-hub.js`): listens to `run:event` and offers `report()` to the Roadmap.
 - **Reporters**: `service/issue-refresh.js` and `service/areas/roadmap.js`, both in `packages/engine`.
@@ -76,7 +76,7 @@ Transitions caused by an error, a skip or the supervisor do not count. In `featu
 **How an event flows**
 
 1. The hub saves the event with its evidence, already cleaned of secrets.
-2. It saves an "asked" line, then starts one Oracle turn, limited to 3 minutes.
+2. Only eligible events start a turn. Reuse #951 advice regardless of selected wake categories. Respect the global off switch, budget and #956. Never call a model for normal waits, owner questions or simulations. For an eligible review, persist the unique claim before the tool-free turn, limited to 3 minutes.
 3. It saves the opinion, or the reason there is none.
 4. When the outcome arrives, it saves the outcome and the comparison.
 
@@ -106,7 +106,7 @@ These cases have their own rule:
 
 **Comparing a Roadmap error**
 
-The Oracle chooses retry, start as is, or edit first. "Agreed" means the owner did the same.
+Recommend only actions offered on the item. For a failed refinement, retry refinement or start as is. For a refused start, retry or skip. Agreement means the owner chose that action. Skipping or removing an item without an observable result leaves correctness inconclusive.
 
 | What the owner did | Item starts | Item fails again |
 | --- | --- | --- |
@@ -124,8 +124,8 @@ The records do not go into `index.db`, because the app tells the owner to delete
 
 **Channels and screen**
 
-- **`oracle:events`** reads the records of one project or of all.
-- **`oracle:correctComparison`** saves the owner's correction.
+- **`oracle:events`** reads only authorized projects, including for combined queries. Filter before returning any records, counts or evidence.
+- **`oracle:correctComparison`** verifies owner access to the event project before recording a correction.
 - **`oracle:changed`**, which exists today, tells the screen to refresh.
 - **The Updates tab** of the Oracle's panel gains three filters: Stops, Waits and Comparisons. Its unread counter does not count them.
 
@@ -133,7 +133,7 @@ No screenshots: the project has no screenshot command and no local preview. They
 
 ## Areas of concern
 
-**The text of #951 was not checked.** It is not in the product repository, and no code mentions it. This spec relies on what the intent says about it. Mitigation: read #951 before the plan, and adjust R1, R3 and R6 if they differ.
+**Alignment with [#951](https://github.com/eduardogalbiati/craftorio/issues/951).** Checked against its requirements. Test the same occurrence on the item and in the panel, with one analysis and no duplicate alert. Verify that owner actions remain unchanged.
 
 **"Was right" is an estimate.** If the Oracle says `stop` and the next review fails, nobody knows that stopping would have helped. Mitigation: the screen shows the rule used, and the owner can correct the result.
 
@@ -162,18 +162,21 @@ No screenshots: the project has no screenshot command and no local preview. They
 **Recommended:** At the next review of the same run. It is the first moment that shows whether the correction worked, and it is close to the advice. The run's final status and cost appear beside it.
 
 - Alternatives: at the end of the run; at both moments, with two separate results
+**Chosen:** At the next review of the same run. It is the first moment that shows whether the correction worked, and it is close to the advice. The run's final status and cost appear beside it
 
 **D2. Is a refinement that stops with a question for the owner recorded as a stop?**
 
 **Recommended:** Yes, with no Oracle opinion. The item is stopped, so the history must show it. The refinement already gives its own recommendation, and a second one would cost more.
 
 - Alternatives: record it with an opinion; leave it out of the hub
+**Chosen:** Yes, with no Oracle opinion. The item is stopped, so the history must show it. The refinement already gives its own recommendation, and a second one would cost more
 
 **D3. What happens to failures, opinions and comparisons after the evaluation?**
 
 **Recommended:** They stay, with no automatic deletion in this version. The intent only guarantees them until the evaluation, and deleting evidence cannot be undone.
 
 - Alternatives: follow the notification period after the evaluation; let the owner delete them by hand
+**Chosen:** They stay, with no automatic deletion in this version. The intent only guarantees them until the evaluation, and deleting evidence cannot be undone
 
 **D4. Does today's "Waiting for memory" notice stay?**
 
@@ -182,3 +185,4 @@ The intent asks for quiet waits, but the app already sends this notice to the be
 **Recommended:** Yes. The hub adds no notice of its own, and the existing one keeps working. Removing it would change a behaviour the intent does not mention.
 
 - Alternatives: remove the notice and keep only the history; keep it on the desktop and take it out of the bell
+**Chosen:** Yes. The hub adds no notice of its own, and the existing one keeps working. Removing it would change a behaviour the intent does not mention

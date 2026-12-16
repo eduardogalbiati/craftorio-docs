@@ -14,11 +14,11 @@ A primeira entrega cobre os erros do Roadmap e depois a primeira devolução da 
 
 **Toda parada tem um registro**
 
-**R1. Uma parada do Roadmap é registrada sem execução.** Quando um refinamento termina como `failed`, ou o início de um item dá erro, um registro guarda horário, projeto, item, causa e evidências. O id da execução fica vazio.
+**R1. Registrar falhas do Roadmap antes de existir uma execução.** Usar a #951 para falhas de refinamento e de início. Guardar código estável com pontos, origem, horário, estado, projeto, item, issue quando conhecida, causa em linguagem simples, fatos seguros e ações disponíveis. Deixar o ID da execução vazio. Na #904, apontar cada caminho ausente ou já existente. Na #905, mostrar os dois commits da base. Uma pergunta ao dono é uma parada distinta, com a recomendação existente e sem chamada paga.
 
 **R2. A primeira devolução da revisão de cada execução é registrada uma vez.** Uma execução com três devoluções, como a da #967, tem um só registro, o da primeira. Uma execução retomada continua o registro da execução de origem.
 
-**R3. Um erro repetido continua sendo um só registro.** O mesmo item que falha duas vezes pela mesma causa mostra contagem 2 e tem uma análise. O registro fecha quando o item começa ou sai do Roadmap.
+**R3. Agrupar repetições na mesma tentativa.** Mesmo projeto, item, código e fatos mantêm um erro aberto, uma contagem e uma análise. Fatos diferentes ou nova tentativa explícita do dono iniciam outra ocorrência. Refinar com sucesso, iniciar, pular ou remover encerra o erro. Não exibir conselho atrasado no item resolvido.
 
 **R4. Esperas normais ficam em silêncio.** Uma espera por vaga, memória, arquivos compartilhados ou orçamento é uma entrada no histórico, com início e fim. Ela não chama um modelo nem acrescenta notificação.
 
@@ -32,7 +32,7 @@ A primeira entrega cobre os erros do Roadmap e depois a primeira devolução da 
 
 **R8. Cada evento paga no máximo uma análise.** Reiniciar o app no meio de uma análise não gera outra pergunta. Enquanto a correção da #956 está em andamento, nenhuma chamada é feita.
 
-**R9. Um evento sem parecer diz por quê.** Os motivos são: orçamento atingido, Oráculo indisponível, atendido por outro processo do app, execução não acompanhada, interrompido ou simulado. O evento é registrado em todos os casos.
+**R9. Sempre mostrar o próximo passo.** Preservar a pausa e o aviso atual do Roadmap. Item e painel mostram causa, próximo passo disponível definido pelo código e motivo de não haver análise em caso de desativação, falta de orçamento, indisponibilidade, outro processo responsável, silenciamento, interrupção ou simulação. Se o Oráculo estiver ocupado, erros pendentes sobrevivem ao reinício. Falhas da central e do Oráculo não geram novos acionamentos de si mesmos.
 
 **A comparação vem depois**
 
@@ -50,11 +50,11 @@ A primeira entrega cobre os erros do Roadmap e depois a primeira devolução da 
 
 ## Design
 
-A central é um novo ouvinte ao lado dos avisos que acordam o Oráculo. `createWake` e seus `WAKE_KINDS` não mudam. Os nomes de arquivo marcados como *novo* são propostas.
+Ampliar a central única definida na #951. Reutilizar os registros e pareceres do Roadmap sem outra cópia do erro ou nova análise paga. As devoluções têm um ouvinte próprio ao lado dos acionamentos normais. Os nomes propostos podem mudar.
 
 **Módulos**
 
-- **Central** (*novo* `packages/engine/domains/oracle/oracle-hub.js`): grava os registros, junta as repetições e compara.
+- **Central** (`packages/engine/domains/errors/error-hub.js`, proposta na #951) cuida de identidade, registros, agrupamento e resolução.
 - **Parecer** (*novo* `packages/engine/domains/oracle/oracle-shadow.js`): monta a pergunta e lê a resposta com `parseAdvice` e `normalizeAdvice`.
 - **Ligação** (*novo* `packages/engine/service/areas/oracle-hub.js`): ouve `run:event` e oferece `report()` ao Roadmap.
 - **Quem informa**: `service/issue-refresh.js` e `service/areas/roadmap.js`, ambos em `packages/engine`.
@@ -76,7 +76,7 @@ Transições causadas por erro, por passo pulado ou pelo supervisor não contam.
 **O caminho de um evento**
 
 1. A central salva o evento com as evidências, já sem segredos.
-2. Ela salva uma linha "perguntado" e inicia um turno do Oráculo, limitado a 3 minutos.
+2. Só eventos elegíveis iniciam um turno. Reutilizar o parecer da #951 independentemente das categorias selecionadas. Respeitar a desativação geral, o orçamento e a #956. Esperas, perguntas ao dono e simulações não chamam modelo. Para revisão elegível, gravar a reserva única antes do turno sem ferramentas, limitado a 3 minutos.
 3. Ela salva o parecer, ou o motivo de não haver um.
 4. Quando o desfecho chega, ela salva o desfecho e a comparação.
 
@@ -106,7 +106,7 @@ Estes casos têm regra própria:
 
 **Comparação de um erro do Roadmap**
 
-O Oráculo escolhe tentar de novo, começar como está ou editar antes. "Concordou" quer dizer que o dono fez o mesmo.
+Recomendar só ações disponíveis no item. Em falha de refinamento, tentar refinar de novo ou iniciar como está. Se o início foi recusado, tentar novamente ou pular. Há concordância quando o dono escolhe essa ação. Pular ou remover sem resultado observável deixa o acerto inconclusivo.
 
 | O que o dono fez | O item começa | O item falha de novo |
 | --- | --- | --- |
@@ -124,8 +124,8 @@ Os registros não ficam no `index.db`, porque o app orienta o dono a apagar esse
 
 **Canais e tela**
 
-- **`oracle:events`** lê os registros de um projeto ou de todos.
-- **`oracle:correctComparison`** salva a correção do dono.
+- **`oracle:events`** lê somente projetos autorizados, inclusive em consultas agrupadas. Filtrar antes de retornar registros, contagens ou evidências.
+- **`oracle:correctComparison`** verifica a autorização do dono no projeto do evento antes de salvar uma correção.
 - **`oracle:changed`**, que já existe, avisa a tela para atualizar.
 - **A aba de atualizações** do painel do Oráculo ganha três filtros: Paradas, Esperas e Comparações. O contador de não lidas não os inclui.
 
@@ -133,7 +133,7 @@ Sem capturas de tela: o projeto não tem comando de captura nem prévia local. E
 
 ## Pontos de atenção
 
-**O texto da #951 não foi conferido.** Ele não está no repositório do produto, e nenhum código o cita. Esta spec se apoia no que a intenção diz sobre ela. Mitigação: ler a #951 antes do plano e ajustar R1, R3 e R6 se houver diferença.
+**Integração com a [#951](https://github.com/eduardogalbiati/craftorio/issues/951).** Requisitos conferidos. Testar a mesma ocorrência no item e no painel com uma análise e sem aviso duplicado. Verificar que as ações do dono foram preservadas.
 
 **"Estava certo" é uma estimativa.** Se o Oráculo diz `stop` e a próxima revisão não passa, ninguém sabe se parar teria ajudado. Mitigação: a tela mostra a regra usada, e o dono pode corrigir o resultado.
 
@@ -162,18 +162,21 @@ Sem capturas de tela: o projeto não tem comando de captura nem prévia local. E
 **Recomendado:** Na próxima revisão da mesma execução. É o primeiro momento que mostra se a correção funcionou, e fica perto do conselho. O status final e o custo da execução aparecem ao lado.
 
 - Alternativas: no fim da execução; nos dois momentos, com dois resultados separados
+**Escolhido:** Na próxima revisão da mesma execução. É o primeiro momento que mostra se a correção funcionou, e fica perto do conselho. O status final e o custo da execução aparecem ao lado
 
 **D2. Um refinamento que para com uma pergunta ao dono é registrado como parada?**
 
 **Recomendado:** Sim, sem parecer do Oráculo. O item está parado, então o histórico precisa mostrar. O refinamento já traz a própria recomendação, e uma segunda custaria mais.
 
 - Alternativas: registrar com parecer; deixar fora da central
+**Escolhido:** Sim, sem parecer do Oráculo. O item está parado, então o histórico precisa mostrar. O refinamento já traz a própria recomendação, e uma segunda custaria mais
 
 **D3. O que acontece com falhas, pareceres e comparações depois da avaliação?**
 
 **Recomendado:** Eles ficam, sem exclusão automática nesta versão. A intenção só os garante até a avaliação, e apagar evidência não tem volta.
 
 - Alternativas: seguir o prazo das notificações depois da avaliação; deixar o dono apagar à mão
+**Escolhido:** Eles ficam, sem exclusão automática nesta versão. A intenção só os garante até a avaliação, e apagar evidência não tem volta
 
 **D4. O aviso atual "Waiting for memory" (esperando memória) continua?**
 
@@ -182,3 +185,4 @@ A intenção pede esperas silenciosas, mas o app já manda esse aviso ao sino um
 **Recomendado:** Sim. A central não acrescenta aviso próprio, e o que existe continua funcionando. Removê-lo mudaria um comportamento que a intenção não cita.
 
 - Alternativas: remover o aviso e manter só o histórico; manter no desktop e tirar do sino
+**Escolhido:** Sim. A central não acrescenta aviso próprio, e o que existe continua funcionando. Removê-lo mudaria um comportamento que a intenção não cita

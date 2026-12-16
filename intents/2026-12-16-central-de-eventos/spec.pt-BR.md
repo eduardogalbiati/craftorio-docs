@@ -18,7 +18,7 @@ O dono ampliou o escopo depois de aceitar a intenção. A intenção assinada co
 | Importação de projetos | Etapa posterior | Primeira versão, com clone e instalação de dependências reais |
 | Início | Não citado | A central nasce com o engine |
 | Shadow | Primeira devolução da revisão | Primeira devolução da revisão e falhas de CI |
-| Avisos | A central não acrescenta nada ao sino | Uma política por evento decide; a D7 pergunta quais avisos novos enviar |
+| Avisos | Sem novos itens no sino | Todos os eventos chegam à central. O destino é decidido depois da captura (D7). |
 
 O resto da intenção continua: o parecer em Shadow só observa, não há tela nova, e só devoluções da revisão contam para as 20 comparações.
 
@@ -74,7 +74,7 @@ Uma só central recebe todos os erros do engine desde a primeira versão. A #951
 
 **R19. Os nomes dos eventos são estáveis e pertencem a um módulo.** Os nomes seguem `módulo.ação.resultado`. Cada entrada do catálogo diz seu módulo do engine, e `release.deploy.failed` aponta para `releases`. Um nome sem módulo válido reprova na verificação.
 
-**R20. Uma política decide o que vem depois do registro.** Registrar acontece sempre. Notificar e chamar o Oráculo são duas escolhas separadas, fora do código que informa. Um evento desconhecido é registrado, sem aviso e sem chamada de modelo.
+**R20. A captura precede o encaminhamento.** Todo evento emitido por qualquer módulo do engine gera registro na central, mesmo sem política ou consumidor. Cada repetição incrementa a contagem. Eventos sem destino ficam visíveis como `unmapped` (não mapeado), com evidências seguras. Sem descarte automático, aviso externo ou chamada paga por padrão. Uma política explícita pode depois dispensar o encaminhamento ou conectar um ou mais consumidores. Preservar o histórico conforme a retenção. Manter as políticas já definidas.
 
 **R21. Eventos globais ficam à parte.** Um evento sem projeto vai para um arquivo global. Ele não leva nome, caminho nem conteúdo de projeto, e nunca aparece na consulta de um projeto.
 
@@ -143,7 +143,7 @@ O módulo vem de `packages/engine/modules.json`, em que o caminho mais longo ven
 - **Ligação**: a entrada sempre diz o módulo. Nada o adivinha pelo nome.
 - **Estabilidade**: um nome publicado nunca é reutilizado com outro sentido.
 - **Tela**: contexto opcional, nunca parte do nome.
-- **Desconhecido**: o evento é salvo como `<módulo>.unclassified.failed`.
+- **Desconhecido** — preservar nome seguro, módulo, ação e resultado de origem. Usar `<módulo>.unclassified.failed` apenas para erro sem código. Um evento novo pode ser de sucesso.
 
 **Um evento como ele é lido**
 
@@ -187,7 +187,7 @@ Um evento global tem `"kind": "global"` e `projectId` nulo.
 
 **Políticas por evento**
 
-O código que informa um evento nunca cita a política dele. "Existente" é o que o app já faz hoje, se fizer algo, e a central não acrescenta nada.
+O emissor desconhece a política. Registrar todos os eventos. Agrupar os tipos não mapeados por módulo, ação e resultado, com contagem, último horário e exemplo sanitizado. Testar um evento desconhecido, reiniciar, confirmar o registro e ligar um consumidor sem modificar o emissor. Descartar interrompe o encaminhamento e preserva a auditoria. “Existente” indica o comportamento já em vigor.
 
 | Evento | Módulo | Aviso | Oráculo |
 | --- | --- | --- | --- |
@@ -195,15 +195,15 @@ O código que informa um evento nunca cita a política dele. "Existente" é o qu
 | `roadmap.start.failed` | `service-backlog` | Existente | Recomenda |
 | `roadmap.refine.question` | `service` | Existente | Nenhum (D2) |
 | `roadmap.memory.waiting` | `service-backlog` | Existente (D4) | Nenhum |
-| `project.clone.failed` | `project` | D7 | Recomenda |
-| `project.install.failed` | `service-projects` | D7 | Recomenda |
+| `project.clone.failed` | `project` | Não mapeado | Recomenda |
+| `project.install.failed` | `service-projects` | Não mapeado | Recomenda |
 | `run.review.returned` | `run-kernel` | Nenhum | Shadow |
 | `ci.check.failed` | `run-git` | Existente | Shadow |
 | `run.workflow.failed` | `run-kernel` | Existente | Existente |
 | `provider.auth.failed` | `providers` | Existente | Nenhum |
-| `release.deploy.failed` | `releases` | D7 | Nenhum |
-| `engine.process.interrupted` | `transport` | D7 | Nenhum |
-| Qualquer evento desconhecido | O módulo do arquivo | Nenhum | Nenhum |
+| `release.deploy.failed` | `releases` | Não mapeado | Nenhum |
+| `engine.process.interrupted` | `transport` | Não mapeado | Nenhum |
+| Qualquer evento sem destino | Módulo de origem | Não mapeado | Nenhum |
 
 Se a #951 já fixou um código para uma falha do Roadmap, vale esse código.
 
@@ -358,7 +358,7 @@ Não há tela nova. Sem capturas de tela: o projeto não tem comando de captura 
 
 ## Perguntas em aberto
 
-D1 a D4 estão decididas. D5 a D7 são novas e vêm do escopo ampliado.
+As decisões D1 a D7 estão registradas abaixo. Prevalece a resposta escolhida.
 
 **D1. Quando o resultado real de uma devolução da revisão é conhecido?**
 
@@ -409,3 +409,4 @@ A intenção pede esperas silenciosas, mas o app já manda esse aviso ao sino um
 **Recomendado:** Falha de clone, falha de instalação, falha de deploy e engine interrompido. Cada um envia um aviso por ocorrência, pelas notificações que já existem. Eles param o trabalho do dono ou uma entrega, e podem acontecer sem ninguém olhando. Até a resposta, a central não envia nenhum.
 
 - Alternativas: nenhum aviso novo na primeira versão; só falhas de importação
+**Escolhido:** Outros — não mapeado. Todos os eventos devem chegar primeiro à central. Depois decidimos se descartamos ou conectamos a algum consumidor.

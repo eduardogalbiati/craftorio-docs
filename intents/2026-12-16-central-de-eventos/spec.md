@@ -18,7 +18,7 @@ The owner widened the scope after accepting the intent. The signed intent stays 
 | Project imports | A later stage | First version, with real clone and dependency install |
 | Start | Not stated | The hub starts with the engine |
 | Shadow | First review return | First review return and CI failures |
-| Alerts | The hub adds no entry to the bell | A policy per event decides; D7 asks which new notices to send |
+| Alerts | No additional bell entries | All events reach the hub. Routing is decided after capture (D7). |
 
 The rest of the intent stays: the Shadow opinion only observes, there is no new screen, and only review returns count towards the 20 comparisons.
 
@@ -74,7 +74,7 @@ One hub receives every engine error from the first version. #951 is the first ca
 
 **R19. Event names are stable and belong to a module.** Names follow `module.action.result`. Each catalog entry names its engine module, and `release.deploy.failed` names `releases`. A name with no valid module fails the check.
 
-**R20. A policy decides what follows a record.** Recording always happens. Notifying and calling the Oracle are two separate choices, kept outside the code that reports. An unknown event is recorded, with no notice and no model call.
+**R20. Capture precedes routing.** Every event emitted by any engine module produces a record in the hub, even without a policy or subscriber. Each repeat updates the occurrence count. Unmapped events are visible as `unmapped` with their safe evidence. No default discard, external notification or paid turn. An explicit policy can later discard future routing or connect one or more consumers. Preserve history under the retention rules. Existing policies remain in force.
 
 **R21. Global events stay apart.** An event with no project goes to a global file. It carries no project name, path or content, and it never appears in a project's query.
 
@@ -143,7 +143,7 @@ The module comes from `packages/engine/modules.json`, where the longest path win
 - **Link**: the entry always states the module. Nothing guesses it from the name.
 - **Stability**: a published name is never reused with another meaning.
 - **Screen**: optional context, never part of the name.
-- **Unknown**: the event is saved as `<module>.unclassified.failed`.
+- **Unknown** — retain the original safe name, module, action and outcome. Use `<module>.unclassified.failed` only for an error without a code. A new event is not necessarily an error.
 
 **An event as it is read**
 
@@ -187,7 +187,7 @@ A global event has `"kind": "global"` and a null `projectId`.
 
 **Policies by event**
 
-Code that reports an event never names its policy. "Existing" means what the app already does today, if anything, and the hub adds nothing.
+Emitters do not select policy. Record every event. Group unmapped types by module, action and outcome with occurrence count, last seen time and sanitized example. Verify that an unknown event survives restart, then connect a consumer without modifying the emitter. A discard policy suppresses forwarding while preserving the audit trail. The existing column refers to behavior already in place.
 
 | Event | Module | Notice | Oracle |
 | --- | --- | --- | --- |
@@ -195,15 +195,15 @@ Code that reports an event never names its policy. "Existing" means what the app
 | `roadmap.start.failed` | `service-backlog` | Existing | Recommends |
 | `roadmap.refine.question` | `service` | Existing | None (D2) |
 | `roadmap.memory.waiting` | `service-backlog` | Existing (D4) | None |
-| `project.clone.failed` | `project` | D7 | Recommends |
-| `project.install.failed` | `service-projects` | D7 | Recommends |
+| `project.clone.failed` | `project` | Unmapped | Recommends |
+| `project.install.failed` | `service-projects` | Unmapped | Recommends |
 | `run.review.returned` | `run-kernel` | None | Shadow |
 | `ci.check.failed` | `run-git` | Existing | Shadow |
 | `run.workflow.failed` | `run-kernel` | Existing | Existing |
 | `provider.auth.failed` | `providers` | Existing | None |
-| `release.deploy.failed` | `releases` | D7 | None |
-| `engine.process.interrupted` | `transport` | D7 | None |
-| Any unknown event | Its file's module | None | None |
+| `release.deploy.failed` | `releases` | Unmapped | None |
+| `engine.process.interrupted` | `transport` | Unmapped | None |
+| Any unmapped event | Originating module | Unmapped | None |
 
 If #951 already fixed a code for a Roadmap failure, that code is the one used.
 
@@ -358,7 +358,7 @@ There is no new screen. No screenshots: the project has no screenshot command an
 
 ## Open questions
 
-D1 to D4 are decided. D5 to D7 are new and come from the wider scope.
+D1 through D7 are recorded below. The chosen answer takes precedence.
 
 **D1. When is the real result of a review return known?**
 
@@ -409,3 +409,4 @@ The intent asks for quiet waits, but the app already sends this notice to the be
 **Recommended:** Failed clone, failed install, failed deploy and interrupted engine. Each sends one notice per occurrence, through the existing notifications. They stop the owner's work or a delivery, and can happen while nobody is watching. Until this is answered, the hub sends none.
 
 - Alternatives: no new notice in the first version; import failures only
+**Chosen:** Other — unmapped. All events must reach the hub first. Decide later whether to discard or connect them to a consumer.

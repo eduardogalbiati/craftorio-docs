@@ -81,3 +81,6 @@
 }
 
 .yd-deps{display:grid;gap:4px;padding-top:8px;margin-top:9px;border-top:1px solid #384155;color:#bec9df}.yd-deps b{font-size:12px;color:#ecf1fa}.yd-deps a{font-weight:600;margin-right:4px}.yd-deps a:hover{text-decoration:underline}.yd-pop{max-height:calc(100dvh - 100px);overflow:auto}
+
+.yd-car.forecast small{color:#ffd16f;max-width:none}
+@media(max-width:520px){.yd-run .yd-name{height:34px;line-height:13px;white-space:normal}.yd-run .yd-stops{bottom:34px}.yd-car.forecast small{max-width:none;white-space:nowrap;overflow:visible;letter-spacing:-.2px}}

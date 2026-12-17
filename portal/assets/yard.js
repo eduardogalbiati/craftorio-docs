@@ -83,11 +83,13 @@ window.Yard=(()=>{
     const wait=x=>x.waits?.length?x.waits:x.item?.wait||[];
     const blocked=x=>x.held||['failed','question'].includes(x.refine)||['issue','gate','branch'].includes(x.item?.why);
     const refine=x=>({pending:t('↻ Ao iniciar','↻ On pull'),active:t('Refinando','Refining'),failed:t('Falha no refino','Refinement failed'),question:t('Há uma dúvida','Question'),ready:t('✓ Refinada','✓ Refined')})[x.refine]||'';
+    const forecast=x=>!x.slot&&!blocked(x)&&x.refine!=='active'&&x.predicted;
     const desc=x=>{
       if(x.slot)return x.slot.gate?t('Aguarda decisão humana','Waiting for approval'):x.slot.label;
       if(['active','failed','question'].includes(x.refine))return refine(x);
       if(x.review)return t('Revisar arquivos','Review files');
       if(blocked(x))return (wait(x).length?t('Espera ','Waiting for ')+wait(x).join(', '):t('Bloqueada','Blocked'))+(x.files?.length?' · '+x.files.join(', '):'');
+      if(forecast(x))return t('Etapa futura · Possível conflito com ','Later stage · Possible conflict with ')+x.predicted.issue+(x.predicted.files.length?' · '+x.predicted.files.join(', '):'');
       if(x.item?.s==='running')return t('Em andamento','In progress');
       return x.item?.why==='stage'?t('Etapa futura','Later stage'):t('Na fila','Queued');
     };
@@ -115,8 +117,8 @@ window.Yard=(()=>{
     function train(x,pos,run){
       const chain=!run&&(['stage','dep','branch'].includes(x.item?.why)||x.deps?.some(d=>byId.has(d)));
       const busy=!run&&x.refine==='active';
-      const state=run?(x.slot.gate?'gate':'moving'):busy?'busy':blocked(x)?'blocked':'';
-      const txt=run?'':busy?refine(x):blocked(x)?(wait(x)[0]?t('Aguarda ','Waits for ')+wait(x)[0]:'!'):x.refine==='pending'?'↻':x.refine==='ready'?'✓':'';
+      const state=run?(x.slot.gate?'gate':'moving'):busy?'busy':blocked(x)?'blocked':forecast(x)?'forecast':'';
+      const txt=run?'':busy?refine(x):blocked(x)?(wait(x)[0]?t('Aguarda ','Waits for ')+wait(x)[0]:'!'):forecast(x)?(x.refine==='pending'?'↻ ':'')+'△ '+x.predicted.issue:x.refine==='pending'?'↻':x.refine==='ready'?'✓':'';
       return '<button type="button" data-issue="'+esc(x.n)+'" class="yd-car '+state+(chain?' coupled':'')+'" aria-pressed="'+(x===selected)+'" aria-label="'+esc(x.n+' '+x.title+' '+desc(x)+' '+refine(x))+'" style="top:'+pos+'%"><i></i><span>'+esc(x.n)+'<small>'+esc(txt)+'</small></span></button>';
     }
     function map(){
@@ -140,7 +142,7 @@ window.Yard=(()=>{
         const slotName=t('Vaga ','Slot ')+(i+1);
         const first=queue.find(x=>key(x)===groups[i]);
         const held=!row&&first&&blocked(first);
-        const caption=row?esc(key(row)):held?esc(first.n)+t(' em espera',' waiting'):t('Livre','Free');
+        const caption=row?esc(key(row)):held?esc(first.n)+t(' em espera',' waiting'):first?.refine==='active'?refine(first):first?.item?.why==='stage'||(first&&forecast(first))?t('Aguardando etapa','Waiting for stage'):first?t('Na fila','Queued'):t('Livre','Free');
         const step=row?Math.min(4,Math.max(0,slot.stage||0)):-1;
         const progress=10+20*step;
         const moving=row&&!slot.gate&&!board.paused&&f.status!=='off';
@@ -157,7 +159,7 @@ window.Yard=(()=>{
     const prev=root.querySelector('.yd-list')?.scrollTop||0;
     const old=root.querySelector('dialog')?.open;
     const activeButton=root.contains(document.activeElement)?document.activeElement.dataset:null;
-    const help='<dialog><div class="yd-head"><strong>'+t('Como ler os trilhos','Reading the tracks')+'</strong>'+action('close','×')+'</div>'+ (en?['Above Now, trains are grouped by initiative. The lowest train is first.','━ Yellow bar · dependency or later stage','● Red · blocked. Select a train to see why.','↻ On pull · the PO will review the issue before dispatch. A blue spinner means refinement is in progress, without using a slot.','✓ Refined · other checks still apply.','Below Now, each track is a slot. Green means running, yellow means human approval.']:['Acima de Agora, cada trilho é uma frente. O trem mais baixo é o primeiro da fila.','━ Barra amarela · depende de outra entrega ou de uma etapa anterior.','● Vermelho · bloqueio. Selecione o trem para ver o motivo.','↻ Ao iniciar · o PO vai revisar a issue. O anel azul girando indica refinamento em andamento, sem ocupar slot.','✓ Refinada · ainda pode haver outras esperas.','Abaixo de Agora, cada trilho é uma vaga. Verde indica execução e amarelo indica decisão humana.']).map(s=>'<p>'+s+'</p>').join('')+action('classic',t('Mapa completo →','Full map →'))+'</dialog>';
+    const help='<dialog><div class="yd-head"><strong>'+t('Como ler os trilhos','Reading the tracks')+'</strong>'+action('close','×')+'</div>'+ (en?['Above Now, trains are grouped by initiative. The lowest train is first.','━ Yellow bar · dependency or later stage','△ Possible file conflict if started now. Select the train for details.','● Red · blocked. Select a train to see why.','↻ On pull · the PO will review the issue before dispatch. A blue spinner means refinement is in progress, without using a slot.','✓ Refined · other checks still apply.','Below Now, each track is a slot. Green means running, yellow means human approval.']:['Acima de Agora, cada trilho é uma frente. O trem mais baixo é o primeiro da fila.','━ Barra amarela · depende de outra entrega ou de uma etapa anterior.','△ Possível conflito de arquivos se iniciar agora. Selecione o trem para ver os arquivos.','● Vermelho · bloqueio. Selecione o trem para ver o motivo.','↻ Ao iniciar · o PO vai revisar a issue. O anel azul girando indica refinamento em andamento, sem ocupar slot.','✓ Refinada · ainda pode haver outras esperas.','Abaixo de Agora, cada trilho é uma vaga. Verde indica execução e amarelo indica decisão humana.']).map(s=>'<p>'+s+'</p>').join('')+action('classic',t('Mapa completo →','Full map →'))+'</dialog>';
     const previous=new Map(Array.from(root.querySelectorAll('.yd-run .yd-car'),b=>[b.dataset.issue,b.style.top]));
     root.innerHTML=header+(plan||mode==='list'?table():map())+help;
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){

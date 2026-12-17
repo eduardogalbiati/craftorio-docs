@@ -670,10 +670,19 @@ html:has(#skillDrawer[open]){overflow:hidden;scrollbar-gutter:stable}
 #nav .processSet:not([open])>summary:after{transform:rotate(-45deg)}
 #nav .processSet>summary:after{flex:none}
 #nav .processSet:has(.active):not([open])>summary{background:var(--cr-selected);color:var(--cr-accent)}
+#guideNav{flex:none}
+#nav #guideNav .guideLink{display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 11px;font-size:14px;line-height:1.4}
+#guideNav .guideLink small{font:12px ui-monospace,monospace;color:var(--cr-blue)}
+#findings .modes,#placement .modes{margin:16px 0;gap:8px;display:flex;flex-wrap:wrap}
+#article :is(#findings,#placement) .partner{display:block;padding:18px;overflow-wrap:anywhere}
+#article :is(#findings,#placement) .partner p{margin:10px 0}
 </style>
 <header><div class="flex"><button id="menu" aria-label="Menu" onclick="$('nav').classList.toggle('open')">☰</button><a class="brand" href="#boas-vindas"><svg role="img" aria-label="Craftorio" xmlns="http://www.w3.org/2000/svg" width="487" height="100" viewBox="0 0 487 100"><path d="M42 5 Q50 .5 58 5 L90 23 Q95 26 90 29 L76 37 Q72 39 68 37 L54 29 Q50 26.5 46 29 L33 36 Q29 38.5 29 43 V57 Q29 61.5 33 64 L46 71 Q50 73.5 54 71 L68 63 Q72 61 76 63 L90 71 Q95 74 90 77 L58 95 Q50 99.5 42 95 L14 79 Q7 75 7 67 V33 Q7 25 14 21 Z" fill="#4F8CFF" /><path d="M47 36Q50 34 53 36L62 41Q64 42 64 45V55Q64 58 62 59L53 64Q50 66 47 64L38 59Q36 58 36 55V45Q36 42 38 41Z" fill="#FB923C" /><path fill="#1B2233" d="M151.18 83.03Q144.32 83.03 138.47 80.55Q132.62 78.06 128.27 73.6Q123.92 69.14 121.49 63.13Q119.06 57.11 119.06 49.97Q119.06 42.83 121.46 36.78Q123.85 30.73 128.2 26.3Q132.55 21.87 138.4 19.42Q144.25 16.97 151.18 16.97Q158.08 16.97 163.57 19.29Q169.06 21.61 172.88 25.44Q176.7 29.28 178.32 33.9L167.35 39.14Q165.6 34.36 161.39 31.26Q157.18 28.16 151.18 28.16Q145.31 28.16 140.83 30.92Q136.36 33.69 133.88 38.57Q131.41 43.44 131.41 49.97Q131.41 56.49 133.88 61.4Q136.36 66.32 140.83 69.08Q145.31 71.84 151.18 71.84Q157.18 71.84 161.39 68.75Q165.6 65.65 167.35 60.87L178.32 66.12Q176.7 70.72 172.88 74.56Q169.06 78.39 163.57 80.71Q158.08 83.03 151.18 83.03ZM183.75 82.0V35.22H194.94V45.92L194.08 44.37Q195.64 38.84 199.17 36.77Q202.69 34.7 207.56 34.7H210.34V45.15H206.3Q201.54 45.15 198.6 48.06Q195.67 50.97 195.67 56.28V82.0ZM227.98 83.03Q223.02 83.03 219.36 81.39Q215.71 79.75 213.73 76.72Q211.76 73.69 211.76 69.55Q211.76 65.65 213.52 62.61Q215.29 59.57 218.95 57.51Q222.62 55.45 228.13 54.59L243.03 52.17V61.08L230.33 63.32Q227.24 63.88 225.67 65.29Q224.1 66.7 224.1 69.14Q224.1 71.43 225.86 72.78Q227.61 74.12 230.24 74.12Q233.65 74.12 236.22 72.65Q238.79 71.18 240.22 68.66Q241.65 66.13 241.65 63.09V50.97Q241.65 48.09 239.41 46.17Q237.17 44.25 233.38 44.25Q229.83 44.25 227.13 46.17Q224.42 48.09 223.17 51.22L213.53 46.59Q214.89 42.79 217.87 40.02Q220.84 37.25 224.96 35.72Q229.08 34.19 233.89 34.19Q239.69 34.19 244.15 36.32Q248.61 38.44 251.09 42.21Q253.57 45.98 253.57 50.97V82.0H242.38V74.2L245.01 73.9Q243.07 76.91 240.58 78.95Q238.08 80.98 234.94 82.0Q231.8 83.03 227.98 83.03ZM266.42 82.0V45.68H258.33V35.22H266.42V34.02Q266.42 28.55 268.61 24.77Q270.79 20.99 274.82 18.98Q278.86 16.97 284.43 16.97Q285.51 16.97 286.77 17.1Q288.03 17.23 288.87 17.4V27.62Q288.04 27.45 287.34 27.41Q286.64 27.36 285.99 27.36Q282.31 27.36 280.32 29.01Q278.34 30.66 278.34 34.02V35.22H288.57V45.68H278.34V82.0ZM318.65 82.52Q310.49 82.52 306.01 78.07Q301.53 73.62 301.53 65.6V45.68H293.53V35.22H294.22Q297.73 35.22 299.63 33.4Q301.53 31.58 301.53 28.07V24.57H313.45V35.22H324.31V45.68H313.45V64.87Q313.45 67.27 314.28 68.88Q315.11 70.5 316.9 71.31Q318.68 72.12 321.37 72.12Q321.99 72.12 322.79 72.04Q323.58 71.95 324.42 71.86V82.0Q323.17 82.18 321.59 82.35Q320.01 82.52 318.65 82.52ZM352.9 83.03Q346.01 83.03 340.35 79.86Q334.7 76.69 331.34 71.16Q327.99 65.63 327.99 58.6Q327.99 51.51 331.34 46.02Q334.68 40.54 340.33 37.37Q345.98 34.19 352.9 34.19Q359.82 34.19 365.43 37.36Q371.04 40.52 374.38 46.01Q377.73 51.49 377.73 58.6Q377.73 65.64 374.37 71.17Q371.0 76.7 365.39 79.87Q359.78 83.03 352.9 83.03ZM352.9 72.21Q356.59 72.21 359.38 70.47Q362.16 68.74 363.77 65.65Q365.38 62.56 365.38 58.6Q365.38 54.64 363.77 51.6Q362.16 48.56 359.38 46.79Q356.59 45.02 352.9 45.02Q349.21 45.02 346.39 46.79Q343.56 48.56 341.95 51.6Q340.34 54.64 340.34 58.6Q340.34 62.56 341.95 65.65Q343.56 68.74 346.39 70.47Q349.21 72.21 352.9 72.21ZM383.22 82.0V35.22H394.41V45.92L393.55 44.37Q395.11 38.84 398.64 36.77Q402.17 34.7 407.04 34.7H409.81V45.15H405.77Q401.01 45.15 398.08 48.06Q395.14 50.97 395.14 56.28V82.0ZM413.12 82.0V35.22H425.04V82.0ZM413.12 30.37V18.0H425.04V30.37ZM455.39 83.03Q448.49 83.03 442.84 79.86Q437.18 76.69 433.83 71.16Q430.47 65.63 430.47 58.6Q430.47 51.51 433.82 46.02Q437.17 40.54 442.82 37.37Q448.47 34.19 455.39 34.19Q462.31 34.19 467.92 37.36Q473.53 40.52 476.87 46.01Q480.21 51.49 480.21 58.6Q480.21 65.64 476.85 71.17Q473.49 76.7 467.88 79.87Q462.27 83.03 455.39 83.03ZM455.39 72.21Q459.08 72.21 461.86 70.47Q464.65 68.74 466.26 65.65Q467.86 62.56 467.86 58.6Q467.86 54.64 466.26 51.6Q464.65 48.56 461.86 46.79Q459.08 45.02 455.39 45.02Q451.7 45.02 448.87 46.79Q446.05 48.56 444.43 51.6Q442.82 54.64 442.82 58.6Q442.82 62.56 444.43 65.65Q446.05 68.74 448.87 70.47Q451.7 72.21 455.39 72.21Z"/></svg><span>Manual</span></a></div>
 <div class="flex"><button class="flex search" aria-label="Buscar" onclick="searchDocs()"><i data-icon="3"></i><span class="wide">Buscar na documentação</span><kbd>⌘ K</kbd></button><a class="btn primary" href="/" style="text-decoration:none">Portal ↗</a></div></header>
-<div class="layout"><nav id="nav"><a class="welcome" href="#boas-vindas"><i data-icon="2"></i>Boas-vindas</a><details open class="navGroup"><summary class="label">Processos</summary><details class="processSet"><summary><i data-icon="0"></i>Da ideia às issues</summary><div class="subnav"><a href="#ideia">Visão geral</a><a href="#intent"><small>01</small>Intent</a><a href="#spec"><small>02</small>Spec</a><a href="#mockups"><small>03</small>Mockups</a><a href="#plano"><small>04</small>Plano</a><a href="#issues-do-plano"><small>05</small>Issues do plano</a></div></details><details class="processSet"><summary><i data-icon="2"></i>Da issue à release</summary><div class="subnav"><a href="#fluxo">Visão geral</a><a href="#criacao"><small>01</small>Criação de issue</a><a href="#roadmap"><small>02</small>Roadmap</a><a href="#execucao"><small>03</small>Execução</a><a href="#merge"><small>04</small>Merge</a><a href="#release"><small>05</small>Release</a><a href="#deploy">Deploy <small>Externo</small></a></div></details></details><details open class="navGroup" id="agentNav"><summary class="label">Agentes</summary>
+<div class="layout"><nav id="nav"><div id="guideNav"></div>
+<details class="navGroup"><summary class="label">Mais sobre os processos</summary>
+<a href="#ideia">Da ideia às issues</a><a href="#mockups">Mockups</a><a href="#fluxo">Da issue à release</a>
+<a href="#execucao">Execução de issues</a><a href="#merge">Merge</a><a href="#deploy">Deploy externo</a></details><details open class="navGroup" id="agentNav"><summary class="label">Agentes</summary>
 <a href="#agentes#oracle"><i data-icon="6"></i>Oracle</a>
 <a href="#agentes#po"><i data-icon="6"></i>PO</a>
 <a href="#agentes#supervisor"><i data-icon="6"></i>Supervisor</a>
@@ -1783,11 +1792,100 @@ ids.push('agentes','workflows')
 names.push('Agentes','Workflows')
 titles.push('Agentes','Workflows')
 pages.push(makeAgents(),makeWorkflows())
+const startGuides={
+ 'instale-o-craftorio':['Instale o Craftorio','Comece com a sua IA pessoal. Ela pode seguir o guia oficial, verificar o que já está instalado e ajudar você a configurar o ambiente.',[
+ ['user','Escolher a instalação','Escolha o aplicativo pronto ou o código-fonte. O código-fonte usa Git, Node.js e npm. O guia oficial explica qual opção escolher para o seu sistema.'],
+ ['pet','Conferir requisitos','Sua IA consulta o guia e confere as ferramentas. Faça os logins e confirme pessoalmente os avisos de confiança.'],
+ ['user','Abrir o aplicativo','Escolha a pasta de trabalho do Craftorio. No assistente inicial, confira quais ferramentas estão instaladas e conectadas.'],
+ ['pet','Verificar a conexão','Peça à sua IA que confirme se o Craftorio responde e mostre os projetos disponíveis. A lista pode estar vazia na primeira vez.']
+ ],'<h2>O que pedir à sua IA</h2><div class="partner">“Instale o Craftorio seguindo https://github.com/eduardogalbiati/craftorio/blob/main/INSTALL.md. Confira primeiro o que já tenho e me explique as opções antes de alterar meu computador.”</div><p>A pasta de trabalho guarda a configuração do Craftorio. Você vai indicar o repositório do projeto na próxima etapa. O guia também explica como iniciar uma sessão do <a href="#agentes#oracle">Oracle</a> nessa pasta.</p><p><a href="https://github.com/eduardogalbiati/craftorio/blob/main/INSTALL.md">Guia oficial de instalação ↗</a> · <a href="https://github.com/eduardogalbiati/craftorio/releases/latest">Última versão ↗</a></p>'],
+ 'importe-seu-projeto':['Importe seu projeto','Escolha um repositório que você conhece. Isso facilita conferir as decisões que o Craftorio vai sugerir.',[
+ ['user','Escolher a origem','Abra Projetos → Novo projeto. Cole o endereço Git ou escolha uma pasta local. Se ainda não tiver código, você também pode criar um projeto vazio.'],
+ ['engine','Ler o projeto','O Craftorio examina os arquivos e a configuração disponível. Ao importar um repositório com commits, prepara uma cópia de trabalho no workspace.'],
+ ['user','Revisar decisões','Confira a branch de trabalho, os comandos de teste e quem autoriza o merge. Se quiser acompanhar a primeira entrega, escolha revisar antes do merge.'],
+ ['user','Ativar projeto','Resolva os requisitos pendentes e escolha Ativar projeto. Confira o nome no seletor do cabeçalho antes de continuar.']
+ ],'<h2>O que conferir antes da Sonda?</h2><p>Peça à sua IA para comparar as configurações com os comandos que a equipe usa. Confirme que os testes apontam para serviços de teste. Se pretende usar issues e PRs remotos, confira também a conta do GitHub ou GitLab.</p><p>'+sourceLink('docs/screens/projects.md','Importação de projetos')+'</p>'],
+ 'sonda':['Rode a Sonda','A Sonda ensaia uma entrega em uma cópia descartável do repositório. Use o resultado para descobrir o que precisa de atenção antes da primeira mudança.',[
+ ['user','Escolher quando','Após ativar o projeto, escolha Rodar agora. Se deixar para depois, procure Entender → Sonda.'],
+ ['user','Definir o alcance','Por padrão, o PR de teste fica desativado. Se você habilitar a opção, será criada uma branch remota e o time poderá receber notificações.'],
+ ['engine','Preparar a cópia','O motor prepara uma cópia descartável e procura referências a serviços e bancos que possam estar fora do ambiente de teste.'],
+ ['user','Conferir um alerta','Se aparecer um alerta de ambiente, confira o destino com sua IA. Em caso de dúvida, interrompa a Sonda e ajuste a configuração antes de tentar novamente.']
+ ],'<h2>Real ou simulada?</h2><p>Use a simulação para conhecer a interface. Para diagnosticar o projeto, escolha uma execução real. Ela roda comandos e pode consumir créditos de IA. Uma cópia local ainda pode acessar serviços externos.</p><p>O PR opcional é aberto para conferir as verificações remotas e depois fechado, sem merge. <a href="#workflows#probe">Ver workflow Probe →</a></p>'],
+ 'execucao-da-sonda':['Execução','Acompanhe a Sonda em Entender → Sonda. Escolha Ver execução para investigar uma etapa, uma tentativa de comando ou um pedido de decisão.',[
+ ['engine','Preparar e construir','Na cópia, o motor tenta instalar as dependências e construir o projeto. Uma etapa sem comando aplicável pode ser pulada.'],
+ ['engine','Verificar e testar','Roda as verificações e a suíte para descobrir o que já falhava antes do ensaio. Um problema pode ser registrado sem interromper as etapas seguintes.'],
+ ['engine','Provocar uma falha','Quando há testes e uma alteração aplicável, o motor muda uma condição de propósito e repete a suíte. Procura uma falha nova.'],
+ ['agent','Ensaiar a entrega','O Developer prepara uma mudança inofensiva na cópia. O PR só entra se você o autorizou.'],
+ ['engine','Gerar relatório','Reúne comandos, duração e resultados. A cópia é descartada e o relatório fica associado ao projeto.']
+ ],'<h2>Se um comando travar</h2><p>O <a href="#agentes#probe-unblocker">Unblocker</a> pode sugerir outro comando, com até três tentativas por etapa. Confira no relatório qual funcionou. Se o motor aguarda uma decisão sua, abra a execução para responder.</p><p>Para entender como o motor escolhe uma issue do roadmap, veja <a href="#execucao">Execução de issues</a>.</p><p>'+sourceLink('workflows/probe.yaml','Etapas da Sonda')+'</p>'],
+ 'resultados-iniciais':['Resultados iniciais','Abra o relatório da Sonda. Primeiro descubra o que foi possível executar. Depois separe problemas do ambiente de falhas no projeto.',[
+ ['user','Conferir o alcance','Veja se a execução foi real. Uma etapa opcional não solicitada, como o PR de teste, não conta como falha.'],
+ ['engine','Mostrar evidências','O relatório separa falhas anteriores da alteração proposital. Expanda a evidência para ver a condição original e o que mudou.'],
+ ['pet','Propor uma ação','Peça à sua IA para explicar o impacto e procurar uma issue parecida. Se faltar uma ferramenta na máquina, corrija o ambiente antes de atribuir o problema ao produto.'],
+ ['user','Decidir o destino','Escolha registrar a descoberta no Backlog ou planejar sua execução no Roadmap. A posição na fila é uma decisão sua.']
+ ],'<h2>O que fazer com o resultado?</h2><div id="findings"></div><h2>O que a Sonda pode ajustar?</h2><p>Uma Sonda real pode atualizar comandos de testes e verificações já configurados quando outra tentativa funciona. Confira as diferenças e desfaça o ajuste se necessário. A primeira execução cria a referência para comparar a próxima.</p><p>'+sourceLink('packages/engine/domains/probe/report.js','Resultados')+' · '+sourceLink('packages/engine/fronts/analyser/areas/probe.js','Ajustes no projeto')+'</p>'],
+ backlog:['Backlog','Aqui ficam os pedidos registrados. Antes de definir uma prioridade, confira se o trabalho já existe e se a descrição continua válida.',[
+ ['user','Conferir o projeto','No Backlog, confira o projeto selecionado. Se estiver conectado ao GitHub ou GitLab, sincronize as issues. Um projeto sem repositório pode usar o backlog local.'],
+ ['pet','Comparar pedidos','Peça à sua IA para procurar o mesmo problema por comportamento e arquivo. Se já existir, considere complementar o texto ou adicionar um comentário.'],
+ ['po','Refinar o escopo','O PO pode ajudar a esclarecer critérios, apontar dependências e sugerir a ordem. Confira a complexidade e o tipo antes de planejar.'],
+ ['user','Escolher a posição','Mantenha a issue no Backlog ou indique em qual etapa do Roadmap ela deve entrar. Se o Roadmap estiver ativo, ela poderá começar quando chegar sua vez.']
+ ],'<h2>Um pedido sem ambiguidade</h2><div class="partner">“Inclua o teste do filtro de datas na última etapa planejada. Não mude a ordem das outras issues nem inicie o roadmap.”</div><p>Para revisar pedidos antigos, consulte <a href="#workflows#backlog-refresh">Backlog Refresh</a>. Para acompanhar uma issue já selecionada, veja <a href="#execucao">Execução de issues</a>.</p>'],
+ pr:['PR','Depois que uma issue do roadmap é executada, o modo de integração define se você verá um pull request no GitHub, um merge request no GitLab ou um merge local.',[
+ ['engine','Identificar o modo','No modo local, acompanhe o merge na branch de base. No modo remoto ou via fork, siga para o pedido de integração.'],
+ ['agent','Abrir o pedido','Nos fluxos com CI Pusher, o agente envia a branch e prepara o PR ou MR. Confira a branch de destino e a issue relacionada.'],
+ ['user','Conferir a revisão','Abra PRs ou MRs no projeto e veja as verificações, os comentários e as aprovações pendentes. Se uma decisão for sua, revise o diff antes de aprovar.'],
+ ['engine','Confirmar integração','Acompanhe o estado do pedido. Depois do merge, confira se a mudança já entrou na versão que será publicada.']
+ ],'<h2>O que vem antes da release?</h2><p>Um PR aberto ainda pode exigir ajustes. Consulte <a href="#merge">Merge</a> para comparar os modos de integração. Para PRs abertos por pessoas, o projeto pode habilitar o <a href="#workflows#pr-review">PR Review</a>.</p>']
+}
+for(const [key,[title,intro,steps,after]] of Object.entries(startGuides)){
+ ids.push(key);titles.push(title);names.push(title)
+ pages.push('<h1>'+title+'</h1><p>'+intro+'</p><div class="originBox"><h3>Passo a passo</h3><div id="shipCards" class="entryGrid mcpPath"></div><div id="shipDetail" aria-live="polite"></div></div>'+after)
+}
+function startGuide(key){
+ const cards=startGuides[key][2].map(([r,t,d])=>[r,r==='agent'?(key==='pr'?'CI Pusher':'Developer'):people[r][0],t,d])
+ renderCards('shipCards','shipDetail',cards,0,'')
+ if(key==='resultados-iniciais')showFinding(0)
+}
+function showFinding(i){
+ const examples=[
+ ['Falha não detectada','A Sonda inverteu uma condição do filtro e a suíte continuou verde.','Peça ao PO um teste que passe com a condição original e falhe com a alteração. Inclua a evidência no pedido.','criacao','Criar issue'],
+ ['Falha anterior','A exportação em PDF já falhava antes da alteração proposital.','Confira o log, procure uma issue existente e registre como reproduzir o problema antes de priorizar.','backlog','Consultar Backlog'],
+ ['Teste não executado','O ambiente não conseguiu iniciar a suíte.','Confira a ferramenta ou dependência ausente e lance a Sonda novamente. Ainda não há evidência sobre a cobertura.','sonda','Voltar à Sonda'],
+ ['Tudo passou','As etapas solicitadas passaram e o teste detectou a mudança.','Se você já tem uma melhoria em mente, descreva o resultado esperado. Para uma ideia maior, comece pelo Intent.','intent','Abrir Intent']
+ ]
+ const [,title,desc,href,label]=examples[i]
+ $('findings').innerHTML='<div class="modes">'+examples.map(([name],j)=>'<button aria-pressed="'+(i===j)+'" onclick="showFinding('+j+')">'+name+'</button>').join('')+'</div><div class="partner" aria-live="polite"><small>Exemplo ilustrativo</small><p><b>'+title+'</b></p><p>'+desc+'</p><a href="#'+href+'">'+label+' →</a></div>'
+}
+const guideGroups=[
+ ['Primeiros passos',['boas-vindas','instale-o-craftorio','importe-seu-projeto','sonda','execucao-da-sonda','resultados-iniciais']],
+ ['Da issue à release',['criacao','backlog','roadmap','pr','release']],
+ ['Documentos',['intent','spec','plano','issues-do-plano']]
+]
+const guideLabels={execucao:"Execução de issues",criacao:'Criar issue',release:'Releases',plano:'Plan','issues-do-plano':'Plan to Issues + Roadmap','boas-vindas':'Boas-vindas'}
+const guideName=key=>guideLabels[key]||names[ids.indexOf(key)]
+const guideLink=key=>'<a href="#'+key+'">'+guideName(key)+'</a>'
+titles[16]=names[16]=guideLabels['issues-do-plano']
+const guideRoute=guideGroups.flatMap(([,keys])=>keys)
+$('guideNav').innerHTML=guideGroups.map(([title,keys],i)=>'<details class="navGroup" '+(i===0?'open':'')+'><summary class="label">'+title+'</summary>'+keys.map((key,j)=>'<a href="#'+key+'" class="guideLink"><small>'+String(j+1).padStart(2,'0')+'</small>'+guideName(key)+'</a>').join('')+'</details>').join('')
+pages[2]='<h1>Índice do manual</h1>'+guideGroups.map(([title,keys])=>'<h2>'+title+'</h2><ol>'+keys.map(key=>'<li>'+guideLink(key)+'</li>').join('')+'</ol>').join('')+
+ '<h2>Para aprofundar</h2><p>'+['ideia','mockups','fluxo','execucao','merge','deploy','guia','agentes','workflows','skills','inventario'].map(guideLink).join(' · ')+'</p>'
+pages[5]=pages[5].split('<h2>Seu primeiro pedido</h2>')[0]+'<h2>Seu primeiro percurso</h2><p>Prepare o ambiente, importe seu projeto e faça um ensaio com a Sonda. No relatório, escolha o primeiro passo para o seu projeto.</p><div class="phaseLinks">'+guideGroups[0][1].slice(1).map(guideLink).join('')+'</div>'
+pages[7]+='<h2>Da fila à entrega</h2><p>Confira a prioridade e se o Roadmap está ativo. <a href="#execucao">Veja como o motor seleciona a próxima issue</a>. Quando a execução terminar, acompanhe o <a href="#pr">PR</a> ou o <a href="#merge">merge local</a>.</p>'
+pages[10]+='<h2>Quando começar por um documento?</h2><p>Se a próxima ideia envolve várias entregas, registre o problema em um <a href="#intent">Intent</a>. O objetivo é chegar ao Roadmap com as issues organizadas antes de começar a implementação.</p>'
+pages[13]+='<h2>Precisa testar a interface?</h2><p>Se a mudança for visual, você pode validar <a href="#mockups">Mockups</a> antes de seguir para o <a href="#plano">Plan</a>.</p>'
+pages[16]=pages[16].replace('<h1>Issues do plano</h1>','<h1>Plan to Issues + Roadmap</h1>').replace('<h2>O que conferir</h2>', '<h2>Como o plano entra no Roadmap?</h2><p>Aprovar o Plan salva o documento. Em Documentos, escolha <b>Criar issues</b>, revise o épico, os critérios e a divisão proposta. Depois de confirmar o registro, escolha o destino.</p><div id="placement"></div><h2>O que conferir</h2>').replace('Para executar, <a href="#roadmap">inclua as issues no Roadmap</a>.','Confira os vínculos no <a href="#backlog">Backlog</a> e a posição no <a href="#roadmap">Roadmap</a>.')
+pages[16]+='<p>'+sourceLink('packages/engine/fronts/plan/channels/plan-signoff.js','Registro do plano')+' · '+sourceLink('packages/engine/fronts/plan/domains/plan-signoff.js','Posição no Roadmap')+'</p>'
+function planPlacement(now){
+ $('placement').innerHTML='<div class="modes"><button aria-pressed="'+now+'" onclick="planPlacement(true)">Colocar na etapa 3 do Roadmap</button><button aria-pressed="'+!now+'" onclick="planPlacement(false)">Deixar para depois</button></div><div class="partner" aria-live="polite"><small>Exemplo · Exportação em PDF</small><p>Intent → Spec → Plan → Épico e duas issues</p><p><b>1 · Em execução → 2 · Planejada'+(now?' → 3 · Exportação em PDF':'')+'</b></p><p>'+(now?'As issues de geração e download entram em uma nova etapa no fim do Roadmap. A execução atual continua. Se o Roadmap estiver ativo, a nova etapa aguarda sua vez.':'As duas issues ficam no Backlog. Quando quiser planejar, volte ao documento e inclua as issues já criadas sem registrá-las de novo.')+'</p><a href="#'+(now?'roadmap':'backlog')+'">Abrir '+(now?'Roadmap':'Backlog')+' →</a></div>'
+}
+
 const lookupPages=pages.slice()
+for(const [key,[,,cards]] of Object.entries(startGuides))lookupPages[ids.indexOf(key)]+=cards.map(([,title,desc])=>'<p>'+title+' · '+desc+'</p>').join('')
+
 lookupPages[19]+='<h2>lint</h2><p>Lint, regras de código e formatação</p>'
 lookupPages[19]+=Object.entries(journeys).map(([key,[name,title,desc,note,steps]])=>'<h2>'+key+'</h2><p>'+[name,title,desc,note,...steps.flat()].join(' ')+'</p>').join('')
 lookupPages[18]=lookupPages[18].replace(/<div class="nativeGrid">.*?<\/section><\/div>/,'')+nativeAgents.map(([,id,name,q,desc,config])=>'<h2>'+id+'</h2><p>'+[name,q,desc,config].join(' ')+'</p>').join('')
-pages[2]=pages[2].replace('Skills dos agentes</a>', 'Skills dos agentes</a> · <a href="#agentes">Agentes</a> · <a href="#workflows">Workflows</a>')
+
 pages[3]+='<h2>Agentes e workflows</h2><p>Revisão <code>6de843078</code> · 17 dez 2026. Cruzamos as definições nativas com as telas de Agentes e Workflows, as regras de seleção e 27 arquivos YAML. As 82 fichas contam cada papel por fluxo. A configuração local e as execuções de cada projeto podem variar. '+sourceLink('packages/engine/domains/agents/agents.js','Definições')+' · '+sourceLink('packages/shared/default-workflow.js','Tipos de issue')+'</p>'
 pages[8]+='<h2>Qual fluxo será executado?</h2><p>Compare os <a href="#workflows">workflows por tipo de issue</a> e consulte os <a href="#agentes">agentes de cada etapa</a>.</p>'
 lookupPages[18]+='<h2>outros</h2><p>Outros agentes dos workflows</p>'
@@ -1848,8 +1946,17 @@ if(cur===18||cur===19){
   if(target&&a.contains(target))for(let el=target;el&&el!==a;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true
  }else if(cur===19&&flowKey!=='lint')openJourney(section)
 }
-if(cur>=5&&cur<=17){openProcess();$('status').nextSibling.textContent=cur===5?'Guia de uso · Craftorio':cur===11?'Documentação · Visão geral':cur===17?'Serviço externo · Após a release':cur>11?'Da ideia às issues · 0'+(cur-11)+' de 05':'Da issue à release · 0'+(cur-5)+' de 05'}
-const order=[5,11,12,13,14,15,16,0,6,7,8,9,10,17,1,2,3,18,19,4];let n=order[(order.indexOf(cur)+1)%order.length];$('next').href='#'+ids[n];$('next').textContent=names[n]+' →';if(cur===18&&platformAgent){
+if(cur>=5&&cur<=17){openProcess();$('status').nextSibling.textContent=cur===5?'Guia de uso · Craftorio':cur===17?'Serviço externo · Após a release':'Guia de uso · Craftorio'}
+if(Object.hasOwn(startGuides,ids[cur]))startGuide(ids[cur])
+if(cur===16)planPlacement(true)
+const group=guideGroups.find(([,keys])=>keys.includes(ids[cur]))
+if(group){
+ const [label,keys]=group
+ $('category').textContent=guideName(ids[cur])
+ document.querySelector('.crumb').firstChild.textContent=label+' '
+ $('status').nextSibling.textContent='Etapa '+(keys.indexOf(ids[cur])+1)+' de '+keys.length
+}
+const order=[...guideRoute.map(key=>ids.indexOf(key)),11,14,0,8,9,17,1,2,3,18,19,4];let n=order[(order.indexOf(cur)+1)%order.length];$('next').href='#'+ids[n];$('next').textContent=guideName(ids[n])+' →';if(cur===18&&platformAgent){
  const path=['oracle','po','supervisor','outros'],nextKey=path[path.indexOf(currentLink.split('#')[2])+1]
  $('next').href='#agentes#'+nextKey
  $('next').textContent=$('agentNav').querySelector('a[href="#agentes#'+nextKey+'"]').textContent+' →'

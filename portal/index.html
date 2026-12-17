@@ -4,22 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Craftorio · construído em público</title>
-<script>
-(()=>{
- const root=document.documentElement, key='craftorio-manual-tema', scheme=matchMedia('(prefers-color-scheme: dark)')
- let mode='sistema'
- try{const pref=localStorage.getItem(key);if(['claro','escuro','sistema'].includes(pref))mode=pref}catch{}
- function paint(){root.dataset.tema=mode==='sistema'?(scheme.matches?'escuro':'claro'):mode;window.dispatchEvent(new Event('factory-theme'))}
- paint()
- scheme.addEventListener('change',()=>{if(mode==='sistema')paint()})
- addEventListener('DOMContentLoaded',()=>{
-  const select=document.getElementById('home-theme')
-  select.value=mode
-  select.onchange=()=>{mode=select.value;paint();try{localStorage.setItem(key,mode)}catch{}}
-  addEventListener('storage',e=>{if(e.key===key){mode=e.newValue||'sistema';select.value=mode;paint()}})
- })
-})()
-</script>
+<script src="assets/theme.js"></script>
 <style>
 :root{
   --bg:#0e1014;--panel:#151820;--panel2:#1b1f29;--line:#262b37;--line2:#323848;
@@ -1110,7 +1095,7 @@ html,body{overflow-x:clip}
   </nav>
   <div class="right">
     <span class="lastrel" id="lastrel">Última release <b>1.9.0</b> · 6 dez</span>
-    <label class="home-theme"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg><select id="home-theme" aria-label="Tema / Theme"><option value="sistema">Sistema</option><option value="claro">Claro</option><option value="escuro">Escuro</option></select></label>
+    <label class="home-theme"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg><span aria-hidden="true"></span><select id="home-theme" aria-label="Tema / Theme"><option value="sistema">Sistema</option><option value="claro">Claro</option><option value="escuro">Escuro</option></select></label>
     <div class="langsw" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button></div>
     <a class="gh" href="https://github.com/eduardogalbiati/craftorio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </div>
@@ -1559,6 +1544,7 @@ function laneName(i){var k=FACTORY.lanes;return isPR(i)?(k?'PR '+(i-k.machine+1)
    unless it happens to be listed here.
    ===================================================================== */
 var TR={
+'Partidas':'Departures','Fechar':'Close',
 'Saída bloqueada · clique para ver o motivo':'Blocked · click to see why','Em execução':'Running','Aguarda uma pessoa':'Waiting for a person','Mais perto da saída, menos tempo de espera':'Closer to the exit means a shorter wait','Issues encadeadas':'Linked issues','Aguarda outra issue ou liberação manual':'Waiting for another issue or manual release','Slot livre':'Free slot','Termina em outra branch':'Ends on another branch','Entregue nas últimas 24 horas':'Delivered in the last 24 hours',
 
 'Manual do Craftorio':'Craftorio manual (PT)',
@@ -2070,7 +2056,7 @@ function renderPage(inst){
   var PLc=planOf(F,'stage'),cards=box.querySelectorAll('.slotc');
   function freeText(i){var c=PLc.cars.filter(function(x){return x.s===i;}).sort(function(x,y){return x.a<y.a?-1:1;})[0];
     if(!c)return PLc.cars.length?T_('Slot livre: nada previsto para ele.'):T_('Slot livre. Sem trabalho na fila.');
-    return PLc.timed?F_('Slot livre. A próxima dele é a {0}, {1}.',esc(c.n.join(' + ')),hm10(Date.parse(c.a))):F_('Slot livre. A próxima dele é a {0}.',esc(c.n.join(' + ')));}
+    return PLc.timed?F_('Slot livre. A próxima dele é a {0}, {1}.',esc(c.n.join(' + ')),forecastTime(c.a)):F_('Slot livre. A próxima dele é a {0}.',esc(c.n.join(' + ')));}
   F.slots.forEach(function(sl,i){var c=cards[i],q=function(f){return c.querySelector('[data-f="'+f+'"]');};
     c.style.setProperty('--c',laneStyle(i));
     c.querySelector('.k span').textContent=laneName(i);
@@ -2445,7 +2431,7 @@ function mapModel(F){var r=F.release;if(!r||r.ok)return F;var o={},k;for(k in F)
   o.stages=RSTN;o.slots=[{n:r.version,label:r.label||'',stage:r.ok?RSTN.length-1:r.stage,gate:!!r.gate&&!r.ok}];o.rel=r;return o;}
 function palette(){
   OFF=isOff(FACTORY);
-  T={bg:'#0e1014',panel2:'#1b1f29',line2:'#323848',rail:OFF?'#3a4152':'#5a6276',text:OFF?'#9aa1b3':'#e6e8ee',muted:'#8a91a3',green:OFF?'#6b7388':'#4ade80',yellow:OFF?'#6b7388':'#e3bd3a',slate:OFF?'#4a5163':'#7f879b',amber:'#facc15'};
+  T={bg:'#0e1014',panel2:'#1b1f29',line2:'#323848',rail:OFF?'#3a4152':'#5a6276',text:OFF?'#9aa1b3':'#e6e8ee',muted:'#acb7ce',green:OFF?'#6b7388':'#4ade80',yellow:OFF?'#6b7388':'#e3bd3a',slate:OFF?'#4a5163':'#7f879b',amber:'#facc15'};
   if(document.documentElement.dataset.tema==='claro')T={bg:'#fff',panel2:'#edf3ff',line2:'#c5d3e8',rail:'#8b9bb6',text:'#1b2233',muted:'#394e70',green:'#08784e',yellow:'#906200',slate:'#566785',amber:'#9b5906'};
   var light=T.bg==='#fff';
   T.track=light?0.43:0.28;
@@ -2647,6 +2633,13 @@ function prune(list){for(var i=list.length-1;i>=0;i--)if(list[i].gone&&settled(l
 var PLAN_RULE='stage',PHIT=[],EPM=60e3,boardKey='',boardAt=0;
 function pad2(n){return ('0'+n).slice(-2);}
 function hm10(ms){var d=new Date(Math.round(ms/6e5)*6e5);return '~'+pad2(d.getHours())+':'+pad2(d.getMinutes());}
+/* Round before extracting the day so 23:56 becomes midnight of the next day. */
+function forecastTime(iso){
+  var ms=Date.parse(iso),d=new Date(Math.round(ms/6e5)*6e5);
+  if(!Number.isFinite(ms))return '—';
+  var day=pad2(d.getDate()),month=pad2(d.getMonth()+1);
+  return (LANG==='en'?month+'/'+day:day+'/'+month)+' '+hm10(ms);
+}
 function plMin(iso){return Date.parse(iso)/EPM;}
 function planOf(F,rule){
   var P=F.yard&&F.yard.plan,n=Math.max(N,1);rule=rule||PLAN_RULE;
@@ -2690,11 +2683,11 @@ function board(PL){
   for(i=0;i<n;i++){var sl=slots[i],c=PL.cars.filter(function(x){return x.s===i;}).sort(function(x,y){return x.a<y.a?-1:1;})[0],eta,chips=[];
     if(sl&&sl.title)ti[sl.n]=sl.title;
     if(!c){eta=sl?F_('nada previsto depois de {0}',sl.n):T_('nada previsto');chips.push(['',T_('slot livre')]);}
-    else{eta=PL.timed?(Date.parse(c.a)<=NOWMS()+60e3?T_('pode sair agora'):F_('sai {0}',hm10(Date.parse(c.a)))):T_('sem previsão de horário');var w=whyChip(c);if(w&&c.why!=='now')chips.push(w);if(c.unl)chips.push(['gn',F_('destrava {0}',c.unl)]);}
+    else{eta=PL.timed?(Date.parse(c.a)<=NOWMS()+60e3?T_('pode sair agora'):F_('sai {0}',forecastTime(c.a))):T_('sem previsão de horário');var w=whyChip(c);if(w&&c.why!=='now')chips.push(w);if(c.unl)chips.push(['gn',F_('destrava {0}',c.unl)]);}
     rows.push('<div class="brow'+(c?'':' idle')+'"><span class="sl"><i style="background:'+(FACTORY.lanes?laneC(i):SLOTC[i%SLOTC.length])+'"></i>'+(FACTORY.lanes?laneName(i):'Slot '+(i+1))+'</span><span class="n">'+(c?esc(c.n.join(' + ')):'—')+'</span><span class="t">'+(c&&ti[c.k]?esc(ti[c.k]):'')+'</span><span class="eta">'+esc(eta)+'</span><span class="why">'+chips.map(function(x){return '<em class="'+x[0]+'">'+esc(x[1])+'</em>';}).join('')+'</span></div>');}
   var notes=[];
   if(PL.timed){
-    if(PL.stageEnd&&PL.flowEnd)notes.push(PLAN_RULE==='flow'?F_('Fim previsto com fluxo contínuo {0}; com a regra de hoje, {1}. O fluxo contínuo é uma ideia: o engine ainda roda uma etapa por vez.',hm10(Date.parse(PL.flowEnd)),hm10(Date.parse(PL.stageEnd))):F_('Fim previsto {0}. Com fluxo contínuo seria {1}.',hm10(Date.parse(PL.stageEnd)),hm10(Date.parse(PL.flowEnd))));
+    if(PL.stageEnd&&PL.flowEnd)notes.push(PLAN_RULE==='flow'?F_('Fim previsto com fluxo contínuo {0}; com a regra de hoje, {1}. O fluxo contínuo é uma ideia: o engine ainda roda uma etapa por vez.',forecastTime(PL.flowEnd),forecastTime(PL.stageEnd)):F_('Fim previsto {0}. Com fluxo contínuo seria {1}.',forecastTime(PL.stageEnd),forecastTime(PL.flowEnd)));
     if(P.gatesAssumed)notes.push(T_('Supõe que cada etapa desativada é liberada assim que chega a vez dela (barra âmbar).'));
     notes.push(F_('A posição de cada trem é a hora prevista de saída. Duração prevista: a mediana real por complexity ({0} runs); quando a complexity não tem histórico, é uma estimativa (o popover avisa).',P.dur&&P.dur.n||0));
     (PL.run||[]).forEach(function(r){if(r.over)notes.push(F_('{0} já passou da mediana da sua complexity.',r.k));});
@@ -2707,7 +2700,7 @@ function board(PL){
 /* the board drops over the map: the button in the corner opens it, then reads "Fechar quadro de partidas" */
 var btog=$('f-btog');
 function boardOpen(on){if(!btog)return;wrap.classList.toggle('board-on',on);btog.setAttribute('aria-expanded',on?'true':'false');
-  var lab=T_(on?'Fechar quadro de partidas':'Abrir quadro de partidas');btog.querySelector('span').textContent=on?lab:'';btog.setAttribute('aria-label',lab);btog.title=on?'':T_('Quadro de partidas');}
+  var lab=T_(on?'Fechar quadro de partidas':'Abrir quadro de partidas');btog.querySelector('span').textContent=on?T_('Fechar'):T_('Partidas');btog.setAttribute('aria-label',lab);btog.title=on?'':T_('Quadro de partidas');}
 if(btog){btog.addEventListener('click',function(){boardOpen(!wrap.classList.contains('board-on'));});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&wrap.classList.contains('board-on')){boardOpen(false);btog.focus();}});}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#f-board .rule button');if(!b)return;
@@ -2735,7 +2728,7 @@ function tipHTML(h){
     if(o.cx)row('cx',esc(F_('complexidade {0} de 5',o.cx)));
     if(o.imp)row('imp',esc(F_('impacto {0} de 5',o.imp)));}
   if(c){n=c.n;title=ti[c.k]||'';state=FACTORY.lanes?F_('na fila do {0}',laneName(c.s)):F_('na fila do Slot {0}',c.s+1);
-    if(PL.timed)row('clock',esc(Date.parse(c.a)<=NOWMS()+6e4?F_('pode sair agora, termina {0}',hm10(Date.parse(c.b))):F_('sai {0}, termina {1}',hm10(Date.parse(c.a)),hm10(Date.parse(c.b)))));
+    if(PL.timed)row('clock',esc(Date.parse(c.a)<=NOWMS()+6e4?F_('pode sair agora, termina {0}',forecastTime(c.b)):F_('sai {0}, termina {1}',forecastTime(c.a),forecastTime(c.b))));
     facts(c);
     if(c.dep&&c.dep.length)row('dep',esc(F_('depende de {0}',c.dep.join(' '))));
     if(c.cpl)row('cpl',esc(T_(c.cplRun?'engatada no trem que está rodando: sai quando ele terminar':'engatada no trem da frente: sai quando ele terminar')));
@@ -2745,7 +2738,7 @@ function tipHTML(h){
   }else{var sl=(F.slots||[])[h.run];if(!sl)return '';var r=P&&(P.run||[]).filter(function(x){return x.s===h.run;})[0]||null;
     n=[sl.n];title=sl.title||ti[sl.n]||'';state=sl.pr&&sl.stage>2?T_('testando no GitHub'):FACTORY.lanes?F_('rodando no {0}',laneName(h.run)):F_('rodando no Slot {0}',h.run+1);
     row('stage',esc(F_('etapa: {0}',T_(sl.label))));
-    if(r&&r.b)row('clock',esc(r.a?F_('começou às {0}, termina {1}',hhmm(Date.parse(r.a)),hm10(Date.parse(r.b))):F_('termina {0}',hm10(Date.parse(r.b)))));
+    if(r&&r.b)row('clock',esc(r.a?F_('começou às {0}, termina {1}',hhmm(Date.parse(r.a)),forecastTime(r.b)):F_('termina {0}',forecastTime(r.b))));
     if(r)facts(r);
     if(sl.branch)row('br',esc(F_('merge em {0}',sl.branch)));
     if(sl.gate)warn.push(T_('parada num gate: aguardando uma pessoa'));
@@ -2829,7 +2822,7 @@ function depart(){
   var onTrack=[];for(i=0;i<n;i++)onTrack.push(PL.cars.some(function(c){return c.s===i;}));
   PHIT=[];board(PL);if(btog&&btog._l!==LANG){btog._l=LANG;boardOpen(wrap.classList.contains('board-on'));recLabels();}
   PULSE=still()?1:0.5-0.5*Math.cos(performance.now()/2200*2*Math.PI);   /* one gentle breath every 2.2 s */
-  var total=PL.cars.length,endTxt=PL.timed&&PL.end?F_('fim {0}',hm10(Date.parse(PL.end))):(PL.timed?'':T_('sem previsão de horário'));
+  var total=PL.cars.length,endTxt=PL.timed&&PL.end?F_('fim {0}',forecastTime(PL.end)):(PL.timed?'':T_('sem previsão de horário'));
   /* local clock ticks: every hour when the marks stay minPx apart on an axis of span px, else every 2, 4 or 6 hours */
   function ticks(span,minPx,cb){if(!PL.timed)return;var pxh=span/hz*60,st=pxh>=minPx?1:pxh*2>=minPx?2:pxh*4>=minPx?4:6,d=new Date(NOWMS());d.setMinutes(0,0,0);var t=d.getTime()/EPM+60;
     while(t-now<=hz){var hh=new Date(t*EPM).getHours();if(hh%st===0)cb(t,pad2(hh)+'h');t+=60;}}
@@ -2842,16 +2835,16 @@ function depart(){
        the y of the slot lines, so Slot 1 is level with the map's Slot 1 (owner 2026-12-09) */
     var cy=m.cy,GAP=m.LS*val(LMs),OS=m.Os,dg=many?m.dg:1e9,hf=Math.min((n-1)/2*GAP,dg),EX=SL?m.xs:m.xs-16,X0=EX-hf-10,XL=OS+hf+(many?56:m.lead),   /* many lanes: room for their names after the fan */
       ty=function(r){return cy+(r-(n-1)/2)*GAP;},ax=function(t){return X0-(t-now)*(X0-XL)/hz;};
+    var t1=T_('Próximas partidas'),t2='  · '+total+(endTxt?'  · '+endTxt:''),w1=tW(t1,'600 13px '+SANS),w2=tW(t2,'12.5px '+SANS);
+    rr(10,13,w1+w2+12,22,4,(T.bg==='#fff'?T.bg:'#141821'));tx(t1,16,24,'600 13px '+SANS,T.text,'left','middle');tx(t2,16+w1,24,'12.5px '+SANS,T.muted,'left','middle');
     /* the clock: full-height lines; each hour sits on its line, on a cut-out, at the height and in the size of the
        station names, and "agora" is drawn like the station that has a train (owner 2026-12-09) */
     if(PL.timed){var SF=stnFit(MF.stages.map(T_)),hf0=SF[0]+'px '+SANS,hp=SF[1],nowT=LANG==='en'?'now':'agora',nowF='600 '+hf0,
         nwW=tW(nowT,nowF),hW=tW('00h',hf0),hMin=hW+2*hp+6;
       poly([[X0,-PY],[X0,H+PY]],NOWC,1,null,'butt');
-      ticks(X0-XL,hMin,function(t,lab){var x=ax(t);if(x<XL-2||x>X0-(nwW/2+hW/2+2*hp+4))return;poly([[x,-PY],[x,H+PY]],MARKC,1,[2,4],'butt');
+      ticks(X0-XL,hMin,function(t,lab){var x=ax(t);if(x<Math.max(XL-2,22+w1+w2+hW/2+hp)||x>X0-(nwW/2+hW/2+2*hp+4))return;poly([[x,-PY],[x,H+PY]],MARKC,1,[2,4],'butt');
         var lw=tW(lab,hf0);rr(x-lw/2-hp,11,lw+2*hp,20,4,(T.bg==='#fff'?T.bg:'#141821'));tx(lab,x,24,hf0,T.muted,'center');});
       rr(X0-nwW/2-hp,11,nwW+2*hp,20,4,(T.bg==='#fff'?T.bg:'#141821'));tx(nowT,X0,24,nowF,T.text,'center');}
-    var t1=T_('Próximas partidas'),t2='  · '+total+(endTxt?'  · '+endTxt:''),w1=tW(t1,'600 13px '+SANS),w2=tW(t2,'12.5px '+SANS);
-    rr(10,13,w1+w2+12,22,4,(T.bg==='#fff'?T.bg:'#141821'));tx(t1,16,24,'600 13px '+SANS,T.text,'left','middle');tx(t2,16+w1,24,'12.5px '+SANS,T.muted,'left','middle');
     if(!SL)poly([[EX,cy],[m.xs,cy]],T.rail,7);
     for(i=0;i<n;i++){var y=ty(i),dy=Math.min(Math.abs(y-cy),dg),pts=[[OS,cy],[OS+dy,y],[EX-dy,y],[EX,cy]];
       /* same strokes as the map: an occupied track is a rail (7 px); a track with nothing planned is dashed and gray */
@@ -2861,7 +2854,7 @@ function depart(){
     if(SL){origin(A);ctx.globalAlpha=A;}
     /* trains at least 40 px apart (34 px wide + room for a coupler); a time label that would touch the one before it
        drops to a second row, so the trains can stay at their real time (owner 2026-12-09) */
-    var lastX={},lastW={},over={},SP=51,row1={},row2={};
+    var lastX={},lastW={},over={},SP=64,row1={},row2={};
     list.forEach(function(e){var c=e.c,al=val(e.al);if(al<=0.01)return;var r=val(e.s),y=ty(r),k2=Math.round(r),
       nm=many&&c.n.length>2?c.n[0]+'+'+(c.n.length-1):c.n.join('+'),nw1=tW(nm,'600 12px '+MONO),
       x=Math.min(ax(val(e.a)),X0-18);
@@ -2873,7 +2866,7 @@ function depart(){
       if(c.cpl&&lastX[k2]!=null){poly([[x+17,y],[fx,y]],T.text,3,null,'butt');circ((x+17+fx)/2,y,3,T.text);}
       parked(x,y,blocked?OR:null);e.lx=x;e.ly=y;
       trainNum(nm,x,y-17,T.text);
-      if(PL.timed){var tl=val(e.a)<=now+1?(LANG==='en'?'now':'agora'):hm10(val(e.a)*EPM),hw=tW(tl,'12px '+MONO)/2+3;
+      if(PL.timed){var tl=val(e.a)<=now+1?(LANG==='en'?'now':'agora'):hm10(val(e.a)*EPM),hw=tW(tl,'12px '+MONO)/2+8;
         if(row1[k2]==null||x+hw<=row1[k2]){tx(tl,x,y+22,'12px '+MONO,T.muted,'center','middle');row1[k2]=x-hw;}
         else if(row2[k2]==null||x+hw<=row2[k2]){tx(tl,x,y+35,'12px '+MONO,T.muted,'center','middle');row2[k2]=x-hw;}}
       lastX[k2]=x;lastW[k2]=nw1;
@@ -2889,7 +2882,8 @@ function depart(){
     /* phone: the same, top to bottom; the tracks sit on the x of the slot lines below */
     var cx=m.cx,ox=m.ox,Wm=m.Wm,TS=(SL?m.LS:N>3?Math.min(97,m.ox+m.Wm-cx-62):m.LS)*val(LMs),hv=(n-1)/2*TS,OY=m.Oy,YT=OY+hv+(many?54:20),JY=SL?m.As:m.As-14,Y0=JY-14-hv,
       vx=function(r){return cx+(r-(n-1)/2)*TS;},ay=function(t){return Y0-(t-now)*(Y0-YT)/hz;};
-    cap(T_('Próximas partidas'),String(total)+(endTxt?'  · '+endTxt:''),ox+8,m.ys-12);
+    cap(T_('Próximas partidas'),String(total),ox+8,m.ys-12);
+    if(endTxt)tx(endTxt,ox+8,m.ys+6,'12px '+SANS,T.muted);
     /* the clock, as on desktop (owner 2026-12-09): full-width lines; each hour sits on its line in the column, size and
        cut-out of the station names below, and "agora" is drawn like the station that has a train */
     var vcol=stnCol();

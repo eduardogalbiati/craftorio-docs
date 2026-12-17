@@ -110,8 +110,7 @@ body .shut b{color:var(--ink)}
 @media(max-width:369px){.bar .gh{display:none}#v-overview .manual-home svg{display:none}}
 
 /* The public factory and the manual share the same theme preference. */
-.home-theme{display:none}
-body .home-theme{position:relative;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);color:var(--soft);background:var(--panel)}
+body .home-theme{flex:none;position:relative;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);color:var(--soft);background:var(--panel)}
 .home-theme select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
 .home-theme:focus-within,.home-actions a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 #v-overview .head{padding:clamp(32px,4vw,64px) 0 34px;gap:3%;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
@@ -332,3 +331,17 @@ html[data-tema=claro] #yard-now .yd-car[aria-pressed=true] i{outline:2px solid v
   }
   #f-packages .route:has(>.pk:nth-child(3):last-child)>.pk:first-child:has(.pits){grid-row:span 2}
 }
+
+.home-theme span{display:none}
+@media(min-width:1181px){
+  body .home-theme{width:auto;gap:7px;padding:0 10px;font:600 13px var(--sans)}
+  .home-theme span{display:inline}
+}
+#floor .btog{font:600 12px var(--sans);gap:6px}
+#floor .tmico{right:124px}
+#floor .btog rect[fill]{fill:var(--surface,#141821)}
+@media(max-width:420px){
+  #floor .btog{right:6px;padding-inline:5px}
+  #floor .fplay{gap:6px;left:6px}
+}
+html[data-tema=claro] #v-item .dec li::after{border-color:white}

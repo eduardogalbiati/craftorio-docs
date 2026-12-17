@@ -18,6 +18,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  el.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg><select aria-label="Tema do manual"><option value="claro">Claro</option><option value="escuro">Escuro</option><option value="sistema">Sistema</option></select>'
  document.querySelector('header .search').after(el)
  const select=el.querySelector('select');select.value=mode
+ function syncTheme(){
+   try{const saved=localStorage.getItem(key);mode=['claro','escuro'].includes(saved)?saved:'sistema'}catch{}
+   select.value=mode;apply()
+ }
+ addEventListener('storage',e=>{if(e.key===key||e.key===null)syncTheme()})
+ addEventListener('pageshow',e=>{if(e.persisted)syncTheme()})
  select.onchange=()=>{mode=select.value;apply();try{localStorage.setItem(key,mode)}catch{}}
 })
 })()

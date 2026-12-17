@@ -4,10 +4,10 @@ window.Yard=(()=>{
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let focusId,classic=false,mode='map';
-  function render(f,lang,plan){
+  function render(f,lang,plan,replay=false){
     const root=$(plan?'yard-plan':'yard-now'), board=f.board;
     const en=lang==='en', t=(a,b)=>en?b:a;
-    const available=!!board?.items && !f.release && f.slots.length===3;
+    const available=!replay && !!board?.items && !f.release && f.slots.length===3;
     const enabled=available&&(plan||!classic);
     if(!plan||enabled)document.body.classList.toggle('yard-on',enabled&&!plan);
     root.hidden=!enabled;
@@ -98,7 +98,7 @@ window.Yard=(()=>{
     const prev=root.querySelector('.yd-list')?.scrollTop||0;
     const old=root.querySelector('dialog')?.open;
     const activeButton=root.contains(document.activeElement)?document.activeElement.dataset:null;
-    const help='<dialog><div class="yd-head"><strong>'+t('Como ler os trilhos','Reading the tracks')+'</strong>'+action('close','×')+'</div>'+ (en?['Above Now, trains are grouped by initiative. The lowest train is first.','━ Yellow bar · dependency or later stage','● Red · blocked. Select a train to see why.','↻ On pull · the PO will review the issue before dispatch. A blue spinner means refinement is in progress, without using a slot.','✓ Refined · other checks still apply.','Below Now, each track is a slot. Green means running, yellow means human approval.']:['Acima de Agora, cada trilho é uma frente. O trem mais baixo é o primeiro da fila.','━ Barra amarela · depende de outra entrega ou de uma etapa anterior.','● Vermelho · bloqueio. Selecione o trem para ver o motivo.','↻ Ao iniciar · o PO vai revisar a issue. O anel azul girando indica refinamento em andamento, sem ocupar slot.','✓ Refinada · ainda pode haver outras esperas.','Abaixo de Agora, cada trilho é uma vaga. Verde indica execução e amarelo indica decisão humana.']).map(s=>'<p>'+s+'</p>').join('')+action('classic',t('Mapa completo e replay de 48 h →','Full map and 48h replay →'))+'</dialog>';
+    const help='<dialog><div class="yd-head"><strong>'+t('Como ler os trilhos','Reading the tracks')+'</strong>'+action('close','×')+'</div>'+ (en?['Above Now, trains are grouped by initiative. The lowest train is first.','━ Yellow bar · dependency or later stage','● Red · blocked. Select a train to see why.','↻ On pull · the PO will review the issue before dispatch. A blue spinner means refinement is in progress, without using a slot.','✓ Refined · other checks still apply.','Below Now, each track is a slot. Green means running, yellow means human approval.']:['Acima de Agora, cada trilho é uma frente. O trem mais baixo é o primeiro da fila.','━ Barra amarela · depende de outra entrega ou de uma etapa anterior.','● Vermelho · bloqueio. Selecione o trem para ver o motivo.','↻ Ao iniciar · o PO vai revisar a issue. O anel azul girando indica refinamento em andamento, sem ocupar slot.','✓ Refinada · ainda pode haver outras esperas.','Abaixo de Agora, cada trilho é uma vaga. Verde indica execução e amarelo indica decisão humana.']).map(s=>'<p>'+s+'</p>').join('')+action('classic',t('Mapa completo →','Full map →'))+'</dialog>';
     root.innerHTML=header+(plan||mode==='list'?table():map())+help;
     if(prev&&root.querySelector('.yd-list'))root.querySelector('.yd-list').scrollTop=prev;
     if(old)root.querySelector('dialog').showModal();

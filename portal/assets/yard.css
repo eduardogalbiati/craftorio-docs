@@ -1,6 +1,6 @@
-.yard-view[hidden],.yard-active>.head,.yard-active>.floor,.yard-active>.legend,.yard-active>.tmenu,#v-roadmap>.yard-active>:not(.yard-view){display:none!important}
-#v-overview>.yard-active{display:flex;flex-direction:column}
-.yard-view{order:-1!important;--rail:#394257;--soft:#acb7ce;--blue:#a5c1ff;--green:#64e4c8;--red:#ff989e;font:14px/1.4 system-ui,sans-serif;color:#eef2fb;margin:0 auto 18px;width:100%;max-width:980px;background:#141821;border:1px solid #293141;border-radius:12px;overflow:hidden;text-align:left}
+.yard-view[hidden],.yard-active>.floor,.yard-active>.legend,.yard-active>.tmenu,#v-roadmap>.yard-active>:not(.yard-view){display:none!important}
+
+.yard-view{--rail:#394257;--soft:#acb7ce;--blue:#a5c1ff;--green:#64e4c8;--red:#ff989e;font:14px/1.4 system-ui,sans-serif;color:#eef2fb;margin:0 auto 18px;width:100%;max-width:980px;background:#141821;border:1px solid #293141;border-radius:12px;overflow:hidden;text-align:left}
 .yard-view *{box-sizing:border-box}
 #yard-now{height:clamp(588px,calc(100dvh - 106px),930px);display:flex;flex-direction:column}
 .yard-view button,.yard-view a{appearance:none;cursor:pointer;color:var(--blue);font:inherit;background:none;border:none;padding:0;text-decoration:none}
@@ -41,7 +41,7 @@
 .yard-view dialog::backdrop{background:#030710bc}.yard-view dialog p{margin:12px 0}.yard-view dialog .yd-head{background:none;padding:0}.yard-view dialog button{padding:5px}
 @keyframes yd-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.yd-car.busy:before{animation:none}}
 @media(max-width:760px){
-#v-overview>.yard-active,#v-roadmap>.yard-active{padding-top:4px}
+#v-roadmap>.yard-active{padding-top:4px}
 #yard-now{height:calc(100dvh - 134px - env(safe-area-inset-bottom));min-height:528px}
 .yard-view{margin:0 -10px 18px;width:calc(100% + 20px)}.yd-head{padding:7px 10px}.yd-name{font-size:13px}
 }
@@ -58,3 +58,7 @@
 .yd-run .yd-name{height:28px;padding:4px 0;font-size:12px}.yd-run .yd-stops{top:0;bottom:28px}.yd-ref{color:var(--blue)}
 
 #yard-return:not([hidden]){display:block;color:#a5c1ff;background:#141821;border:1px solid #394257;border-radius:6px;padding:7px 12px;cursor:pointer;margin:8px auto}
+
+.yard-mode{display:flex;justify-content:flex-end}.yard-mode .fmode{position:static;margin:0 0 10px}.yard-mode .fmode #f-mr{display:inline}.yard-mode .fmode #f-mrs{display:none}
+
+#yard-now,#yard-return,.yard-mode{order:2}.yard-mode{margin-top:14px}

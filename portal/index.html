@@ -1101,8 +1101,7 @@ html,body{overflow-x:clip}
 
 <!-- ============ OVERVIEW ============ -->
 <div class="view" id="v-overview"><div class="wrap">
-<button type="button" id="yard-return" hidden></button>
-<section class="yard-view" id="yard-now" hidden></section>
+
   <div class="head">
     <div>
       <p class="eyebrow" id="f-eyebrow"></p>
@@ -1123,6 +1122,12 @@ html,body{overflow-x:clip}
 
   <!-- test menu: hidden; typing "ai" or the faint icon beside the board button shows it (owner 2026-12-09) -->
   <div class="tmenu" id="tmenu"></div>
+  <div class="yard-mode"><div class="fmode" id="f-mode" role="radiogroup" hidden>
+      <button type="button" role="radio" aria-checked="true" data-m="live" class="on"><i class="lv"></i><span id="f-ml"></span></button>
+      <button type="button" role="radio" aria-checked="false" data-m="rec"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.6"/><path d="M10.5 7.2l4-2.3v6.2l-4-2.3z"/></svg><span class="l" id="f-mr"></span><span class="s" id="f-mrs"></span></button>
+    </div></div>
+  <button type="button" id="yard-return" hidden></button>
+<section class="yard-view" id="yard-now" hidden></section>
   <div class="floor" id="floor">
     <canvas role="img" aria-label="O mapa de linhas agora. Antes da linha: 7 ideias, 3 issues aguardando design (#435, #434, #436) e 4 na fila pronta (#252, #309, #424, #432). Na linha: #381 em código (rodada 3), #353 em testes, #317 em código. 18 entregues em 24 horas."></canvas>
     <!-- the departure board drops over the map, the size of the canvas; the button in the corner opens and closes it (owner 2026-12-09) -->
@@ -1132,10 +1137,7 @@ html,body{overflow-x:clip}
       <svg class="i-close" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg>
       <span></span>
     </button>
-    <div class="fmode" id="f-mode" role="radiogroup" hidden>
-      <button type="button" role="radio" aria-checked="true" data-m="live" class="on"><i class="lv"></i><span id="f-ml"></span></button>
-      <button type="button" role="radio" aria-checked="false" data-m="rec"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.6"/><path d="M10.5 7.2l4-2.3v6.2l-4-2.3z"/></svg><span class="l" id="f-mr"></span><span class="s" id="f-mrs"></span></button>
-    </div>
+
     <div class="fplay" id="f-play">
       <button type="button" id="f-pp" data-s="play"><svg class="i-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg><svg class="i-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3.5" width="2.8" height="9" rx="1" fill="currentColor"/><rect x="9.2" y="3.5" width="2.8" height="9" rx="1" fill="currentColor"/></svg><svg class="i-again" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M3 2.5v2.8h2.8"/></svg></button>
       <b id="f-pc"></b><span class="sp" id="f-psp"></span><span id="f-pl"></span>
@@ -1963,7 +1965,7 @@ function lastAct(F){var t=F.lastActivityTs;if(!t)return F.lastActivity||F.update
   if(d.toDateString()===y.toDateString())return hm+(LANG==='en'?' yesterday':' de ontem');
   return hm+(LANG==='en'?' on ':' de ')+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);}
 function renderPage(inst){
-  if(window.Yard)Yard.render(FACTORY,LANG,false);
+  if(window.Yard)Yard.render(FACTORY,LANG,false,!!RPL);
   var F=FACTORY,s=stats(F),h,note='',cInst=!!inst&&isOff(F),dp=dateParts(F);
   setHTML($('f-eyebrow'),'<b>'+T_('Visão geral')+'</b> · '+esc(dp.wd+(dp.dm?', '+dp.dm:''))+' · '+F_('atualizado às {0}',esc(F.updated)),inst);
   if(isOff(F)){h=T_('A fábrica está<br>desligada.');note=F_('Nada está rodando. No pátio esperam {0} issues prontas, {1} aguardando design e {2} ideias. Os números abaixo são da última atividade, às {3}.',s.ready,F.yard.design.length,F.yard.ideas,esc(lastAct(F)));}
@@ -3181,7 +3183,7 @@ function recLabels(){if(!fmode)return;
     $('f-psp').textContent=fmt((RPL.t1-RPL.t0)/RPL_MS)+'×';$('f-psp').title=T_('velocidade da reprodução');}
   placeTm();}
 /* the hidden test icon stays just left of the switch */
-function placeTm(){if(!tmi||!fmode)return;if(fmode.hidden){tmi.style.right='';return;}tmi.style.right=(parseFloat(getComputedStyle(fmode).right)+fmode.offsetWidth+6)+'px';}
+function placeTm(){if(!tmi||!fmode||fmode.closest('.yard-mode'))return;if(fmode.hidden){tmi.style.right='';return;}tmi.style.right=(parseFloat(getComputedStyle(fmode).right)+fmode.offsetWidth+6)+'px';}
 function recCheck(){if(!fmode||!window.fetch)return;
   fetch(histUrl()+'?t='+Date.now(),{method:'HEAD',cache:'no-store'}).then(function(r){fmode.hidden=!r.ok;placeTm();}).catch(function(){fmode.hidden=true;placeTm();});}
 function recClock(t){var d=new Date(t),loc=LANG==='pt'?'pt-BR':'en-US',wd='';try{wd=d.toLocaleDateString(loc,{weekday:'short'}).replace('.','');}catch(e){}
@@ -3198,6 +3200,7 @@ function recEnter(){
     b.classList.remove('wait');var fr=h&&h.frames;if(!fr||fr.length<2)return;
     var t1=h.to||fr[fr.length-1].t,t0=Math.max(fr[0].t,t1-48*3600e3);
     RPL={fr:fr,i:-1,st:{},t0:t0,t1:t1,T:t0,pos:0,play:false,s0:0,p0:0,live:FACTORY,prev:PREVIEW,uptime:FACTORY.uptime};
+    if(window.Yard){Yard.render(FACTORY,LANG,false,true);start();}
     PREVIEW=true;TSCALE=0.35;fpp.setAttribute('data-s','play');camBuild();modeUI();recAt(0);RPL.timer=setInterval(recTick,60);
   }).catch(function(){b.classList.remove('wait');});
 }

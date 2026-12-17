@@ -1624,10 +1624,10 @@ const nativeAgents=[
  ['oracle','oraculo','Oráculo · Oracle','O que está bloqueando as entregas dos meus projetos?','Cruza informações do workspace, repositórios e execuções em uma conversa persistente. Propõe ações ou encaminha pedidos ao responsável. Não edita o código diretamente nem decide aprovações.','Você pode editar a memória e ajustar aparência, modelo e esforço. A definição inicial usa claude-opus-5-5 com esforço alto.',['oracle'],'roadmap','Roadmap']
 ]
 function agentProfile(k,r,a,opened){
- const base=k==='hotfix'?'fix':k
+ const base=workflowBase(k)
  const tools=a.tools, sessions={persistent:'uma conversa por execução',ephemeral:'uma conversa nova a cada turno',handoff:'novo turno com a última nota de passagem'}
  const line=s=>'<div class="refLine">'+s+'</div>'
- return '<details class="profile" '+(opened?'open':'')+'><summary>'+face(bookRole(r),31)+'<span>'+workflowLabel(k)+'</span></summary><p>'+(specific[k+'.'+r]||duties[r]||'Redige uma alternativa independente no modo com vários escritores.')+'</p>'+
+ return '<details class="profile" '+(opened?'open':'')+'><summary>'+face(bookRole(r),31)+'<span>'+workflowLabel(k)+'</span></summary><p>'+(specific[base+'.'+r]||duties[r]||'Redige uma alternativa independente no modo com vários escritores.')+'</p>'+
  line('<b>Etapas</b> '+(a.steps.join(' · ')||'Apoio sob demanda, sem etapa direta.'))+
  line('<b>Skills</b> '+(skillChips(a.skills)||'Nenhuma fixa declarada.'))+
  a.extra.map(([step,ss])=>line('<b>'+step+'</b> '+skillChips(ss))).join('')+
@@ -1721,22 +1721,52 @@ Object.assign(journeys,{
  retrospective:['Retrospective','Aprender com uma execução','Investigar os registros de uma execução encerrada.','O Feature pode chamar essa análise ao terminar. As propostas precisam de avaliação antes de alterar o processo.',[
  ['retro','Analisar','Aponta atritos e propõe melhorias de skills e workflows com evidências dos registros.']]]
 })
-const workflowGroups={
- 'Desenvolvimento':['feature','fix','hotfix','chore','refactor','perf','style','lint','deps','revert'],
- 'Testes e revisão':['test','test-backfill','sdlc-test','pr-review','security','probe'],
- 'Planejamento e design':['issue','backlog-refresh','write-doc','analyze-project','ui-kit-map','mockup-generate','mockups-export'],
- 'Integração e entrega':['ci','sync-fork','release','sdlc-record','sdlc-release','retrospective']
+const documentFlows={
+ intent:['Intenção','Definir o problema','Quem precisa exportar o relatório e por quê?','Se você optar pela entrevista, o Escritor faz perguntas antes de redigir a intenção.','Registre o problema, o público e o resultado esperado.'],
+ spec:['Especificação','Definir os critérios de aceite','Quais filtros o PDF deve respeitar?','Use a intenção aprovada para definir requisitos verificáveis.','Descreva o comportamento, as exceções e os critérios de aceite.'],
+ plan:['Plano técnico','Planejar a implementação','Em que ordem implementar e testar a exportação?','A aprovação salva o plano. Para gerar issues, use <a href="#workflows#plan-to-issues">Criar issues</a> em Documentos.','Organize arquivos, dependências, etapas e testes.']
 }
-const workflowKeys=Object.values(workflowGroups).flat()
-const workflowLabel=k=>({style:'Style · formatação',lint:'Lint · verificação',test:'Test · testes',perf:'Perf · desempenho'}[k]||journeys[k][0])
+for(const [key,[name,title,desc,note,task]] of Object.entries(documentFlows)){
+ journeys[key]=[name,title,desc,note+' <a href="#'+(key==='plan'?'plano':key)+'">Ver no guia de Documentos →</a>',[
+ ['user','Definir o escopo',desc],['writer','Redigir',task],['reviewer','Revisar','Aponta lacunas e decisões pendentes.'],['user','Aprovar','Confira a versão revisada ou peça ajustes.']]]
+}
+journeys['plan-to-issues']=['Refinamento de issues','Transformar o plano em issues','A partir do plano aprovado, detalhe o trabalho antes de colocá-lo no Roadmap.','Veja <a href="#issues-do-plano">como criar as issues e escolher a etapa do Roadmap</a>.',[
+ ['user','Criar issues','Em Documentos, clique em Criar issues após aprovar o plano.'],['issue_refiner','Refinar','Confere o código e as issues abertas e detalha cada tarefa com a skill plan-to-issues.'],['engine','Registrar','O serviço registra o épico e as issues do plano.'],['user','Priorizar','Escolha colocar as issues no Roadmap ou deixar para depois.']]]
+const workflowGroups={
+ 'Planejamento e documentação':['intent','spec','plan','issue','plan-to-issues','ui-kit-map','mockup-generate','mockups-export'],
+ 'Desenvolvimento':['feature','fix','hotfix','refactor','perf','chore'],
+ 'Qualidade e segurança':['test','test-backfill','sdlc-test','pr-review','security','style','lint'],
+ 'Entrega e publicação':['ci','release','revert','sync-fork'],
+ 'Diagnóstico e manutenção':['probe','analyze-project','deps','retrospective','backlog-refresh'],
+ 'Automações internas':['sdlc-record','sdlc-release']
+}
+const workflowKeys=[...Object.values(workflowGroups).flat(),'write-doc']
+const workflowBase=k=>k==='hotfix'?'fix':Object.hasOwn(documentFlows,k)||k==='plan-to-issues'?'write-doc':k
+const workflowNames={
+ 'write-doc':'Escrita de documentos',issue:'Geração de issues','ui-kit-map':'Mapeamento de componentes','mockup-generate':'Geração de mockups','mockups-export':'Exportação de mockups',
+ feature:'Funcionalidade',fix:'Correção',hotfix:'Correção urgente',refactor:'Refatoração',perf:'Desempenho',chore:'Manutenção técnica',
+ test:'Criação de testes','test-backfill':'Testes pendentes em lote','sdlc-test':'Validação da entrega','pr-review':'Revisão de Pull Request',security:'Segurança',style:'Formatação',lint:'Análise estática',
+ ci:'Integração contínua',revert:'Reversão de alterações','sync-fork':'Sincronização de fork',probe:'Sonda','analyze-project':'Análise do projeto',deps:'Atualização de dependências',retrospective:'Retrospectiva','backlog-refresh':'Auditoria de backlog',
+ 'sdlc-record':'Registro de evidências','sdlc-release':'Registro de release'
+}
+const workflowLabel=k=>workflowNames[k]||journeys[k][0]
+const workflowType=k=>({
+ hotfix:'Variação de Correção · <code>hotfix=true</code>',
+ 'plan-to-issues':'Variação de Escrita de documentos · <code>refine_plan=true</code>',
+ 'sdlc-record':'Automação interna · Após uma funcionalidade ou correção concluída com sucesso e vinculada ao plano.',
+ 'sdlc-release':'Automação interna · Após publicar a release, o registro das iniciativas vinculadas exige sua aprovação.',
+ 'pr-review':'Revisão automática quando habilitada no projeto.',
+ release:'Fluxo independente · Início manual ou pelo Roadmap. Você decide se publica.',
+ 'sdlc-test':'Início manual pelo Roadmap após a implementação do plano.'
+}[k]||(Object.hasOwn(documentFlows,k)?'Variação de Escrita de documentos · <code>document='+k+'</code>':'Fluxo independente'))
 const workflowLink=k=>'<a href="#workflows#'+k+'">'+workflowLabel(k)+'</a>'
-const workflowOutputs={'test-backfill':'Merge local','sdlc-test':'Resultado em test.md','pr-review':'Parecer no PR ou MR','sync-fork':'Atualização do fork',release:'Versão publicada ou adiada','sdlc-record':'Progresso e evidências','sdlc-release':'Registro da release',issue:'Issue no GitHub ou GitLab','backlog-refresh':'Backlog revisado','analyze-project':'Mapa ou propostas','ui-kit-map':'Referências para o kit','mockup-generate':'Mockup criado ou editado','mockups-export':'PR com os arquivos',probe:'Relatório do ensaio',retrospective:'Propostas de melhoria'}
-const lintPage='<h1>Lint</h1><p>Você quer conferir o código, corrigir a formatação ou validar o próprio pipeline? O Craftorio usa o linter em três situações. Não existe um workflow padrão chamado <code>lint.yaml</code>.</p><h2>Verificar o código</h2><p>Depois de uma mudança em '+['feature','fix','chore','refactor','perf'].map(workflowLink).join(', ')+', o motor executa a etapa <code>rule_check</code>. Ela usa <code>check_command</code>, depois o script <code>check</code> se o comando não estiver definido. Sem ambos, procura o linter e o verificador de tipos configurados no projeto.</p><p>Se a verificação estiver desligada ou não houver ferramenta aplicável, a etapa é pulada. Uma falha de regra pode voltar ao agente. Uma falha de ambiente pede intervenção.</p><h2>Corrigir a formatação</h2><p>'+workflowLink('style')+' executa o formatador ou um comando como <code>eslint --fix</code>. O motor confere se a alteração preserva a lógica antes de integrar.</p><h2>Validar o pipeline</h2><p>Em '+workflowLink('ci')+', o <a href="#agentes#ci-validator">Validator</a> analisa os arquivos do pipeline com ferramentas como actionlint ou glab ci lint.</p><p>'+sourceLink('packages/engine/engine/check-step.js','Regras do motor')+' · '+sourceLink('fragments/check-pipeline.yaml','Etapas de verificação')+'</p>'
-const workflowRoles=k=>Object.keys(agentBook[k==='hotfix'?'fix':k]||{}).filter(r=>k==='hotfix'?!['reviewer','verifier'].includes(r):r!=='hotfix_reviewer')
+const workflowOutputs={intent:'Intenção aprovada',spec:'Especificação aprovada',plan:'Plano aprovado','plan-to-issues':'Issues do plano','test-backfill':'Merge local','sdlc-test':'Resultado em test.md','pr-review':'Parecer no PR ou MR','sync-fork':'Atualização do fork',release:'Versão publicada ou adiada','sdlc-record':'Progresso e evidências','sdlc-release':'Registro da release',issue:'Issue no GitHub ou GitLab','backlog-refresh':'Backlog revisado','analyze-project':'Mapa ou propostas','ui-kit-map':'Referências para o kit','mockup-generate':'Mockup criado ou editado','mockups-export':'PR com os arquivos',probe:'Relatório do ensaio',retrospective:'Propostas de melhoria'}
+const lintPage='<h1>Análise estática</h1><div class="refLine">Verificação · <code>lint</code></div><p>Você quer conferir o código, corrigir a formatação ou validar o próprio pipeline? O Craftorio usa o linter em três situações. Não existe um workflow padrão chamado <code>lint.yaml</code>.</p><h2>Verificar o código</h2><p>Depois de uma mudança em '+['feature','fix','chore','refactor','perf'].map(workflowLink).join(', ')+', o motor executa a etapa <code>rule_check</code>. Ela usa <code>check_command</code>, depois o script <code>check</code> se o comando não estiver definido. Sem ambos, procura o linter e o verificador de tipos configurados no projeto.</p><p>Se a verificação estiver desligada ou não houver ferramenta aplicável, a etapa é pulada. Uma falha de regra pode voltar ao agente. Uma falha de ambiente pede intervenção.</p><h2>Corrigir a formatação</h2><p>'+workflowLink('style')+' executa o formatador ou um comando como <code>eslint --fix</code>. O motor confere se a alteração preserva a lógica antes de integrar.</p><h2>Validar o pipeline</h2><p>Em '+workflowLink('ci')+', o <a href="#agentes#ci-validator">Validator</a> analisa os arquivos do pipeline com ferramentas como actionlint ou glab ci lint.</p><p>'+sourceLink('packages/engine/engine/check-step.js','Regras do motor')+' · '+sourceLink('fragments/check-pipeline.yaml','Etapas de verificação')+'</p>'
+const workflowRoles=k=>k==='plan-to-issues'?['issue_refiner']:Object.hasOwn(documentFlows,k)?['writer','reviewer']:Object.keys(agentBook[workflowBase(k)]||{}).filter(r=>k==='hotfix'?!['reviewer','verifier'].includes(r):r!=='hotfix_reviewer')
 const roleKeys=[...new Set(workflowKeys.flatMap(workflowRoles))].sort((a,b)=>{const rank=r=>({developer:1,reviewer:2,test_writer:3}[r]||4);return rank(a)-rank(b)||roleName(a).localeCompare(roleName(b))})
 const roleFlows=r=>workflowKeys.filter(k=>workflowRoles(k).includes(r))
 const roleSlug=r=>r==='reviewer'?'code-reviewer':r.replaceAll('_','-')
-const flowRoleName=(k,r)=>r==='reviewer'&&['release','write-doc'].includes(k)?'Reviewer':roleName(r)
+const flowRoleName=(k,r)=>r==='reviewer'&&['release','write-doc'].includes(workflowBase(k))?'Reviewer':roleName(r)
 function roleDirectory(){
  return '<h2>Agentes dos workflows</h2><p>Selecione um papel para comparar suas atribuições, ferramentas e skills em cada workflow.</p><div class="skillTools"><input type="search" aria-label="Buscar papel" placeholder="Buscar agente, workflow ou skill…" oninput="filterAgents(this.value)"><small id="agentCount" aria-live="polite"></small></div><div class="roleGrid">'+roleKeys.map(r=>'<a class="roleTile" data-role-key="'+r+'" href="#agentes#'+roleSlug(r)+'">'+face(bookRole(r),36)+'<span>'+roleName(r)+'<small>'+roleFlows(r).length+' '+(roleFlows(r).length===1?'fluxo':'fluxos')+'</small></span></a>').join('')+'</div>'
 }
@@ -1745,7 +1775,7 @@ function filterAgents(value){
  for(const el of document.querySelectorAll('.roleTile')){
   const r=el.dataset.roleKey
   const terms=[roleName(r),r,duties[r],...roleFlows(r).flatMap(k=>{
-   const profile=agentBook[k==='hotfix'?'fix':k][r]
+   const profile=agentBook[workflowBase(k)][r]
    return [k,workflowLabel(k),...profile.skills,...profile.extra.flatMap(([,skills])=>skills)]
   })]
   el.hidden=!norm(terms.join(' ')).includes(norm(value.trim()))
@@ -1760,20 +1790,30 @@ function individualAgent(section){
   const key=flows.find(k=>roleId(k,r)===section)
   if(!key&&roleSlug(r)!==section&&!(r==='reviewer'&&section==='reviewer'))continue
   const first=key||flows[0]
-  return '<h1>'+roleName(r)+'</h1><p><a href="#agentes#outros">← Outros agentes</a></p><div class="roleIntro">'+face(bookRole(r),58)+'<p>'+(duties[r]||'Prepara uma proposta independente no modo com vários escritores.')+'</p></div>'+(r==='reviewer'?'<p>Em Write Doc e Release, o papel <code>reviewer</code> revisa documentos ou o resumo da versão. Nos fluxos de código, ele avalia a implementação.</p>':'')+'<h2>Workflows em que participa</h2><div class="roleFlows">'+flows.map(workflowLink).join('')+'</div><h2>Atuação por workflow</h2><p>Expanda uma ficha para comparar as configurações. Os exemplos usam JavaScript, GitHub e Intent. O projeto e as opções da execução podem alterar esses valores.</p>'+[first,...flows.filter(k=>k!==first)].map(k=>agentProfile(k,r,agentBook[k==='hotfix'?'fix':k][r],k===first)).join('')
+  return '<h1>'+roleName(r)+'</h1><p><a href="#agentes#outros">← Outros agentes</a></p><div class="roleIntro">'+face(bookRole(r),58)+'<p>'+(duties[r]||'Prepara uma proposta independente no modo com vários escritores.')+'</p></div>'+(r==='reviewer'?'<p>Em Write Doc e Release, o papel <code>reviewer</code> revisa documentos ou o resumo da versão. Nos fluxos de código, ele avalia a implementação.</p>':'')+'<h2>Workflows em que participa</h2><div class="roleFlows">'+flows.map(workflowLink).join('')+'</div><h2>Atuação por workflow</h2><p>Expanda uma ficha para comparar as configurações. Os exemplos usam JavaScript, GitHub e Intent. O projeto e as opções da execução podem alterar esses valores.</p>'+[first,...flows.filter(k=>k!==first)].map(k=>agentProfile(k,r,agentBook[workflowBase(k)][r],k===first)).join('')
  }
  return ''
 }
 
-$('flowLinks').innerHTML=Object.entries(workflowGroups).map(([group,keys],i)=>'<details class="flowSet" '+(i<2?'open':'')+'><summary>'+group+'</summary><div class="subnav">'+keys.map(workflowLink).join('')+'</div></details>').join('')
+$('flowLinks').innerHTML=Object.entries(workflowGroups).map(([group,keys])=>'<details class="flowSet"><summary>'+group+'</summary><div class="subnav">'+keys.map(workflowLink).join('')+'</div></details>').join('')
+const journeyStages=['Planejar','Desenvolver','Validar','Entregar','Melhorar']
+function showJourneyStage(i){
+ const [group,keys]=Object.entries(workflowGroups)[i]
+ const box=$('stageChoices')
+ box.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)))
+ $('stageList').innerHTML='<h3>'+group+'</h3><div class="roleFlows participants">'+keys.map(k=>{
+  const r=workflowRoles(k)[0]
+  return '<a href="#workflows#'+k+'">'+face(r?bookRole(r):'engine',24)+workflowLabel(k)+'</a>'
+ }).join('')+'</div>'
+}
 function makeWorkflows(){
- return '<h1>Workflows</h1><p>Qual é a mudança? Compare os caminhos de um mesmo relatório, da primeira exportação em PDF à correção de um incidente.</p><div class="originBox" id="journey"><div class="modes" id="primaryWays"></div><div id="otherWays"></div><div id="journeyBody"></div></div>'+
+ return '<h1>Workflows</h1><p>Escolha uma etapa para explorar os fluxos da fábrica.</p><div id="journeyOverview"><div id="stageChoices" class="modes" role="group" aria-label="Etapas da fábrica">'+journeyStages.map((name,i)=>'<button type="button" onclick="showJourneyStage('+i+')">'+name+'</button>').join('')+'</div><div id="stageList" aria-live="polite"></div><h2>Compare os fluxos</h2><p>Acompanhe o exemplo de um relatório, da primeira exportação em PDF à correção de um incidente.</p></div><div class="originBox" id="journey"><div class="modes" id="primaryWays"></div><div id="otherWays"></div><div id="journeyBody"></div></div>'+
  '<h2>Como o motor escolhe?</h2><p>Para cada tipo de issue, o motor consulta primeiro a escolha do projeto e depois o manifesto do repositório. Para Feature, a ordem é a configuração do tipo no projeto, o padrão do projeto, a configuração do tipo no manifesto e o padrão do manifesto. Em seguida, usa a seleção do assistente de configuração ou a definição distribuída. Confira o resultado em <b>Configurações do projeto → Workflows</b>.</p><p>Se um fluxo especializado estiver ausente, o motor indica a substituição por Feature. Para Revert, tenta Fix. Essa regra de substituição não se aplica às próprias entradas Feature e Fix.</p>'+
- '<h2>Tipos de issue</h2><p>Essas são as associações iniciais dos 11 tipos. Hotfix usa <code>fix</code> com <code>hotfix=true</code>.</p>'+Object.entries(issueKinds).map(([t,k])=>'<a class="kindRow" href="#workflows#'+k+'"><code>'+t+'</code><span>'+journeys[k][0]+'</span><small>'+journeys[k][1]+' →</small></a>').join('')+
+ '<h2>Tipos de issue</h2><p>Essas são as associações iniciais dos 11 tipos. Hotfix usa <code>fix</code> com <code>hotfix=true</code>.</p>'+Object.entries(issueKinds).map(([t,k])=>'<a class="kindRow" href="#workflows#'+k+'"><code>'+t+'</code><span>'+workflowLabel(k)+'</span><small>'+journeys[k][1]+' →</small></a>').join('')+
  '<h2>Todos os caminhos</h2>'+Object.entries(workflowGroups).map(([group,keys])=>'<h3>'+group+'</h3><div class="roleFlows">'+keys.map(workflowLink).join('')+'</div>').join('')+'<p>'+sourceLink('packages/shared/default-workflow.js','Seleção por tipo')+' · '+sourceLink('docs/screens/workflows.md','Tela de workflows')+' · '+sourceLink('workflows/feature.yaml','Feature')+'</p>'
 }
 function openJourney(key){
- const k=Object.hasOwn(journeys,key)?key:'feature',base=k==='hotfix'?'fix':k
+ const k=Object.hasOwn(journeys,key)?key:'feature',base=workflowBase(k)
  const [name,title,desc,note,steps]=journeys[k]
  const options=['feature','fix','hotfix','chore','refactor','test','style','lint']
  $('primaryWays').innerHTML=options.map(id=>'<a href="#workflows#'+id+'" '+(k===id?'aria-current="true"':'')+'>'+workflowLabel(id)+'</a>').join('')
@@ -1882,11 +1922,11 @@ function planPlacement(now){
 const lookupPages=pages.slice()
 for(const [key,[,,cards]] of Object.entries(startGuides))lookupPages[ids.indexOf(key)]+=cards.map(([,title,desc])=>'<p>'+title+' · '+desc+'</p>').join('')
 
-lookupPages[19]+='<h2>lint</h2><p>Lint, regras de código e formatação</p>'
-lookupPages[19]+=Object.entries(journeys).map(([key,[name,title,desc,note,steps]])=>'<h2>'+key+'</h2><p>'+[name,title,desc,note,...steps.flat()].join(' ')+'</p>').join('')
+lookupPages[19]+='<h2>lint</h2><p>Análise estática, lint, regras de código e formatação</p>'
+lookupPages[19]+=Object.entries(journeys).map(([key,[name,title,desc,note,steps]])=>'<h2>'+key+'</h2><p>'+[workflowLabel(key),name,title,desc,note,...steps.flat()].join(' ')+'</p>').join('')
 lookupPages[18]=lookupPages[18].replace(/<div class="nativeGrid">.*?<\/section><\/div>/,'')+nativeAgents.map(([,id,name,q,desc,config])=>'<h2>'+id+'</h2><p>'+[name,q,desc,config].join(' ')+'</p>').join('')
 
-pages[3]+='<h2>Agentes e workflows</h2><p>Revisão <code>6de843078</code> · 17 dez 2026. Cruzamos as definições nativas com as telas de Agentes e Workflows, as regras de seleção e 27 arquivos YAML. As 82 fichas contam cada papel por fluxo. A configuração local e as execuções de cada projeto podem variar. '+sourceLink('packages/engine/domains/agents/agents.js','Definições')+' · '+sourceLink('packages/shared/default-workflow.js','Tipos de issue')+'</p>'
+pages[3]+='<h2>Agentes e workflows</h2><p>Revisão <code>6de843078</code> · 17 dez 2026. Cruzamos as definições nativas com as telas de Agentes e Workflows, as regras de seleção e 27 arquivos YAML. As fichas mostram cada papel por fluxo e suas variações. A configuração local e as execuções de cada projeto podem variar. '+sourceLink('packages/engine/domains/agents/agents.js','Definições')+' · '+sourceLink('packages/shared/default-workflow.js','Tipos de issue')+'</p>'
 pages[8]+='<h2>Qual fluxo será executado?</h2><p>Compare os <a href="#workflows">workflows por tipo de issue</a> e consulte os <a href="#agentes">agentes de cada etapa</a>.</p>'
 lookupPages[18]+='<h2>outros</h2><p>Outros agentes dos workflows</p>'
 lookupPages[18]+=roleKeys.map(r=>'<h2>'+roleSlug(r)+'</h2><p>'+roleName(r)+' '+roleFlows(r).join(' ')+'</p>').join('')
@@ -1900,7 +1940,7 @@ const flowKey=cur===19&&workflowKeys.includes(section)?section:''
 const platformAgent=cur===18&&nativeAgents.find(([,key])=>key===(section==='oracle'?'oraculo':section))
 const directory=cur===18&&section==='outros'
 const agentPage=platformAgent?platformProfile(platformAgent):directory?otherAgents():cur===18&&section?individualAgent(section):''
-const currentLink=cur===18?'#agentes#'+(platformAgent?(section==='oraculo'?'oracle':section):'outros'):'#'+ids[cur]+(flowKey?'#'+flowKey:'')
+const currentLink=flowKey==='write-doc'?'#workflows':cur===18?'#agentes#'+(platformAgent?(section==='oraculo'?'oracle':section):'outros'):'#'+ids[cur]+(flowKey?'#'+flowKey:'')
 $('nav').classList.remove('open');document.querySelectorAll('nav a').forEach((a,i)=>{if(a.classList.toggle('active',a.hash===currentLink))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
 const activeGroup=$('nav').querySelector('a.active')?.closest('.navGroup')
 if(activeGroup)activeGroup.open=true
@@ -1917,7 +1957,9 @@ revealActiveLink()
 document.fonts.ready?.then(revealActiveLink)
 document.body.classList.toggle('mapping',cur===0||cur>=5);let a=$('article');a.innerHTML=agentPage||(flowKey==='lint'?lintPage:pages[cur])
 if(flowKey&&flowKey!=='lint'){
- a.querySelector('h1').textContent=journeys[flowKey][0]
+ a.querySelector('h1').textContent=workflowLabel(flowKey)
+ a.querySelector('p').insertAdjacentHTML('beforebegin','<div class="refLine"><code>'+workflowBase(flowKey)+'.yaml</code> · '+workflowType(flowKey)+'</div>')
+ $('journeyOverview').remove()
  a.querySelector('p').innerHTML=journeys[flowKey][2]
 }
 document.title=a.querySelector('h1').textContent+' · Craftorio';$('category').textContent=names[cur];a.querySelector('h1').insertAdjacentHTML('afterend','<div class="meta"><span id="status"></span>17 dez 2026 · '+Math.ceil(a.innerText.split(/\s+/).length/200)+' min de leitura</div>')
@@ -1944,7 +1986,7 @@ if(cur===18||cur===19){
   filterAgents('')
   const target=section&&$(section)
   if(target&&a.contains(target))for(let el=target;el&&el!==a;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true
- }else if(cur===19&&flowKey!=='lint')openJourney(section)
+ }else if(cur===19&&flowKey!=='lint'){if(!flowKey)showJourneyStage(0);openJourney(flowKey)}
 }
 if(cur>=5&&cur<=17){openProcess();$('status').nextSibling.textContent=cur===5?'Guia de uso · Craftorio':cur===17?'Serviço externo · Após a release':'Guia de uso · Craftorio'}
 if(Object.hasOwn(startGuides,ids[cur]))startGuide(ids[cur])

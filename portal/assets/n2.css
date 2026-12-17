@@ -164,18 +164,12 @@ html[data-tema=escuro] #v-how .manual-routes a:hover{color:#aec6ff}
 }
 @media(max-width:365px){.bar .langsw button{min-width:37px;padding:0 6px}}
 
-/* Factory activity and time ranges */
+/* Weekly factory activity */
 #v-overview .srow{padding:22px 0;border-block:1px solid var(--line);margin:0 0 22px}
 #v-overview .upt[hidden]{display:none}
 #v-overview .upt{min-width:0;align-self:center}
 #v-overview .uline{flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:18px}
 .uline>b{font:700 16px var(--sans);letter-spacing:-.02em;color:var(--ink)}
-.periods{display:flex;align-items:center;gap:3px;background:var(--panel);padding:3px;border:1px solid var(--line);border-radius:11px}
-.periods button{font:650 13px var(--sans);padding:0 12px;min-height:35px;border:0;color:var(--soft);background:transparent;border-radius:8px;cursor:pointer}
-.periods button:hover{background:var(--panel2)}
-.periods button[aria-pressed=true]{background:var(--acc);color:white}
-html[data-tema=escuro] .periods button[aria-pressed=true]{color:#0e1629}
-.periods button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #v-overview .ustrip{height:12px;margin:0;padding:0}
 #v-overview .ustrip i{height:12px}
 #v-overview .udays{margin:10px 0 18px}
@@ -216,7 +210,6 @@ html[data-tema=escuro] .shut b{color:var(--ink)}
  #v-overview>.wrap{padding-inline:16px}
  #v-overview #yard-now{width:calc(100% + 32px);margin-inline:-16px;max-width:none;border:0;border-radius:0;padding-inline:0}
  #v-overview .srow{padding:17px 0;margin-bottom:12px}
- .periods button{padding:0 8px;min-height:36px;font-size:12px}
  .uline>b{font-size:14px}
  #v-overview .kpis{gap:16px 10px}
  #v-overview .kpi span{font-size:12px}

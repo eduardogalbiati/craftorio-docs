@@ -1,13 +1,56 @@
 ---
 item: 2026-12-16-central-de-eventos
 stage: spec
-status: signed off
+status: draft
 date: 2026-12-16
 source: spec.md
-approver: Eduardo Galbiati
 ---
 
 # Spec: Central de eventos e supervisão do Oráculo em modo Shadow
+
+## Adendo de escopo: R29–R33
+
+O escopo é a infraestrutura de eventos e o escopo já existente do Oracle Shadow. Ele não inclui nenhum cliente externo específico.
+
+### Requisitos acrescentados
+
+- **R29, assinaturas de eventos:** quem chama pode assinar, combinar filtros e cancelar. Os filtros cobrem projeto, módulo, evento, workflow, grupo e resultado. A entrega inclui progresso operacional e resultados.
+- **R30, grupos do workflow:** os eventos reutilizam os nomes e passos de `workflow.groups`, lidos do snapshot do workflow executado. Não existe uma segunda lista de fases.
+- **R31, ordem e retomada:** cada evento tem um ID estável e uma ordem dentro da execução. A leitura oferece páginas, cursor, snapshot com marca d'água e reconexão.
+- **R32, consumidores independentes:** um consumidor lento ou parado não atrasa o motor nem os outros consumidores. As filas têm limite, e os eventos perdidos podem ser reenviados.
+- **R33, autorização:** quem chama não recebe dados, evidências, histórico, contagens nem eventos ao vivo de um projeto que não pode acessar. Eventos globais ficam separados, e o Shadow continua lacrado.
+
+### Regras dos grupos (R30)
+
+Os nomes canônicos cobrem `feature`, `fix` (incluindo `hotfix_review`), `chore`, `test`, `perf`, `refactor` e as variantes aplicáveis. Grupos equivalentes usam o mesmo nome; um workflow sem equivalente não ganha um grupo artificial.
+
+- **Dois eventos distintos:** `step.started` diz que um passo começou. A entrada em grupo diz que a execução mudou de grupo ou iniciou uma nova rodada.
+- **Conteúdo do evento:** a entrada em grupo leva o grupo, o grupo anterior, a rodada, a referência da execução e a referência da issue, quando houver issue.
+- **Retorno:** voltar a um grupo do qual a execução já tinha saído inicia uma nova rodada desse grupo.
+- **Sem mapeamento:** um passo fora de `workflow.groups` tem grupo `null`. A primeira entrada em grupo tem grupo anterior `null`.
+- **Recuperação:** retomar uma execução não repete uma entrada em grupo já gravada.
+- **Compatibilidade:** os eventos existentes mantêm nomes, campos e significado. Execuções passadas mantêm os nomes de grupo dos seus snapshots.
+
+Premissa: ir para um passo sem mapeamento registra uma transição para `null`, para que o leitor não continue mostrando o grupo antigo.
+
+### Regras de entrega (R29, R31, R32)
+
+- **Filtros:** filtros diferentes se combinam com E; valores dentro do mesmo filtro se combinam com OU. Esta é uma premissa.
+- **Cancelamento:** cancelar uma assinatura encerra a entrega e limpa a fila. Isso não cancela a execução.
+- **Do snapshot ao vivo:** a entrega ao vivo começa logo depois da marca d'água do snapshot, sem lacuna.
+- **Reconexão:** quem chama retoma do último cursor. O reenvio mantém o ID do evento, o que permite descartar repetições.
+- **Cursor expirado:** o servidor devolve uma resposta explícita de ressincronização. Quem chama pede um novo snapshot; o servidor nunca pula a lacuna em silêncio.
+- **Erros repetidos:** a agregação atualiza a contagem do erro. Ela nunca junta nem esconde transições operacionais, e a R14 não muda.
+
+### Regras de acesso (R33)
+
+- **Mesmo limite em tudo:** listas, detalhes, evidências, histórico, contagens, reenvio e entrega ao vivo usam a mesma regra de autorização.
+- **Sem pistas:** projetos negados não aparecem em totais, erros nem no conteúdo do cursor.
+- **Reconexão:** o acesso é verificado de novo; um cursor não concede permissão.
+- **Revogação:** a entrega para, e os eventos na fila que a pessoa ou o sistema não pode mais ler são descartados.
+- **Eventos globais:** exigem permissão própria e nunca entram em uma assinatura de projeto.
+- **Oracle Shadow:** o conteúdo lacrado e suas contagens ficam fora das consultas e da entrega, pelas regras existentes do Shadow.
+- **WebSocket:** os dados da Central de Eventos nunca usam um envio sem filtro para todas as conexões.
 
 **Adendo de escopo, 2026-12-16**
 
@@ -500,7 +543,7 @@ Estes testes cobrem fluxos específicos:
 
 **Integração com a [#951](https://github.com/eduardogalbiati/craftorio/issues/951).** Testar a mesma ocorrência no item e no painel com uma análise e sem aviso duplicado. Verificar que as ações do dono foram preservadas. Os nomes genéricos dos arquivos da central substituem os que a #951 propôs.
 
-**A primeira versão mexe em muitos arquivos.** Todos os módulos mudam, e uma edição errada pode alterar um resultado. Mitigação: o R17 é testado em cada fronteira, e os testes existentes devem passar sem mudanças.
+**A primeira versão mexe em muitos arquivos.** Todos os módulos mudam, e uma edição errada pode alterar um resultado. Mitigação: o R17 é testado em cada fronteira, e os testes existentes devem passar sem mudanças. A única exceção é o registro do contrato descrito em **Contrato dos canais**, atualizado somente nos passos que adicionam um canal de propósito. Os passos de auditoria (14 a 20) não editam nenhum teste existente.
 
 **O CI não roda `npm run check` hoje.** O job `audit` do `ci.yml` roda só algumas verificações, e os merges locais da fábrica não passam pelo CI. Mitigação: acrescentar o comando a esse job. O plano confirma que a verificação de regras de cada workflow de código também o roda.
 
@@ -538,7 +581,7 @@ Estes testes cobrem fluxos específicos:
 
 **Testes existentes que o revisor deve conferir**
 
-- **Contrato dos canais**: `channels-without-fixture.js` só pode diminuir, então os três canais novos precisam de uma fixture.
+- **Contrato dos canais**: `channels-without-fixture.js` só pode diminuir, então os três canais novos precisam de uma fixture. O passo que adiciona `events:list` (kernel) e o passo que adiciona `oracle:events` e `oracle:correctComparison` (ai) atualizam somente o `MAIN_CONTRACT` em `packages/engine/test/service/one-front-composition-590.test.js` e as listas de API correspondentes em `packages/engine/test/service/composition-179.json`, apenas para os canais adicionados naquele passo. `npm run contract` regenera o `MAIN_CONTRACT` e o `packages/contract/contract.json`; o valor dele nunca é escrito à mão. As listas de API são atualizadas separadamente. O diff é revisado para confirmar que contém somente as mudanças pretendidas, e nenhuma asserção é enfraquecida. A mudança de contrato acompanha um changeset para `@craftorio/contract`.
 - **Avisos ao Oráculo**: os testes de `createWake` devem passar sem mudanças.
 - **Camadas**: o `modules.json` é gerado de `scripts/layers.js`, e o novo módulo `events` precisa aparecer nele.
 - **Contratos dos módulos**: uma nova entrada de módulo precisa do `contract.test.js` dela, como `scripts/module-contracts.js` exige.

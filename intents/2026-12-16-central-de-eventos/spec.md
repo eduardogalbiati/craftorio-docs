@@ -1,13 +1,56 @@
 ---
 item: 2026-12-16-central-de-eventos
 stage: spec
-status: signed off
+status: draft
 date: 2026-12-16
 translation: spec.pt-BR.md
-approver: Eduardo Galbiati
 ---
 
 # Spec: Central de eventos e supervisão do Oráculo em modo Shadow
+
+## Scope addendum: R29–R33
+
+The scope is the event infrastructure and the existing Oracle Shadow scope. It includes no specific external client.
+
+### Added requirements
+
+- **R29, subscriptions:** a caller can subscribe, combine filters and cancel. Filters cover project, module, event, workflow, group and result. Delivery includes operational progress and outcomes.
+- **R30, workflow groups:** events reuse the names and steps in `workflow.groups`, read from the snapshot of the workflow that ran. There is no second list of phases.
+- **R31, order and resumption:** each event has a stable ID and an order within its run. Reading supports pages, a cursor, a snapshot with a watermark, and reconnection.
+- **R32, independent consumers:** a slow or stopped consumer does not delay the engine or other consumers. Queues are bounded, and missed events can be replayed.
+- **R33, authorization:** a caller receives no data, evidence, history, counts or live events from a project they cannot access. Global events stay separate, and Shadow stays sealed.
+
+### Group rules (R30)
+
+The canonical names cover `feature`, `fix` (including `hotfix_review`), `chore`, `test`, `perf`, `refactor` and their applicable variants. Equivalent groups share a name; a workflow without an equivalent does not gain an artificial group.
+
+- **Two distinct events:** `step.started` says a step began. Group entry says the run moved to another group or began a new round.
+- **Event content:** group entry carries the group, previous group, round, run reference and issue reference, when there is an issue.
+- **Return:** going back to a group the run had left starts a new round of that group.
+- **No mapping:** a step outside `workflow.groups` has group `null`. The first group entry has previous group `null`.
+- **Recovery:** resuming a run does not repeat a group entry already saved.
+- **Compatibility:** existing events keep their names, fields and meaning. Past runs keep the group names in their snapshots.
+
+Assumption: moving to an unmapped step records a transition to `null`, so a reader does not keep showing the old group.
+
+### Delivery rules (R29, R31, R32)
+
+- **Filters:** different filters combine with AND; values within one filter combine with OR. This is an assumption.
+- **Cancellation:** cancelling a subscription ends its delivery and clears its queue. It does not cancel the run.
+- **Snapshot to live:** live delivery starts right after the snapshot's watermark, leaving no gap.
+- **Reconnection:** the caller resumes from the last cursor. Redelivery keeps the event ID, so the caller can discard repeats.
+- **Expired cursor:** the server returns an explicit resync response. The caller requests a new snapshot; the server never skips the gap silently.
+- **Repeated errors:** aggregation updates the error's count. It never merges or hides operational transitions, and R14 stays unchanged.
+
+### Access rules (R33)
+
+- **Same limit everywhere:** lists, details, evidence, history, counts, replay and live delivery use the same authorization rule.
+- **No hints:** denied projects do not appear in totals, errors or cursor contents.
+- **Reconnection:** access is checked again; a cursor grants no permission.
+- **Revocation:** delivery stops, and queued events the caller can no longer read are discarded.
+- **Global events:** they need their own permission and never enter a project subscription.
+- **Oracle Shadow:** its sealed content and counts stay out of queries and delivery, under the existing Shadow rules.
+- **WebSocket:** Event Center data never uses an unfiltered broadcast to all connections.
 
 **Scope addendum, 2026-12-16**
 
@@ -500,7 +543,7 @@ These tests cover specific flows:
 
 **Alignment with [#951](https://github.com/eduardogalbiati/craftorio/issues/951).** Test the same occurrence on the item and in the panel, with one analysis and no duplicate alert. Verify that owner actions remain unchanged. The hub's generic file names replace the ones #951 proposed.
 
-**The first version touches many files.** Every module changes, and a wrong edit could alter a result. Mitigation: R17 is tested at every boundary, and the existing tests must pass without changes.
+**The first version touches many files.** Every module changes, and a wrong edit could alter a result. Mitigation: R17 is tested at every boundary, and the existing tests must pass without changes. The only exception is the contract record described under **Channel contract**, updated only in the steps that deliberately add a channel. The audit steps (14 through 20) edit no existing tests.
 
 **CI does not run `npm run check` today.** The `audit` job of `ci.yml` runs only some checks, and the factory's local merges do not go through CI. Mitigation: add the command to that job. The plan confirms that the rule check of each code workflow also runs it.
 
@@ -538,7 +581,7 @@ These tests cover specific flows:
 
 **Existing tests a reviewer must check**
 
-- **Channel contract**: `channels-without-fixture.js` may only shrink, so the three new channels need a fixture.
+- **Channel contract**: `channels-without-fixture.js` may only shrink, so the three new channels need a fixture. The step that adds `events:list` (kernel) and the step that adds `oracle:events` and `oracle:correctComparison` (ai) update only `MAIN_CONTRACT` in `packages/engine/test/service/one-front-composition-590.test.js` and the corresponding API lists in `packages/engine/test/service/composition-179.json`, just for the channels added in that step. `npm run contract` regenerates `MAIN_CONTRACT` and `packages/contract/contract.json`; its value is never written by hand. The API lists are updated separately. The diff is reviewed to confirm it contains only the intended changes, and no assertion is weakened. The contract change ships with a changeset for `@craftorio/contract`.
 - **Wake-ups**: the tests of `createWake` must pass without changes.
 - **Layers**: `modules.json` is generated from `scripts/layers.js`, and the new `events` module must appear in it.
 - **Module contracts**: a new module entry needs its `contract.test.js`, as `scripts/module-contracts.js` requires.

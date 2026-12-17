@@ -143,7 +143,7 @@ window.Yard=(()=>{
         const caption=row?esc(key(row)):held?esc(first.n)+t(' em espera',' waiting'):t('Livre','Free');
         const step=row?Math.min(4,Math.max(0,slot.stage||0)):-1;
         const progress=10+20*step;
-        const moving=row&&!slot.gate&&!board.paused&&!stale&&f.status!=='off';
+        const moving=row&&!slot.gate&&!board.paused&&f.status!=='off';
         const rail=row?'<div aria-hidden="true" class="yd-rail'+(moving?' flowing':'')+'" style="--progress:'+progress+'%"><i></i></div>':'';
         const stations=f.stages.map((s,j)=>'<i class="yd-dot'+(j<step?' passed':'')+'" style="top:'+(10+j*20)+'%"></i>').join('');
         return '<div class="yd-track"><div class="yd-line">'+rail+stations+(row?train(row,progress,true):'')+'</div><div class="yd-name">'+slotName+' \u00b7 '+caption+'</div></div>';
@@ -171,8 +171,14 @@ window.Yard=(()=>{
     }
     const show=!plan&&mode==='map'&&bindCards(root,n=>{
       const x=byId.get(n);
+      const dependencyRows=(x.deps||[]).map(id=>{
+        const dep=byId.get(id),done=items.get(id)?.s==='done';
+        const state=done?t('Entregue','Delivered'):dep?.slot?desc(dep):dep?t('Na fila','Queued'):'';
+        return '<span>'+link(id)+(state?' '+esc(state):'')+'</span>';
+      }).join('');
+      const chain=dependencyRows?'<div class="yd-deps"><b>'+t('Depende de','Depends on')+'</b>'+dependencyRows+'</div>':'';
       const status=[desc(x),refine(x)].filter((s,i,a)=>s&&a.indexOf(s)===i).join(' · ');
-      return '<div class="tp-h"><b>'+esc(n)+'</b><span>'+esc(label(x))+'</span></div><p class="tp-t">'+esc(x.title)+'</p><div class="yd-state">'+esc(status)+'</div><a class="tp-go" target="_blank" rel="noopener noreferrer" href="https://github.com/eduardogalbiati/craftorio/issues/'+Number(n.slice(1))+'">'+t('Abrir a issue no GitHub','Open issue on GitHub')+' ↗</a>';
+      return '<div class="tp-h"><b>'+esc(n)+'</b><span>'+esc(label(x))+'</span></div><p class="tp-t">'+esc(x.title)+'</p><div class="yd-state">'+esc(status)+'</div>'+chain+'<a class="tp-go" target="_blank" rel="noopener noreferrer" href="https://github.com/eduardogalbiati/craftorio/issues/'+Number(n.slice(1))+'">'+t('Abrir a issue no GitHub','Open issue on GitHub')+' ↗</a>';
     });
     if(!plan)root.showCard=show;
     if(prev&&root.querySelector('.yd-list'))root.querySelector('.yd-list').scrollTop=prev;

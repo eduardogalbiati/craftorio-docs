@@ -1167,7 +1167,7 @@ html,body{overflow-x:clip}
     <span><svg class="brx" width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7H12" stroke="#f472b6" stroke-width="4"/><circle cx="18" cy="7" r="5.2" fill="none" stroke="#f472b6" stroke-width="2.2"/><circle cx="18" cy="7" r="2" fill="#f472b6"/></svg>Termina em outra branch</span>
     </div>
     <div class="queue-key">
-    <span><i style="background:#3a4152;border:1.5px solid #e6e8ee;width:20px;border-radius:6px"></i>Mais perto da saída, menos tempo de espera</span>
+    <span><i style="background:var(--train-body,#3a4152);border:1.5px solid var(--train-stroke,var(--ink));width:20px;border-radius:6px"></i>Mais perto da saída, menos tempo de espera</span>
     <span><svg class="brx" width="30" height="14" viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="3" width="11" height="8" rx="4" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.2"/><path d="M12 7H18" stroke="#e6e8ee" stroke-width="2.6"/><rect x="18" y="3" width="11" height="8" rx="4" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.2"/></svg>Issues encadeadas</span>
     <span><i style="background:#facc15;width:4px;height:14px;border-radius:0;vertical-align:-3px"></i>Aguarda outra issue ou liberação manual</span>
     </div>
@@ -2021,6 +2021,8 @@ function renderPage(inst){
     else if(R.phase==='fix'){h=F_('Gerando a release <em class="r">{0}</em>:<br>corrigindo testes.',rv);note=F_('Uma suíte falhou. A release entrou no desvio de correções e volta aos testes em seguida (volta {0}).',R.round||1);}
     else{h=F_('Gerando a release<br><em class="r">{0}</em>.',rv);note=F_('A release leva as {0} entregas desde a {1}. Enquanto ela roda, nenhuma run nova começa: a fila espera no pátio.',R.issues,esc(R.from));}
   }
+  // Keep the replay title stable as frames alternate between runs, gates and releases.
+  if(RPL){h=LANG==='pt'?'Últimas <em>48 h</em>':'Last <em>48 h</em>';note='';}
   setHTML($('f-h1'),h,inst);
   setHTML($('f-today'),todayTitle(F),inst);
   var st={running:['run pulse',T_('Fábrica em funcionamento'),T_('ao vivo')],gate:['gate',T_('Aguardando uma pessoa'),T_('uma run parada num gate')],off:['off',T_('Fábrica desligada'),F_('última atividade às {0}',esc(lastAct(F)))]}[F.status]||['off',T_('Fábrica desligada'),''];
@@ -2434,6 +2436,8 @@ function palette(){
   T={bg:'#0e1014',panel2:'#1b1f29',line2:'#323848',rail:OFF?'#3a4152':'#5a6276',text:OFF?'#9aa1b3':'#e6e8ee',muted:'#acb7ce',green:OFF?'#6b7388':'#4ade80',yellow:OFF?'#6b7388':'#e3bd3a',slate:OFF?'#4a5163':'#7f879b',amber:'#facc15'};
   if(document.documentElement.dataset.tema==='claro')T={bg:'#fff',panel2:'#edf3ff',line2:'#c5d3e8',rail:'#8b9bb6',text:'#1b2233',muted:'#394e70',green:'#08784e',yellow:'#906200',slate:'#566785',amber:'#9b5906'};
   var light=T.bg==='#fff';
+  GRAPH=light?'#b7c3d4':'#3a4152';
+  T.trainStroke=light?'#708298':T.text;
   T.track=light?0.43:0.28;
   T.free=light?0.63:0.5;
   T.signal=light?'#ffdc58':T.amber;
@@ -2775,7 +2779,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tpop.classL
 window.addEventListener('scroll',function(){if(tpop.classList.contains('on'))tipHide();},{passive:true});
 /* a parked train: always the shape and the white rim of a train on the map (owner 2026-12-09). Its state is the
    headlight only: red = it cannot leave yet. Horizontal (desktop) faces the exit on the right; vertical (phone) faces down. */
-var GRAPH='#3a4152',LAMP='#ff4545';   /* owner 2026-12-09: graphite body, vivid red headlight, lit (3.0:1 against the body) */
+var GRAPH,LAMP='#ff4545';
 /* the red headlight breathes (owner 2026-12-09): PULSE 0..1, its peak is the lit look (halo .28, r 7.2, full dot); */
 /* off or reduced motion: held at the peak, no animation */
 var PULSE=1;
@@ -2790,7 +2794,9 @@ function stnCol(){if(N>3)return M.ox+28;var ext=Math.max(M.half+24,N===1?96:0);r
 /* the round from which a train on the lines gets a chip with it (owner 2026-12-09: only when the stage came back a few times) */
 var REWORK=3;
 /* sock: a dark socket under the lamp, for a lamp on a light body (the slot colors): green on #7dd3fc alone is 1.05:1 */
-function lamp(x,y,c,sock){if(!c){circ(x,y,3.2,'rgba(230,232,238,.32)');return;}var p=PULSE,r0=sock?5.4:4.6;
+function lamp(x,y,c,sock){if(!c){circ(x,y,3.2,T.bg==='#fff'?'#5c6b80':'rgba(230,232,238,.32)');return;}
+  if(T.bg==='#fff')sock=true;
+  var p=PULSE,r0=sock?5.4:4.6;
   if(sock)circ(x,y,5.4,'#161a23');
   ctx.save();ctx.globalAlpha*=0.28*p;circ(x,y,r0+2.6*p,c);ctx.restore();if(sock)circ(x,y,4.4,'#161a23');
   ctx.save();ctx.globalAlpha*=0.7+0.3*p;circ(x,y,sock?3.4:4,c);ctx.restore();}
@@ -2799,9 +2805,9 @@ function lamp(x,y,c,sock){if(!c){circ(x,y,3.2,'rgba(230,232,238,.32)');return;}v
 function held(c){return !!c.gate||c.why==='gate'||c.why==='stage'||c.why==='dep'||c.why==='branch';}
 /* Allow space for four-digit issue numbers in the yard. */
 function trainNum(s,x,y,color){var f='600 12px '+MONO,w=tW(s,f);rr(x-w/2-3,y-7,w+6,14,3,(T.bg==='#fff'?T.bg:'#141821'));tx(s,x,y+0.5,f,color||T.text,'center','middle');}
-function parked(x,y,lit){var body=OFF?'#2b3142':GRAPH;
-  if(!vert){rr(x-17,y-10,34,20,10,body,T.text,1.8);lamp(x+8,y,lit);}
-  else{rr(x-10,y-16,20,32,10,body,T.text,1.8);lamp(x,y+7,lit);}
+function parked(x,y,lit){var body=OFF&&T.bg!=='#fff'?'#2b3142':GRAPH;
+  if(!vert){rr(x-17,y-10,34,20,10,body,T.trainStroke,1.8);lamp(x+8,y,lit);}
+  else{rr(x-10,y-16,20,32,10,body,T.trainStroke,1.8);lamp(x,y+7,lit);}
 }
 /* a wagon leaving the yard for its line (owner 2026-12-09): along the polyline pts by its progress, its headlight green
    (it runs now), round on the diagonal like a train on a fan; it fades in the last stretch, where the train takes over */
@@ -2810,7 +2816,7 @@ function depDraw(e,pts,A){var P=val(e.dep.p),L=[],tot=0,i;for(i=1;i<pts.length;i
   var want=P*tot,q=pts[0],diag=false;for(i=1;i<pts.length;i++){if(want<=L[i-1]||i===pts.length-1){var f=L[i-1]?Math.min(1,want/L[i-1]):1;q=[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f];
     diag=Math.abs(pts[i][0]-pts[i-1][0])>1&&Math.abs(pts[i][1]-pts[i-1][1])>1;break;}want-=L[i-1];}
   var a=A*(P>0.9?Math.max(0,(1-P)/0.1):1);if(a<=0.01)return;
-  train(0,q,GRAPH,a,diag,T.go);if(!diag){ctx.globalAlpha=a;if(vert&&sameLanes()&&N>3)trainNum(e.c.n.join('+'),q[0],q[1]-25,T.text);else if(vert)tx(e.c.n.join('+'),q[0]-16,q[1]-6,'600 10.5px '+MONO,T.text,'right','middle');else trainNum(e.c.n.join('+'),q[0],q[1]-17,T.text);}
+  train(0,q,GRAPH,a,diag,T.go);if(!diag){ctx.globalAlpha=a;if(vert&&sameLanes()&&N>3)trainNum(e.c.n.join('+'),q[0],q[1]-25,T.text);else if(vert)tx(e.c.n.join('+'),q[0]-16,q[1]-6,'600 10.5px '+MONO,T.text,'right','middle');else trainNum(e.c.n.join('+'),q[0],q[1]-21,T.text);}
   ctx.globalAlpha=A;}
 function depart(){
   var m=M,F=FACTORY,PL=D.plInfo||planOf(F),now=NOWMS()/EPM,SL=sameLanes(),n=SL?N:Math.min(Math.max(NL,1),3),many=SL&&n>3,named=SL||(NL<=3&&!FACTORY.lanes),hz=D.plH?val(D.plH):planHorizon(PL),A=val(D.yA[2]),k,i,OR=LAMP;
@@ -2865,12 +2871,12 @@ function depart(){
       if(held(c))poly([[x+24,y-13],[x+24,y+13]],T.amber,3,null,'butt');
       if(c.cpl&&lastX[k2]!=null){poly([[x+17,y],[fx,y]],T.text,3,null,'butt');circ((x+17+fx)/2,y,3,T.text);}
       parked(x,y,blocked?OR:null);e.lx=x;e.ly=y;
-      trainNum(nm,x,y-17,T.text);
+      trainNum(nm,x,y-21,T.text);
       if(PL.timed){var tl=val(e.a)<=now+1?(LANG==='en'?'now':'agora'):hm10(val(e.a)*EPM),hw=tW(tl,'12px '+MONO)/2+8;
         if(row1[k2]==null||x+hw<=row1[k2]){tx(tl,x,y+22,'12px '+MONO,T.muted,'center','middle');row1[k2]=x-hw;}
         else if(row2[k2]==null||x+hw<=row2[k2]){tx(tl,x,y+35,'12px '+MONO,T.muted,'center','middle');row2[k2]=x-hw;}}
       lastX[k2]=x;lastW[k2]=nw1;
-      PHIT.push({x0:x-19,x1:x+19,y0:y-25,y1:y+11,c:c});});
+      PHIT.push({x0:x-19,x1:x+19,y0:y-29,y1:y+11,c:c});});
     ctx.globalAlpha=A;
     deps.forEach(function(e){var sx=e.lx!=null?e.lx:X0-18,sy=e.ly!=null?e.ly:ty(e.c.s),dy=Math.min(Math.abs(sy-cy),dg);
       depDraw(e,[[sx,sy],[Math.max(sx,EX-dy),sy],[EX,cy],[m.xs,cy]],A);});
@@ -3038,9 +3044,9 @@ function relTerminus(){
    On a light body (any other color) the lamp sits in a dark socket. */
 function train(l,p,col,a,diag,lc){
   if(a<=0.01)return;ctx.globalAlpha=a;var sock=col!==GRAPH;
-  if(diag)circ(p[0],p[1],12,col,T.text,1.8);
-  else if(!vert){rr(p[0]-17,p[1]-10,34,20,10,col,T.text,1.8);if(lc)lamp(p[0]+8,p[1],lc,sock);else circ(p[0]+8,p[1],3.2,'rgba(14,16,20,.4)');}
-  else{rr(p[0]-10,p[1]-16,20,32,10,col,T.text,1.8);if(lc)lamp(p[0],p[1]+7,lc,sock);else circ(p[0],p[1]+7,3.2,'rgba(14,16,20,.4)');}
+  if(diag)circ(p[0],p[1],12,col,T.trainStroke,1.8);
+  else if(!vert){rr(p[0]-17,p[1]-10,34,20,10,col,T.trainStroke,1.8);if(lc)lamp(p[0]+8,p[1],lc,sock);else circ(p[0]+8,p[1],3.2,'rgba(14,16,20,.4)');}
+  else{rr(p[0]-10,p[1]-16,20,32,10,col,T.trainStroke,1.8);if(lc)lamp(p[0],p[1]+7,lc,sock);else circ(p[0],p[1]+7,3.2,'rgba(14,16,20,.4)');}
   ctx.globalAlpha=1;
 }
 function draw(){
@@ -3112,7 +3118,7 @@ function draw(){
       p=gav<=m.Ae?at(l,gav):(vert?[m.cx,gav]:[gav,m.cy]);
       train(l,p,gh.ok&&gav>m.A4+4?T.green:c2,ga,gav>m.Ae-diagOf(l));
       if(F.rel)pill(p[0],p[1]-(vert?35:36),[[gh.n,'600 12.5px '+MONO,gh.ok?T.green:c2]],gh.ok?rgba(T.green,0.6):c2,ga);
-      else{ctx.globalAlpha=ga;trainNum(gh.n,p[0],p[1]-(vert?25:17),gh.ok?T.green:T.text);ctx.globalAlpha=1;}}
+      else{ctx.globalAlpha=ga;trainNum(gh.n,p[0],p[1]-(vert?25:21),gh.ok?T.green:T.text);ctx.globalAlpha=1;}}
     if(!d2.id||d2.al<=0.01)continue;p=at(l,d2.av);
     if(d2.mv){var mk2=val(d2.mv.k);if(mk2<1){var pa=at(d2.mv.from,d2.av);p=[pa[0]+(p[0]-pa[0])*mk2,pa[1]+(p[1]-pa[1])*mk2];}else d2.mv=null;}
     var fxv=F.rel?val(d2.fix):0;
@@ -3132,12 +3138,12 @@ function draw(){
       if(vert&&d2.arr&&g2<0.99){ctx.globalAlpha=1-g2;var sw=tW(T_(d2.s),'11px '+SANS),sx=Math.max(m.ox+6+sw/2,Math.min(m.ox+m.Wm-6-sw/2,p[0]));rr(sx-sw/2-5,p[1]+25,sw+10,17,4,T.bg);tx(T_(d2.s),sx,p[1]+37.5,'11px '+SANS,c2,'center');ctx.globalAlpha=1;}
     }else{
       /* an issue on the lines shows its number only, as in the yard: the station already says the stage (owner 2026-12-09) */
-      ctx.globalAlpha=d2.al;trainNum(d2.id,p[0],p[1]-(vert?25:17),T.text);ctx.globalAlpha=1;
+      ctx.globalAlpha=d2.al;trainNum(d2.id,p[0],p[1]-(vert?25:21),T.text);ctx.globalAlpha=1;
       /* a chip under the train only when the stage is on its 3rd round or more; a gate takes the place */
       var rd=+((/(?:rodada|round)\s+(\d+)/.exec(String(d2.s))||[])[1]||0);
       if(d2.arr&&rd>=REWORK&&g2<0.99)pill(p[0],p[1]+(vert?31:33),[[F_('rodada {0}',rd),'11.5px '+SANS,T.text]],rgba(c2,0.85),d2.al*(1-g2),(T.bg==='#fff'?T.bg:'#141821'));
       /* a running train, and its number, open the issue popover */
-      if(!OFF&&d2.al>0.5)PHIT.push({x0:p[0]-26,x1:p[0]+26,y0:p[1]-(vert?34:26),y1:p[1]+(vert?44:26),run:l});
+      if(!OFF&&d2.al>0.5)PHIT.push({x0:p[0]-26,x1:p[0]+26,y0:p[1]-(vert?34:29),y1:p[1]+(vert?44:26),run:l});
     }
     if(d2.arr&&g2>0.01)pill(p[0],p[1]+37,[[T_(F.rel?'aguardando você':'aguardando uma pessoa'),'600 11.5px '+SANS,'#0e1014']],T.amber,d2.al*g2,T.signal);
   }
@@ -3198,14 +3204,14 @@ var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeou
 document.addEventListener('visibilitychange',function(){if(document.hidden){running=false;cancelAnimationFrame(raf);}else if(current==='overview'&&!still()&&!running){running=true;tick();}});
 
 /* ================= live state: apply a new FACTORY without re-rendering ================= */
-function applyState(nf){
+function applyState(nf,instant){
   var old=FACTORY,wasOff=isOff(old),nowOff=isOff(nf);
   FACTORY=nf;var mo=mapModel(old),mn=mapModel(nf);
   if(current==='roadmap'){renderRoadmap(false);return;}
   if(current==='history'){renderRelease();return;}
   if(current!=='overview')return;            /* another view is open: the overview picks the new state up when it is shown */
   var hidden=document.body.classList.contains('yard-on');
-  renderPage(false);
+  renderPage(instant);
   if(document.body.classList.contains('yard-on')){stop();return;}
   if(hidden){start();return;}
   mapUpdate(old,nf);
@@ -3291,6 +3297,8 @@ function recEnter(){
     var t1=h.to||fr[fr.length-1].t,t0=Math.max(fr[0].t,t1-48*3600e3);
     if(!(t1>t0))throw Error();
     recLoading(false);boardOpen(false);
+    var intro=$('f-h1').parentElement;
+    intro.style.minHeight=intro.getBoundingClientRect().height+'px';
     RPL={fr:fr,i:-1,st:{},t0:t0,t1:t1,T:t0,pos:0,play:false,s0:0,p0:0,live:FACTORY,prev:PREVIEW,uptime:FACTORY.uptime};
     if(window.Yard){Yard.render(FACTORY,LANG,false,true);start();}
     PREVIEW=true;TSCALE=0.35;fpp.setAttribute('data-s','play');camBuild();modeUI();recAt(0);RPL.timer=setInterval(recTick,60);recPlay();
@@ -3362,7 +3370,8 @@ function recExit(){
   if(recRequest){recRequest.abort();recRequest=null;}recLoading(false);
   if(!RPL)return;var R=RPL;clearInterval(R.timer);RPL=null;TSCALE=1;PREVIEW=R.prev;
   fcam.style.cssText='';fcam.width=0;fcam.height=0;modeUI();
-  applyState(R.live);if(!PREVIEW){lastRaw=null;poll();}
+  $('f-h1').parentElement.style.minHeight='';
+  applyState(R.live,true);if(!PREVIEW){lastRaw=null;poll();}
 }
 if(fmode){
   fmode.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.m==='rec')recEnter();else recExit();});

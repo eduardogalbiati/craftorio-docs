@@ -234,7 +234,7 @@ html[data-tema=claro] body{--chart-bar:#8babe2}
 }
 #v-overview #yard-return{order:0}
 html[data-tema=claro] #v-overview{--map-slot4:#9a376b;--map-slot1:#2454ae;--map-slot2:#79489c;--map-slot3:#096a81;--map-pr:#007167;--map-done:#08784e}
-html[data-tema=claro] .legend .brx [stroke="#e6e8ee"]{stroke:#27364d}
+html[data-tema=claro] .legend .brx [stroke="#e6e8ee"]{stroke:var(--train-stroke)}
 html[data-tema=claro] .fmode button.on{background:#deebff;color:#163f8f;font-weight:650}
 html[data-tema=claro] .fmode .on .lv{background:#08784e}
 #yard-now .yd-head small{font-size:12px;font-weight:600;line-height:1.5}
@@ -345,3 +345,10 @@ html[data-tema=claro] #yard-now .yd-car[aria-pressed=true] i{outline:2px solid v
   #floor .fplay{gap:6px;left:6px}
 }
 html[data-tema=claro] #v-item .dec li::after{border-color:white}
+html[data-tema=claro] #v-overview .legend{--train-body:#b7c3d4;--train-stroke:#708298}
+html[data-tema=claro] .legend .brx rect{fill:var(--train-body)}
+html[data-tema=claro] .legend .signals circle:first-of-type{fill:#161a23;fill-opacity:1}
+
+/* Announce loading without inserting a second row above the map. */
+.fmode:has(.wait) + #rec-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rp-on #v-overview .floor{animation:none}

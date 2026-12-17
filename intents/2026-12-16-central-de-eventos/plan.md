@@ -12,7 +12,7 @@ translation: plan.pt-BR.md
 
 The owner approved R29–R33 after the spec was signed off. The spec has not been signed again, so these requirements still need to enter it and receive their own signoff.
 
-This addendum adds steps A1–A7. Steps 1–21 keep their numbers, and D1–D4 stay pending.
+This addendum adds steps A1–A7. Steps 1–21 keep their numbers, and D1 through D4 are approved.
 
 The scope is the event infrastructure and the existing Oracle Shadow scope. It includes no specific external client.
 
@@ -89,13 +89,13 @@ Not verified in this addendum: the current WebSocket broadcast, where `workflow.
 
 ### Adjustments to existing steps
 
-- **Event records:** the step that builds them also receives the A1 fields. D1 still decides where the #951 records are built.
+- **Event records:** the step that builds them also receives the A1 fields. Under D1, step 8 builds the records for #951.
 - **History and filters:** the steps that read events use A4, so the screen and the subscriptions apply the same filters and access rule.
 - **Retention:** the step that removes old events also marks the oldest valid cursor, which A5 needs for resync.
 - **Step 7:** the audit report covers the 43 current modules plus the new events module, 44 in total.
-- **Module audit issues:** the events module joins the matching group. D3 still decides how the issues are split.
-- **Step 21:** it also depends on A7. D2 still decides when the check starts blocking.
-- **Instance identity:** A1 treats the instance identifier as an opaque value. D4 still decides how the server receives it.
+- **Module audit issues:** the events module joins the matching group. The split follows decision D3.
+- **Step 21:** it also depends on A7. Audited modules already block regressions.
+- **Instance identity:** A1 treats the instance identifier as an opaque value. Step 3 implements identity as specified in D4.
 
 ### Dependencies
 
@@ -199,7 +199,7 @@ Steps 1 to 6 build the hub and its boundaries. Steps 8 to 13 can then run in par
 
 5. **Channels, HTTP and notices.** Adds the correlation id and the shared failure-injection helper. Serves R15, R17, R18, R28.
 6. **Processes and background work.** Subprocesses, workers, MCP outbox, timers, providers and runs by reference. Serves R15, R18, R28.
-7. **Coverage check in report mode.** The syntax check, the module contracts and the report. `--module <name>` fails on that module's gaps. Serves R19, R24, R26, R27.
+7. **Report and progressive enforcement.** The syntax check, the module contracts and the report. `--module <name>` fails on that module's gaps. Serves R19, R24, R26, R27.
 
 **The flows**
 
@@ -224,7 +224,7 @@ Each step closes every gap of its modules, writes their contracts and passes the
 
 **The lock**
 
-21. **Turn the check on.** The rule enters `scripts/check.js` and the `audit` job of `ci.yml`, with zero gaps and zero undecided cases. Serves R24, R26, R27, R28.
+21. **Require full coverage.** The rule now covers all modules in `scripts/check.js` and the `audit` job of `ci.yml`, with zero gaps and zero undecided cases. Serves R24, R26, R27, R28.
 
 ## Risks
 
@@ -232,7 +232,7 @@ Each step closes every gap of its modules, writes their contracts and passes the
 
 **The audit is the largest part and its size is not measured.** A text search finds the word `catch` 689 times in `domains/` and 486 times in `engine/`. Mitigation: step 7 gives real counts before step 14 starts (D3).
 
-**New gaps can appear before the lock.** Other work keeps merging while the rule only reports. Mitigation: step 21 runs the check on the whole repository again and closes what is left.
+**New gaps can appear before the lock.** Other work keeps merging in modules still in report mode. Mitigation: step 21 runs the check on the whole repository again and closes what is left.
 
 **The recorder is in a folder the browser also loads.** Files in `packages/shared/` must work without Node. Mitigation: the recorder stays pure, and the hub gives it the function that carries the correlation id.
 
@@ -252,29 +252,21 @@ Each step closes every gap of its modules, writes their contracts and passes the
 
 **Merged is not ready.** Steps 1 to 13 can reach `main` before the audit ends. Under R26, the first version is ready only after step 21.
 
-**D1. Who builds the records of #951?**
+**D1. Records and completion of #951**
 
-**Recommended:** This plan, in step 8, and #951 closes with it. The code has no error hub today, so waiting would stop steps 8 and 10. Not verified: the state of #951 on GitHub.
-
-- Alternatives: finish #951 first and connect it to the hub; keep both open and split the item's screen from the records
+**Chosen:** Approved by Eduardo. Step 8 implements the records. Keep #951 open until all acceptance criteria pass end to end, including steps 10 and 13. Verify the cause and next action on the item and panel, Oracle advice when available, deterministic guidance when unavailable, retry and resolution without duplicate notifications.
 
 **D2. When does the coverage check start to block changes?**
 
-**Recommended:** In step 21, with zero gaps. Until then it only reports, and each audit step uses `--module` to prove its own modules. The spec allows no exception list, so blocking earlier would stop all other work.
-
-- Alternatives: block each module as its audit ends; block from step 7 and stop other merges until the audit is done
+**Chosen:** Approved by Eduardo (option 2). Step 7 produces the full report and installs the check in scripts/check.js and CI. Each module blocks regressions as soon as its audit passes. Other modules stay in report mode. Inject the same failure before and after the audit to prove it is reported first and then blocked. Step 21 requires complete coverage without exceptions.
 
 **D3. How is the audit split into issues?**
 
-**Recommended:** Seven issues, one per group of steps 14 to 20. The report of step 7 is read first, and a group too large for one review is split by module before its issue is filed.
-
-- Alternatives: 43 issues, one per module; one issue for the whole audit
+**Chosen:** Approved by Eduardo (option 1). Start with seven audit groups, one per step from 14 through 20, including the new events module in the relevant group. Use the step 7 report before filing audit issues. File one issue per group that fits a single review and split larger groups by module. Each audited module blocks regressions as agreed in D2.
 
 **D4. How does a server receive its instance id?**
 
-**Recommended:** From a new variable, `CRAFTORIO_INSTANCE_ID`, like the server's other settings. The desktop app creates its own in its data folder. Without an id, only the cleaned error output is used, as D6 of the spec chose.
-
-- Alternatives: a command-line option; an id the server creates in `~/.craftorio/` on its first start
+**Chosen:** Approved by Eduardo (option 3). Generate a stable identifier on first start and persist it in the instance-specific data directory. On the server, allow an explicit `CRAFTORIO_INSTANCE_ID` override. The supervisor and its child share one identity. Separate instances on the same host must have different identities. Test restart, concurrent startup, manual override and collision. If a safe and unique identity cannot be established, use only sanitized error output before the workspace opens as agreed in D6, without mixing records.
 
 ## Proof
 

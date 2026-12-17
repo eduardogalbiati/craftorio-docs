@@ -12,7 +12,7 @@ source: plan.md
 
 O dono aprovou R29–R33 depois da assinatura da spec. A spec não foi assinada de novo, então esses requisitos ainda precisam entrar nela e receber a própria assinatura.
 
-Este adendo acrescenta os passos A1–A7. Os passos 1–21 mantêm os números, e D1–D4 continuam pendentes.
+Este adendo acrescenta os passos A1–A7. Os passos 1–21 mantêm os números, e as decisões D1 a D4 foram aprovadas.
 
 O escopo é a infraestrutura de eventos e o escopo já existente do Oracle Shadow. Ele não inclui nenhum cliente externo específico.
 
@@ -89,13 +89,13 @@ Não verificado neste adendo: o envio atual do WebSocket, onde `workflow.groups`
 
 ### Ajustes nos passos existentes
 
-- **Registros de eventos:** o passo que os constrói também recebe os campos do A1. D1 ainda decide onde os registros da #951 são construídos.
+- **Registros de eventos:** o passo que os constrói também recebe os campos do A1. Conforme D1, o passo 8 constrói os registros da #951.
 - **Histórico e filtros:** os passos que leem eventos usam o A4, para que a tela e as assinaturas apliquem os mesmos filtros e a mesma regra de acesso.
 - **Retenção:** o passo que remove eventos antigos também marca o cursor válido mais antigo, de que o A5 precisa para a ressincronização.
 - **Passo 7:** o relatório da auditoria cobre os 43 módulos atuais mais o novo módulo de eventos, 44 no total.
-- **Issues de auditoria dos módulos:** o módulo de eventos entra no grupo correspondente. D3 ainda decide como as issues são divididas.
-- **Passo 21:** também depende do A7. D2 ainda decide quando a verificação começa a bloquear.
-- **Identidade da instância:** o A1 trata o identificador da instância como um valor opaco. D4 ainda decide como o servidor o recebe.
+- **Issues de auditoria dos módulos:** o módulo de eventos entra no grupo correspondente. A divisão segue a decisão D3.
+- **Passo 21:** também depende do A7. A verificação já bloqueia regressões nos módulos auditados.
+- **Identidade da instância:** o A1 trata o identificador da instância como um valor opaco. O passo 3 implementa a identidade conforme D4.
 
 ### Dependências
 
@@ -199,7 +199,7 @@ Os passos 1 a 6 constroem a central e suas fronteiras. Depois, os passos 8 a 13 
 
 5. **Canais, HTTP e avisos.** Inclui o identificador de correlação e o auxiliar de falhas injetadas. Atende R15, R17, R18, R28.
 6. **Processos e trabalho em segundo plano.** Subprocessos, threads, caixa de saída do MCP, temporizadores, provedores e execuções por referência. Atende R15, R18, R28.
-7. **Verificação de cobertura em modo relatório.** A leitura da sintaxe, os contratos dos módulos e o relatório. `--module <name>` reprova as lacunas daquele módulo. Atende R19, R24, R26, R27.
+7. **Relatório e proteção progressiva.** A leitura da sintaxe, os contratos dos módulos e o relatório. `--module <name>` reprova as lacunas daquele módulo. Atende R19, R24, R26, R27.
 
 **Os fluxos**
 
@@ -224,7 +224,7 @@ Cada passo fecha todas as lacunas dos seus módulos, escreve os contratos e pass
 
 **A trava**
 
-21. **Ligar a verificação.** A regra entra em `scripts/check.js` e no job `audit` do `ci.yml`, com zero lacunas e zero casos indecisos. Atende R24, R26, R27, R28.
+21. **Exigir cobertura integral.** A regra passa a cobrir todos os módulos em `scripts/check.js` e no job `audit` do `ci.yml`, com zero lacunas e zero casos indecisos. Atende R24, R26, R27, R28.
 
 ## Riscos
 
@@ -232,7 +232,7 @@ Cada passo fecha todas as lacunas dos seus módulos, escreve os contratos e pass
 
 **A auditoria é a maior parte, e seu tamanho não foi medido.** Uma busca de texto encontra a palavra `catch` 689 vezes em `domains/` e 486 vezes em `engine/`. Mitigação: o passo 7 dá as contagens reais antes do passo 14 (D3).
 
-**Lacunas novas podem surgir antes da trava.** Outros trabalhos continuam entrando enquanto a regra só relata. Mitigação: o passo 21 roda a verificação de novo no repositório inteiro e fecha o que sobrou.
+**Lacunas novas podem surgir antes da trava.** Outros trabalhos continuam entrando nos módulos ainda em modo relatório. Mitigação: o passo 21 roda a verificação de novo no repositório inteiro e fecha o que sobrou.
 
 **O registrador fica em uma pasta que o navegador também carrega.** Os arquivos de `packages/shared/` precisam funcionar sem o Node. Mitigação: o registrador continua puro, e a central entrega a ele a função que leva o identificador de correlação.
 
@@ -252,29 +252,21 @@ Cada passo fecha todas as lacunas dos seus módulos, escreve os contratos e pass
 
 **Integrado não quer dizer pronto.** Os passos 1 a 13 podem chegar à `main` antes do fim da auditoria. Pela R26, a primeira versão só está pronta depois do passo 21.
 
-**D1. Quem constrói os registros da #951?**
+**D1. Registros e conclusão da #951**
 
-**Recomendado:** Este plano, no passo 8, e a #951 fecha junto. O código não tem uma central de erros hoje, então esperar pararia os passos 8 e 10. Não verificado: o estado da #951 no GitHub.
-
-- Alternativas: terminar a #951 antes e ligá-la à central; manter as duas abertas e separar a tela do item dos registros
+**Escolhido:** Decisão aprovada por Eduardo. O passo 8 implementa os registros. Manter a #951 aberta até validar todos os critérios de aceite de ponta a ponta, incluindo os passos 10 e 13. Confirmar a causa e a próxima ação no item e no painel, o conselho do Oráculo quando disponível, a orientação determinística quando indisponível, a nova tentativa e a resolução sem duplicar avisos.
 
 **D2. Quando a verificação de cobertura começa a bloquear mudanças?**
 
-**Recomendado:** No passo 21, com zero lacunas. Até lá ela só relata, e cada passo de auditoria usa `--module` para provar os próprios módulos. A spec não permite lista de exceções, então bloquear antes pararia todos os outros trabalhos.
-
-- Alternativas: bloquear cada módulo quando a auditoria dele terminar; bloquear desde o passo 7 e parar os outros merges até o fim da auditoria
+**Escolhido:** Decisão aprovada por Eduardo (opção 2). O passo 7 emite o relatório global e instala a verificação em scripts/check.js e no CI. Cada módulo passa a bloquear regressões assim que concluir a auditoria. Os demais continuam no relatório. Provar com uma falha injetada que o mesmo caso é relatado antes da auditoria e bloqueado depois. No passo 21, exigir cobertura integral, sem exceções.
 
 **D3. Como a auditoria é dividida em issues?**
 
-**Recomendado:** Sete issues, uma por grupo dos passos 14 a 20. O relatório do passo 7 é lido primeiro, e um grupo grande demais para uma revisão é dividido por módulo antes de abrir a issue.
-
-- Alternativas: 43 issues, uma por módulo; uma única issue para toda a auditoria
+**Escolhido:** Decisão aprovada por Eduardo (opção 1). Começar com sete grupos de auditoria, um por passo de 14 a 20, incluindo o novo módulo de eventos no grupo correspondente. Usar o relatório do passo 7 antes de abrir as issues de auditoria. Criar uma issue por grupo que caiba em uma revisão e dividir os grupos maiores por módulo. Cada módulo auditado passa a bloquear regressões conforme D2.
 
 **D4. Como um servidor recebe seu identificador de instância?**
 
-**Recomendado:** Por uma variável nova, `CRAFTORIO_INSTANCE_ID`, como outras configurações do servidor. O app desktop cria o próprio na sua pasta de dados. Sem identificador, só a saída de erro já limpa é usada, como a D6 da spec escolheu.
-
-- Alternativas: uma opção de linha de comando; um identificador que o servidor cria em `~/.craftorio/` no primeiro início
+**Escolhido:** Decisão aprovada por Eduardo (opção 3). Gerar um identificador estável no primeiro início e persistir na pasta de dados própria de cada instância. No servidor, permitir que `CRAFTORIO_INSTANCE_ID` defina explicitamente a identidade. O supervisor e seu processo filho usam a mesma identidade. Duas instâncias no mesmo computador precisam de identidades distintas. Verificar reinício, inicialização simultânea, configuração manual e colisão. Se não for possível determinar uma identidade segura e exclusiva, usar somente a saída de erro sanitizada antes do workspace, conforme D6, sem misturar registros.
 
 ## Prova
 

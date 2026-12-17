@@ -1,9 +1,10 @@
 ---
 item: 2026-12-16-central-de-eventos
 stage: plan
-status: draft
+status: accepted
 date: 2026-12-16
 translation: plan.pt-BR.md
+approver: Eduardo Galbiati
 ---
 
 # Plan: Central de eventos e supervisão do Oráculo em modo Shadow

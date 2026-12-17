@@ -1073,6 +1073,7 @@ button.lk:hover{border-color:var(--acc)}
 html,body{overflow-x:clip}
 </style>
 
+<link rel="stylesheet" href="assets/yard.css">
 </head>
 <body>
 
@@ -1100,6 +1101,8 @@ html,body{overflow-x:clip}
 
 <!-- ============ OVERVIEW ============ -->
 <div class="view" id="v-overview"><div class="wrap">
+<button type="button" id="yard-return" hidden></button>
+<section class="yard-view" id="yard-now" hidden></section>
   <div class="head">
     <div>
       <p class="eyebrow" id="f-eyebrow"></p>
@@ -1235,6 +1238,7 @@ html,body{overflow-x:clip}
 
 <!-- ============ ROADMAP ============ -->
 <div class="view" id="v-roadmap"><div class="wrap">
+<section class="yard-view" id="yard-plan" hidden></section>
   <div class="head"><div>
     <p class="eyebrow"><b>Roadmap</b> · o que a fábrica vai executar, em ordem</p>
     <h1>Três runs por vez.<br>Nada fura a fila.</h1>
@@ -1333,6 +1337,7 @@ html,body{overflow-x:clip}
 </main>
 <footer><div class="wrap"><span>Craftorio · construído em público</span><span id="lastrel-f">Última release 1.9.0 · 6 dez</span><span>Esta página lê os documentos direto do repositório craftorio-docs</span></div></footer>
 
+<script src="assets/yard.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1740,7 +1745,7 @@ var LANG=(function(){var m=/[?&]lang=(pt|en)\b/.exec(location.search);if(m)retur
 function T_(s){return LANG==='en'&&Object.prototype.hasOwnProperty.call(TR,s)?TR[s]:s;}
 function F_(s){var a=arguments;return T_(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1];});}
 /* static text: every text node outside the JS-rendered areas is looked up in the table */
-var I18N_SKIP='#tmenu,.tpop,#r-run,#r-queue,#r-design,#r-paused,#r-chain,#r-slots,#r-ready,#r-eta,#f-uptime,#f-eyebrow,#f-h1,#f-status,#f-note,#f-kpis b,#f-slots,#f-now,#f-packages,#f-today,#item-root,script,style,canvas,.langsw,[data-n]';
+var I18N_SKIP='.yard-view,#tmenu,.tpop,#r-run,#r-queue,#r-design,#r-paused,#r-chain,#r-slots,#r-ready,#r-eta,#f-uptime,#f-eyebrow,#f-h1,#f-status,#f-note,#f-kpis b,#f-slots,#f-now,#f-packages,#f-today,#item-root,script,style,canvas,.langsw,[data-n]';
 function applyStatic(){
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
   while((n=w.nextNode())){
@@ -1914,6 +1919,7 @@ function syncRows(box,items,cls,empty,inst){
   box._init=true;
 }
 function renderRoadmap(inst){
+  if(window.Yard && Yard.render(FACTORY,LANG,true))return;
   var F=FACTORY,s=stats(F),R=(relRunning(F)&&!isOff(F))?F.release:null,Y=F.yard,i,items;if(!$('r-run'))return;
   /* top cards */
   setHTML($('r-slots'),(R&&!R.ok)?'1':F_('{0} de {1}',s.occ,s.n),inst);
@@ -1957,6 +1963,7 @@ function lastAct(F){var t=F.lastActivityTs;if(!t)return F.lastActivity||F.update
   if(d.toDateString()===y.toDateString())return hm+(LANG==='en'?' yesterday':' de ontem');
   return hm+(LANG==='en'?' on ':' de ')+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);}
 function renderPage(inst){
+  if(window.Yard)Yard.render(FACTORY,LANG,false);
   var F=FACTORY,s=stats(F),h,note='',cInst=!!inst&&isOff(F),dp=dateParts(F);
   setHTML($('f-eyebrow'),'<b>'+T_('Visão geral')+'</b> · '+esc(dp.wd+(dp.dm?', '+dp.dm:''))+' · '+F_('atualizado às {0}',esc(F.updated)),inst);
   if(isOff(F)){h=T_('A fábrica está<br>desligada.');note=F_('Nada está rodando. No pátio esperam {0} issues prontas, {1} aguardando design e {2} ideias. Os números abaixo são da última atividade, às {3}.',s.ready,F.yard.design.length,F.yard.ideas,esc(lastAct(F)));}
@@ -3060,7 +3067,7 @@ function draw(){
   if(OFF)notice(mid[0],mid[1],T_('Fábrica desligada'),T_('última atividade às ')+lastAct(F),'#5a6276');
   snapDraw();
 }
-function tick(){if(!running)return;draw();if(still()&&!SNAP&&!MORPH){running=false;return;}raf=requestAnimationFrame(tick);}
+function tick(){if(!running)return;if(document.body.classList.contains('yard-on')){running=false;return;}draw();if(still()&&!SNAP&&!MORPH){running=false;return;}raf=requestAnimationFrame(tick);}
 function kick(){if(!running&&current==='overview'){running=true;tick();}}
 /* no change of the map's look is a cut (owner 2026-12-09): the last frame is kept and fades out over the new one */
 var SNAP=null,MORPH=null,MERGE_MS=750,XFADE_MS=420;
@@ -3093,6 +3100,7 @@ function mapUpdate(old,nf){
   if(still())draw();}
 /* watchdog: keeps the map advancing where rAF is throttled (background tab, headless capture) */
 setInterval(function(){if(running&&performance.now()-lastDraw>150)draw();},160);
+window.addEventListener('yard-classic',start);
 function start(){
   palette();
   cancelAnimationFrame(raf);running=false;
@@ -3137,9 +3145,12 @@ function normalize(j){
    API (no cache, 60 reads an hour without a login, so at most one every 2 minutes); any failure keeps the CDN's copy */
 var API_URL='https://api.github.com/repos/eduardogalbiati/craftorio-docs/contents/factory.json?ref=live',lastApi=0;
 function fresher(j){
+  if(localYard)return j;
   if(document.hidden||NOWMS()-Date.parse(j.updatedAt)<120000||NOWMS()-lastApi<120000)return j;lastApi=NOWMS();
   return fetch(API_URL,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(k){return Date.parse(k.updatedAt)>Date.parse(j.updatedAt)?k:j;}).catch(function(){return j;});
 }
+var localYard=document.querySelector('meta[name=local-yard]');
+if(localYard){LIVE_URL='/factory.json';LIVE_EVERY=15000;}
 function poll(){
   if(PREVIEW||!window.fetch)return;
   fetch(LIVE_URL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(fresher).then(function(j){

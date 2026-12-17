@@ -1,0 +1,124 @@
+#belt[hidden],.belt-mode #floor>canvas,.belt-mode #floor+.legend,.belt-mode #f-tmico{display:none!important}
+.belt-mode #v-overview #floor{height:auto!important;padding:0!important;animation:none;box-shadow:none;background:none;transition:none}
+.belt-mode.rp-on #v-overview #floor{padding:54px 0 62px!important}
+#belt,#belt-dialog{font:550 14px/1.5 var(--sans);background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:16px;overflow:hidden;position:relative}
+#belt .belt-row,#belt-dialog header{display:flex;gap:12px;align-items:center;padding:12px 16px;justify-content:space-between}
+#belt-focus{font-weight:750;font-size:clamp(15px,1.45vw,21px);margin-right:auto;overflow-wrap:anywhere}
+#belt button,#belt select,#belt-dialog button,#belt-old{font:650 13px var(--sans);color:var(--acc);border:1px solid var(--line2);border-radius:9px;background:var(--panel);padding:9px 12px;cursor:pointer;white-space:nowrap}
+#belt button:hover,#belt-dialog button:hover,#belt-old:hover{background:var(--panel2);border-color:var(--acc)}
+#belt-old{margin-right:auto;text-decoration:none}
+#belt .belt-head{padding-right:135px;flex-wrap:wrap}
+.rp-on #belt .belt-head{padding-right:16px}
+#belt-pick{max-width:100%}
+#belt .belt-stock{background:var(--panel2)}
+#belt-stock,#belt-out{display:flex;flex:1;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:thin;white-space:nowrap;min-width:0;color:var(--soft);font-size:13px}
+#belt-stock button:before{content:'◆';color:#6397fa;margin-right:6px}
+#belt-view{position:relative;aspect-ratio:3.06;overflow:hidden;background:#c4d1df}
+#belt-view.unavailable{display:grid;place-items:center;aspect-ratio:auto;padding:30px;color:#132b4a}
+#belt-view canvas{position:absolute;inset:0;width:100%;height:100%}
+#belt-view .pin{position:absolute;transform:translate(-50%,-50%);background:#162c45;color:white;font-weight:700;border-radius:7px;padding:6px 9px;white-space:nowrap;font-size:clamp(11px,1vw,16px);pointer-events:none}
+#belt-view .pin.on{background:#126659}
+#belt-view .pin.on:before{content:'● ';color:#71ffcf}
+#belt .belt-receipts{background:color-mix(in srgb,var(--ok) 10%,var(--panel))}
+#belt-out{flex-direction:row-reverse}
+#belt-out span{color:var(--ink);padding:7px 10px;background:var(--panel);border-radius:7px}
+#belt #belt-history{color:var(--ok)}
+#belt .belt-info{font-size:12px;color:var(--soft);flex-wrap:wrap}
+.belt-flight{position:absolute;top:0;left:0;width:28px;pointer-events:none;z-index:2}
+#belt-dialog{position:fixed;margin:auto;width:min(560px,94vw);padding:0}
+#belt-dialog::backdrop{background:#08172b99}
+#belt-list{overflow:auto;max-height:65vh}
+#belt-list>div{display:grid;gap:5px;padding:14px 18px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#belt-list small{color:var(--soft)}
+@media(max-width:1023px){
+ .belt-mode.rp-on #v-overview #floor{padding:54px 64px 0 0!important}
+}
+@media(max-width:720px){
+ #belt{border:0;border-radius:0}
+ #belt-view{aspect-ratio:auto;height:clamp(470px,136vw,690px)}
+ #belt-view .pin{padding:4px 5px;font-size:clamp(9px,2.6vw,11px)}
+ #belt .belt-row{padding:9px 10px;gap:7px;font-size:12px}
+ #belt .belt-head{padding-top:50px}
+ .rp-on #belt .belt-head{padding:10px}
+ #belt button,#belt select,#belt-old{font-size:12px;padding:8px}
+ #belt-focus{width:100%}
+ #belt .belt-stock>b{display:none}
+ #belt .belt-info{display:grid}
+}
+.belt-mode #floor .btog{right:14px;top:15px}
+#belt .belt-head{min-height:66px}
+#belt .belt-stock{min-height:72px}
+#belt .belt-receipts{min-height:62px}
+#belt-pick{min-width:90px}
+@media(max-width:720px){
+ #belt .belt-head{padding-top:10px;min-height:98px;align-content:center}
+ #belt .belt-head #belt-focus{padding-right:55px;min-height:25px}
+ .rp-on #belt .belt-head{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:74px}
+ .rp-on #belt .belt-head #belt-focus{padding:0}
+ #belt .belt-stock{min-height:62px}
+ #belt .belt-info{min-height:78px}
+ .belt-mode #floor .btog{top:7px;right:9px}
+ .belt-mode #floor .btog span{display:none}
+}
+#belt-sim{border:1px solid var(--line2);background:var(--panel);color:var(--acc);font:650 13px var(--sans);border-radius:9px;padding:8px 12px;cursor:pointer}
+#belt-sim[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.belt-demo #floor .btog{display:none}
+#belt-examples{background:color-mix(in srgb,var(--acc) 9%,var(--panel))}
+#belt-examples .belt-row{justify-content:flex-start;flex-wrap:wrap;padding-bottom:6px}
+#belt-note{padding:4px 16px 14px;color:var(--soft)}
+#belt-view .belt-hit{position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;padding:0;cursor:help;border-radius:5px;touch-action:manipulation}
+#belt-view .belt-hit:is(:hover,:focus-visible,[aria-describedby]){outline:2px solid #1045a4;box-shadow:0 0 0 3px white}
+#belt-tip{position:absolute;width:min(304px,95%);padding:12px 14px;background:var(--panel);border:1px solid var(--line2);box-shadow:0 6px 22px #12244538;border-radius:12px;z-index:4;font-size:13px;pointer-events:none;overflow-wrap:anywhere}
+#belt-tip strong,#belt-tip small{display:block;color:var(--acc)}
+#belt-tip small{font-size:12px;margin-top:4px;color:var(--soft)}
+#belt-stock button[data-state]:before{content:attr(data-state);color:var(--ink)}
+@media(max-width:480px){#belt-sim,#belt-old{font-size:11px;padding:8px 6px}#v-overview .yard-mode{gap:4px}}
+#belt #belt-view button.belt-hit:hover{background:transparent}
+#belt-view .belt-hit[hidden]{display:none}
+#belt.multi-panel :is(.belt-stock,.belt-receipts,.belt-info){display:none}
+#belt.multi-panel .belt-head{padding-right:16px}
+#belt-view.multi{aspect-ratio:1.83}
+#belt-view.multi .pin{font-size:clamp(10px,.88vw,13px);padding:4px 7px}
+#belt-view.multi .pin[hidden]{display:none}
+.belt-legend:not([hidden]){display:flex;justify-content:center;gap:12px;padding:12px;background:var(--panel2)}
+.belt-lane{display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--panel);border-radius:9px;font-weight:650;font-size:13px}
+.belt-lane span:first-child{color:var(--acc);font-weight:800}
+.belt-lane span:last-child{color:var(--ok)}
+#belt-view.multi{aspect-ratio:1.98}
+#belt-view.multi .pin{font-size:clamp(9px,.82vw,12px);padding:3px 5px}
+#belt button.belt-ready:not([hidden]){position:absolute;z-index:1;background:#162c45;color:white;display:grid;gap:5px;padding:11px;border:none;border-radius:12px;box-shadow:0 4px 9px #152d4933;font-size:clamp(11px,1vw,14px)}
+#belt .belt-roadmap button{position:absolute;z-index:2;transform:translate(-50%,-50%);font-size:clamp(10px,.92vw,13px);padding:4px 6px;background:#183352;color:white;border:0;border-radius:5px}
+#belt .belt-roadmap button:first-child{background:#18536b;padding:6px 9px}
+#belt .belt-roadmap button:hover{background:#235ac8}
+#belt .belt-roadmap button:focus-visible{outline:3px solid #f38421;outline-offset:2px}
+.belt-legend:empty{display:none}
+#belt button.belt-ready:not([hidden]){transform:translate(-50%,0);background:#103f44;gap:2px;text-align:center;padding:8px 12px}
+#belt button.belt-ready b{color:#75f5ce;font-size:1.25em}
+#belt button.belt-ready span{color:#c9e5eb;font-size:11px}
+#belt button.belt-ready:hover{background:#125755}
+@media(min-width:721px) and (max-width:960px){
+ #belt button.belt-ready:not([hidden]){padding:5px}
+ #belt-view.multi .pin{font-size:8px;padding:2px}
+}
+@media(max-width:720px){
+ #belt-view.multi{aspect-ratio:auto;width:100%;height:clamp(595px,182vw,1160px)}
+ #belt button.belt-ready:not([hidden]){display:flex;align-items:center;gap:9px;left:50%!important;top:auto!important;bottom:9px}
+ .belt-legend:not([hidden]){gap:6px;padding:8px}
+ .belt-lane{flex:1;flex-direction:column;gap:3px;justify-content:center;font-size:11px;padding:6px 2px;text-align:center}
+}
+[data-tema="escuro"] #belt-view{background:#1c2739;color:#e7eef9}
+[data-tema="escuro"] #belt-view .pin:not(.on),[data-tema="escuro"] #belt .belt-roadmap button:not(:first-child){background:#101a2c;box-shadow:0 0 0 1px #475e7c}
+[data-tema="escuro"] #belt button.belt-ready{box-shadow:0 0 0 1px #387a79}
+#belt .belt-legend{flex-wrap:wrap}
+#belt .belt-lane{min-width:0;overflow-wrap:anywhere}
+@media(min-width:721px) and (max-width:1020px){
+ #belt .belt-roadmap button:not(:first-child){font-size:9px;padding:4px 2px}
+}
+
+#belt .belt-roadmap button.belt-extra:not([hidden]){
+ left:1%;transform:translateY(-50%);background:#2458bf;color:white;border-radius:15px;
+ padding:5px 9px;min-width:36px;font-size:12px;font-variant-numeric:tabular-nums;
+ box-shadow:0 0 0 1px #adcaff
+}
+#belt .belt-roadmap button.belt-extra:not([hidden]):hover{background:#143d94}
+@media(max-width:720px){#belt .belt-roadmap button.belt-extra:not([hidden]){left:5%}}

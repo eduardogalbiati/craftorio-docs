@@ -1076,6 +1076,7 @@ html,body{overflow-x:clip}
 
 <link rel="stylesheet" href="assets/yard.css">
 <link rel="stylesheet" href="assets/n2.css">
+<link rel="stylesheet" href="assets/belt/style.css">
 <link rel="icon" type="image/svg+xml" href="assets/n2/simbolo-claro.svg">
 </head>
 <body>
@@ -1132,7 +1133,7 @@ html,body{overflow-x:clip}
   </div>
   <!-- test menu: hidden; typing "ai" or the faint icon beside the board button shows it (owner 2026-12-09) -->
   <div class="tmenu" id="tmenu"></div>
-  <div class="yard-mode"><button type="button" id="yard-return" hidden></button><div class="fmode" id="f-mode" role="radiogroup" hidden>
+  <div class="yard-mode"><a id="belt-old" href="?map=classic#overview">Mapa anterior</a><button type="button" id="yard-return" hidden></button><button type="button" id="belt-sim" hidden aria-pressed="false">Simular</button><div class="fmode" id="f-mode" role="radiogroup" hidden>
       <button type="button" role="radio" aria-checked="true" data-m="live" class="on"><i class="lv"></i><span id="f-ml"></span></button>
       <button type="button" role="radio" aria-checked="false" data-m="rec"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.6"/><path d="M10.5 7.2l4-2.3v6.2l-4-2.3z"/></svg><span class="l" id="f-mr"></span><span class="s" id="f-mrs"></span></button>
     </div><small id="rec-status" role="status"></small></div>
@@ -1151,6 +1152,15 @@ html,body{overflow-x:clip}
       <button type="button" id="f-pp" data-s="play"><svg class="i-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg><svg class="i-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3.5" width="2.8" height="9" rx="1" fill="currentColor"/><rect x="9.2" y="3.5" width="2.8" height="9" rx="1" fill="currentColor"/></svg><svg class="i-again" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M3 2.5v2.8h2.8"/></svg></button>
       <b id="f-pc"></b><span class="sp" id="f-psp"></span><span id="f-pl"></span>
     </div>
+    <section id="belt" hidden>
+      <div id="belt-examples" hidden><div class="belt-row"><strong id="belt-demo-label"></strong><select id="belt-scenario" aria-labelledby="belt-demo-label"></select></div><div id="belt-note"></div></div>
+      <div class="belt-row belt-head"><strong id="belt-focus"></strong><select id="belt-pick" hidden></select><button id="belt-motion"></button></div>
+      <div class="belt-row belt-stock"><b>Backlog</b><div id="belt-stock"></div><button id="belt-more"></button></div>
+      <div id="belt-view"></div>
+      <div class="belt-row belt-receipts"><button id="belt-history"></button><div id="belt-out"></div></div>
+      <div class="belt-row belt-info"><b id="belt-totals"></b><span id="belt-key"></span></div>
+      <dialog id="belt-dialog" aria-labelledby="belt-title"><header><strong id="belt-title"></strong><button id="belt-close"></button></header><div id="belt-list"></div></dialog>
+    </section>
     <div class="timeline"><canvas class="fcam" id="f-cam" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></canvas></div>
     <button type="button" class="tmico" id="f-tmico" tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h12M3 9h12M3 13h12"/><circle cx="6.5" cy="5" r="1.8" fill="#141821"/><circle cx="11.5" cy="9" r="1.8" fill="#141821"/><circle cx="8" cy="13" r="1.8" fill="#141821"/></svg></button>
   </div>
@@ -1364,6 +1374,11 @@ html,body{overflow-x:clip}
 
 <script src="assets/hero.js"></script>
 <script src="assets/yard.js"></script>
+<script src="assets/belt/data.js"></script>
+<script src="assets/belt/examples.js"></script>
+<script src="assets/belt/panel.js"></script>
+<script defer src="assets/belt/three.min.js"></script>
+<script defer src="assets/belt/scene.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1786,7 +1801,7 @@ var LANG=(function(){var m=/[?&]lang=(pt|en)\b/.exec(location.search);if(m)retur
 function T_(s){return LANG==='en'&&Object.prototype.hasOwnProperty.call(TR,s)?TR[s]:s;}
 function F_(s){var a=arguments;return T_(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1];});}
 /* static text: every text node outside the JS-rendered areas is looked up in the table */
-var I18N_SKIP='#map-lanes,.yard-view,#tmenu,.tpop,#r-run,#r-queue,#r-design,#r-paused,#r-chain,#r-slots,#r-ready,#r-eta,#f-uptime,#f-eyebrow,#f-h1,#f-status,#f-note,#f-kpis b,#f-slots,#f-now,#f-packages,#f-today,#item-root,script,style,canvas,.langsw,[data-n]';
+var I18N_SKIP='#belt-sim,#belt,#belt-old,#map-lanes,.yard-view,#tmenu,.tpop,#r-run,#r-queue,#r-design,#r-paused,#r-chain,#r-slots,#r-ready,#r-eta,#f-uptime,#f-eyebrow,#f-h1,#f-status,#f-note,#f-kpis b,#f-slots,#f-now,#f-packages,#f-today,#item-root,script,style,canvas,.langsw,[data-n]';
 function applyStatic(){
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
   while((n=w.nextNode())){
@@ -2005,8 +2020,18 @@ function lastAct(F){var t=F.lastActivityTs;if(!t)return F.lastActivity||F.update
   if(d.toDateString()===n.toDateString())return hm;
   if(d.toDateString()===y.toDateString())return hm+(LANG==='en'?' yesterday':' de ontem');
   return hm+(LANG==='en'?' on ':' de ')+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);}
+var belt=window.mountBelt&&new URLSearchParams(location.search).get('map')!=='classic'?mountBelt():null;
+html.classList.toggle('belt-mode',!!belt);
+$('belt').hidden=!belt;
+if(!belt)$('belt-old').href='./#overview';
 function renderPage(inst){
-  if(window.Yard)Yard.render(FACTORY,LANG,false,!!RPL);
+  $('belt-old').textContent=belt?(LANG==='pt'?'Mapa anterior':'Previous map'):(LANG==='pt'?'Esteira':'Conveyor');
+  if(belt){
+    belt.render(FACTORY,RPL,LANG,!!(lastRaw||RPL||PREVIEW),RPL&&RPL.seeking);
+    N=FACTORY.slots.length;
+    if(wrap.classList.contains('board-on'))board(planOf(FACTORY));
+    if(btog._l!==LANG){btog._l=LANG;boardOpen(wrap.classList.contains('board-on'));recLabels();}
+  }else if(window.Yard)Yard.render(FACTORY,LANG,false,!!RPL);
   var F=FACTORY,s=stats(F),h,note='',cInst=!!inst&&isOff(F),dp=dateParts(F);
   setHTML($('f-eyebrow'),'<b>'+T_('Visão geral')+'</b> · '+esc(dp.wd+(dp.dm?', '+dp.dm:''))+' · '+F_('atualizado às {0}',esc(F.updated)),inst);
   if(isOff(F)){h=T_('A fábrica está<br>desligada.');note=F_('Nada está rodando. No pátio esperam {0} issues prontas, {1} aguardando design e {2} ideias. Os números abaixo são da última atividade, às {3}.',s.ready,F.yard.design.length,F.yard.ideas,esc(lastAct(F)));}
@@ -2449,7 +2474,7 @@ function palette(){
   LC=MF.slots.map(function(x,i){return OFF?'#59607a':laneC(i);});if(MF.rel&&!OFF)LC=[RELC];
   N=MF.slots.length;NL=MF.rel?1:FACTORY.lanes?FACTORY.lanes.machine:Math.max(1,MF.slots.filter(function(x){return !(x&&x.pr);}).length);   /* NL: this machine's lanes, in the middle */
 }
-window.addEventListener('factory-theme',function(){if(D&&current==='overview'){palette();draw();camDraw();}});
+window.addEventListener('factory-theme',function(){if(current==='overview'){palette();if(D)draw();camDraw();}});
 function still(){return reduce||OFF;}
 /* while a replay plays, "now" for the map is the replayed time and every animation runs about 3 times faster (owner 2026-12-09) */
 var RPL=null,TSCALE=1;function NOWMS(){return RPL?RPL.T:Date.now();}
@@ -2703,12 +2728,14 @@ function board(PL){
 }
 /* the board drops over the map: the button in the corner opens it, then reads "Fechar quadro de partidas" */
 var btog=$('f-btog');
-function boardOpen(on){if(!btog)return;wrap.classList.toggle('board-on',on);btog.setAttribute('aria-expanded',on?'true':'false');
+function boardOpen(on){if(!btog)return;
+  if(belt&&on){boardKey='';board(planOf(FACTORY));}
+  wrap.classList.toggle('board-on',on);btog.setAttribute('aria-expanded',on?'true':'false');
   var lab=T_(on?'Fechar quadro de partidas':'Abrir quadro de partidas');btog.querySelector('span').textContent=on?T_('Fechar'):T_('Partidas');btog.setAttribute('aria-label',lab);btog.title=on?'':T_('Quadro de partidas');}
 if(btog){btog.addEventListener('click',function(){boardOpen(!wrap.classList.contains('board-on'));});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&wrap.classList.contains('board-on')){boardOpen(false);btog.focus();}});}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#f-board .rule button');if(!b)return;
-  PLAN_RULE=b.dataset.r;syncPlan(false);board(D.plInfo||planOf(FACTORY));if(still())draw();});
+  PLAN_RULE=b.dataset.r;syncPlan(false);board(D&&D.plInfo||planOf(FACTORY));if(!belt&&still())draw();});
 /* ---- the issue popover (owner 2026-12-09): hovering a train previews it; a click or a tap on a train, on its number
    or on its label pins it, so its link can be used. It closes with a click elsewhere, Escape or a scroll. ---- */
 var tpop=document.createElement('div'),tpPin=null;tpop.className='tpop';document.body.appendChild(tpop);
@@ -3176,6 +3203,7 @@ function morphEnd(){var b=MORPH&&MORPH.base;MORPH=null;if(b&&FACTORY!==b)mapUpda
 function swapLook(){snap();rebuild();draw();kick();}
 /* the map's part of a new state: retarget the display model, or change its shape without a cut */
 function mapUpdate(old,nf){
+  if(belt){palette();return;}
   if(!D){start();return;}
   if(MORPH)return;
   var mo=mapModel(old),mn=mapModel(nf);
@@ -3186,10 +3214,11 @@ function mapUpdate(old,nf){
 /* watchdog: keeps the map advancing where rAF is throttled (background tab, headless capture) */
 setInterval(function(){if(running&&performance.now()-lastDraw>150)draw();},160);
 window.addEventListener('yard-layout',function(){
-  if(current==='overview'&&!RPL){Yard.render(FACTORY,LANG,false);start();}
+  if(!belt&&current==='overview'&&!RPL){Yard.render(FACTORY,LANG,false);start();}
 });
 window.addEventListener('yard-classic',start);
 function start(){
+  if(belt){vert=innerWidth<1024;camLayout();return;}
   if(MORPH){clearTimeout(MORPH.t);MORPH=null;LMs=tw(1);}
   SNAP=null;
   palette();
@@ -3200,8 +3229,8 @@ function start(){
   running=true;tick();
 }
 function stop(){running=false;cancelAnimationFrame(raf);}
-var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(current==='overview'&&layout()){draw();camLayout();}},60);});
-document.addEventListener('visibilitychange',function(){if(document.hidden){running=false;cancelAnimationFrame(raf);}else if(current==='overview'&&!still()&&!running){running=true;tick();}});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(belt){vert=innerWidth<1024;camLayout();return;}if(current==='overview'&&layout()){draw();camLayout();}},60);});
+document.addEventListener('visibilitychange',function(){if(document.hidden){running=false;cancelAnimationFrame(raf);}else if(!belt&&current==='overview'&&!still()&&!running){running=true;tick();}});
 
 /* ================= live state: apply a new FACTORY without re-rendering ================= */
 function applyState(nf,instant){
@@ -3272,6 +3301,7 @@ function recLabels(){if(!fmode)return;
   /* the speed: the recorded time over the 60 seconds it plays in (48 hours: 2.880 times) */
   if(RPL){var h=recHours();$('f-pl').textContent=(h>=47?T_('gravação das últimas 48 horas'):F_('gravação das últimas {0} horas',h))+' '+F_('em {0} s',RPL_MS/1000);
     $('f-psp').textContent=fmt((RPL.t1-RPL.t0)/RPL_MS)+'×';$('f-psp').title=T_('velocidade da reprodução');}
+  if(belt)belt.sync();
   placeTm();}
 /* the hidden test icon stays just left of the switch */
 function placeTm(){if(!tmi||!fmode||fmode.closest('.yard-mode'))return;if(fmode.hidden){tmi.style.right='';return;}tmi.style.right=(parseFloat(getComputedStyle(fmode).right)+fmode.offsetWidth+6)+'px';}
@@ -3283,6 +3313,7 @@ function recClock(t){var d=new Date(t),loc=LANG==='pt'?'pt-BR':'en-US',wd='';try
   return wd+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
 function modeUI(){var rec=!!RPL;fmode.querySelectorAll('button').forEach(function(b){var on=(b.dataset.m==='rec')===rec;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');});
   document.documentElement.classList.toggle('rp-on',rec);
+  if(belt){recLabels();camLayout();return;}
   if(vert){/* the phone's map makes room for the vertical timeline: the same map, laid out again under a cross-fade */
     if(D){snap();layout();kick();draw();}}
   else{var TOP=floorTop(),BOT=floorBot();wrap.style.paddingTop=TOP+'px';wrap.style.paddingBottom=BOT+'px';wrap.style.height=((H+2*PY)*wrap.clientWidth/W+TOP+BOT)+'px';}
@@ -3300,7 +3331,7 @@ function recEnter(){
     var intro=$('f-h1').parentElement;
     intro.style.minHeight=intro.getBoundingClientRect().height+'px';
     RPL={fr:fr,i:-1,st:{},t0:t0,t1:t1,T:t0,pos:0,play:false,s0:0,p0:0,live:FACTORY,prev:PREVIEW,uptime:FACTORY.uptime};
-    if(window.Yard){Yard.render(FACTORY,LANG,false,true);start();}
+    if(!belt&&window.Yard){Yard.render(FACTORY,LANG,false,true);start();}
     PREVIEW=true;TSCALE=0.35;fpp.setAttribute('data-s','play');camBuild();modeUI();recAt(0);RPL.timer=setInterval(recTick,60);recPlay();
     recRequest=null;
   }).catch(function(err){
@@ -3322,15 +3353,15 @@ function recTick(){var R=RPL;if(!R||!R.play)return;var pos=R.p0+(performance.now
 function recPlay(){var R=RPL;if(!R)return;
   if(R.play){R.play=false;fpp.setAttribute('data-s','play');recLabels();return;}
   if(R.pos>=1)recAt(0);R.play=true;R.s0=performance.now();R.p0=R.pos;fpp.setAttribute('data-s','pause');recLabels();}
-function recSeek(pos){var R=RPL;if(!R)return;recAt(pos);if(R.play){R.s0=performance.now();R.p0=R.pos;}else fpp.setAttribute('data-s',R.pos>=1?'again':'play');recLabels();}
+function recSeek(pos){var R=RPL;if(!R)return;R.seeking=true;recAt(pos);R.seeking=false;if(R.play){R.s0=performance.now();R.p0=R.pos;}else fpp.setAttribute('data-s',R.pos>=1?'again':'play');recLabels();}
 /* ---- the camera timeline ----
    built once from the frames: per state, how many slots run, a gate, a release; and the moments an issue was delivered */
-function camBuild(){var R=RPL,st={},segs=[],dl=[],seen={},first=true;
+function camBuild(){var R=RPL,st={},segs=[];
   R.fr.forEach(function(f){for(var k in f.d)st[k]=f.d[k];
     var sl=(st.slots||[]).filter(Boolean),rel=!!(st.release&&!st.release.ok),off=st.status==='off'||st.status==='idle';
     segs.push({t:f.t,n:off?0:sl.length,g:!off&&(st.status==='gate'||sl.some(function(x){return x.gate;})||(rel&&st.release.gate)),r:rel});
-    ((st.delivered&&st.delivered.list)||[]).forEach(function(d){var n=d&&d.n||d;if(!seen[n]){seen[n]=1;if(!first)dl.push(f.t);}});first=false;});
-  R.segs=segs;R.dl=dl;}
+  });
+  R.events=BeltData.history(R.fr,R.t0);R.segs=segs;R.dl=R.events.map(function(e){return e.t;});}
 /* the time axis of the timeline: [start, end] in its own pixels */
 function camAxis(w,h,v){return v?[12,h-12]:[16,w-16];}
 function camLayout(){if(!fcam)return;fcam.classList.toggle('v',vert);if(!RPL)return;
@@ -3371,10 +3402,16 @@ function recExit(){
   if(!RPL)return;var R=RPL;clearInterval(R.timer);RPL=null;TSCALE=1;PREVIEW=R.prev;
   fcam.style.cssText='';fcam.width=0;fcam.height=0;modeUI();
   $('f-h1').parentElement.style.minHeight='';
-  applyState(R.live,true);if(!PREVIEW){lastRaw=null;poll();}
+  applyState(R.live,true);if(!PREVIEW)poll();
+}
+if(belt){
+  $('belt-sim').hidden=false;
+  $('belt-sim').onclick=function(){
+    boardOpen(false);recExit();belt.toggleExample();
+  };
 }
 if(fmode){
-  fmode.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.m==='rec')recEnter();else recExit();});
+  fmode.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(belt)belt.exitExample();if(b.dataset.m==='rec')recEnter();else recExit();});
   fpp.addEventListener('click',recPlay);
   var seekAt=function(e){var r=fcam.getBoundingClientRect(),v=fcam.classList.contains('v'),A=camAxis(r.width,r.height,v);recSeek(((v?e.clientY-r.top:e.clientX-r.left)-A[0])/(A[1]-A[0]));};
   fcam.addEventListener('pointerdown',function(e){if(!RPL)return;seekAt(e);fcam.setPointerCapture(e.pointerId);fcam._drag=true;});
@@ -3583,6 +3620,7 @@ var current='overview', VIEWS=['overview','initiatives','roadmap','history','how
 var shut=$('shut'), shutB=shut.querySelector('b');
 function activate(v){
   if(v!=='overview'&&(RPL||recRequest))recExit();   /* the recording belongs to the map: leaving the overview goes back to the live data */
+  if(v!=='overview'&&belt)belt.exitExample();
   current=v;
   html.classList.remove('settled');
   document.querySelectorAll('.view').forEach(function(e){e.classList.toggle('on',e.id==='v-'+v);});

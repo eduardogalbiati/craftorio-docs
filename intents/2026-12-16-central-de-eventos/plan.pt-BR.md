@@ -332,7 +332,7 @@ Cada requisito tem um teste que roda sem rede e sem modelo. Os comandos são `np
 | 4. Roteador, políticas e `events:list` | não iniciado |  |  |  |
 | 5. Canais, HTTP e avisos | não iniciado |  |  |  |
 | 6. Processos e trabalho em segundo plano | não iniciado |  |  |  |
-| 7. Verificação de cobertura em modo relatório | não iniciado |  |  |  |
+| 7. Relatório e proteção progressiva | não iniciado |  |  |  |
 | 8. Falhas e esperas do Roadmap | não iniciado |  |  |  |
 | 9. Importação de projetos | não iniciado |  |  |  |
 | 10. Conselho do Oráculo | não iniciado |  |  |  |
@@ -346,4 +346,4 @@ Cada requisito tem um teste que roda sem rede e sem modelo. Os comandos são `np
 | 18. Auditoria: análise e segurança | não iniciado |  |  |  |
 | 19. Auditoria: serviço e transporte | não iniciado |  |  |  |
 | 20. Auditoria: frentes | não iniciado |  |  |  |
-| 21. Ligar a verificação | não iniciado |  |  |  |
+| 21. Exigir cobertura integral | não iniciado |  |  |  |

@@ -332,7 +332,7 @@ Every requirement has a test that runs with no network and no model. The command
 | 4. Router, policies and `events:list` | not started |  |  |  |
 | 5. Channels, HTTP and notices | not started |  |  |  |
 | 6. Processes and background work | not started |  |  |  |
-| 7. Coverage check in report mode | not started |  |  |  |
+| 7. Report and progressive enforcement | not started |  |  |  |
 | 8. Roadmap failures and waits | not started |  |  |  |
 | 9. Project imports | not started |  |  |  |
 | 10. Oracle advice | not started |  |  |  |
@@ -346,4 +346,4 @@ Every requirement has a test that runs with no network and no model. The command
 | 18. Audit: analysis and security | not started |  |  |  |
 | 19. Audit: service and transport | not started |  |  |  |
 | 20. Audit: fronts | not started |  |  |  |
-| 21. Turn the check on | not started |  |  |  |
+| 21. Require full coverage | not started |  |  |  |

@@ -66,3 +66,16 @@
 .yd-pop{text-align:left;overflow-wrap:anywhere;white-space:normal;font-weight:400}.yd-pop .yd-state{margin-top:7px;color:#bdc7de}.yd-pop .tp-go{color:#a5c1ff}.yd-external{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #30394b;padding:6px 12px;font-size:11px;color:var(--soft)}.yd-external button:hover{text-decoration:underline}
 
 .yd-car.blocked small{max-width:min(11vw,102px);white-space:normal;overflow:visible}.yd-car.blocked[aria-pressed=true] i{border-color:#ff989e}.yd-run .yd-name{font-size:clamp(10px,2.5vw,12px)}
+
+/* Execution rail: completed path, the train and the path ahead. */
+.yd-run .yd-line{background:none}
+.yd-run .yd-line:after{content:'';position:absolute;inset:0 auto 0 50%;width:3px;transform:translateX(-50%);background:repeating-linear-gradient(var(--tc) 0 9px,transparent 9px 17px);opacity:.34;pointer-events:none}
+.yd-run .yd-line:has(.yd-rail):after{display:none}
+.yd-rail{position:absolute;inset:0 auto 0 50%;transform:translateX(-50%);width:7px;background:color-mix(in srgb,var(--tc) 27%,#141821);overflow:hidden;pointer-events:none}
+.yd-rail i{display:block;background:var(--tc);height:var(--progress)}
+.yd-run .yd-dot{z-index:1}
+.yd-run .yd-dot.passed{background:var(--tc);border-color:#e6e8ee}
+@media(prefers-reduced-motion:no-preference){
+  .yd-rail.flowing:after{content:'';position:absolute;top:var(--progress);bottom:-15px;left:2px;width:3px;background:repeating-linear-gradient(transparent 0 13px,#edf5ffb8 13px 15px);animation:yd-travel .68s linear infinite}
+  @keyframes yd-travel{from{transform:translateY(-15px)}to{transform:translateY(0)}}
+}

@@ -141,7 +141,12 @@ window.Yard=(()=>{
         const first=queue.find(x=>key(x)===groups[i]);
         const held=!row&&first&&blocked(first);
         const caption=row?esc(key(row)):held?esc(first.n)+t(' em espera',' waiting'):t('Livre','Free');
-        return '<div class="yd-track"><div class="yd-line">'+f.stages.map((s,j)=>'<i class="yd-dot" style="top:'+(10+j*20)+'%"></i>').join('')+(row?train(row,10+20*Math.min(4,Math.max(0,slot.stage||0)),true):'')+'</div><div class="yd-name">'+slotName+' \u00b7 '+caption+'</div></div>';
+        const step=row?Math.min(4,Math.max(0,slot.stage||0)):-1;
+        const progress=10+20*step;
+        const moving=row&&!slot.gate&&!board.paused&&!stale&&f.status!=='off';
+        const rail=row?'<div aria-hidden="true" class="yd-rail'+(moving?' flowing':'')+'" style="--progress:'+progress+'%"><i></i></div>':'';
+        const stations=f.stages.map((s,j)=>'<i class="yd-dot'+(j<step?' passed':'')+'" style="top:'+(10+j*20)+'%"></i>').join('');
+        return '<div class="yd-track"><div class="yd-line">'+rail+stations+(row?train(row,progress,true):'')+'</div><div class="yd-name">'+slotName+' \u00b7 '+caption+'</div></div>';
       }).join('');
       const stops=f.stages.map((s,j)=>'<span style="top:'+(10+j*20)+'%">'+esc(en?['Plan','Code','Review','Tests','Merge'][j]:s)+'</span>').join('');
       const x=selected;
@@ -153,7 +158,17 @@ window.Yard=(()=>{
     const old=root.querySelector('dialog')?.open;
     const activeButton=root.contains(document.activeElement)?document.activeElement.dataset:null;
     const help='<dialog><div class="yd-head"><strong>'+t('Como ler os trilhos','Reading the tracks')+'</strong>'+action('close','×')+'</div>'+ (en?['Above Now, trains are grouped by initiative. The lowest train is first.','━ Yellow bar · dependency or later stage','● Red · blocked. Select a train to see why.','↻ On pull · the PO will review the issue before dispatch. A blue spinner means refinement is in progress, without using a slot.','✓ Refined · other checks still apply.','Below Now, each track is a slot. Green means running, yellow means human approval.']:['Acima de Agora, cada trilho é uma frente. O trem mais baixo é o primeiro da fila.','━ Barra amarela · depende de outra entrega ou de uma etapa anterior.','● Vermelho · bloqueio. Selecione o trem para ver o motivo.','↻ Ao iniciar · o PO vai revisar a issue. O anel azul girando indica refinamento em andamento, sem ocupar slot.','✓ Refinada · ainda pode haver outras esperas.','Abaixo de Agora, cada trilho é uma vaga. Verde indica execução e amarelo indica decisão humana.']).map(s=>'<p>'+s+'</p>').join('')+action('classic',t('Mapa completo →','Full map →'))+'</dialog>';
+    const previous=new Map(Array.from(root.querySelectorAll('.yd-run .yd-car'),b=>[b.dataset.issue,b.style.top]));
     root.innerHTML=header+(plan||mode==='list'?table():map())+help;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      for(const car of root.querySelectorAll('.yd-run .yd-car')){
+        const from=previous.get(car.dataset.issue),to=car.style.top;
+        if(!from||from===to)continue;
+        const motion={duration:850,easing:'ease-in-out'};
+        car.animate([{top:from},{top:to}],motion);
+        car.parentNode.querySelector('.yd-rail i').animate([{height:from},{height:to}],motion);
+      }
+    }
     const show=!plan&&mode==='map'&&bindCards(root,n=>{
       const x=byId.get(n);
       const status=[desc(x),refine(x)].filter((s,i,a)=>s&&a.indexOf(s)===i).join(' · ');

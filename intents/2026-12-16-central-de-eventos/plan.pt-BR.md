@@ -1,17 +1,16 @@
 ---
 item: 2026-12-16-central-de-eventos
 stage: plan
-status: accepted
+status: draft
 date: 2026-12-16
 source: plan.md
-approver: Eduardo Galbiati
 ---
 
 # Plano: Central de eventos e supervisão do Oráculo em modo Shadow
 
 ## Adendo de escopo: R29–R33
 
-O dono aprovou R29–R33 depois da assinatura da spec. A spec não foi assinada de novo, então esses requisitos ainda precisam entrar nela e receber a própria assinatura.
+A spec revisada inclui R29–R33. Confirme sua assinatura antes de abrir A1–A7.
 
 Este adendo acrescenta os passos A1–A7. Os passos 1–21 mantêm os números, e as decisões D1 a D4 foram aprovadas.
 
@@ -114,7 +113,7 @@ Não verificado neste adendo: o envio atual do WebSocket, onde `workflow.groups`
 - **Duplicata depois de uma queda:** gravar o evento antes de publicar e reutilizar o ID na recuperação.
 - **Memória sem limite:** limitar cada fila e reenviar a partir do histórico gravado.
 - **Grupo renomeado quebra um leitor:** conferir quem lê `workflow.groups` antes de alinhar os nomes; nunca reescrever snapshots passados.
-- **Escopo sem assinatura:** atualizar a spec com R29–R33 e obter a assinatura antes de abrir as issues A1–A7.
+- **Assinatura obrigatória:** confira se a spec assinada inclui R29–R33 antes de abrir as issues A1–A7.
 
 ### Evidências de teste
 
@@ -182,6 +181,10 @@ A central é código novo, em um módulo próprio. Os arquivos atuais mudam só 
 - `scripts/check.js` e `.github/workflows/ci.yml`: a regra que bloqueia e o relatório anexado a cada execução do CI.
 - `packages/engine/modules.json`: gerado de novo com o módulo `events`.
 - `packages/engine/test/service/contract/fixtures.js`: exemplos para os três canais novos.
+- `packages/engine/service/groups.js`: registra o arquivo de canais de eventos.
+- `packages/engine/test/service/one-front-composition-590.test.js`: somente o `MAIN_CONTRACT`, regenerado via `npm run contract` nos passos que adicionam `events:list` (kernel) ou `oracle:events` e `oracle:correctComparison` (ai).
+- `packages/engine/test/service/composition-179.json`: somente as listas de API correspondentes, atualizadas separadamente nesses mesmos passos, apenas para os canais adicionados em cada um.
+- `packages/contract/contract.json`: regenerado via `npm run contract` nesses mesmos passos, com um changeset para `@craftorio/contract`.
 - `docs/agents/storage/files.md`: as pastas novas.
 - **Cada módulo de `modules.json`**: as lacunas que o passo de auditoria dele encontrar. O relatório do passo 7 dá os arquivos exatos.
 
@@ -229,7 +232,7 @@ Cada passo fecha todas as lacunas dos seus módulos, escreve os contratos e pass
 
 ## Riscos
 
-**A auditoria pode mudar o comportamento.** Ela mexe em todos os módulos, e uma edição errada pode engolir ou alterar um erro. Mitigação: cada passo de auditoria roda os casos injetados, que comparam o valor, o objeto de erro e o código de saída. Os testes atuais passam sem edição.
+**A auditoria pode mudar o comportamento.** Ela mexe em todos os módulos, e uma edição errada pode engolir ou alterar um erro. Mitigação: cada passo de auditoria roda os casos injetados, que comparam o valor, o objeto de erro e o código de saída. Os passos de auditoria 14 a 20 não editam nenhum teste existente, e os testes existentes passam sem edição. A única exceção no plano fica fora da auditoria: os passos que adicionam de propósito `events:list` (kernel) ou `oracle:events` e `oracle:correctComparison` (ai) atualizam somente o `MAIN_CONTRACT` e as listas de API correspondentes, apenas para os canais adicionados naquele passo. Nesses passos, rode `npm run contract`, atualize as listas separadamente e revise o diff para confirmar que contém somente as mudanças pretendidas. Nunca escreva o hash à mão nem enfraqueça uma asserção.
 
 **A auditoria é a maior parte, e seu tamanho não foi medido.** Uma busca de texto encontra a palavra `catch` 689 vezes em `domains/` e 486 vezes em `engine/`. Mitigação: o passo 7 dá as contagens reais antes do passo 14 (D3).
 

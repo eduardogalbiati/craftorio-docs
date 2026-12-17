@@ -1,17 +1,16 @@
 ---
 item: 2026-12-16-central-de-eventos
 stage: plan
-status: accepted
+status: draft
 date: 2026-12-16
 translation: plan.pt-BR.md
-approver: Eduardo Galbiati
 ---
 
 # Plan: Central de eventos e supervisão do Oráculo em modo Shadow
 
 ## Scope addendum: R29–R33
 
-The owner approved R29–R33 after the spec was signed off. The spec has not been signed again, so these requirements still need to enter it and receive their own signoff.
+The revised spec includes R29–R33. Confirm its signoff before filing A1–A7.
 
 This addendum adds steps A1–A7. Steps 1–21 keep their numbers, and D1 through D4 are approved.
 
@@ -114,7 +113,7 @@ Not verified in this addendum: the current WebSocket broadcast, where `workflow.
 - **Duplicate after a crash:** save the event before publishing and reuse its ID on recovery.
 - **Unbounded memory:** cap each queue and replay from saved history.
 - **Renamed group breaks a reader:** check who reads `workflow.groups` before aligning names; never rewrite past snapshots.
-- **Unsigned scope:** update the spec with R29–R33 and obtain signoff before filing issues A1–A7.
+- **Signoff required:** verify that the signed spec includes R29–R33 before filing issues A1–A7.
 
 ### Test evidence
 
@@ -182,6 +181,10 @@ The hub is new code in its own module. Existing files change only where a failur
 - `scripts/check.js` and `.github/workflows/ci.yml`: the blocking rule and the report attached to each CI run.
 - `packages/engine/modules.json`: generated again with the `events` module.
 - `packages/engine/test/service/contract/fixtures.js`: fixtures for the three new channels.
+- `packages/engine/service/groups.js`: registers the events channel file.
+- `packages/engine/test/service/one-front-composition-590.test.js`: only `MAIN_CONTRACT`, regenerated via `npm run contract` in the steps that add `events:list` (kernel) or `oracle:events` and `oracle:correctComparison` (ai).
+- `packages/engine/test/service/composition-179.json`: only the corresponding API lists, updated separately in those same steps, just for the channels added in each one.
+- `packages/contract/contract.json`: regenerated via `npm run contract` in those same steps, with a changeset for `@craftorio/contract`.
 - `docs/agents/storage/files.md`: the new folders.
 - **Every module of `modules.json`**: the gaps its audit step finds. The report of step 7 gives the exact files.
 
@@ -229,7 +232,7 @@ Each step closes every gap of its modules, writes their contracts and passes the
 
 ## Risks
 
-**The audit could change behaviour.** It touches every module, and a wrong edit may swallow or alter an error. Mitigation: each audit step runs the injected cases, which compare the value, the error object and the exit code. Existing tests pass without edits.
+**The audit could change behaviour.** It touches every module, and a wrong edit may swallow or alter an error. Mitigation: each audit step runs the injected cases, which compare the value, the error object and the exit code. Audit steps 14 through 20 edit no existing tests, and existing tests pass without edits. The only exception in the plan is outside the audit: the steps that deliberately add `events:list` (kernel) or `oracle:events` and `oracle:correctComparison` (ai) update only `MAIN_CONTRACT` and the corresponding API lists, just for the channels added in that step. In those steps, run `npm run contract`, update the lists separately, and review the diff for only the intended changes. Never write the hash by hand or weaken an assertion.
 
 **The audit is the largest part and its size is not measured.** A text search finds the word `catch` 689 times in `domains/` and 486 times in `engine/`. Mitigation: step 7 gives real counts before step 14 starts (D3).
 

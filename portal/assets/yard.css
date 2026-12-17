@@ -62,3 +62,5 @@
 .yard-mode{display:flex;justify-content:flex-end}.yard-mode .fmode{position:static;margin:0 0 10px}.yard-mode .fmode #f-mr{display:inline}.yard-mode .fmode #f-mrs{display:none}
 
 #yard-now,#yard-return,.yard-mode{order:2}.yard-mode{margin-top:14px}
+
+.yd-pop{text-align:left;overflow-wrap:anywhere;white-space:normal;font-weight:400}.yd-pop .yd-state{margin-top:7px;color:#bdc7de}.yd-pop .tp-go{color:#a5c1ff}.yd-external{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #30394b;padding:6px 12px;font-size:11px;color:var(--soft)}.yd-external button:hover{text-decoration:underline}

@@ -4,10 +4,54 @@ window.Yard=(()=>{
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let focusId,classic=false,mode='map';
+  let dismiss=()=>{};
+  function bindCards(root,html){
+    let anchor,card,timer,pinned=false;
+    function close(){
+      clearTimeout(timer);
+      anchor?.removeAttribute('aria-expanded');
+      card?.remove();
+      anchor=card=null;pinned=false;
+    }
+    function position(){
+      if(!card)return;
+      const r=anchor.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight;
+      const x=Math.max(8,Math.min(innerWidth-w-8,r.left+(r.width-w)/2));
+      const y=r.top>h+12?r.top-h-4:r.bottom+4;
+      card.style.left=x+'px';card.style.top=Math.max(8,Math.min(innerHeight-h-8,y))+'px';
+    }
+    function show(b,pin=false){
+      clearTimeout(timer);
+      if(anchor===b){pinned=pinned||pin;return}
+      close();anchor=b;pinned=pin;
+      card=document.createElement('div');card.className='tpop on pin yd-pop';
+      card.innerHTML=html(b.dataset.issue);
+      b.setAttribute('aria-expanded','true');b.after(card);position();
+      card.onpointerenter=()=>clearTimeout(timer);
+      card.onpointerleave=later;
+    }
+    function later(){if(!pinned&&!card?.contains(document.activeElement))timer=setTimeout(close,250)}
+    root.onpointerover=e=>{
+      const b=e.target.closest('[data-issue]');
+      if(b&&!pinned&&e.pointerType!=='touch')show(b);
+    };
+    root.onpointerout=e=>{if(anchor?.contains(e.target)&&!anchor.contains(e.relatedTarget))later()};
+    root.onfocusin=e=>{if(e.target.matches('[data-issue]'))show(e.target)};
+    root.onfocusout=e=>{if(anchor&&e.relatedTarget!==anchor&&!card.contains(e.relatedTarget))close()};
+    const controller=new AbortController(),opts={signal:controller.signal};
+    document.addEventListener('pointerdown',e=>{if(anchor&&!card.contains(e.target)&&!anchor.contains(e.target))close()},opts);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&anchor){anchor.focus({preventScroll:true});close()}},opts);
+    window.addEventListener('resize',position,opts);
+    window.addEventListener('scroll',position,opts);
+    dismiss=()=>{controller.abort();close()};
+    return show;
+  }
   function render(f,lang,plan,replay=false){
     const root=$(plan?'yard-plan':'yard-now'), board=f.board;
+    if(!plan)dismiss();
     const en=lang==='en', t=(a,b)=>en?b:a;
-    const available=!replay && !!board?.items && !f.release && f.slots.length===3;
+    const external=slot=>slot&&['testes no GitHub','merge do PR'].includes(slot.label);
+    const available=!replay && !!board?.items && !f.release && f.slots.length>=3&&f.slots.filter(s=>s&&!external(s)).length<=3;
     const enabled=available&&(plan||!classic);
     if(!plan||enabled)document.body.classList.toggle('yard-on',enabled&&!plan);
     root.hidden=!enabled;
@@ -26,7 +70,12 @@ window.Yard=(()=>{
       if(!byId.has(n))rows.push(x);
       byId.set(n,x);
     }
-    for(const slot of f.slots)if(slot)add(slot.n,null,slot);
+    const items=new Map((f.yard.stages||[]).flatMap(s=>s.items.flatMap(i=>i.n.map(n=>[n,i]))));
+    for(const slot of f.slots)if(slot){
+      const item=items.get(slot.n);
+      add(slot.n,item,slot);
+      if(item?.t)byId.get(slot.n).title=item.t;
+    }
     for(const s of f.yard.stages||[])for(const item of s.items){
       if(['done','skipped'].includes(item.s))continue;
       for(const n of item.n)if(!byId.has(n))add(n,item,null);
@@ -79,27 +128,35 @@ window.Yard=(()=>{
         const sub=esc(row?.epic||t('Sem \u00e9pico','No epic'))+(q.length>4?' '+action('list','+'+(q.length-4)+' \u2191'):'');
         return '<div class="yd-track"><div class="yd-name">'+esc(g)+'<small>'+sub+'</small></div><div class="yd-line">'+q.slice(0,4).map((x,k)=>train(x,85-24*k,false)).join('')+(!q.length?'<small class="yd-none">'+t('Sem fila','No queue')+'</small>':'')+'</div></div>';
       }).join('');
-      const remaining=f.slots.map((slot,i)=>({slot,i}));
+      const outside=f.slots.filter(external).map(slot=>'<button type="button" data-issue="'+esc(slot.n)+'">'+esc(slot.n)+' · '+(slot.stage===4?'Merge':'CI')+' · '+esc(key(byId.get(slot.n)))+'</button>').join('');
+      const remaining=f.slots.filter(s=>s&&!external(s)).map(slot=>({slot}));
+      while(remaining.length<3)remaining.push({slot:null});
       const order=groups.slice(0,3).map(g=>{
         const idx=remaining.findIndex(v=>v.slot&&key(byId.get(v.slot.n))===g);
         return idx<0?null:remaining.splice(idx,1)[0];
       });
-      const lanes=order.map(v=>v||remaining.shift()).map(({slot,i})=>{
+      const lanes=order.map(v=>v||remaining.shift()).map(({slot},i)=>{
         const row=slot&&byId.get(slot.n);
-        const machine=f.lanes?.machine||0;
-        const slotName=i<machine?'Slot '+(i+1):'PR '+(i-machine+1);
+        const slotName=t('Vaga ','Slot ')+(i+1);
         return '<div class="yd-track"><div class="yd-line">'+f.stages.map((s,j)=>'<i class="yd-dot" style="top:'+(10+j*20)+'%"></i>').join('')+(row?train(row,10+20*Math.min(4,Math.max(0,slot.stage||0)),true):'')+'</div><div class="yd-name">'+slotName+' \u00b7 '+(row?esc(key(row)):t('Livre','Free'))+'</div></div>';
       }).join('');
       const stops=f.stages.map((s,j)=>'<span style="top:'+(10+j*20)+'%">'+esc(en?['Plan','Code','Review','Tests','Merge'][j]:s)+'</span>').join('');
       const x=selected;
       const detail=x?'<div class="yd-detail"><div>'+link(x.n)+' <b>'+esc(x.title)+'</b></div><small>'+esc(label(x))+' · '+t('Depende de ','Requires ')+deps(x)+'</small><div class="'+(blocked(x)?'yd-bad':'')+'">'+(refine(x)&&desc(x)!==refine(x)?'<span class="yd-ref">'+esc(refine(x))+'</span> \u00b7 ':'')+esc(desc(x))+'</div></div>':'';
-      return legend+'<div class="yd-tracks">'+tracks+'</div><div class="yd-switch"><span>'+t('Agora','Now')+'</span></div><div class="yd-tracks yd-run">'+lanes+'<div class="yd-stops">'+stops+'</div></div>'+detail;
+      const waiting=outside?'<div class="yd-external">'+t('Fora das vagas','Outside slots')+outside+'</div>':'';
+      return legend+'<div class="yd-tracks">'+tracks+'</div><div class="yd-switch"><span>'+t('Agora','Now')+'</span></div><div class="yd-tracks yd-run">'+lanes+'<div class="yd-stops">'+stops+'</div></div>'+waiting+detail;
     }
     const prev=root.querySelector('.yd-list')?.scrollTop||0;
     const old=root.querySelector('dialog')?.open;
     const activeButton=root.contains(document.activeElement)?document.activeElement.dataset:null;
     const help='<dialog><div class="yd-head"><strong>'+t('Como ler os trilhos','Reading the tracks')+'</strong>'+action('close','×')+'</div>'+ (en?['Above Now, trains are grouped by initiative. The lowest train is first.','━ Yellow bar · dependency or later stage','● Red · blocked. Select a train to see why.','↻ On pull · the PO will review the issue before dispatch. A blue spinner means refinement is in progress, without using a slot.','✓ Refined · other checks still apply.','Below Now, each track is a slot. Green means running, yellow means human approval.']:['Acima de Agora, cada trilho é uma frente. O trem mais baixo é o primeiro da fila.','━ Barra amarela · depende de outra entrega ou de uma etapa anterior.','● Vermelho · bloqueio. Selecione o trem para ver o motivo.','↻ Ao iniciar · o PO vai revisar a issue. O anel azul girando indica refinamento em andamento, sem ocupar slot.','✓ Refinada · ainda pode haver outras esperas.','Abaixo de Agora, cada trilho é uma vaga. Verde indica execução e amarelo indica decisão humana.']).map(s=>'<p>'+s+'</p>').join('')+action('classic',t('Mapa completo →','Full map →'))+'</dialog>';
     root.innerHTML=header+(plan||mode==='list'?table():map())+help;
+    const show=!plan&&mode==='map'&&bindCards(root,n=>{
+      const x=byId.get(n);
+      const status=[desc(x),refine(x)].filter((s,i,a)=>s&&a.indexOf(s)===i).join(' · ');
+      return '<div class="tp-h"><b>'+esc(n)+'</b><span>'+esc(label(x))+'</span></div><p class="tp-t">'+esc(x.title)+'</p><div class="yd-state">'+esc(status)+'</div><a class="tp-go" target="_blank" rel="noopener noreferrer" href="https://github.com/eduardogalbiati/craftorio/issues/'+Number(n.slice(1))+'">'+t('Abrir a issue no GitHub','Open issue on GitHub')+' ↗</a>';
+    });
+    if(!plan)root.showCard=show;
     if(prev&&root.querySelector('.yd-list'))root.querySelector('.yd-list').scrollTop=prev;
     if(old)root.querySelector('dialog').showModal();
     if(activeButton)Array.from(root.querySelectorAll('button')).find(b=>activeButton.issue?b.dataset.issue===activeButton.issue:b.dataset.action===activeButton.action)?.focus({preventScroll:true});
@@ -111,6 +168,10 @@ window.Yard=(()=>{
       if(a==='classic'){d.close();classic=true;render(f,lang,false);window.dispatchEvent(new Event('yard-classic'));return}
       if(a)mode=a;else focusId=b.dataset.issue;
       render(f,lang,plan);
+      if(!a&&b.dataset.issue){
+        const next=Array.from(root.querySelectorAll('[data-issue]')).find(el=>el.dataset.issue===b.dataset.issue);
+        if(next){next.focus({preventScroll:true});root.showCard(next,true)}
+      }
     };
     return true;
   }

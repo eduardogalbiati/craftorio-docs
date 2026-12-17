@@ -1170,18 +1170,22 @@ html,body{overflow-x:clip}
     <button type="button" class="tmico" id="f-tmico" tabindex="-1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h12M3 9h12M3 13h12"/><circle cx="6.5" cy="5" r="1.8" fill="#141821"/><circle cx="11.5" cy="9" r="1.8" fill="#141821"/><circle cx="8" cy="13" r="1.8" fill="#141821"/></svg></button>
   </div>
   <div class="legend">
-    <span><i style="background:#3a4152;border:1.5px solid #e6e8ee;width:20px;border-radius:6px"></i>na fila: a distância até a saída é o tempo até partir</span>
-    <span><svg class="brx" width="30" height="14" viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="3" width="11" height="8" rx="4" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.2"/><path d="M12 7H18" stroke="#e6e8ee" stroke-width="2.6"/><rect x="18" y="3" width="11" height="8" rx="4" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.2"/></svg>engate: uma espera a outra no mesmo trilho</span>
-    <span><svg class="brx" width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="2" width="20" height="10" rx="5" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.4"/><circle cx="15.5" cy="7" r="4.4" fill="#ff4545" fill-opacity=".28"/><circle cx="15.5" cy="7" r="2.6" fill="#ff4545"/></svg>farol vermelho: a próxima ainda não pode sair (clique nela para ver por quê)</span>
-    <span><svg class="brx" width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="2" width="20" height="10" rx="5" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.4"/><circle cx="15.5" cy="7" r="4.4" fill="#4ade80" fill-opacity=".28"/><circle cx="15.5" cy="7" r="2.6" fill="#4ade80"/></svg>farol verde: rodando agora</span>
-    <span><svg class="brx" width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="2" width="20" height="10" rx="5" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.4"/><circle cx="15.5" cy="7" r="4.4" fill="#facc15" fill-opacity=".28"/><circle cx="15.5" cy="7" r="2.6" fill="#facc15"/></svg>farol amarelo: parado num gate, esperando uma pessoa</span>
-    <span><i style="background:#facc15;width:4px;height:14px;border-radius:0;vertical-align:-3px"></i>barra amarela: travada, espera outra issue ou uma liberação manual</span>
-    <span><i style="background:var(--map-slot1,#7c9cff)"></i><i style="background:var(--map-slot2,#c084fc)"></i><i style="background:var(--map-slot3,#7dd3fc)"></i>linhas dos slots 1, 2 e 3</span>
-    <span><i style="background:var(--map-pr,#5eead4)"></i>slots de pull request: escreve e revisa aqui, testa no GitHub</span>
-    <span><i style="background:var(--map-done,#4ade80)"></i>entregue nas últimas 24 horas</span>
-    <span><b class="dsh"></b>slot livre</span>
-    <span><svg class="brx" width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7H12" stroke="#f472b6" stroke-width="4"/><circle cx="18" cy="7" r="5.2" fill="none" stroke="#f472b6" stroke-width="2.2"/><circle cx="18" cy="7" r="2" fill="#f472b6"/></svg>termina em outra branch</span>
-    <span class="r">Cada issue é um trem na linha do seu slot: plano, código, revisão, testes, merge.</span>
+    <div class="signals">
+    <span><svg class="brx" width="28" height="18" viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="2" width="20" height="10" rx="5" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.4"/><circle cx="15.5" cy="7" r="4.4" fill="#ff4545" fill-opacity=".28"/><circle cx="15.5" cy="7" r="3.4" fill="#ff4545"/></svg>Saída bloqueada · clique para ver o motivo</span>
+    <span><svg class="brx" width="28" height="18" viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="2" width="20" height="10" rx="5" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.4"/><circle cx="15.5" cy="7" r="4.4" fill="#4ade80" fill-opacity=".28"/><circle cx="15.5" cy="7" r="3.4" fill="#4ade80"/></svg>Em execução</span>
+    <span><svg class="brx" width="28" height="18" viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="2" width="20" height="10" rx="5" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.4"/><circle cx="15.5" cy="7" r="4.4" fill="#facc15" fill-opacity=".28"/><circle cx="15.5" cy="7" r="3.4" fill="#facc15"/></svg>Aguarda uma pessoa</span>
+    </div>
+    <div class="track-key">
+    <div id="map-lanes"></div>
+    <span><b class="dsh"></b>Slot livre</span>
+    <span><i style="background:var(--map-done,#4ade80)"></i>Entregue nas últimas 24 horas</span>
+    <span><svg class="brx" width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7H12" stroke="#f472b6" stroke-width="4"/><circle cx="18" cy="7" r="5.2" fill="none" stroke="#f472b6" stroke-width="2.2"/><circle cx="18" cy="7" r="2" fill="#f472b6"/></svg>Termina em outra branch</span>
+    </div>
+    <div class="queue-key">
+    <span><i style="background:#3a4152;border:1.5px solid #e6e8ee;width:20px;border-radius:6px"></i>Mais perto da saída, menos tempo de espera</span>
+    <span><svg class="brx" width="30" height="14" viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="3" width="11" height="8" rx="4" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.2"/><path d="M12 7H18" stroke="#e6e8ee" stroke-width="2.6"/><rect x="18" y="3" width="11" height="8" rx="4" fill="#3a4152" stroke="#e6e8ee" stroke-width="1.2"/></svg>Issues encadeadas</span>
+    <span><i style="background:#facc15;width:4px;height:14px;border-radius:0;vertical-align:-3px"></i>Aguarda outra issue ou liberação manual</span>
+    </div>
   </div>
 
   <section class="sec" style="margin-top:38px">
@@ -1539,6 +1543,9 @@ var SLOTC=['#7c9cff','#c084fc','#7dd3fc','#f0abfc'];
    both kinds are always on the map, free or not. An older file has only slot.pr. */
 var PRC='#5eead4';
 function isPR(i){var x=(FACTORY.slots||[])[i],k=FACTORY.lanes;return k?i>=k.machine:!!(x&&x.pr);}
+function laneStyle(i){
+  return isPR(i)?'var(--map-pr,'+PRC+')':'var(--map-slot'+(i%SLOTC.length+1)+','+SLOTC[i%SLOTC.length]+')';
+}
 var daySlots=['#2454ae','#79489c','#096a81','#9a376b'];
 function laneC(i){
   if(document.documentElement.dataset.tema==='claro')return isPR(i)?'#007167':daySlots[i%daySlots.length];
@@ -1552,6 +1559,8 @@ function laneName(i){var k=FACTORY.lanes;return isPR(i)?(k?'PR '+(i-k.machine+1)
    unless it happens to be listed here.
    ===================================================================== */
 var TR={
+'Saída bloqueada · clique para ver o motivo':'Blocked · click to see why','Em execução':'Running','Aguarda uma pessoa':'Waiting for a person','Mais perto da saída, menos tempo de espera':'Closer to the exit means a shorter wait','Issues encadeadas':'Linked issues','Aguarda outra issue ou liberação manual':'Waiting for another issue or manual release','Slot livre':'Free slot','Termina em outra branch':'Ends on another branch','Entregue nas últimas 24 horas':'Delivered in the last 24 hours',
+
 'Manual do Craftorio':'Craftorio manual (PT)',
 'Sistema':'System','Escuro':'Dark','Claro':'Light','Conheça a fábrica':'Explore the factory',
 'Da ideia às issues':'From idea to issues',
@@ -1652,7 +1661,7 @@ var TR={
 /* --- overview: dynamic --- */
 'atualizado às {0}':'updated at {0}','Hoje, {0}':'Today, {0}',
 'Uma issue':'One issue','Duas issues':'Two issues','Três issues':'Three issues','Quatro issues':'Four issues',
-'um slot livre':'one free slot','dois slots livres':'two free slots','três slots livres':'three free slots','Cinco issues':'Five issues','Seis issues':'Six issues','Sete issues':'Seven issues','Oito issues':'Eight issues','Nove issues':'Nine issues','Dez issues':'Ten issues','No PR':'On its PR','slots de pull request: escreve e revisa aqui, testa no GitHub':'pull request slots: written and reviewed here, tested on GitHub','testes no GitHub':'tests on GitHub','testando no GitHub':'testing on GitHub','{0} de {1} slots da máquina':'{0} of {1} machine slots','{0} de {1} de pull request':'{0} of {1} pull request slots','rodando no {0}':'running on {0}','testes no PR':'tests on the PR','merge do PR':'PR merge','testando no pull request':'testing on its pull request','{0} no pull request':'{0} on their pull request',
+'um slot livre':'one free slot','dois slots livres':'two free slots','três slots livres':'three free slots','Cinco issues':'Five issues','Seis issues':'Six issues','Sete issues':'Seven issues','Oito issues':'Eight issues','Nove issues':'Nine issues','Dez issues':'Ten issues','No PR':'On its PR','slots de pull request: escreve e revisa aqui, testa no GitHub':'pull request slots: written and reviewed here, tested on GitHub','testes no GitHub':'tests on GitHub','testando no GitHub':'testing on GitHub','{0} de {1} slots da máquina':'{0} of {1} machine slots','{0} de {1} slots de PR ocupados':'{0} of {1} PR slots in use','{0} de {1} slots locais ocupados':'{0} of {1} local slots in use','Slot local livre':'Local slot free','Slot local ocupado':'Local slot in use','Slot de PR livre':'PR slot free','Slot de PR ocupado':'PR slot in use','rodando na fábrica':'running in the factory','Slots locais':'Local slots','Slots de PR':'PR slots','rodando no {0}':'running on {0}','testes no PR':'tests on the PR','merge do PR':'PR merge','testando no pull request':'testing on its pull request','{0} no pull request':'{0} on their pull request',
 '<em>{0}</em> rodando<br>ao mesmo tempo.':'<em>{0}</em> running<br>at the same time.',
 '<em>Uma issue</em> rodando.':'<em>One issue</em> running.',
 '<em>{0}</em> rodando,<br>{1}.':'<em>{0}</em> running,<br>{1}.',
@@ -1791,7 +1800,7 @@ var LANG=(function(){var m=/[?&]lang=(pt|en)\b/.exec(location.search);if(m)retur
 function T_(s){return LANG==='en'&&Object.prototype.hasOwnProperty.call(TR,s)?TR[s]:s;}
 function F_(s){var a=arguments;return T_(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1];});}
 /* static text: every text node outside the JS-rendered areas is looked up in the table */
-var I18N_SKIP='.yard-view,#tmenu,.tpop,#r-run,#r-queue,#r-design,#r-paused,#r-chain,#r-slots,#r-ready,#r-eta,#f-uptime,#f-eyebrow,#f-h1,#f-status,#f-note,#f-kpis b,#f-slots,#f-now,#f-packages,#f-today,#item-root,script,style,canvas,.langsw,[data-n]';
+var I18N_SKIP='#map-lanes,.yard-view,#tmenu,.tpop,#r-run,#r-queue,#r-design,#r-paused,#r-chain,#r-slots,#r-ready,#r-eta,#f-uptime,#f-eyebrow,#f-h1,#f-status,#f-note,#f-kpis b,#f-slots,#f-now,#f-packages,#f-today,#item-root,script,style,canvas,.langsw,[data-n]';
 function applyStatic(){
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
   while((n=w.nextNode())){
@@ -1828,7 +1837,7 @@ document.querySelectorAll('.langsw button').forEach(function(b){b.addEventListen
 var NUMW={1:'Uma issue',2:'Duas issues',3:'Três issues',4:'Quatro issues',5:'Cinco issues',6:'Seis issues',7:'Sete issues',8:'Oito issues',9:'Nove issues',10:'Dez issues'}, FREEW={1:'um slot livre',2:'dois slots livres',3:'três slots livres'};
 var CHIP={pronto:'pronto',andamento:'em andamento',proxima:'próxima',depois:'depois',porvir:'por vir'};
 var SDLC=['intent','spec','plan','building','delivered'],SDLCN=['Intent','Spec','Plano','Construção','Entregue'];
-function stats(F){var occ=0,run=0,gate=0,pr=0,k=F.lanes,np=k?F.slots.length-k.machine:0;F.slots.forEach(function(s){if(s){if(s.pr)pr++;else occ++;if(s.gate)gate++;else run++;}});if(!k)np=pr;return {occ:occ,run:run,gate:gate,pr:pr,np:np,free:F.slots.length-np-occ,n:F.slots.length-np,ready:F.yard.ready.chain.length+F.yard.ready.free.length};}
+function stats(F){var occ=0,run=0,gate=0,pr=0,k=F.lanes,np=k?F.slots.length-k.machine:0;F.slots.forEach(function(s,i){if(s){if(k?i>=k.machine:s.pr)pr++;else occ++;if(s.gate)gate++;else run++;}});if(!k)np=pr;return {occ:occ,run:run,gate:gate,pr:pr,np:np,free:F.slots.length-np-occ,n:F.slots.length-np,ready:F.yard.ready.chain.length+F.yard.ready.free.length};}
 /* weekday and date in the chosen language, from dateISO (or from the ISO timestamp of the live JSON) */
 function dateParts(F){
   if(F.dateISO){var d=new Date(F.dateISO+'T12:00:00');if(!isNaN(d)){var loc=LANG==='pt'?'pt-BR':'en-US';
@@ -1845,9 +1854,9 @@ function itemRow(it){
     '<div class="prow"><div class="ptrk"><span class="mini" title="'+SDLCN.map(T_).join(', ')+'">'+dots+'</span><em>'+(rd?T_('Pronto · sai na próxima release'):T_(SDLCN[k]))+(it.paused?T_(' · pausado'):'')+'</em></div>'+
     '<a class="doc" href="item.html?item='+encodeURIComponent(it.folder)+'">'+T_(it.stage==='intent'?'Abrir intent':'Ver documentação')+'</a></div></div>';
 }
-function pkCard(p,showWhen,showItems,sub){var top=-1;(p.items||[]).forEach(function(it){var k=SDLC.indexOf(it.stage);if(it.folder&&k>top)top=k;});
-  var items=showItems?(p.items||[]).map(itemRow).join(''):'';
-  return '<article class="pk s-'+p.stage+'"><div class="pkstop"><i></i><span'+(showWhen?'':' class="rep"')+'>'+esc(T_(p.when))+'</span></div><div class="pkbody"><div class="pkh"><span class="chip">'+T_(CHIP[p.stage])+'</span><span class="pstage">'+(sub||(top>=0?T_('etapa mais avançada: ')+'<b>'+T_(SDLCN[top])+'</b>':''))+'</span></div><h3>'+esc(T_(p.name))+'</h3><p>'+esc(T_(p.promise))+'</p><ul>'+(p.outcomes||[]).map(function(o){return '<li>'+esc(T_(o))+'</li>';}).join('')+'</ul>'+
+function pkCard(p,sub){var top=-1;(p.items||[]).forEach(function(it){var k=SDLC.indexOf(it.stage);if(it.folder&&k>top)top=k;});
+  var items=(p.items||[]).map(itemRow).join('');
+  return '<article class="pk s-'+p.stage+'"><div class="pkbody"><div class="pkh"><span class="chip">'+T_(CHIP[p.stage])+'</span><span class="pstage">'+(sub||(top>=0?T_('etapa mais avançada: ')+'<b>'+T_(SDLCN[top])+'</b>':''))+'</span></div><h3>'+esc(T_(p.name))+'</h3><p>'+esc(T_(p.promise))+'</p><ul>'+(p.outcomes||[]).map(function(o){return '<li>'+esc(T_(o))+'</li>';}).join('')+'</ul>'+
     (items?'<div class="pits"><h4>'+T_('Iniciativas')+'</h4>'+items+'</div>':'')+'</div></article>';}
 /* What today's work belongs to. An initiative was touched today when one of its epic's sub-issues (github.json) was
    closed today (delivered.numbers) or is in a slot right now. Deliveries that belong to no initiative are counted apart. */
@@ -1885,10 +1894,10 @@ function packagesHTML(F,TD){
   var items=TD.touched.map(todayRow).join('')+
     ((TD.loose&&(TD.touched.length||rel))?'<div class="pit plain"><b>'+T_('Melhorias contínuas')+'</b><p>'+(TD.loose===1?T_('1 entrega sem iniciativa: correções e polimento.'):F_('{0} entregas sem iniciativa: correções e polimento.',TD.loose))+'</p></div>':'')+
     ((!TD.touched.length&&!rel)?'<div class="pit plain"><p>'+(F.delivered.today?(SITE.items?T_('Nenhuma entrega das últimas 24 horas pertence a uma iniciativa: são correções e polimento.'):T_('Correções e polimento, sem iniciativa ligada.')):T_('Nada entregue nas últimas 24 horas.'))+'</p></div>':'');
-  var r0='<article class="pk s-hoje"><div class="pkstop"><i></i><span>'+T_('Estamos aqui')+'</span></div><div class="pkbody"><div class="pkh"><span class="pstage">'+lead+'</span><span class="live" id="hs-live"><i></i><span></span></span></div><div class="hcols"><div><h3>'+name+'</h3>'+
-    '<div class="hstats"><div><b id="hs-del"></b><span>'+T_(rel?'entregas na release':'entregas em 24 horas')+'</span></div><div><b id="hs-run"></b><span>'+T_('em andamento agora')+'</span></div></div>'+
-    '<div class="trs" id="hs-trs"></div></div><div class="pits"><h4>'+T_(TD.touched.length?'Em andamento hoje':'O que saiu hoje')+'</h4>'+items+'</div></div></div></article>',r1='',r2='',rw='',rm='',r3='',prevWhen='';
-  pk.forEach(function(p){var nm=p.stage==='pronto',nw=p.when==='Esta semana',nx=p.when==='Próxima semana',nd=p.stage==='porvir';var c=pkCard(p,p.when!==prevWhen,true,nm?T_(p.note||'na main, ainda sem release'):nw?T_(p.note||'rodando agora'):nx?T_(p.note||(p.stage==='andamento'?'terminando':'começa')):T_(p.note||''));prevWhen=p.when;if(nm)rm+=c;else if(nw)rw+=c;else if(nx)r1+=c;else if(nd)r3+=c;else r2+=c;});
+  var r0='<article class="pk s-hoje"><div class="pkbody"><div class="pkh"><span class="pstage">'+lead+'</span><span class="live" id="hs-live"><i></i><span></span></span></div><div class="hcols"><div><h3>'+name+'</h3>'+
+    '<div class="hstats"><div><b id="hs-del"></b><span>'+T_(rel?'entregas na release':'entregas em 24 horas')+'</span></div><div><b id="hs-run"></b><span>'+T_('rodando na fábrica')+'</span></div></div>'+
+    '<div class="trs" id="hs-trs"></div></div><div class="pits"><h4>'+T_(TD.touched.length?'Em andamento hoje':'O que saiu hoje')+'</h4>'+items+'</div></div></div></article>',r1='',r2='',rw='',rm='',r3='';
+  pk.forEach(function(p){var nm=p.stage==='pronto',nw=p.when==='Esta semana',nx=p.when==='Próxima semana',nd=p.stage==='porvir';var c=pkCard(p,nm?T_(p.note||'na main, ainda sem release'):nw?T_(p.note||'rodando agora'):nx?T_(p.note||(p.stage==='andamento'?'terminando':'começa')):T_(p.note||''));if(nm)rm+=c;else if(nw)rw+=c;else if(nx)r1+=c;else if(nd)r3+=c;else r2+=c;});
   return '<div class="route r0">'+r0+'</div>'+
     (rm?'<div class="pdiv"><span>'+T_('Pronto · sai na próxima release')+'</span></div><div class="route r1">'+rm+'</div>':'')+
     (rw?'<div class="pdiv"><span>'+T_('Em andamento esta semana')+'</span></div><div class="route r1">'+rw+'</div>':'')+
@@ -2034,16 +2043,28 @@ function renderPage(inst){
   $('f-status').className='status '+st[0];setHTML($('f-stxt'),'<b>'+st[1]+'</b><span>· '+st[2]+'</span>',inst);
   setHTML($('f-note'),note,inst);
   var k=$('f-kpis').querySelectorAll('b'),relRun=(R&&!R.ok&&!R.gate)?1:0;
-  countTo(k[0],s.run+relRun,0,'',cInst);countTo(k[1],F.delivered.today,0,'',cInst);countTo(k[2],F.kpis.closed30,0,'',cInst);countTo(k[3],F.kpis.life,1,' d',cInst);
+  countTo(k[0],s.run+relRun,0,'',true);countTo(k[1],F.delivered.today,0,'',cInst);countTo(k[2],F.kpis.closed30,0,'',cInst);countTo(k[3],F.kpis.life,1,' d',cInst);
   $('f-kpis').firstElementChild.className='kpi'+((s.run||relRun)?' hot':'')+($('f-kpis').firstElementChild.classList.contains('rv')?' rv':'');
-  setHTML($('f-slots'),(R&&!R.ok)?T_('release em andamento · slots em espera'):isOff(F)?T_('fábrica desligada'):F_(F.lanes?'{0} de {1} slots da máquina':'{0} de {1} slots ocupados',s.occ,s.n)+(F.lanes?' · '+F_('{0} de {1} de pull request',s.pr,s.np):s.pr?' · '+F_('{0} no pull request',s.pr):''),inst);
+  var occupancy=[];
+  if(s.n)occupancy.push(s.n===1?T_(s.occ?'Slot local ocupado':'Slot local livre'):F_('{0} de {1} slots locais ocupados',s.occ,s.n));
+  if(s.np)occupancy.push(!F.lanes?F_('{0} no pull request',s.pr):s.np===1?T_(s.pr?'Slot de PR ocupado':'Slot de PR livre'):F_('{0} de {1} slots de PR ocupados',s.pr,s.np));
+  setHTML($('f-slots'),R&&!R.ok?T_('release em andamento · slots em espera'):isOff(F)?T_('fábrica desligada'):occupancy.join(' · '),inst);
+  var legend=$('map-lanes');
+  var laneKey=[LANG,s.n,s.np,!!R].join();
+  if(legend.dataset.key!==laneKey){
+    legend.dataset.key=laneKey;
+    var labels=[];
+    if(!R&&s.n)labels.push('<span>'+SLOTC.slice(0,s.n).map(function(c,i){return '<i style="background:var(--map-slot'+(i+1)+','+c+')"></i>';}).join('')+T_('Slots locais')+'</span>');
+    if(!R&&s.np)labels.push('<span><i style="background:var(--map-pr,#5eead4)"></i>'+T_('Slots de PR')+'</span>');
+    legend.innerHTML=labels.join('');
+  }
   /* "Agora": one card per slot, built once; afterwards only the fields that changed are touched */
   var box=$('f-now'),stg=F.stages.map(function(x){return T_(String(x).toLowerCase());}),key=LANG+'|'+s.n+'+'+F.slots.length+'|'+stg.join(),i;
   if(box._key!==key){box._key=key;var ch='';
-    function cardOf(i){return '<a class="card slotc" href="#roadmap" style="--c:'+laneC(i)+'"><div class="k"><span>'+laneName(i)+'</span><b data-f="st"></b></div><div class="n" data-f="n"></div><div class="t" data-f="t"></div><div class="trk">'+stg.map(function(){return '<i></i>';}).join('')+'</div><div class="trl">'+stg.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div><div class="where" data-f="w"></div></a>';}
-    for(i=0;i<s.n;i++)ch+=cardOf(i);
+    function cardOf(i){return '<a class="card slotc" href="#roadmap"><div class="k"><span>'+laneName(i)+'</span><b data-f="st"></b></div><div class="n" data-f="n"></div><div class="t" data-f="t"></div><div class="trk">'+stg.map(function(){return '<i></i>';}).join('')+'</div><div class="trl">'+stg.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div><div class="where" data-f="w"></div></a>';}
+    for(i=0;i<F.slots.length;i++)ch+=cardOf(i);
     ch+='<div class="card done"><div class="big"><b data-f="dn"></b><span>'+T_('entregues em 24 horas')+'</span></div><ul data-f="dl"></ul><a class="lk" href="https://github.com/eduardogalbiati/craftorio/issues?q=is%3Aissue+is%3Aclosed" target="_blank" rel="noopener noreferrer" data-f="dm"></a></div>';
-    for(i=s.n;i<F.slots.length;i++)ch+=cardOf(i);
+
     var keepN=box.querySelector('[data-f="dn"]'),kv=keepN?keepN._v:null;
     box.innerHTML=ch;if(kv!=null){var nn=box.querySelector('[data-f="dn"]');nn._v=kv;nn.textContent=fmt(kv,0);}}
   var PLc=planOf(F,'stage'),cards=box.querySelectorAll('.slotc');
@@ -2051,6 +2072,8 @@ function renderPage(inst){
     if(!c)return PLc.cars.length?T_('Slot livre: nada previsto para ele.'):T_('Slot livre. Sem trabalho na fila.');
     return PLc.timed?F_('Slot livre. A próxima dele é a {0}, {1}.',esc(c.n.join(' + ')),hm10(Date.parse(c.a))):F_('Slot livre. A próxima dele é a {0}.',esc(c.n.join(' + ')));}
   F.slots.forEach(function(sl,i){var c=cards[i],q=function(f){return c.querySelector('[data-f="'+f+'"]');};
+    c.style.setProperty('--c',laneStyle(i));
+    c.querySelector('.k span').textContent=laneName(i);
     c.classList.toggle('free',!sl);c.classList.toggle('gate',!!(sl&&sl.gate));
     setHTML(q('st'),T_(!sl?(isOff(F)?'desligado':(R&&!R.ok)?'em espera':'livre'):sl.gate?'aguardando uma pessoa':'rodando'),inst);
     setHTML(q('n'),sl?esc(sl.n):'—',inst);
@@ -2066,23 +2089,23 @@ function renderPage(inst){
   /* "Hoje" and what comes next: the structure is rebuilt only when the packages themselves change; numbers and chips update in place */
   var TD=todayInfo(F),pbox=$('f-packages'),pkey=LANG+JSON.stringify([F.packages,TD.key,isOff(F),R?[R.version,!!R.ok,R.issues]:0,!!SITE.items]);
   function fillPk(i2){
-    countTo($('hs-del'),(R&&!R.ok)?R.issues:F.delivered.today,0,'',i2);countTo($('hs-run'),s.occ+relRun,0,'',i2);
+    countTo($('hs-del'),(R&&!R.ok)?R.issues:F.delivered.today,0,'',i2);countTo($('hs-run'),s.run+relRun,0,'',true);
     /* the live indicator in the corner of today's card follows the factory status */
     var lv=$('hs-live');if(lv){var L={running:['run pulse','Ao vivo'],gate:['gate','Aguardando uma pessoa'],off:['off','Desligada']}[F.status]||['off','Desligada'];
       if(relRunning(F)&&!isOff(F))L=F.release.gate?['gate','Release aguardando você']:['rls pulse','Gerando a release'];
       if(RPL&&L[1]==='Ao vivo')L[1]='gravação';
       lv.className='live '+L[0];setHTML(lv.lastChild,T_(L[1]),i2);}
     var tr=$('hs-trs');if(!tr)return;
-    if(tr._n!==s.n+'+'+F.slots.length){tr._n=s.n+'+'+F.slots.length;tr.innerHTML=F.slots.map(function(x,i3){return '<span class="tr" style="--c:'+laneC(i3)+'"><i></i><span></span></span>';}).join('');}
-    F.slots.forEach(function(sl,i3){var e=tr.children[i3];e.classList.toggle('gate',!!(sl&&sl.gate));e.classList.toggle('off',!sl);
+    if(tr._n!==s.n+'+'+F.slots.length){tr._n=s.n+'+'+F.slots.length;tr.innerHTML=F.slots.map(function(x,i3){return '<span class="tr"><i></i><span></span></span>';}).join('');}
+    F.slots.forEach(function(sl,i3){var e=tr.children[i3];e.style.setProperty('--c',laneStyle(i3));e.classList.toggle('gate',!!(sl&&sl.gate));e.classList.toggle('off',!sl);
       setHTML(e.lastChild,laneName(i3)+' · '+(sl?esc(T_(sl.gate?'aguardando uma pessoa':sl.label)):T_(isOff(F)?'desligado':(R&&!R.ok)?'em espera':'livre')),i2);});}
-  if(pbox._key!==pkey){var firstP=pbox._key==null;pbox._key=pkey;
-    if(firstP||inst||reduce){var od=$('hs-del'),ov=od?od._v:null,orr=$('hs-run'),orv=orr?orr._v:null;
-      pbox.innerHTML=packagesHTML(F,TD);
-      if(!firstP&&ov!=null){$('hs-del')._v=ov;$('hs-del').textContent=fmt(ov,0);$('hs-run')._v=orv;$('hs-run').textContent=fmt(orv,0);}
-      fillPk(cInst);}
-    else{pbox.classList.add('xf');pbox.style.opacity=0;setTimeout(function(){pbox.innerHTML=packagesHTML(FACTORY,todayInfo(FACTORY));fillPk(true);pbox.style.opacity='';},240);}
-  }else fillPk(cInst);
+  /* Keep the summary and the map on the same frame, even during fast seeks. */
+  var changedPackages=pbox._key!==pkey;
+  if(changedPackages){
+    pbox._key=pkey;
+    pbox.innerHTML=packagesHTML(F,TD);
+  }
+  fillPk(cInst||changedPackages);
   renderUptime(inst);
   renderRelease();
   cv.setAttribute('aria-label',st[1]+'. '+F.slots.filter(Boolean).map(function(x){return x.n+': '+T_(x.label);}).join('; ')+'. '+T_('Fila pronta')+': '+s.ready+'. '+T_('Aguardando design')+': '+F.yard.design.length+'. '+T_('Ideias')+': '+F.yard.ideas+'. '+F.delivered.today+' '+T_('entregues em 24 horas')+'.');
@@ -2423,14 +2446,14 @@ function mapModel(F){var r=F.release;if(!r||r.ok)return F;var o={},k;for(k in F)
 function palette(){
   OFF=isOff(FACTORY);
   T={bg:'#0e1014',panel2:'#1b1f29',line2:'#323848',rail:OFF?'#3a4152':'#5a6276',text:OFF?'#9aa1b3':'#e6e8ee',muted:'#8a91a3',green:OFF?'#6b7388':'#4ade80',yellow:OFF?'#6b7388':'#e3bd3a',slate:OFF?'#4a5163':'#7f879b',amber:'#facc15'};
-  if(document.documentElement.dataset.tema==='claro')T={bg:'#fff',panel2:'#edf3ff',line2:'#c5d3e8',rail:'#8b9bb6',text:'#1b2233',muted:'#4d6080',green:'#08784e',yellow:'#906200',slate:'#566785',amber:'#9b5906'};
+  if(document.documentElement.dataset.tema==='claro')T={bg:'#fff',panel2:'#edf3ff',line2:'#c5d3e8',rail:'#8b9bb6',text:'#1b2233',muted:'#394e70',green:'#08784e',yellow:'#906200',slate:'#566785',amber:'#9b5906'};
   var light=T.bg==='#fff';
   T.track=light?0.43:0.28;
   T.free=light?0.63:0.5;
   T.signal=light?'#ffdc58':T.amber;
   T.go=light?'#58f69d':T.green;
-  MARKC=light?'#d1deed':'rgba(138,145,163,0.16)';
-  NOWC=light?'#95acc9':'rgba(230,232,238,0.22)';
+  MARKC=light?'#bccde3':'rgba(138,145,163,0.16)';
+  NOWC=light?'#7894b8':'rgba(230,232,238,0.22)';
   RELC=light?'#7640af':'#c084fc';
   MF=mapModel(FACTORY);
   LC=MF.slots.map(function(x,i){return OFF?'#59607a':laneC(i);});if(MF.rel&&!OFF)LC=[RELC];
@@ -2838,7 +2861,7 @@ function depart(){
     if(SL){origin(A);ctx.globalAlpha=A;}
     /* trains at least 40 px apart (34 px wide + room for a coupler); a time label that would touch the one before it
        drops to a second row, so the trains can stay at their real time (owner 2026-12-09) */
-    var lastX={},lastW={},over={},SP=40,row1={},row2={};
+    var lastX={},lastW={},over={},SP=51,row1={},row2={};
     list.forEach(function(e){var c=e.c,al=val(e.al);if(al<=0.01)return;var r=val(e.s),y=ty(r),k2=Math.round(r),
       nm=many&&c.n.length>2?c.n[0]+'+'+(c.n.length-1):c.n.join('+'),nw1=tW(nm,'600 12px '+MONO),
       x=Math.min(ax(val(e.a)),X0-18);
@@ -2850,9 +2873,9 @@ function depart(){
       if(c.cpl&&lastX[k2]!=null){poly([[x+17,y],[fx,y]],T.text,3,null,'butt');circ((x+17+fx)/2,y,3,T.text);}
       parked(x,y,blocked?OR:null);e.lx=x;e.ly=y;
       trainNum(nm,x,y-17,T.text);
-      if(PL.timed){var tl=val(e.a)<=now+1?(LANG==='en'?'now':'agora'):hm10(val(e.a)*EPM),hw=tW(tl,'10.5px '+MONO)/2+3;
-        if(row1[k2]==null||x+hw<=row1[k2]){tx(tl,x,y+22,'10.5px '+MONO,T.muted,'center','middle');row1[k2]=x-hw;}
-        else if(row2[k2]==null||x+hw<=row2[k2]){tx(tl,x,y+35,'10.5px '+MONO,T.muted,'center','middle');row2[k2]=x-hw;}}
+      if(PL.timed){var tl=val(e.a)<=now+1?(LANG==='en'?'now':'agora'):hm10(val(e.a)*EPM),hw=tW(tl,'12px '+MONO)/2+3;
+        if(row1[k2]==null||x+hw<=row1[k2]){tx(tl,x,y+22,'12px '+MONO,T.muted,'center','middle');row1[k2]=x-hw;}
+        else if(row2[k2]==null||x+hw<=row2[k2]){tx(tl,x,y+35,'12px '+MONO,T.muted,'center','middle');row2[k2]=x-hw;}}
       lastX[k2]=x;lastW[k2]=nw1;
       PHIT.push({x0:x-19,x1:x+19,y0:y-25,y1:y+11,c:c});});
     ctx.globalAlpha=A;
@@ -3335,7 +3358,7 @@ function camDraw(){
     g.fillStyle=mid?T.muted:T.rail;var tl=lab?(mid?7:5):3;if(v)g.fillRect(B,q,tl,1);else g.fillRect(q,B,1,tl);
     if(!lab||Math.abs(q-ph)<(v?11:30))continue;
     var txt=mid?(function(){var dd=new Date(t),wd='';try{wd=dd.toLocaleDateString(loc,{weekday:'short'}).replace('.','');}catch(e){}return wd+' '+dd.getDate();})():('0'+hh).slice(-2)+'h';
-    g.font=(mid?'600 ':'')+(v?'9.5px ':'11px ')+SANS;g.fillStyle=mid?T.text:T.muted;
+    g.font=(mid?'600 ':'')+(v?'9.5px ':'12px ')+SANS;g.fillStyle=mid?T.text:T.muted;
     if(v){g.textAlign='left';g.fillText(txt,B+8,q);}else{g.textAlign='center';g.fillText(txt,q,B+19);}}
   /* the playhead, with the time on the phone (the player row may have scrolled away) */
   g.fillStyle=T.text;if(v)g.fillRect(0,ph-0.75,w,1.5);else g.fillRect(ph-0.75,0,1.5,B+6);

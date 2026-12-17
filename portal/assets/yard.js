@@ -106,7 +106,7 @@ window.Yard=(()=>{
     const stale=Date.now()-Date.parse(f.updatedAt)>120000;
     const stamp=new Date(f.updatedAt).toLocaleTimeString(en?'en-GB':'pt-BR',{hour:'2-digit',minute:'2-digit'});
     const title=plan?t('Roadmap por frente','Roadmap by initiative'):t('Pátio e execução','Yard and execution');
-    const header='<div class="yd-head"><div><strong>'+title+'</strong><small>'+ (f.status==='off'?t('Sem atividade','Inactive'):board.paused?t('Pausado','Paused'):count)+' · '+(stale?t('Última leitura ','Last read '):'')+esc(stamp)+'</small></div><div class="yd-buttons">'+(plan?'':action('map',t('Mapa','Map'),mode==='map')+action('list',t('Dependências','Dependencies'),mode==='list'))+'</div></div>';
+    const header='<div class="yd-head"><div><strong>'+title+'</strong><small>'+ (f.status==='off'?t('Sem atividade','Inactive'):board.paused?t('Pausado','Paused')+' · '+count:count)+' · '+(stale?t('Última leitura ','Last read '):'')+esc(stamp)+'</small></div><div class="yd-buttons">'+(plan?'':action('map',t('Mapa','Map'),mode==='map')+action('list',t('Dependências','Dependencies'),mode==='list'))+'</div></div>';
     function table(){
       return '<div class="yd-list">'+groups.map(g=>{
         const subset=rows.filter(x=>key(x)===g);
@@ -115,21 +115,43 @@ window.Yard=(()=>{
           '<article><div>'+link(x.n)+' <b>'+esc(x.title)+'</b></div><div class="'+(blocked(x)?'yd-bad':'')+'">'+esc(desc(x))+(refine(x)&&desc(x)!==refine(x)?' · '+esc(refine(x)):'')+'</div><small>'+esc(label(x))+(x.stage?' · '+t('Etapa ','Stage ')+x.stage:'')+' · '+t('Depende de ','Requires ')+deps(x)+'</small></article>').join('');
       }).join('')+'</div>';
     }
+    const times=new Map((f.yard.plan?.cars||[]).flatMap(c=>c.n.map(n=>[n,Date.parse(c.a)])));
+    const clock=ms=>new Date(ms).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+    const eta=x=>Number.isFinite(times.get(x.n))?'~'+clock(times.get(x.n)):'';
     function train(x,pos,run){
       const chain=!run&&(['stage','dep','branch'].includes(x.item?.why)||x.deps?.some(d=>byId.has(d)));
       const busy=!run&&x.refine==='active';
       const state=run?(x.slot.gate?'gate':'moving'):busy?'busy':blocked(x)?'blocked':forecast(x)?'forecast':'';
-      const txt=run?'':busy?refine(x):blocked(x)?(wait(x)[0]?t('Aguarda ','Waits for ')+wait(x)[0]:'!'):forecast(x)?(x.refine==='pending'?'↻ ':'')+'△ '+x.predicted.issue:x.refine==='pending'?'↻':x.refine==='ready'?'✓':'';
-      return '<button type="button" data-issue="'+esc(x.n)+'" class="yd-car '+state+(chain?' coupled':'')+'" aria-pressed="'+(x===selected)+'" aria-label="'+esc(x.n+' '+x.title+' '+desc(x)+' '+refine(x))+'" style="top:'+pos+'%"><i></i><span>'+esc(x.n)+'<small>'+esc(txt)+'</small></span></button>';
+      const txt=run?(external(x.slot)?(x.slot.stage===4?'Merge':'CI'):''):busy?refine(x):blocked(x)?(wait(x)[0]?t('Aguarda ','Waits for ')+wait(x)[0]:'!'):forecast(x)?(x.refine==='pending'?'↻ ':'')+'△ '+x.predicted.issue:x.refine==='pending'?'↻':x.refine==='ready'?'✓':'';
+      return '<button type="button" data-issue="'+esc(x.n)+'" class="yd-car '+state+(chain?' coupled':'')+'" aria-pressed="'+(x===selected)+'" aria-label="'+esc(x.n+' '+x.title+' '+desc(x)+' '+refine(x))+'" style="top:'+pos+'%"><i></i><span>'+esc(x.n)+'<small>'+esc(txt)+'</small>'+(!run&&eta(x)?'<time>'+eta(x)+'</time>':'')+'</span></button>';
     }
     function map(){
       const refining=queue.filter(x=>x.refine==='active').length;
       const legend='<div class="yd-legend"><span><b>━</b> '+t('Sequência','Sequence')+'</span><span><em>●</em> '+t('Bloqueio','Blocked')+'</span><span>↻ '+(refining?refining+t(' refinando',' refining'):t('Ao iniciar','On pull'))+'</span>'+action('help',t('Legenda ⓘ','Key ⓘ'))+'</div>';
+      const hour=3600000,now=Date.parse(f.updatedAt),limit=Math.ceil(now/hour)*hour+5*hour;
+      const position=ms=>100*(limit-ms)/(limit-now);
+      const ticks=Array.from({length:6},(_,j)=>limit-j*hour).filter(ms=>position(ms)<96&&position(ms)>1);
+      const grid='<aside class="yd-grid">'+ticks.map(ms=>'<div style="top:'+position(ms)+'%"><time>'+clock(ms).slice(0,2)+'h</time></div>').join('')+'</div>';
+      const end=Date.parse(f.yard.plan?.end);
+      const horizon=Number.isFinite(end)&&end>now?(board.paused?t('Se retomar agora, até ','If resumed now, through '):t('Previsão até ','Estimate through '))+new Date(end).toLocaleDateString(en?'en-GB':'pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'})+' · '+clock(end)+' BRT':'';
+      function terminal(top){
+        const value=(top?f.created:f.delivered)?.today??'—';
+        const text=top?t('Issues criadas','Issues created'):t('Issues entregues','Issues delivered');
+        const join='<svg viewBox="0 0 600 52" preserveAspectRatio="none" aria-hidden="true"><path d="M100 52 Q100 30 140 30 H260 Q300 30 300 0 M300 52 V0 M500 52 Q500 30 460 30 H340 Q300 30 300 0"/></svg>';
+        return '<div class="yd-terminal '+(top?'entry':'exit')+'"><strong>'+value+'</strong>'+text+'<small>'+t('Últimas 24 horas','Last 24 hours')+'</small>'+join+'</div>';
+      }
       const tracks=groups.slice(0,3).map(g=>{
         const q=queue.filter(x=>key(x)===g);
         const row=active.find(x=>key(x)===g&&!external(x.slot))||q[0];
-        const sub=esc(row?.epic||t('Sem \u00e9pico','No epic'))+(q.length>4?' '+action('list','+'+(q.length-4)+' \u2191'):'');
-        return '<div class="yd-track"><div class="yd-name">'+esc(g)+'<small>'+sub+'</small></div><div class="yd-line">'+q.slice(0,4).map((x,k)=>train(x,85-24*k,false)).join('')+(!q.length?'<small class="yd-none">'+t('Sem fila','No queue')+'</small>':'')+'</div></div>';
+        const cutoff=q.findIndex((x,j)=>j>0&&(times.get(x.n)>=limit||(!eta(x)&&j>=4)));
+        const shown=q.slice(0,cutoff<0?7:Math.min(7,cutoff));
+        let prev=106;
+        const cars=shown.map((x,j)=>{
+          const y=Math.max(7+(shown.length-j-1)*14,Math.min(prev-14,92,eta(x)?position(times.get(x.n)):92-j*20));
+          prev=y;return train(x,y,false);
+        }).join('');
+        const sub=esc(row?.epic||t('Sem \u00e9pico','No epic'))+(q.length>shown.length?' '+action('list','+'+(q.length-shown.length)+' \u2191'):'');
+        return '<div class="yd-track"><div class="yd-name">'+esc(g)+'<small>'+sub+'</small></div><div class="yd-line">'+cars+(!q.length?'<small class="yd-none">'+t('Sem fila','No queue')+'</small>':'')+'</div></div>';
       }).join('');
       const outside=f.slots.filter(external).map(slot=>'<button type="button" data-issue="'+esc(slot.n)+'">'+esc(slot.n)+' · '+(slot.stage===4?'Merge':'CI')+' · '+esc(key(byId.get(slot.n)))+'</button>').join('');
       const remaining=f.slots.filter(s=>s&&!external(s)).map(slot=>({slot}));
@@ -145,17 +167,22 @@ window.Yard=(()=>{
         const held=!row&&first&&blocked(first);
         const caption=row?esc(key(row)):held?esc(first.n)+t(' em espera',' waiting'):first?.refine==='active'?refine(first):first?.item?.why==='stage'||(first&&forecast(first))?t('Aguardando etapa','Waiting for stage'):first?t('Na fila','Queued'):t('Livre','Free');
         const step=row?Math.min(4,Math.max(0,slot.stage||0)):-1;
-        const progress=10+20*step;
-        const moving=row&&!slot.gate&&!board.paused&&f.status!=='off';
-        const rail=row?'<div aria-hidden="true" class="yd-rail'+(moving?' flowing':'')+'" style="--progress:'+progress+'%"><i></i></div>':'';
+        const extra=active.filter(x=>external(x.slot)&&Math.max(0,groups.slice(0,3).indexOf(key(x)))===i);
+        const progress=10+20*Math.max(step,...extra.map(x=>x.slot.stage));
+        const trains=[...(row?[row]:[]),...extra].map((x,j,a)=>{
+          const same=a.filter(y=>y.slot.stage===x.slot.stage);
+          return train(x,10+20*x.slot.stage+(same.indexOf(x)-(same.length-1)/2)*10,true);
+        }).join('');
+        const moving=row&&!slot.gate&&f.status!=='off';
+        const rail=row||extra.length?'<div aria-hidden="true" class="yd-rail'+(moving?' flowing':'')+'" style="--progress:'+progress+'%"><i></i></div>':'';
         const stations=f.stages.map((s,j)=>'<i class="yd-dot'+(j<step?' passed':'')+'" style="top:'+(10+j*20)+'%"></i>').join('');
-        return '<div class="yd-track"><div class="yd-line">'+rail+stations+(row?train(row,progress,true):'')+'</div><div class="yd-name">'+slotName+' \u00b7 '+caption+'</div></div>';
+        return '<div class="yd-track"><div class="yd-line">'+rail+stations+trains+'</div><div class="yd-name">'+slotName+' \u00b7 '+caption+'</div></div>';
       }).join('');
-      const stops=f.stages.map((s,j)=>'<span style="top:'+(10+j*20)+'%">'+esc(en?['Plan','Code','Review','Tests','Merge'][j]:s)+'</span>').join('');
+      const stops=f.stages.map((s,j)=>'<span style="top:'+(10+j*20)+'%">'+esc(j===3?t('Testes / CI','Tests / CI'):en?['Plan','Code','Review','Tests','Merge'][j]:s)+'</span>').join('');
       const x=selected;
       const detail=x?'<div class="yd-detail"><div>'+link(x.n)+' <b>'+esc(x.title)+'</b></div><small>'+esc(label(x))+' · '+t('Depende de ','Requires ')+deps(x)+'</small><div class="'+(blocked(x)?'yd-bad':'')+'">'+(refine(x)&&desc(x)!==refine(x)?'<span class="yd-ref">'+esc(refine(x))+'</span> \u00b7 ':'')+esc(desc(x))+'</div></div>':'';
       const waiting=outside?'<div class="yd-external">'+t('Fora das vagas','Outside slots')+outside+'</div>':'';
-      return legend+'<div class="yd-tracks">'+tracks+'</div><div class="yd-switch"><span>'+t('Agora','Now')+'</span></div><div class="yd-tracks yd-run">'+lanes+'<div class="yd-stops">'+stops+'</div></div>'+waiting+detail;
+      return legend+terminal(true)+'<div class="yd-horizon">'+esc(horizon)+'</div><div class="yd-tracks yd-plan">'+tracks+grid+'</div><div class="yd-switch"><span>'+t('Agora','Now')+'</span></div><div class="yd-tracks yd-run">'+lanes+'<div class="yd-stops">'+stops+'</div></div>'+terminal(false)+waiting+detail;
     }
     const prev=root.querySelector('.yd-list')?.scrollTop||0;
     const old=root.querySelector('dialog')?.open;
@@ -180,7 +207,7 @@ window.Yard=(()=>{
         return '<span>'+link(id)+(state?' '+esc(state):'')+'</span>';
       }).join('');
       const chain=dependencyRows?'<div class="yd-deps"><b>'+t('Pré-requisitos','Prerequisites')+'</b>'+dependencyRows+'</div>':'';
-      const status=[desc(x),refine(x)].filter((s,i,a)=>s&&a.indexOf(s)===i).join(' · ');
+      const status=[desc(x),refine(x),!x.slot&&eta(x)?t('Início estimado ','Estimated start ')+eta(x)+' BRT':''].filter((s,i,a)=>s&&a.indexOf(s)===i).join(' · ');
       return '<div class="tp-h"><b>'+esc(n)+'</b><span>'+esc(label(x))+'</span></div><p class="tp-t">'+esc(x.title)+'</p><div class="yd-state">'+esc(status)+'</div>'+chain+'<a class="tp-go" target="_blank" rel="noopener noreferrer" href="https://github.com/eduardogalbiati/craftorio/issues/'+Number(n.slice(1))+'">'+t('Abrir a issue no GitHub','Open issue on GitHub')+' ↗</a>';
     });
     if(!plan)root.showCard=show;

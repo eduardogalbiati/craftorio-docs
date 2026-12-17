@@ -91,13 +91,22 @@ nav .welcome{margin-bottom:18px}
 .subnav{margin:3px 0 0 19px;padding-left:8px}
 .subnav a{padding:7px 8px;align-items:center;gap:8px}
 .subnav small{font:11px ui-monospace,monospace;color:#54786e}
-.hello,#who>div,#pickResult{border-radius:14px;border:1px solid #d7e6e1;padding:18px}
+.hello,#who .whoCard,#pickResult{border-radius:14px;border:1px solid #d7e6e1;padding:18px}
 .hello{display:flex;align-items:center;gap:18px;background:linear-gradient(105deg,#fff5de,#f2faf6)}
 #pair{display:flex;flex:none;align-items:end}
 #pair svg+svg{margin-left:-14px}
 .mapping .hello h3,.hello p,#who p{margin:0}
-#who{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-#who>div{padding:14px}
+#who{display:grid;grid-template-columns:1fr 2fr;gap:24px}
+#who section{display:grid;grid-template-rows:auto 1fr 1fr;gap:10px;min-width:0}
+#who section+section{grid-template-columns:repeat(2,minmax(0,1fr))}
+#article #who h3{grid-column:1/-1;font-size:17px;margin:0 0 4px}
+#who .whoCard a{display:inline-flex;text-decoration:none}
+#who .whoCard a:hover{text-decoration:underline}
+#who .whoCard a:after{content:'→';margin-left:6px;align-self:center}
+@container(max-width:760px){#article #who{grid-template-columns:1fr}#who section:first-child{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}}
+@media(max-width:800px){#article #who{grid-template-columns:1fr}}
+@media(max-width:480px){#article #who section{grid-template-columns:1fr;grid-template-rows:auto}#article #who .tagRole{flex-wrap:nowrap}}
+#who .whoCard{padding:14px}
 #who p,.hello p,#pickSkills,#shipSkills,.pickRow,#pickResult p{font-size:14px;line-height:1.55}
 #who p{margin-top:8px}
 #pickResult{padding:0;overflow:hidden;margin:16px 0 24px}
@@ -115,7 +124,7 @@ nav .welcome{margin-bottom:18px}
 .mapping .originBox .miniStep{text-align:center}
 #pickMode,#pickCapacity{width:100%;min-width:0}
 @container(max-width:580px){.pickRow{grid-template-columns:1fr auto;gap:3px}.pickRow span:last-child{grid-column:1/-1;font-size:13px}.pickRow em{justify-self:end}}
-@media(max-width:620px){.hello{flex-direction:column;gap:6px}#who{grid-template-columns:1fr 1fr}.mapping #who>div{padding:10px}.mapping #who .tagRole{flex-wrap:wrap}}
+@media(max-width:620px){.hello{flex-direction:column;gap:6px}.mapping #who .whoCard{padding:10px}.mapping #who .tagRole{flex-wrap:wrap}}
 
 .mapping #askPet{background:#fff6e4;color:#5e431d;margin:15px 0 0;font-size:14px}.mapping #askPet svg{flex-shrink:0}.pickRow code{overflow-wrap:anywhere}
 .subnav{margin-bottom:10px}
@@ -267,8 +276,8 @@ body.mapping main{background:linear-gradient(180deg,#f4f8ff 0,#fff 265px)}
 .hello:after{content:"";background:var(--symbol) center/contain no-repeat;position:absolute;width:235px;height:235px;top:-35px;right:-54px;opacity:.09;z-index:-1;transform:rotate(-12deg)}
 #pair{background:#ffffffb5;padding:13px 18px;border-radius:24px;box-shadow:0 5px 18px #2b538613}
 .mapping .hello h3{font-size:clamp(20px,2vw,26px);margin-bottom:8px;color:#173c80}
-#who>div,.paper,.originBox,.roadDemo{border-color:var(--line);box-shadow:0 3px 13px #14386806}
-#who>div{background:white}
+#who .whoCard,.paper,.originBox,.roadDemo{border-color:var(--line);box-shadow:0 3px 13px #14386806}
+#who .whoCard{background:white}
 #who .tagRole{font-size:15px}
 #who .tagRole svg{width:36px}
 .mapping .partner:not(#askPet){background:#eef4ff;color:#213c68}
@@ -445,7 +454,7 @@ nav{scrollbar-width:thin;scrollbar-color:var(--cr-line) transparent}
 @media screen{
 html[data-tema=escuro]{--cr-on-blue:#0e1629;--cr-selected:#222e49;--cr-answer:#352819;--cr-focus:#aec6ff;--cr-signal:#fb923c}
 [data-tema=escuro] body :is(.btn,.results button,.skillTools button,.lab button,.group button,.flow,.flow a,.step,.board,.deck,.issueSheet,.report,.ideaRail>*,
-.issueTop,.issueSide,.draftPrompt,.draftCommit,.originStep,.secondaryWays button,.pickStage,.pickRow,.pickStage>div,.queue>*,.roadLine span,.com,.utterance,.example,.suggestion,.draftFacts,.facts,.issueFold,.pickLead,.phase,.lab select,.issueLayout,.issueBody,.epicTitle,.draftFacts div,.caseFields,.fileList,.estBars,.issueChecks,#who>div,#pair,textarea,select,input,.track,.track button,.strip button,.step h3:before){color:var(--cr-text);background:var(--cr-raised);border-color:var(--cr-line);box-shadow:none}
+.issueTop,.issueSide,.draftPrompt,.draftCommit,.originStep,.secondaryWays button,.pickStage,.pickRow,.pickStage>div,.queue>*,.roadLine span,.com,.utterance,.example,.suggestion,.draftFacts,.facts,.issueFold,.pickLead,.phase,.lab select,.issueLayout,.issueBody,.epicTitle,.draftFacts div,.caseFields,.fileList,.estBars,.issueChecks,#who .whoCard,#pair,textarea,select,input,.track,.track button,.strip button,.step h3:before){color:var(--cr-text);background:var(--cr-raised);border-color:var(--cr-line);box-shadow:none}
 [data-tema=escuro] body :is(.hello,.mapping .hello,.partner,.question,#requests,#roadForm,.results button:hover,.btn:hover,.issueLabels span,.roadLine .fresh,.queue .mine,.pill,.flow a:hover,.report span,.marked,.docHandoff,.cutIssue b,.skillLink:hover,.pickLead,.issueStatus,.draftPrompt,.skillRow>div,.skillTools button:hover,.track button:hover,.strip button:hover){background:var(--cr-selected);color:var(--cr-accent);border-color:var(--cr-line)}
 [data-tema=escuro] body .docHandoff{background:none}
 [data-tema=escuro] body :is(h1,h2,h3,h4,summary,th,.label,.step b,.issueTitle,.draftFacts b,.board b,.meta,.track h3,.results button small,.partner,.issueBody,.issueSide,.issueDemo,.pickRow,.mapnote,.phaseHead,.skillItem,.report,.skillTools,.flow,.roadDemo,.deck,.hello,.ideaRail,.step,.caseFields,.draftFacts,.originBox,.lab,.question) :is(b,strong,small,h3,h4,label,li,p,span:not(.miniNum,.tagRole),summary){color:var(--cr-copy)}
@@ -458,7 +467,7 @@ html[data-tema=escuro]{--cr-on-blue:#0e1629;--cr-selected:#222e49;--cr-answer:#3
 [data-tema=escuro] body .crTour~#docSample .report [data-field=button],[data-tema=escuro] body .report>div>span{background:var(--cr-blue);color:var(--cr-on-blue)}
 [data-tema=escuro] .bars{background:repeating-linear-gradient(var(--cr-line) 0 1px,transparent 1px 21px)}
 [data-tema=escuro] .report{border-color:var(--cr-line)}
-[data-tema=escuro] body :is(.modes button,.tabs button,.crTour button,#crTema,.search,.skillLink,.skillItem[open],#docDetail,#pickDetail,#stepDetail,#shipDetail,#roadDetail,.mapping .originBox,.mapping .roadDemo,.mapping .lab,.mapping .board,.lab #verdict,.mapping #requests,.mapping #roadForm,.mapping .partner:not(#askPet),.mapping #who>div){background:var(--cr-panel);border-color:var(--cr-line);color:var(--cr-copy)}
+[data-tema=escuro] body :is(.modes button,.tabs button,.crTour button,#crTema,.search,.skillLink,.skillItem[open],#docDetail,#pickDetail,#stepDetail,#shipDetail,#roadDetail,.mapping .originBox,.mapping .roadDemo,.mapping .lab,.mapping .board,.lab #verdict,.mapping #requests,.mapping #roadForm,.mapping .partner:not(#askPet),.mapping #who .whoCard){background:var(--cr-panel);border-color:var(--cr-line);color:var(--cr-copy)}
 [data-tema=escuro] body.mapping #article :is(.modes,.tabs,.secondaryWays,.lab) button[aria-pressed=true],[data-tema=escuro] body.mapping #article #docModes button[aria-pressed=true],[data-tema=escuro] body :is(.modes button:hover,.tabs button:hover,.crTour button:hover,.lab button:hover,.secondaryWays button:hover){background:var(--cr-selected);color:var(--cr-accent);border-color:var(--cr-blue);box-shadow:none}
 [data-tema=escuro] body header .btn.primary,[data-tema=escuro] body .btn.primary{color:var(--cr-on-blue);background:var(--cr-blue)}
 [data-tema=escuro] body :is(#docDetail,#roadDetail,#stepDetail,#pickDetail,#shipDetail,#verdict,.mapping #requests,.mapping #roadForm,.mapping .partner:not(#askPet)){background:var(--cr-raised)}
@@ -655,10 +664,16 @@ html:has(#skillDrawer[open]){overflow:hidden;scrollbar-gutter:stable}
 #drawerContent .row{margin-top:18px}
 #drawerContent a{color:var(--cr-blue)}
 @media(prefers-reduced-motion:no-preference){#skillDrawer[open]{animation:showSkill .2s ease-out}@keyframes showSkill{from{transform:translateX(100%)}}}
+#nav .processSet{padding:0;margin:0;border:none}
+#nav .processSet>summary{color:var(--cr-copy);font-size:14px;font-weight:600;gap:8px;letter-spacing:-.015em}
+#nav .processSet>summary svg{flex:none}
+#nav .processSet:not([open])>summary:after{transform:rotate(-45deg)}
+#nav .processSet>summary:after{flex:none}
+#nav .processSet:has(.active):not([open])>summary{background:var(--cr-selected);color:var(--cr-accent)}
 </style>
 <header><div class="flex"><button id="menu" aria-label="Menu" onclick="$('nav').classList.toggle('open')">☰</button><a class="brand" href="#boas-vindas"><svg role="img" aria-label="Craftorio" xmlns="http://www.w3.org/2000/svg" width="487" height="100" viewBox="0 0 487 100"><path d="M42 5 Q50 .5 58 5 L90 23 Q95 26 90 29 L76 37 Q72 39 68 37 L54 29 Q50 26.5 46 29 L33 36 Q29 38.5 29 43 V57 Q29 61.5 33 64 L46 71 Q50 73.5 54 71 L68 63 Q72 61 76 63 L90 71 Q95 74 90 77 L58 95 Q50 99.5 42 95 L14 79 Q7 75 7 67 V33 Q7 25 14 21 Z" fill="#4F8CFF" /><path d="M47 36Q50 34 53 36L62 41Q64 42 64 45V55Q64 58 62 59L53 64Q50 66 47 64L38 59Q36 58 36 55V45Q36 42 38 41Z" fill="#FB923C" /><path fill="#1B2233" d="M151.18 83.03Q144.32 83.03 138.47 80.55Q132.62 78.06 128.27 73.6Q123.92 69.14 121.49 63.13Q119.06 57.11 119.06 49.97Q119.06 42.83 121.46 36.78Q123.85 30.73 128.2 26.3Q132.55 21.87 138.4 19.42Q144.25 16.97 151.18 16.97Q158.08 16.97 163.57 19.29Q169.06 21.61 172.88 25.44Q176.7 29.28 178.32 33.9L167.35 39.14Q165.6 34.36 161.39 31.26Q157.18 28.16 151.18 28.16Q145.31 28.16 140.83 30.92Q136.36 33.69 133.88 38.57Q131.41 43.44 131.41 49.97Q131.41 56.49 133.88 61.4Q136.36 66.32 140.83 69.08Q145.31 71.84 151.18 71.84Q157.18 71.84 161.39 68.75Q165.6 65.65 167.35 60.87L178.32 66.12Q176.7 70.72 172.88 74.56Q169.06 78.39 163.57 80.71Q158.08 83.03 151.18 83.03ZM183.75 82.0V35.22H194.94V45.92L194.08 44.37Q195.64 38.84 199.17 36.77Q202.69 34.7 207.56 34.7H210.34V45.15H206.3Q201.54 45.15 198.6 48.06Q195.67 50.97 195.67 56.28V82.0ZM227.98 83.03Q223.02 83.03 219.36 81.39Q215.71 79.75 213.73 76.72Q211.76 73.69 211.76 69.55Q211.76 65.65 213.52 62.61Q215.29 59.57 218.95 57.51Q222.62 55.45 228.13 54.59L243.03 52.17V61.08L230.33 63.32Q227.24 63.88 225.67 65.29Q224.1 66.7 224.1 69.14Q224.1 71.43 225.86 72.78Q227.61 74.12 230.24 74.12Q233.65 74.12 236.22 72.65Q238.79 71.18 240.22 68.66Q241.65 66.13 241.65 63.09V50.97Q241.65 48.09 239.41 46.17Q237.17 44.25 233.38 44.25Q229.83 44.25 227.13 46.17Q224.42 48.09 223.17 51.22L213.53 46.59Q214.89 42.79 217.87 40.02Q220.84 37.25 224.96 35.72Q229.08 34.19 233.89 34.19Q239.69 34.19 244.15 36.32Q248.61 38.44 251.09 42.21Q253.57 45.98 253.57 50.97V82.0H242.38V74.2L245.01 73.9Q243.07 76.91 240.58 78.95Q238.08 80.98 234.94 82.0Q231.8 83.03 227.98 83.03ZM266.42 82.0V45.68H258.33V35.22H266.42V34.02Q266.42 28.55 268.61 24.77Q270.79 20.99 274.82 18.98Q278.86 16.97 284.43 16.97Q285.51 16.97 286.77 17.1Q288.03 17.23 288.87 17.4V27.62Q288.04 27.45 287.34 27.41Q286.64 27.36 285.99 27.36Q282.31 27.36 280.32 29.01Q278.34 30.66 278.34 34.02V35.22H288.57V45.68H278.34V82.0ZM318.65 82.52Q310.49 82.52 306.01 78.07Q301.53 73.62 301.53 65.6V45.68H293.53V35.22H294.22Q297.73 35.22 299.63 33.4Q301.53 31.58 301.53 28.07V24.57H313.45V35.22H324.31V45.68H313.45V64.87Q313.45 67.27 314.28 68.88Q315.11 70.5 316.9 71.31Q318.68 72.12 321.37 72.12Q321.99 72.12 322.79 72.04Q323.58 71.95 324.42 71.86V82.0Q323.17 82.18 321.59 82.35Q320.01 82.52 318.65 82.52ZM352.9 83.03Q346.01 83.03 340.35 79.86Q334.7 76.69 331.34 71.16Q327.99 65.63 327.99 58.6Q327.99 51.51 331.34 46.02Q334.68 40.54 340.33 37.37Q345.98 34.19 352.9 34.19Q359.82 34.19 365.43 37.36Q371.04 40.52 374.38 46.01Q377.73 51.49 377.73 58.6Q377.73 65.64 374.37 71.17Q371.0 76.7 365.39 79.87Q359.78 83.03 352.9 83.03ZM352.9 72.21Q356.59 72.21 359.38 70.47Q362.16 68.74 363.77 65.65Q365.38 62.56 365.38 58.6Q365.38 54.64 363.77 51.6Q362.16 48.56 359.38 46.79Q356.59 45.02 352.9 45.02Q349.21 45.02 346.39 46.79Q343.56 48.56 341.95 51.6Q340.34 54.64 340.34 58.6Q340.34 62.56 341.95 65.65Q343.56 68.74 346.39 70.47Q349.21 72.21 352.9 72.21ZM383.22 82.0V35.22H394.41V45.92L393.55 44.37Q395.11 38.84 398.64 36.77Q402.17 34.7 407.04 34.7H409.81V45.15H405.77Q401.01 45.15 398.08 48.06Q395.14 50.97 395.14 56.28V82.0ZM413.12 82.0V35.22H425.04V82.0ZM413.12 30.37V18.0H425.04V30.37ZM455.39 83.03Q448.49 83.03 442.84 79.86Q437.18 76.69 433.83 71.16Q430.47 65.63 430.47 58.6Q430.47 51.51 433.82 46.02Q437.17 40.54 442.82 37.37Q448.47 34.19 455.39 34.19Q462.31 34.19 467.92 37.36Q473.53 40.52 476.87 46.01Q480.21 51.49 480.21 58.6Q480.21 65.64 476.85 71.17Q473.49 76.7 467.88 79.87Q462.27 83.03 455.39 83.03ZM455.39 72.21Q459.08 72.21 461.86 70.47Q464.65 68.74 466.26 65.65Q467.86 62.56 467.86 58.6Q467.86 54.64 466.26 51.6Q464.65 48.56 461.86 46.79Q459.08 45.02 455.39 45.02Q451.7 45.02 448.87 46.79Q446.05 48.56 444.43 51.6Q442.82 54.64 442.82 58.6Q442.82 62.56 444.43 65.65Q446.05 68.74 448.87 70.47Q451.7 72.21 455.39 72.21Z"/></svg><span>Manual</span></a></div>
 <div class="flex"><button class="flex search" aria-label="Buscar" onclick="searchDocs()"><i data-icon="3"></i><span class="wide">Buscar na documentação</span><kbd>⌘ K</kbd></button><a class="btn primary" href="/" style="text-decoration:none">Portal ↗</a></div></header>
-<div class="layout"><nav id="nav"><a class="welcome" href="#boas-vindas"><i data-icon="2"></i>Boas-vindas</a><details open class="navGroup"><summary class="label">Processos</summary><a href="#ideia"><i data-icon="0"></i>Da ideia às issues</a><div class="subnav"><a href="#intent"><small>01</small>Intent</a><a href="#spec"><small>02</small>Spec</a><a href="#mockups"><small>03</small>Mockups</a><a href="#plano"><small>04</small>Plano</a><a href="#issues-do-plano"><small>05</small>Issues do plano</a></div><a href="#fluxo"><i data-icon="2"></i>Da issue à release</a><div class="subnav"><a href="#criacao"><small>01</small>Criação de issue</a><a href="#roadmap"><small>02</small>Roadmap</a><a href="#execucao"><small>03</small>Execução</a><a href="#merge"><small>04</small>Merge</a><a href="#release"><small>05</small>Release</a><a href="#deploy">Deploy <small>Externo</small></a></div></details><details open class="navGroup" id="agentNav"><summary class="label">Agentes</summary>
+<div class="layout"><nav id="nav"><a class="welcome" href="#boas-vindas"><i data-icon="2"></i>Boas-vindas</a><details open class="navGroup"><summary class="label">Processos</summary><details class="processSet"><summary><i data-icon="0"></i>Da ideia às issues</summary><div class="subnav"><a href="#ideia">Visão geral</a><a href="#intent"><small>01</small>Intent</a><a href="#spec"><small>02</small>Spec</a><a href="#mockups"><small>03</small>Mockups</a><a href="#plano"><small>04</small>Plano</a><a href="#issues-do-plano"><small>05</small>Issues do plano</a></div></details><details class="processSet"><summary><i data-icon="2"></i>Da issue à release</summary><div class="subnav"><a href="#fluxo">Visão geral</a><a href="#criacao"><small>01</small>Criação de issue</a><a href="#roadmap"><small>02</small>Roadmap</a><a href="#execucao"><small>03</small>Execução</a><a href="#merge"><small>04</small>Merge</a><a href="#release"><small>05</small>Release</a><a href="#deploy">Deploy <small>Externo</small></a></div></details></details><details open class="navGroup" id="agentNav"><summary class="label">Agentes</summary>
 <a href="#agentes#oracle"><i data-icon="6"></i>Oracle</a>
 <a href="#agentes#po"><i data-icon="6"></i>PO</a>
 <a href="#agentes#supervisor"><i data-icon="6"></i>Supervisor</a>
@@ -702,6 +717,7 @@ const cat=buddy.slice(buddy.indexOf('>')+1,-6)
 function bot(ink){return '<g stroke="'+ink+'" stroke-width="2.6"><path d="M30 5V12"/><rect x="7" y="11" width="46" height="38" rx="13" fill="white" fill-opacity=".38"/></g><g fill="'+ink+'"><circle data-part="light" cx="30" cy="4" r="3.3"/><g data-part="eyes"><rect x="20" y="24" width="5" height="10" rx="2.5"/><rect x="35" y="24" width="5" height="10" rx="2.5"/></g></g>'}
 const people={
 user:['Você','#254d96','#edf4ff',human],pet:['Sua IA pessoal','#92500b','#fff3da',cat],po:['PO','#00796d','#e1f6f2',bot('#008579')],engine:['Motor','#196245','#e9f6eb',cog],github:['GitHub','#435069','#eff2f7',branch],agent:['Agentes do Craftorio','#6542a2','#f3eeff',bot('#7652ba')],oracle:['Oráculo','#4265bf','#ecf2ff',bot('#5579da')],team:['Equipe','#254d96','#edf4ff',human]}
+people.supervisor=['Supervisor','#6542a2','#f3eeff',bot('#7652ba')]
 const teamRoles={0:'pet',1:'engine',2:'agent',3:'github'}
 const whoAt=i=>({3:'po',9:'user',19:'team'})[i]||teamRoles[steps[i][0]]
 function face(role,w=30,x=0,y=0){return '<svg data-role="'+role+'" aria-hidden="true" viewBox="0 0 60 52" x="'+x+'" y="'+y+'" width="'+w+'" height="'+Math.round(w*.9)+'">'+people[role][3]+'</svg>'}
@@ -1177,7 +1193,23 @@ renderCards('shipCards','shipDetail',cards,0,'',()=>{})
 $('shipSkills').innerHTML=i===2?skillList(['Developer · Release']):'O workflow Release não declara skills próprias para Notes Writer, Reviewer ou CI Pusher. O Developer usa skills quando precisa corrigir falhas.'
 }
 function openProcess(){
-if(cur===5){$('pair').innerHTML=face('user',72)+face('pet',90);$('who').innerHTML=['user','pet','po','engine'].map((r,i)=>'<div>'+roleTag(r,42)+'<p>'+['Define a intenção e autoriza as decisões.','Traduz seu pedido e usa as ferramentas disponíveis.','Analisa as issues e propõe o plano.','Confere as condições e executa as ações permitidas.'][i]+'</p></div>').join('');dialect(meaning)}
+if(cur===5){
+ $('pair').innerHTML=face('user',72)+face('pet',90)
+ const whoCard=(role,description,key)=>{
+  const tag=roleTag(role,42)
+  return '<div class="whoCard">'+(key?'<a href="#agentes#'+key+'">'+tag+'</a>':tag)+'<p>'+description+'</p></div>'
+ }
+ $('who').innerHTML='<section><h3>Você e sua IA pessoal</h3>'+
+  whoCard('user','Você explica o que quer alcançar e decide o que sua IA pode fazer sozinha.')+
+  whoCard('pet','Interpreta seu pedido, segue os combinados e usa o MCP para conversar com o Craftorio.')+
+  '</section><section><h3>Dentro do Craftorio</h3>'+
+  whoCard('oracle','Conecta informações dos projetos e das execuções para explicar o que está acontecendo.','oracle')+
+  whoCard('po','Refina as issues, identifica dependências e propõe a ordem do trabalho.','po')+
+  whoCard('supervisor','Investiga falhas nas execuções e orienta como retomar o trabalho.','supervisor')+
+  whoCard('engine','Aplica as regras do workflow, executa as ações permitidas e aguarda as aprovações exigidas.')+
+  '</section>'
+ dialect(meaning)
+}
 if(cur===6)beginFlow()
 if(cur===7){drawRoad();dialect(meaning)}
 if(cur===8){runPick();showExample(example);draw()}
@@ -1774,7 +1806,7 @@ const currentLink=cur===18?'#agentes#'+(platformAgent?(section==='oraculo'?'orac
 $('nav').classList.remove('open');document.querySelectorAll('nav a').forEach((a,i)=>{if(a.classList.toggle('active',a.hash===currentLink))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
 const activeGroup=$('nav').querySelector('a.active')?.closest('.navGroup')
 if(activeGroup)activeGroup.open=true
-const activeSet=$('nav').querySelector('a.active')?.closest('.flowSet')
+const activeSet=$('nav').querySelector('a.active')?.closest('.flowSet,.processSet')
 if(activeSet)activeSet.open=true
 // Scroll the navigation pane only, after the font and expanded groups settle.
 const nav=$('nav'),activeLink=nav.querySelector('a.active')

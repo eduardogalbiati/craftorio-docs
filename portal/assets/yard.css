@@ -104,3 +104,4 @@
 .yd-plan .yd-car.blocked small{max-width:clamp(42px,11vw,102px)}
 .yd-plan .yd-track:first-child .yd-car span{right:calc(50% + 12px)}
 @media(max-width:490px){.yd-car time,.yd-grid time{font-size:10px}.yd-stops span{white-space:nowrap}.yd-plan .yd-track:last-child .yd-car span{right:calc(50% + 13px)}}
+.yd-plan .yd-car.busy small{max-width:none;color:#70cbff;font-weight:600}

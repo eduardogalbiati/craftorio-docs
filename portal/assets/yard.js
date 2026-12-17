@@ -123,7 +123,7 @@ window.Yard=(()=>{
       const busy=!run&&x.refine==='active';
       const state=run?(x.slot.gate?'gate':'moving'):busy?'busy':blocked(x)?'blocked':forecast(x)?'forecast':'';
       const txt=run?(external(x.slot)?(x.slot.stage===4?'Merge':'CI'):''):busy?refine(x):blocked(x)?(wait(x)[0]?t('Aguarda ','Waits for ')+wait(x)[0]:'!'):forecast(x)?(x.refine==='pending'?'↻ ':'')+'△ '+x.predicted.issue:x.refine==='pending'?'↻':x.refine==='ready'?'✓':'';
-      return '<button type="button" data-issue="'+esc(x.n)+'" class="yd-car '+state+(chain?' coupled':'')+'" aria-pressed="'+(x===selected)+'" aria-label="'+esc(x.n+' '+x.title+' '+desc(x)+' '+refine(x))+'" style="top:'+pos+'%"><i></i><span>'+esc(x.n)+'<small>'+esc(txt)+'</small>'+(!run&&eta(x)?'<time>'+eta(x)+'</time>':'')+'</span></button>';
+      return '<button type="button" data-issue="'+esc(x.n)+'" class="yd-car '+state+(chain?' coupled':'')+'" aria-pressed="'+(x===selected)+'" aria-label="'+esc(x.n+' '+x.title+' '+desc(x)+' '+refine(x))+'" style="top:'+pos+'%"><i></i><span>'+esc(x.n)+'<small>'+esc(txt)+'</small>'+(!run&&!busy&&eta(x)?'<time>'+eta(x)+'</time>':'')+'</span></button>';
     }
     function map(){
       const refining=queue.filter(x=>x.refine==='active').length;

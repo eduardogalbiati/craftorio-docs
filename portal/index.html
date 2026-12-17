@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Craftorio · construído em público</title>
+<script>
+(()=>{
+ const root=document.documentElement, key='craftorio-manual-tema', scheme=matchMedia('(prefers-color-scheme: dark)')
+ let mode='sistema'
+ try{const pref=localStorage.getItem(key);if(['claro','escuro','sistema'].includes(pref))mode=pref}catch{}
+ function paint(){root.dataset.tema=mode==='sistema'?(scheme.matches?'escuro':'claro'):mode}
+ paint()
+ scheme.addEventListener('change',()=>{if(mode==='sistema')paint()})
+ addEventListener('DOMContentLoaded',()=>{
+  const select=document.getElementById('home-theme')
+  select.value=mode
+  select.onchange=()=>{mode=select.value;paint();try{localStorage.setItem(key,mode)}catch{}}
+  addEventListener('storage',e=>{if(e.key===key){mode=e.newValue||'sistema';select.value=mode;paint()}})
+ })
+})()
+</script>
 <style>
 :root{
   --bg:#0e1014;--panel:#151820;--panel2:#1b1f29;--line:#262b37;--line2:#323848;
@@ -1094,6 +1110,7 @@ html,body{overflow-x:clip}
   </nav>
   <div class="right">
     <span class="lastrel" id="lastrel">Última release <b>1.9.0</b> · 6 dez</span>
+    <label class="home-theme"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg><select id="home-theme" aria-label="Tema / Theme"><option value="sistema">Sistema</option><option value="claro">Claro</option><option value="escuro">Escuro</option></select></label>
     <div class="langsw" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button></div>
     <a class="gh" href="https://github.com/eduardogalbiati/craftorio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </div>
@@ -1110,7 +1127,7 @@ html,body{overflow-x:clip}
       <div class="status" id="f-status"><i></i><span class="stx" id="f-stxt"></span></div>
       <h1 id="f-h1"></h1>
       <p class="note" id="f-note"></p>
-      <a href="/manual/" class="manual-home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="M16 4v7l2-1.4 2 1.4V4" fill="#fb923c" stroke="none"/></svg>Manual do Craftorio<span aria-hidden="true">→</span></a>
+      <div class="home-actions"><a href="/manual/" class="manual-home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="M16 4v7l2-1.4 2 1.4V4" fill="#fb923c" stroke="none"/></svg>Manual do Craftorio<span aria-hidden="true">→</span></a><a href="#how">Conheça a fábrica</a></div>
     </div>
     <div class="flight" aria-hidden="true">
       <svg viewBox="0 0 520 260" fill="none"><circle cx="282" cy="129" r="119" fill="white" fill-opacity=".66"/>
@@ -1120,7 +1137,7 @@ html,body{overflow-x:clip}
       <img src="assets/n2/heli.png" alt="">
     </div>
   </div>
-  <section class="upt" id="f-uptime" hidden></section>
+  <div class="production-summary"><section class="upt" id="f-uptime" hidden></section>
   <div class="srow">
     <div class="kpis" id="f-kpis">
     <div class="kpi hot"><b>3</b><span>rodando agora</span></div>
@@ -1130,6 +1147,7 @@ html,body{overflow-x:clip}
   </div>
   </div>
 
+  </div>
   <!-- test menu: hidden; typing "ai" or the faint icon beside the board button shows it (owner 2026-12-09) -->
   <div class="tmenu" id="tmenu"></div>
   <div class="yard-mode"><div class="fmode" id="f-mode" role="radiogroup" hidden>
@@ -1534,6 +1552,7 @@ function laneName(i){var k=FACTORY.lanes;return isPR(i)?(k?'PR '+(i-k.machine+1)
    ===================================================================== */
 var TR={
 'Manual do Craftorio':'Craftorio manual (PT)',
+'Sistema':'System','Escuro':'Dark','Claro':'Light','Conheça a fábrica':'Explore the factory',
 'Da ideia às issues':'From idea to issues',
 'Da issue à release':'From issue to release',
 'começa':'starts','O código do Craftorio em módulos com contrato, para crescer sem virar bagunça.':"Craftorio's code in modules with contracts, so it can grow without turning into a mess.",'O engine em módulos, sem ciclo entre pastas':'The engine in modules, no cycle between folders','Testes por módulo e suíte mais rápida':'Tests per module and a faster suite','Regra de camadas checada a cada mudança':'Layer rule checked on every change','Fábrica sem supervisão':'Unattended factory',

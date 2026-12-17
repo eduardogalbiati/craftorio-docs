@@ -265,7 +265,12 @@ html[data-tema=claro] #yard-now .yd-car[aria-pressed=true] i{outline:2px solid v
 #hero-motion:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 #hero-motion[data-paused=true] path:first-child,#hero-motion:not([data-paused=true]) path:last-child{display:none}
 @media(min-width:931px){
-  #v-overview .head{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);padding-block:34px}
+  #v-overview .head{grid-template-columns:minmax(0,1fr) minmax(0,1.26fr);column-gap:2%;padding-block:24px 0}
+  #v-overview .head>div:first-child{padding-bottom:24px}
+  .factory-scene{align-self:end;width:100%}
+  /* The sleepers end at y=572.5 in the 1160 × 610 SVG. */
+  .factory-art{height:0;padding-bottom:calc(100% * 573 / 1160);aspect-ratio:auto;overflow:clip}
+  #hero-motion{bottom:11%;right:1%}
   #v-overview .srow:has(.upt:not([hidden])){display:grid;grid-template-columns:minmax(365px,1fr) minmax(0,1.3fr);align-items:center;gap:4%}
   #v-overview .srow .uline{margin-bottom:10px}
   #v-overview .srow .udays{margin-bottom:7px}

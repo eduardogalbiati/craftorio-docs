@@ -1,9 +1,10 @@
 ---
 item: 2026-12-16-central-de-eventos
 stage: spec
-status: draft
-date: 2026-12-16
+status: signed off
+date: 2026-12-17
 source: spec.md
+approver: Eduardo Galbiati
 ---
 
 # Spec: Central de eventos e supervisão do Oráculo em modo Shadow

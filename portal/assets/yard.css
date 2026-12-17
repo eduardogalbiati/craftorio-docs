@@ -26,7 +26,7 @@
 .yd-car span{position:absolute;left:calc(50% + 17px);font:600 13px/1.25 Consolas,monospace;color:#e0e6f3;text-align:left;white-space:nowrap}
 .yd-track:last-of-type .yd-car span,.yd-track:nth-child(3) .yd-car span{left:auto;right:calc(50% + 16px);text-align:right}
 .yd-car small{font:11px/1.35 system-ui;color:var(--blue);max-width:clamp(54px,12vw,110px);overflow:hidden;text-overflow:ellipsis}
-.yd-car:hover i,.yd-car[aria-pressed=true] i{box-shadow:0 0 0 4px #91b2ff40;border-color:#c7daff}
+.yd-car:hover i,.yd-car[aria-pressed=true] i{border-color:#fff}
 .yd-car.coupled:after{content:'';position:absolute;bottom:0;height:3px;width:26px;background:#ffda47}
 .yd-car.blocked i:after{background:#ff646c}.yd-car.blocked small{color:var(--red)}
 .yd-car.busy:before{content:'';position:absolute;right:1px;top:1px;z-index:2;border:2px solid #70cbff;background:#17263b;border-right-color:transparent;border-radius:100%;width:11px;height:11px;animation:yd-spin 1s linear infinite}
@@ -64,3 +64,5 @@
 #yard-now,#yard-return,.yard-mode{order:2}.yard-mode{margin-top:14px}
 
 .yd-pop{text-align:left;overflow-wrap:anywhere;white-space:normal;font-weight:400}.yd-pop .yd-state{margin-top:7px;color:#bdc7de}.yd-pop .tp-go{color:#a5c1ff}.yd-external{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #30394b;padding:6px 12px;font-size:11px;color:var(--soft)}.yd-external button:hover{text-decoration:underline}
+
+.yd-car.blocked small{max-width:min(11vw,102px);white-space:normal;overflow:visible}.yd-car.blocked[aria-pressed=true] i{border-color:#ff989e}.yd-run .yd-name{font-size:clamp(10px,2.5vw,12px)}

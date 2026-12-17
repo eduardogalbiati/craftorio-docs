@@ -116,7 +116,7 @@ window.Yard=(()=>{
       const chain=!run&&(['stage','dep','branch'].includes(x.item?.why)||x.deps?.some(d=>byId.has(d)));
       const busy=!run&&x.refine==='active';
       const state=run?(x.slot.gate?'gate':'moving'):busy?'busy':blocked(x)?'blocked':'';
-      const txt=run?'':busy?refine(x):blocked(x)?(wait(x)[0]?'\u23f3 '+wait(x)[0]:'!'):x.refine==='pending'?'↻':x.refine==='ready'?'✓':'';
+      const txt=run?'':busy?refine(x):blocked(x)?(wait(x)[0]?t('Aguarda ','Waits for ')+wait(x)[0]:'!'):x.refine==='pending'?'↻':x.refine==='ready'?'✓':'';
       return '<button type="button" data-issue="'+esc(x.n)+'" class="yd-car '+state+(chain?' coupled':'')+'" aria-pressed="'+(x===selected)+'" aria-label="'+esc(x.n+' '+x.title+' '+desc(x)+' '+refine(x))+'" style="top:'+pos+'%"><i></i><span>'+esc(x.n)+'<small>'+esc(txt)+'</small></span></button>';
     }
     function map(){
@@ -124,7 +124,7 @@ window.Yard=(()=>{
       const legend='<div class="yd-legend"><span><b>━</b> '+t('Sequência','Sequence')+'</span><span><em>●</em> '+t('Bloqueio','Blocked')+'</span><span>↻ '+(refining?refining+t(' refinando',' refining'):t('Ao iniciar','On pull'))+'</span>'+action('help',t('Legenda ⓘ','Key ⓘ'))+'</div>';
       const tracks=groups.slice(0,3).map(g=>{
         const q=queue.filter(x=>key(x)===g);
-        const row=active.find(x=>key(x)===g)||q[0];
+        const row=active.find(x=>key(x)===g&&!external(x.slot))||q[0];
         const sub=esc(row?.epic||t('Sem \u00e9pico','No epic'))+(q.length>4?' '+action('list','+'+(q.length-4)+' \u2191'):'');
         return '<div class="yd-track"><div class="yd-name">'+esc(g)+'<small>'+sub+'</small></div><div class="yd-line">'+q.slice(0,4).map((x,k)=>train(x,85-24*k,false)).join('')+(!q.length?'<small class="yd-none">'+t('Sem fila','No queue')+'</small>':'')+'</div></div>';
       }).join('');
@@ -138,7 +138,10 @@ window.Yard=(()=>{
       const lanes=order.map(v=>v||remaining.shift()).map(({slot},i)=>{
         const row=slot&&byId.get(slot.n);
         const slotName=t('Vaga ','Slot ')+(i+1);
-        return '<div class="yd-track"><div class="yd-line">'+f.stages.map((s,j)=>'<i class="yd-dot" style="top:'+(10+j*20)+'%"></i>').join('')+(row?train(row,10+20*Math.min(4,Math.max(0,slot.stage||0)),true):'')+'</div><div class="yd-name">'+slotName+' \u00b7 '+(row?esc(key(row)):t('Livre','Free'))+'</div></div>';
+        const first=queue.find(x=>key(x)===groups[i]);
+        const held=!row&&first&&blocked(first);
+        const caption=row?esc(key(row)):held?esc(first.n)+t(' em espera',' waiting'):t('Livre','Free');
+        return '<div class="yd-track"><div class="yd-line">'+f.stages.map((s,j)=>'<i class="yd-dot" style="top:'+(10+j*20)+'%"></i>').join('')+(row?train(row,10+20*Math.min(4,Math.max(0,slot.stage||0)),true):'')+'</div><div class="yd-name">'+slotName+' \u00b7 '+caption+'</div></div>';
       }).join('');
       const stops=f.stages.map((s,j)=>'<span style="top:'+(10+j*20)+'%">'+esc(en?['Plan','Code','Review','Tests','Merge'][j]:s)+'</span>').join('');
       const x=selected;

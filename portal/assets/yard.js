@@ -88,6 +88,7 @@ window.Yard=(()=>{
       if(x.slot)return x.slot.gate?t('Aguarda decisão humana','Waiting for approval'):x.slot.label;
       if(['active','failed','question'].includes(x.refine))return refine(x);
       if(x.review)return t('Revisar arquivos','Review files');
+      if(x.conflict&&wait(x).length)return t('Conflito de arquivos com ','File conflict with ')+wait(x).join(', ')+(x.files?.length?' · '+x.files.join(', '):'');
       if(blocked(x))return (wait(x).length?t('Espera ','Waiting for ')+wait(x).join(', '):t('Bloqueada','Blocked'))+(x.files?.length?' · '+x.files.join(', '):'');
       if(forecast(x))return t('Etapa futura · Possível conflito com ','Later stage · Possible conflict with ')+x.predicted.issue+(x.predicted.files.length?' · '+x.predicted.files.join(', '):'');
       if(x.item?.s==='running')return t('Em andamento','In progress');
@@ -174,11 +175,11 @@ window.Yard=(()=>{
     const show=!plan&&mode==='map'&&bindCards(root,n=>{
       const x=byId.get(n);
       const dependencyRows=(x.deps||[]).map(id=>{
-        const dep=byId.get(id),done=items.get(id)?.s==='done';
-        const state=done?t('Entregue','Delivered'):dep?.slot?desc(dep):dep?t('Na fila','Queued'):'';
+        const dep=byId.get(id),done=x.delivered?.includes(id)||items.get(id)?.s==='done';
+        const state=done?t('Entregue','Delivered'):dep?.slot?desc(dep):dep?t('Na fila','Queued'):t('Sem status','Status unavailable');
         return '<span>'+link(id)+(state?' '+esc(state):'')+'</span>';
       }).join('');
-      const chain=dependencyRows?'<div class="yd-deps"><b>'+t('Depende de','Depends on')+'</b>'+dependencyRows+'</div>':'';
+      const chain=dependencyRows?'<div class="yd-deps"><b>'+t('Pré-requisitos','Prerequisites')+'</b>'+dependencyRows+'</div>':'';
       const status=[desc(x),refine(x)].filter((s,i,a)=>s&&a.indexOf(s)===i).join(' · ');
       return '<div class="tp-h"><b>'+esc(n)+'</b><span>'+esc(label(x))+'</span></div><p class="tp-t">'+esc(x.title)+'</p><div class="yd-state">'+esc(status)+'</div>'+chain+'<a class="tp-go" target="_blank" rel="noopener noreferrer" href="https://github.com/eduardogalbiati/craftorio/issues/'+Number(n.slice(1))+'">'+t('Abrir a issue no GitHub','Open issue on GitHub')+' ↗</a>';
     });

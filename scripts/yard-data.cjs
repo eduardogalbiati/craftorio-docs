@@ -26,10 +26,13 @@ function attachYard(factory,roadmap,backlog,startable) {
       waits:(item.waitFiles?.waitsFor?["#"+item.waitFiles.waitsFor]:wait.match(/#\d+/g)||[]).filter(d=>/^#\d+$/.test(d)&&issues.has(+d.slice(1))),files,held:!!wait,
       conflict:/same file/.test(wait),review:/files to review/.test(wait)};
   }
+  for(const m of Object.values(meta)){
+    m.delivered=m.deps.filter(id=>index.get(+id.slice(1))?.item.status==='done');
+  }
   // Preview the first future train per initiative against running work only.
   // The scheduler annotates candidates in place, so never pass the live roadmap.
   const seen=new Set();
-  if(startable && roadmap.state==='running'){
+  if(startable && ['running','paused'].includes(roadmap.state)){
     const copy=structuredClone(roadmap);
     const current=copy.stages.findIndex(s=>!s.disabled&&s.items.some(i=>!['done','skipped'].includes(i.status)));
     for(const [k,s] of copy.stages.entries()){

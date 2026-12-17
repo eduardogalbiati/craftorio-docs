@@ -3,7 +3,7 @@ window.Yard=(()=>{
   'use strict';
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let focusId,classic=false,mode='map';
+  let focusId,mode='map';
   let dismiss=()=>{};
   function bindCards(root,html){
     let anchor,card,timer,pinned=false;
@@ -46,6 +46,14 @@ window.Yard=(()=>{
     dismiss=()=>{controller.abort();close()};
     return show;
   }
+  let desktop=window.innerWidth>=1024,classic=desktop;
+  window.addEventListener('resize',()=>{
+    if(desktop===(window.innerWidth>=1024))return;
+    desktop=window.innerWidth>=1024;
+    classic=desktop;
+    mode='map';
+    window.dispatchEvent(new Event('yard-layout'));
+  });
   function render(f,lang,plan,replay=false){
     const root=$(plan?'yard-plan':'yard-now'), board=f.board;
     if(!plan)dismiss();
@@ -57,9 +65,12 @@ window.Yard=(()=>{
     root.hidden=!enabled;
     root.parentElement.classList.toggle('yard-active',enabled);
     if(!plan){
-      const back=$('yard-return');back.hidden=!available||!classic;
-      back.textContent=t('\u2190 Voltar ao p\u00e1tio','\u2190 Back to yard');
-      back.onclick=()=>{classic=false;mode='map';render(f,lang,false)};
+      const back=$('yard-return');back.hidden=!available;
+      back.textContent=classic?t('Pátio e execução','Yard and execution'):t('Mapa completo','Full map');
+      back.onclick=()=>{
+        classic=!classic;mode='map';render(f,lang,false);
+        window.dispatchEvent(new Event('yard-classic'));
+      };
     }
     if(!enabled)return false;
     const names={'#898':t('Contas','Accounts'),'#998':t('Eventos','Events'),'#1034':t('Correções','Fixes')};
@@ -123,11 +134,11 @@ window.Yard=(()=>{
       const busy=!run&&x.refine==='active';
       const state=run?(x.slot.gate?'gate':'moving'):busy?'busy':blocked(x)?'blocked':forecast(x)?'forecast':'';
       const txt=run?(external(x.slot)?(x.slot.stage===4?'Merge':'CI'):''):busy?refine(x):blocked(x)?(wait(x)[0]?t('Aguarda ','Waits for ')+wait(x)[0]:'!'):forecast(x)?(x.refine==='pending'?'↻ ':'')+'△ '+x.predicted.issue:x.refine==='pending'?'↻':x.refine==='ready'?'✓':'';
-      return '<button type="button" data-issue="'+esc(x.n)+'" class="yd-car '+state+(chain?' coupled':'')+'" aria-pressed="'+(x===selected)+'" aria-label="'+esc(x.n+' '+x.title+' '+desc(x)+' '+refine(x))+'" style="top:'+pos+'%"><i></i><span>'+esc(x.n)+'<small>'+esc(txt)+'</small>'+(!run&&!busy&&eta(x)?'<time>'+eta(x)+'</time>':'')+'</span></button>';
+      return '<button type="button" data-issue="'+esc(x.n)+'" class="yd-car '+state+(chain?' coupled':'')+'" aria-pressed="'+(x===selected)+'" aria-label="'+esc(x.n+' '+x.title+' '+desc(x)+' '+refine(x))+'" style="top:'+pos+'%"><i></i><span>'+esc(x.n)+'<small'+(txt==='↻'?' class="yd-refine"':'')+'>'+esc(txt)+'</small>'+(!run&&!busy&&eta(x)?'<time>'+eta(x)+'</time>':'')+'</span></button>';
     }
     function map(){
       const refining=queue.filter(x=>x.refine==='active').length;
-      const legend='<div class="yd-legend"><span><b>━</b> '+t('Sequência','Sequence')+'</span><span><em>●</em> '+t('Bloqueio','Blocked')+'</span><span>↻ '+(refining?refining+t(' refinando',' refining'):t('Ao iniciar','On pull'))+'</span>'+action('help',t('Legenda ⓘ','Key ⓘ'))+'</div>';
+      const legend='<div class="yd-legend"><span><b>━</b> '+t('Sequência','Sequence')+'</span><span><em>●</em> '+t('Bloqueio','Blocked')+'</span><span><strong>↻</strong> '+(refining?refining+t(' refinando',' refining'):t('Ao iniciar','On pull'))+'</span>'+action('help',t('Legenda <strong>ⓘ</strong>','Key <strong>ⓘ</strong>'))+'</div>';
       const hour=3600000,now=Date.parse(f.updatedAt),limit=Math.ceil(now/hour)*hour+5*hour;
       const position=ms=>100*(limit-ms)/(limit-now);
       const ticks=Array.from({length:6},(_,j)=>limit-j*hour).filter(ms=>position(ms)<96&&position(ms)>1);
@@ -150,7 +161,7 @@ window.Yard=(()=>{
           const y=Math.max(7+(shown.length-j-1)*14,Math.min(prev-14,92,eta(x)?position(times.get(x.n)):92-j*20));
           prev=y;return train(x,y,false);
         }).join('');
-        const sub=esc(row?.epic||t('Sem \u00e9pico','No epic'))+(q.length>shown.length?' '+action('list','+'+(q.length-shown.length)+' \u2191'):'');
+        const sub=esc(row?.epic||t('Sem \u00e9pico','No epic'))+(q.length>shown.length?' '+action('list','+'+(q.length-shown.length)+t(' na fila',' queued')):'');
         return '<div class="yd-track"><div class="yd-name">'+esc(g)+'<small>'+sub+'</small></div><div class="yd-line">'+cars+(!q.length?'<small class="yd-none">'+t('Sem fila','No queue')+'</small>':'')+'</div></div>';
       }).join('');
       const outside=f.slots.filter(external).map(slot=>'<button type="button" data-issue="'+esc(slot.n)+'">'+esc(slot.n)+' · '+(slot.stage===4?'Merge':'CI')+' · '+esc(key(byId.get(slot.n)))+'</button>').join('');

@@ -167,7 +167,6 @@ html[data-tema=escuro] #v-how .manual-routes a:hover{color:#aec6ff}
 /* Factory activity and time ranges */
 #v-overview .srow{padding:22px 0;border-block:1px solid var(--line);margin:0 0 22px}
 #v-overview .upt[hidden]{display:none}
-#v-overview .head:has(.upt[hidden]){grid-template-columns:1fr}
 #v-overview .upt{min-width:0;align-self:center}
 #v-overview .uline{flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:18px}
 .uline>b{font:700 16px var(--sans);letter-spacing:-.02em;color:var(--ink)}
@@ -223,3 +222,62 @@ html[data-tema=escuro] .shut b{color:var(--ink)}
  #v-overview .kpi span{font-size:12px}
 }
 html[data-tema=claro] body{--chart-bar:#8babe2}
+
+/* Factory view and recording controls */
+#v-overview .yard-mode{align-items:center;flex-wrap:wrap;gap:8px;margin-block:18px 12px}
+#v-overview .yard-mode .fmode{margin:0}
+#v-overview #yard-return:not([hidden]){margin:0 auto 0 0;background:var(--panel);color:var(--acc);border-color:var(--line2);font:600 13px var(--sans);min-height:32px}
+#v-overview #yard-return:hover{background:var(--panel2)}
+#rec-status:empty{display:none}
+#rec-status{flex-basis:100%;text-align:right;color:var(--dim)}
+#v-overview .yard-mode ~ .floor{margin-top:0}
+@media(max-width:480px){
+  #v-overview .yard-mode .fmode #f-mr{display:none}
+  #v-overview .yard-mode .fmode #f-mrs{display:inline}
+  #v-overview .yard-mode .fmode button{padding-inline:7px}
+}
+/* The recording keeps the same time scale as the map scrolls past it. */
+.timeline{display:contents}
+@media(max-width:1023px){
+  .rp-on #floor{overflow:clip}
+  .rp-on #floor .timeline{display:block;position:absolute;inset:52px 0 8px auto;width:64px;pointer-events:none}
+  .rp-on #floor .fcam.v{position:sticky;top:76px;width:100%;height:min(100%,calc(100vh - 150px));height:min(100%,calc(100svh - 150px));pointer-events:auto}
+}
+#v-overview #yard-return{order:0}
+html[data-tema=claro] #v-overview .legend{--map-slot1:#2454ae;--map-slot2:#79489c;--map-slot3:#096a81;--map-pr:#007167;--map-done:#08784e}
+html[data-tema=claro] .legend .brx [stroke="#e6e8ee"]{stroke:#27364d}
+html[data-tema=claro] .fmode button.on{background:#deebff;color:#163f8f;font-weight:650}
+html[data-tema=claro] .fmode .on .lv{background:#08784e}
+#yard-now .yd-head small{font-size:12px;font-weight:600;line-height:1.5}
+#yard-now .yd-buttons button[aria-pressed=true]{font-weight:650}
+#yard-now .yd-legend{flex-wrap:wrap;gap:6px 12px}
+#yard-now .yd-legend strong,#yard-now .yd-refine{font:600 15px/1 system-ui;vertical-align:middle}
+#yard-now .yd-name button{margin-inline-start:4px;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+#yard-now .yd-car time{font-size:11px;line-height:1.5;font-variant-numeric:tabular-nums}
+#yard-now .yd-terminal strong{font-size:26px}
+#yard-now .yd-car.coupled:after{bottom:-2px}
+html[data-tema=claro] #yard-now .yd-car.coupled:after{background:#a86b00}
+html[data-tema=claro] #yard-now .yd-legend b{color:#a86b00}
+html[data-tema=claro] #yard-now .yd-car[aria-pressed=true] i{outline:2px solid var(--acc);outline-offset:2px}
+@media(min-width:500px){
+  #yard-now .yd-car time,#yard-now .yd-grid time{font-size:12px}
+  #yard-now .yd-plan .yd-track:first-child .yd-car span{right:calc(50% + 18px)}
+}
+
+/* Atlas scene is illustrative. Activity and counts keep their live data sources. */
+.factory-scene{position:relative;min-width:0;width:min(100%,680px);justify-self:center}
+.factory-art{aspect-ratio:1160/610}
+#hero-motion{position:absolute;bottom:0;right:0;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line2);border-radius:50%;color:var(--soft);background:var(--panel);cursor:pointer}
+#hero-motion:hover{color:var(--acc);background:var(--panel2)}
+#hero-motion:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#hero-motion[data-paused=true] path:first-child,#hero-motion:not([data-paused=true]) path:last-child{display:none}
+@media(min-width:931px){
+  #v-overview .head{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);padding-block:34px}
+  #v-overview .srow:has(.upt:not([hidden])){display:grid;grid-template-columns:minmax(365px,1fr) minmax(0,1.3fr);align-items:center;gap:4%}
+  #v-overview .srow .uline{margin-bottom:10px}
+  #v-overview .srow .udays{margin-bottom:7px}
+  #v-overview .srow .kpis{margin:0;width:100%}
+}
+@media(max-width:930px){
+  #v-overview .upt:not([hidden]){margin-bottom:22px}
+}

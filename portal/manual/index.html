@@ -1994,7 +1994,7 @@ const startGuides={
  ],'<p><a href="#workflows#probe">Workflow da Sonda →</a></p>'],
  'execucao-da-sonda':['Execução','Em <b>Entender → Sonda → Ver execução</b>, acompanhe os comandos e responda às pendências.',[
  ['engine','Preparar','Instala dependências e compila quando há comandos disponíveis.'],
- ['engine','Diagnosticar','Nesta prévia, o motor procura alertas em dependências e regras duplicadas antes de alterar a cópia.'],
+ ['engine','Diagnosticar','Nesta prévia, o motor procura credenciais expostas, dependências vulneráveis e regras duplicadas antes de alterar a cópia.'],
  ['engine','Testar','Registra falhas anteriores e pode continuar.'],
  ['engine','Provocar falha','Quando possível, altera uma condição e repete os testes procurando uma nova falha.'],
  ['agent','Ensaiar','Simula uma mudança na cópia. Só abre PR com autorização.'],
@@ -2043,6 +2043,7 @@ function startGuide(key){
 }
 function showFinding(i){
  const examples=[
+ ['Segurança','Credencial exposta e biblioteca vulnerável.','Revogue a credencial e atualize a biblioteca.','criacao','Criar issue'],
  ['Falha não detectada','O filtro mudou sem quebrar testes.','Peça ao PO um teste com essa evidência.','criacao','Criar issue'],
  ['Falha anterior','O PDF já falhava.','Confira o log e documente como reproduzir.','backlog','Consultar Backlog'],
  ['Teste não executado','Faltou uma dependência.','Corrija o ambiente e repita antes de avaliar a cobertura.','sonda','Voltar à Sonda'],
@@ -5297,7 +5298,13 @@ function onboardingDemo(host,page){
  .grade-advice span{padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--panel-2)}
  .grades{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
  .grade{--tone:var(--muted);background:color-mix(in srgb,var(--tone) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--tone) 32%,var(--border));border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:15px;min-width:0}
- .grade[data-grade=A]{--tone:#12a578}.grade[data-grade=B]{--tone:#438ced}.grade[data-grade=C]{--tone:#d7a315}.grade[data-grade=D]{--tone:#ed801e}.grade[data-grade=E]{--tone:#9959eb}
+ .grade[data-grade=A]{--tone:#12a578}.grade[data-grade=B]{--tone:#438ced}.grade[data-grade=C]{--tone:#d7a315}.grade[data-grade=D]{--tone:#ed801e}.grade[data-grade=E]{--tone:#e2233b;background:color-mix(in srgb,var(--tone) 15%,var(--panel));border-color:var(--tone)}
+ .grade[data-grade=E] .score b,.grade[data-grade=E] .grade-top{color:#ad1026}
+ :host-context([data-tema=escuro]) .grade[data-grade=E]{--tone:#ff5265}
+ :host-context([data-tema=escuro]) .grade[data-grade=E] :is(.score b,.grade-top){color:#ff909c}
+ .suggest [data-level="4"] button.btn{background:#bb1631;color:white;border-color:#bb1631}
+ .suggest [data-level="4"] button.btn:hover{background:#991028}
+ @container(max-width:565px){.setup-actions [data-action=recommend]{order:4;width:100%;justify-content:center;white-space:normal}}
  .grade-top{gap:6px;font-weight:650;font-size:13px}
  .grade-top svg{flex:none}
  .grade-top small{color:var(--muted);font-weight:500}
@@ -5609,23 +5616,13 @@ function onboardingDemo(host,page){
 
  const preview='<span class="probe-preview">Prévia do diagnóstico ampliado</span>'
  const findings=[
-  {area:'Testes',tone:'warn',status:'Atenção',text:'Os testes passaram mesmo com o filtro de datas invertido.',
-   evidence:'Escolhi janeiro e incluí um pedido de fevereiro na cópia. Com a regra invertida, o pedido apareceu na lista e nenhum teste falhou.',
-   advice:'Teste os limites do período e inclua um pedido fora dele.',
-   title:'Garantir que a lista mostre apenas pedidos do período escolhido',
-   acceptance:'Ao selecionar janeiro, incluir pedidos de 1º e 31 de janeiro e excluir o de 1º de fevereiro. O teste deve falhar com a condição invertida.'},
-  {area:'Segurança',tone:'risk',status:'Investigar',text:'Uma dependência tem um alerta de segurança.',
-   evidence:'O verificador sinalizou a biblioteca de exportação de relatórios. A versão está no projeto, mas ainda não sabemos se a aplicação usa a função afetada.',
-   advice:'Confirme a exposição antes de propor uma atualização. Nenhum pacote foi alterado.',
-   existing:'Verificar o alerta na biblioteca de exportação de relatórios'},
-  {area:'Qualidade',tone:'',status:'Melhoria',text:'A lista e a exportação repetem a regra de datas.',
-   evidence:'As duas rotinas calculam o início e o fim do período separadamente. Uma correção em apenas uma delas pode gerar resultados diferentes.',
-   advice:'Cubra os dois caminhos com testes antes de unificar a regra.',
-   title:'Usar o mesmo critério de datas na lista e na exportação',
-   acceptance:'A lista e o arquivo exportado devem conter os mesmos pedidos para o mesmo período, inclusive nos dias de início e fim.'}
+  {title:'Cobrir os limites do filtro de datas',evidence:'A lista de pedidos tem poucos testes para o início e o fim do mês.',acceptance:'O filtro de janeiro inclui os dias 1º e 31 e exclui 1º de fevereiro.'},
+  {title:'Revogar a credencial e atualizar a biblioteca',evidence:'A senha do banco está no código. A exportação de PDFs usa uma função vulnerável da biblioteca de relatórios.',acceptance:'A credencial antiga foi revogada, a nova fica fora do código e a biblioteca corrigida passa nas verificações.'},
+  {title:'Unificar a regra de datas',evidence:'A lista e a exportação calculam o período separadamente.',acceptance:'A lista e o arquivo exportado mostram os mesmos pedidos.'},
+  {title:'Atualizar a biblioteca de relatórios',evidence:'A credencial já foi revogada. A exportação de PDFs ainda usa uma função vulnerável.',existing:'Atualizar a biblioteca de relatórios'}
  ]
  const gradeWords=['Em ordem','Pequenos ajustes','Pede atenção','Pede prioridade','Comece por aqui']
- const gradeActions=['Nada a fazer','Pode esperar','Inclua no Roadmap','Suba no Roadmap','Resolva primeiro']
+ const gradeActions=['Nada a fazer','Registrar no backlog','Priorizar no backlog','Subir no Roadmap','Iniciar desenvolvimento']
  const gradeRules=[
   ['Segurança','lock','Sem pendências','Só alertas leves','Falha com correção disponível','Uma falha grave','Duas ou mais falhas graves'],
   ['Testes','circle-check','Todas as partes cobertas','Uma com poucos testes','Uma quase sem testes','Maioria sem testes','Nenhum teste'],
@@ -5634,12 +5631,12 @@ function onboardingDemo(host,page){
   ['Sonda','comet','Passou de primeira','Lenta ou repetida','Verificação já falhava','Etapa inoperante','Falha ao instalar ou construir']
  ]
  function gradeData(mode){
-  const before=mode==='before',critical=mode==='critical',solo=mode==='solo'
+  const before=mode==='before',remaining=mode==='remaining',solo=mode==='solo'
   const review=provider==='GitLab'?'MR':'PR'
   const remote=demoState.probePR
   const data=[
-   [critical?4:2,critical?'Duas falhas graves abertas.':'Biblioteca com correção disponível.',critical?'Corrija uma das duas falhas graves para subir a D.':'Atualize a biblioteca e confirme que só restam alertas leves.',critical?'Duas dependências têm falhas graves em funções usadas pelo projeto.':findings[1].evidence+' Há uma versão corrigida.',1],
-   [before?2:3,before?'Filtro de datas quase sem testes.':'O filtro falhou e os testes passaram.',before?'Cubra os limites do período para subir a B.':'Faça o teste detectar o filtro invertido para recuperar a nota C.',before?'A leitura do código encontrou poucos casos para o filtro. Falta executar a Sonda.':findings[0].evidence+' A nota parcial C caiu para D.',before?null:0],
+   [remaining?3:4,remaining?'Biblioteca de PDF vulnerável.':'Credencial no código e biblioteca vulnerável.',remaining?'Atualize a biblioteca para eliminar a falha grave restante.':'Revogue a credencial exposta. Com uma falha grave restante, a nota sobe para D.',findings[remaining?3:1].evidence,remaining?3:1],
+   [before?1:2,before?'Poucos testes para o filtro.':'O filtro invertido passou nos testes.',before?'Cubra os limites do mês para chegar a A.':'Faça o teste detectar o filtro invertido para voltar a B.',before?findings[0].evidence:'O filtro incluiu fevereiro na lista de janeiro sem falhar nos testes. A nota parcial B caiu para C.',before?null:0],
    [1,'Regra repetida em 3 de 100 arquivos.','Reduza a repetição a menos de 1% dos arquivos.',findings[2].evidence,2],
    [solo?null:1,solo?'Você trabalha direto na main.':'Metade dos '+review+'s fecha em 1,5 dia.',solo?'São necessários 5 '+review+'s em 30 dias.':'Feche metade dos '+review+'s em até um dia. ',solo?'Sem amostra suficiente para medir o ritmo do time.':'12 '+review+'s nos últimos 30 dias. Nenhum ficou aberto por mais de 3 dias.',null],
    [before?null:0,before?'Falta a primeira execução.':'Entrega concluída de primeira.',before?'Rode a Sonda para avaliar a entrega.':'Todas as etapas aplicáveis passaram na primeira tentativa.',before?'Só a execução confirma se a entrega funciona.':'Instalação, build e entrega concluídos. '+(remote?review+' de teste fechado sem merge.':'Etapa remota pulada. Isso não reduz a nota.')+' A cópia foi descartada.',null]
@@ -5647,10 +5644,11 @@ function onboardingDemo(host,page){
   return data.map(([level,text,why,evidence,finding],id)=>({id,level,text,why,evidence,finding,area:gradeRules[id][0]})).sort((a,b)=>(b.level??-1)-(a.level??-1))
  }
  function probeReport(){
-  return '<div class="grade-heading"><h3 tabindex="-1">O que importa <small>· '+esc(repo)+'</small></h3><label>Exemplo <select class="grade-mode"><option value="after">Após a Sonda</option><option value="before">Antes da Sonda</option><option value="critical">Duas falhas graves</option><option value="solo">Sem pull requests</option></select></label></div>'+
+  return '<div class="grade-heading"><h3 tabindex="-1">O que importa <small>· '+esc(repo)+'</small></h3><label>Exemplo <select class="grade-mode"><option value="after">Após a Sonda</option><option value="before">Antes da Sonda</option><option value="remaining">Após revogar a credencial</option><option value="solo">Sem pull requests</option></select></label></div>'+
   '<div class="grade-advice">'+face('oracle',44)+'<span role="status"></span></div><div class="grades"></div><div class="grade-extra" hidden></div>'+
   '<div class="grade-suggestions"><b>Sugestões do Oráculo</b><div class="suggestions"></div></div>'+
   '<details class="scale"><summary>Como ler as notas</summary><div class="scale-scroll"><table><thead><tr><th>Área</th>'+gradeWords.map((word,i)=>'<th>'+('ABCDE'[i])+' · '+word+'</th>').join('')+'</tr></thead><tbody><tr><th>O que fazer</th>'+gradeActions.map(x=>'<td>'+x+'</td>').join('')+'</tr>'+gradeRules.map(([area,,...rules])=>'<tr><th>'+area+'</th>'+rules.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+  '<p>Em B, a issue fica no backlog. Em C, entra no fim do Roadmap. Em D, vai para o início. Em E, a simulação inicia o desenvolvimento após sua confirmação.</p>'+
   '<p><b>Segurança</b> considera o pior risco aberto. <b>Qualidade</b> mede a proporção de arquivos com repetição, tamanho ou complexidade excessivos. Sem leitor para a linguagem, a área fica sem nota.</p>'+
   '<p><b>Testes</b> usa as partes sensíveis ou, na ausência delas, o Mapa do código. A nota parcial perde um degrau se já houver testes falhando ou se a alteração passar despercebida. Sem testes, a nota é E. Sem vínculo entre testes e código, fica sem nota.</p>'+
   '<p><b>Atividade</b> mede o tempo mediano do time com pelo menos 5 pedidos de integração em 30 dias. Um pedido aberto há mais que o dobro da mediana tira um degrau.</p>'+
@@ -5669,7 +5667,7 @@ function onboardingDemo(host,page){
    extra.hidden=true
    cards.after(extra)
    extra.replaceChildren()
-   content.querySelector('.grade-advice span').textContent=mode.value==='critical'?'Eu começaria pelas duas falhas graves de segurança.':partial?'Confira o alerta da biblioteca e rode a Sonda para testar a entrega.':'Eu começaria pelo filtro de datas. Um pedido de fevereiro apareceu em janeiro.'
+   content.querySelector('.grade-advice span').textContent=mode.value==='remaining'?'A credencial foi revogada. Agora priorize a correção da biblioteca de PDF.':'Encontrei duas falhas graves. Revogue a credencial exposta e atualize a biblioteca de PDF.'
    cards.innerHTML=data.map(({id,area,level,text})=>{
     const grade=level===null?'':('ABCDE'[level])
     const title=grade?gradeWords[level]:'Ainda não sei'
@@ -5678,8 +5676,8 @@ function onboardingDemo(host,page){
     '<p>'+text+'</p>'+(partial&&id===4?'<a href="#sonda">Rodar a Sonda →</a>':'<button class="more" data-proof="'+id+'" aria-label="Ver evidência de '+area+'" aria-expanded="false">Ver mais →</button>')+'</div>'
    }).join('')
    suggestions.innerHTML=data.filter(f=>f.finding!==null).map(f=>{
-    const title=['Testar os limites do filtro de datas',mode.value==='critical'?'Investigar as duas falhas graves':'Verificar a biblioteca de relatórios','Unificar a regra de datas'][f.finding]
-    return '<div class="suggest"><div><small>'+f.area+'</small>'+title+'</div><div data-finding="'+f.finding+'"><button class="btn" data-probe="check">Consultar o PO</button></div></div>'
+    const title=findings[f.finding].title
+    return '<div class="suggest"><div><small>'+f.area+'</small>'+title+'</div><div data-level="'+f.level+'" data-finding="'+f.finding+'"><button class="btn" data-probe="check">'+gradeActions[f.level]+'</button></div></div>'
    }).join('')
    suggestions.querySelectorAll('[data-finding]').forEach(box=>{if(responses.has(key(box)))box.innerHTML=responses.get(key(box))})
   }
@@ -5712,12 +5710,14 @@ function onboardingDemo(host,page){
    const button=e.target.closest('[data-probe]')
    if(!button)return
    const box=button.closest('[data-finding]')
-   const f=box.dataset.finding==='1'&&content.querySelector('.grade-mode').value==='critical'?{title:'Corrigir as duas falhas graves',acceptance:'As duas dependências passam na verificação de segurança.'}:findings[box.dataset.finding]
-   const created=button.dataset.probe==='create'
-   const title=f.existing?'Issue #42 já registrada':created?'Issue simulada criada no backlog':'Rascunho do PO · Nenhuma duplicata encontrada'
-   const note=f.existing?'A issue existente já trata deste alerta. Acrescente a evidência à #42 em vez de criar outra.':created?'O item ficou no backlog. O roadmap continua igual.':'<b>Critério de aceite</b> · '+f.acceptance
-   box.innerHTML='<div class="probe-po">'+face('po',36)+'<div><b tabindex="-1">'+title+'</b><strong>'+esc(f.existing||f.title)+'</strong><p>'+note+'</p>'+
-    (created||f.existing?'':'<button class="btn primary" data-probe="create">Simular criação da issue</button>')+'</div></div>'
+   const f=findings[box.dataset.finding]
+   const level=Number(box.dataset.level)
+   const confirmed=button.dataset.probe==='create'
+   const result=['','Issue registrada no backlog, sem agendamento.','Issue priorizada no backlog e incluída no fim do Roadmap.','Issue #42 movida para o início do Roadmap.','Desenvolvimento iniciado na simulação. As correções ainda estão pendentes.'][level]
+   const title=confirmed?'Simulação · '+result:f.existing?'Issue #42 já registrada':'Rascunho do PO · Nenhuma duplicata encontrada'
+   const note=f.existing?'Usar a issue existente, sem criar outra.':'<b>Critério de aceite</b> · '+f.acceptance
+   box.innerHTML='<div class="probe-po">'+face('po',36)+'<div><b tabindex="-1">'+title+'</b><strong>'+esc(f.title)+'</strong>'+
+    (confirmed?'':'<p>'+note+'</p><button class="btn primary" data-probe="create">Simular · '+gradeActions[level]+'</button>')+'</div></div>'
    remember(box)
    box.querySelector('[tabindex]').focus()
   })
@@ -5727,12 +5727,12 @@ function onboardingDemo(host,page){
   const stages=[
    ['Cópia','Preparando a cópia descartável','Cópia criada. Os testes apontam para o ambiente de teste.',850],
    ['Preparo','Instalando dependências e preparando o build','Dependências instaladas e build concluído.',1450],
-   ['Diagnóstico','Verificando dependências e qualidade do código','Um alerta de segurança na biblioteca de exportação e uma regra de datas duplicada.',1800,true],
+   ['Diagnóstico','Verificando credenciais, dependências e qualidade','Duas falhas graves. Credencial no código e biblioteca de PDF vulnerável.',1800,true],
    ['Testes','Executando npm test','Os testes passaram antes da alteração.',2500],
    ['Alteração','Invertendo o filtro de datas e repetindo os testes','Os testes passaram mesmo com o filtro invertido.',1900,true],
    ['Entrega','Simulando uma entrega na cópia','Entrega de teste concluída na cópia.',650],
    ...(demoState.probePR?[[review+' de teste','Verificando o '+review+' de teste',review+' de teste aberto e fechado sem merge. Branch removida.',1200]]:[]),
-   ['Oráculo','Reunindo as evidências','O Oráculo recomenda testar os limites do período e investigar o alerta de segurança.',1250],
+   ['Oráculo','Reunindo as evidências','O Oráculo recomenda revogar a credencial e atualizar a biblioteca de PDF.',1250],
    ['Relatório','Preparando o relatório','Relatório gerado e cópia descartada.',550]
   ]
   const marker=alert=>alert?'!':icon('check')
@@ -5762,7 +5762,7 @@ function onboardingDemo(host,page){
    next.disabled=!done
    pause.textContent=done?'Repetir':paused?'Retomar':'Pausar'
    skip.hidden=done
-   activity.textContent=done?'Diagnóstico concluído. Abra o relatório para explorar os três achados.':(n+1)+' de '+stages.length+' · '+stages[n][1]+'…'
+   activity.textContent=done?'Duas falhas graves de segurança. Veja o relatório.':(n+1)+' de '+stages.length+' · '+stages[n][1]+'…'
    Array.from(track.children).forEach((el,i)=>{
     const dot=el.lastElementChild
     const alert=stages[i][4]
@@ -5893,7 +5893,7 @@ function onboardingDemo(host,page){
  }
 
  const actions=['Avançar','Avançar','Continuar','Avançar','Ativar projeto','Rodar agora','Ver relatório','Ver guia de issues','Rodar agora']
- const footer=(action,label,back=true)=>'<div class="modal-actions setup-actions">'+(back?button('back','Voltar'):'')+'<span class="spacer"></span>'+button(action,label,true)+'</div>'
+ const footer=(action,label,back=true)=>'<div class="modal-actions setup-actions">'+(back?button('back','Voltar'):'')+'<span class="spacer"></span>'+(action==='answer'?'<button class="btn ghost" type="button" data-action="recommend" title="Substitui todas as respostas pelas recomendações e abre a revisão">Aceitar todos os recomendados</button>':'')+button(action,label,true)+'</div>'
  const button=(key,title,primary=false)=>'<button type="button" class="btn '+(primary?'primary':'ghost')+'" data-action="'+key+'">'+(key==='back'?icon('arrow-left'):'')+title+(primary?icon(step===8?'play':'arrow-right'):'')+'</button>'
  function analyzeProject(){
   updateStages("analysis")
@@ -6006,6 +6006,18 @@ function onboardingDemo(host,page){
   const b=e.target.closest('button')
   if(!b||!b.dataset.action&&!b.dataset.repo&&!b.dataset.provider)return
   const {action,provider:p,repo:r,field}=b.dataset
+  if(action==='recommend'){
+   demoState.answers={}
+   let current=read()
+   for(let i=0;i<current.order.length;i++){
+    const field=current.order[i]
+    demoState.answers[field]=current.view[field].recommended.id
+    current=read()
+   }
+   step='summary'
+   draw()
+   return
+  }
   if(action==='answer'){confirmAnswer();return}
   if(p||r){
    if(p===provider||r&&!scanned)return

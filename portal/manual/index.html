@@ -2033,8 +2033,8 @@ for(const [key,[title,intro,,after]] of Object.entries(startGuides)){
  ids.push(key);titles.push(title);names.push(title)
  const [label,notice]=guideExtras[key]
  const examples=key==='resultados-iniciais'?'<details class="quickGuide" id="proxima-acao"><summary>Exemplos e próximos passos</summary><div id="findings"></div></details>':''
- const lead=key==='instale-o-craftorio'?'<div class="partner">'+face('pet',48)+'<p>'+intro+'</p></div>':'<p>'+intro+'</p>'
- pages.push('<h1>'+title+'</h1>'+lead+notice+'<details class="quickGuide"><summary>'+label+'</summary><div class="originBox"><div id="shipCards" class="entryGrid mcpPath"></div><div id="shipDetail" aria-live="polite"></div></div>'+after+'</details>'+examples)
+ const lead=key==='resultados-iniciais'?'':key==='instale-o-craftorio'?'<div class="partner">'+face('pet',48)+'<p>'+intro+'</p></div>':'<p>'+intro+'</p>'
+ pages.push('<h1>'+title+'</h1>'+lead+(key==='resultados-iniciais'?'':notice)+'<details class="quickGuide"><summary>'+label+'</summary><div class="originBox"><div id="shipCards" class="entryGrid mcpPath"></div><div id="shipDetail" aria-live="polite"></div></div>'+after+'</details>'+examples)
 }
 function startGuide(key){
  const cards=startGuides[key][2].map(([r,t,d])=>[r,r==='agent'?(key==='pr'?'CI Pusher':'Developer'):people[r][0],t,d])
@@ -5286,35 +5286,56 @@ function onboardingDemo(host,page){
  }
  .probe-preview{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel));border-radius:16px;padding:4px 10px;align-self:flex-start}
  .rnb-lane .rnb-dot.probe-alert{background:#fff1cf;border:2px solid #cf770c;color:#814000;font:bold 14px/1 system-ui}
- .probe-brief{display:flex;gap:14px;align-items:center;padding:16px;border-radius:14px;background:linear-gradient(105deg,color-mix(in srgb,var(--accent) 11%,var(--panel)),var(--panel-2));overflow-wrap:anywhere}
- .probe-brief .oracle-portrait{width:68px;height:68px;flex:none}
- .probe-brief b{display:block;color:var(--accent);margin-bottom:3px}
- .probe-report{border:1px solid var(--border);border-radius:14px;overflow:hidden}
- .probe-report details+details{border-top:1px solid var(--border)}
- .probe-report summary{cursor:pointer;display:grid;grid-template-columns:112px 122px 1fr 18px;align-items:center;gap:12px;padding:16px;list-style:none}
- .probe-report summary::-webkit-details-marker{display:none}
- .probe-report summary::after{content:'';width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:center}
- .probe-report [open] summary::after{transform:rotate(225deg)}
- .probe-report summary:hover,.probe-report [open] summary{background:var(--panel-2)}
- .probe-report summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
- .probe-report summary strong{font-size:12px;padding:4px 10px;background:color-mix(in srgb,currentColor 10%,var(--panel));border-radius:14px;justify-self:start;color:var(--accent)}
- .probe-report .warn{color:#995008}.probe-report .risk{color:#ad3343}.probe-report .pass{color:#127044}
- :host-context([data-tema=escuro]) .probe-report .warn{color:#ffbf79}
- :host-context([data-tema=escuro]) .probe-report .risk{color:#ff9ca6}
- :host-context([data-tema=escuro]) .probe-report .pass{color:#73dbaa}
- .probe-proof{padding:16px;display:grid;gap:10px}
- .probe-proof p{margin:0}.probe-proof button{justify-self:start;white-space:normal;height:auto;min-height:40px}
+ .grade-heading,.grade-heading label,.grade-top,.grade-advice,.score,.suggest,.grade-extra:not([hidden]){display:flex;align-items:center;gap:9px}
+ .grade-heading,.suggest,.grade-extra{justify-content:space-between}
+ .grade-heading,.suggest{flex-wrap:wrap}
+ .grade-heading h3{font-size:22px;letter-spacing:-.04em;overflow-wrap:anywhere}
+ .grade-heading small,.grade-heading label,.scale{color:var(--muted);font-weight:500;font-size:13px;letter-spacing:0}
+ .grade-heading select,.grade-extra{border:1px solid var(--border);border-radius:10px;background:var(--panel-2);color:var(--text);font:inherit;padding:9px}
+ .grade-advice{margin:5px 0 8px;max-width:690px}
+ .grade-advice svg{flex:none}
+ .grade-advice span{padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--panel-2)}
+ .grades{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+ .grade{--tone:var(--muted);background:color-mix(in srgb,var(--tone) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--tone) 32%,var(--border));border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:15px;min-width:0}
+ .grade[data-grade=A]{--tone:#12a578}.grade[data-grade=B]{--tone:#438ced}.grade[data-grade=C]{--tone:#d7a315}.grade[data-grade=D]{--tone:#ed801e}.grade[data-grade=E]{--tone:#9959eb}
+ .grade-top{gap:6px;font-weight:650;font-size:13px}
+ .grade-top svg{flex:none}
+ .grade-top small{color:var(--muted);font-weight:500}
+ .grade button,.grade-extra button{border:none;background:transparent;cursor:pointer;color:var(--accent);padding:0;font:inherit}
+ .grade-top button{margin:-5px -6px -5px auto;display:grid;place-items:center;width:28px;height:30px;flex:none;color:var(--muted)}
+ .grade button:hover,.grade button[aria-expanded=true]{color:var(--text);text-decoration:underline}
+ .score{color:var(--text);font-size:13px;line-height:1.3;min-height:40px}
+ .score b{font-size:30px;font-weight:600;color:var(--text)}
+ .ticks{display:flex;gap:4px;margin-top:7px}
+ .ticks i{width:13px;height:5px;border-radius:4px;background:color-mix(in srgb,var(--muted) 22%,transparent)}
+ .ticks .lit{background:var(--tone)}
+ .grade p,.grade-extra p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
+ .grade .more,.grade a{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+ .grade-extra{grid-column:1/-1;padding:14px 18px;gap:15px}
+ .grade-extra button{font-size:22px;min-width:32px}
+ .grade-suggestions{margin-top:12px}
+ .suggest{border-top:1px solid var(--border);padding:10px 0;gap:8px}
+ .suggestions{margin-top:10px}
+ .suggest small{display:inline-block;min-width:100px;color:var(--muted);font-size:13px}
+ .suggest button.btn{padding:7px 12px;min-height:34px;font-size:13px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--accent)}
+ .suggest button.btn:hover{background:var(--panel-2)}
+ .suggest [data-finding]:has(.probe-po){width:100%}
+ .probe-po button{justify-self:start}
+ .probe-po p{margin:0}
+ .scale summary{cursor:pointer;color:var(--accent);font-weight:650}
+ .scale-scroll{overflow:auto;margin-top:14px}
+ .scale table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+ .scale th,.scale td{padding:9px;border-bottom:1px solid var(--border);min-width:112px;vertical-align:top}
+ .scale th{color:var(--text)}
+ @container(max-width:1000px){.grades{grid-template-columns:repeat(3,minmax(0,1fr))}}
+ @container(max-width:660px){.grades{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grade{padding:10px;gap:10px}.grade-top{flex-wrap:wrap}.suggest small{display:block}.grade-top small{order:4;width:100%}}
+ @container(max-width:385px){.grades{grid-template-columns:1fr}.grade{gap:6px}.grade-top small{order:0;width:auto}}
  .probe-po{display:grid;grid-template-columns:38px 1fr;gap:12px;border-top:1px solid var(--border);padding-top:14px}
  .probe-po>div{display:grid;gap:8px}
  .probe-po b{color:var(--accent)}
  .probe-offer-card .probe-preview{margin:0 0 12px}
  .probe-offer .probe-offer-face .oracle-portrait{width:96px;height:96px}
  @container(max-width:710px){
-  .probe-report summary{grid-template-columns:1fr auto 15px;gap:9px;padding:14px}
-  .probe-report summary::after{grid-area:1/3}
-  .probe-report summary span{grid-column:1/-1}
-  .probe-brief{align-items:flex-start;gap:9px;padding:12px}
-  .probe-brief .oracle-portrait{width:42px;height:42px}
   .probe-po{grid-template-columns:1fr}
  }
  </style><div class="frame"><div class="bar"><b>Simulação</b><span>Dados fictícios · Sem ações reais</span><span class="spacer"></span><label class="stage-switch">Etapa<select></select></label><button data-action="reset">${icon('refresh')} Reiniciar</button></div><div class="modal-card setup-card"></div></div>`
@@ -5603,30 +5624,101 @@ function onboardingDemo(host,page){
    title:'Usar o mesmo critério de datas na lista e na exportação',
    acceptance:'A lista e o arquivo exportado devem conter os mesmos pedidos para o mesmo período, inclusive nos dias de início e fim.'}
  ]
- function probeReport(){
+ const gradeWords=['Em ordem','Pequenos ajustes','Pede atenção','Pede prioridade','Comece por aqui']
+ const gradeActions=['Nada a fazer','Pode esperar','Inclua no Roadmap','Suba no Roadmap','Resolva primeiro']
+ const gradeRules=[
+  ['Segurança','lock','Sem pendências','Só alertas leves','Falha com correção disponível','Uma falha grave','Duas ou mais falhas graves'],
+  ['Testes','circle-check','Todas as partes cobertas','Uma com poucos testes','Uma quase sem testes','Maioria sem testes','Nenhum teste'],
+  ['Qualidade','gauge','Menos de 1%','De 1% a 3%','Acima de 3% até 6%','Acima de 6% até 12%','Mais de 12%'],
+  ['Atividade','users','Até 1 dia','Até 2 dias','Até 7 dias','Até 30 dias','Mais de 30 dias'],
+  ['Sonda','comet','Passou de primeira','Lenta ou repetida','Verificação já falhava','Etapa inoperante','Falha ao instalar ou construir']
+ ]
+ function gradeData(mode){
+  const before=mode==='before',critical=mode==='critical',solo=mode==='solo'
   const review=provider==='GitLab'?'MR':'PR'
-  const delivery={area:'Entrega',tone:'pass',status:'Concluída',text:demoState.probePR?review+' de teste fechado sem merge.':'Ensaio local concluído sem abrir '+review+'.',
-   evidence:'A instalação e o build terminaram na cópia descartável. '+(demoState.probePR?'A branch de teste foi removida.':'A etapa remota era opcional e não foi solicitada.'),
-   advice:'A cópia foi descartada. O código original foi preservado.'}
-  return preview+'<div class="probe-brief">'+oraclePortrait('attention')+
-   '<div><b>Oráculo · '+esc(repoPath())+'</b>Inverti a regra de datas na cópia e o filtro passou a exibir pedidos fora do período. Eu começaria por um teste que detecte esse erro. Também vale investigar o alerta de segurança.</div></div>'+
-   '<div class="probe-report">'+[...findings,delivery].map((f,i)=>
-    '<details><summary><b>'+f.area+'</b><strong class="'+f.tone+'">'+f.status+'</strong><span>'+f.text+'</span></summary>'+
-    '<div class="probe-proof"><p><b>Evidência</b> · '+f.evidence+'</p><p>'+f.advice+'</p>'+
-    (i<findings.length?'<div data-finding="'+i+'"><button class="btn" data-probe="check">Consultar o PO sobre '+f.area.toLowerCase()+'</button></div>':'')+
-    '</div></details>').join('')+'</div><p class="muted">Abra um achado para ver a evidência e simular a consulta ao PO. Nenhuma issue real será criada.</p>'
+  const remote=demoState.probePR
+  const data=[
+   [critical?4:2,critical?'Duas falhas graves abertas.':'Biblioteca com correção disponível.',critical?'Corrija uma das duas falhas graves para subir a D.':'Atualize a biblioteca e confirme que só restam alertas leves.',critical?'Duas dependências têm falhas graves em funções usadas pelo projeto.':findings[1].evidence+' Há uma versão corrigida.',1],
+   [before?2:3,before?'Filtro de datas quase sem testes.':'O filtro falhou e os testes passaram.',before?'Cubra os limites do período para subir a B.':'Faça o teste detectar o filtro invertido para recuperar a nota C.',before?'A leitura do código encontrou poucos casos para o filtro. Falta executar a Sonda.':findings[0].evidence+' A nota parcial C caiu para D.',before?null:0],
+   [1,'Regra repetida em 3 de 100 arquivos.','Reduza a repetição a menos de 1% dos arquivos.',findings[2].evidence,2],
+   [solo?null:1,solo?'Você trabalha direto na main.':'Metade dos '+review+'s fecha em 1,5 dia.',solo?'São necessários 5 '+review+'s em 30 dias.':'Feche metade dos '+review+'s em até um dia. ',solo?'Sem amostra suficiente para medir o ritmo do time.':'12 '+review+'s nos últimos 30 dias. Nenhum ficou aberto por mais de 3 dias.',null],
+   [before?null:0,before?'Falta a primeira execução.':'Entrega concluída de primeira.',before?'Rode a Sonda para avaliar a entrega.':'Todas as etapas aplicáveis passaram na primeira tentativa.',before?'Só a execução confirma se a entrega funciona.':'Instalação, build e entrega concluídos. '+(remote?review+' de teste fechado sem merge.':'Etapa remota pulada. Isso não reduz a nota.')+' A cópia foi descartada.',null]
+  ]
+  return data.map(([level,text,why,evidence,finding],id)=>({id,level,text,why,evidence,finding,area:gradeRules[id][0]})).sort((a,b)=>(b.level??-1)-(a.level??-1))
+ }
+ function probeReport(){
+  return '<div class="grade-heading"><h3 tabindex="-1">O que importa <small>· '+esc(repo)+'</small></h3><label>Exemplo <select class="grade-mode"><option value="after">Após a Sonda</option><option value="before">Antes da Sonda</option><option value="critical">Duas falhas graves</option><option value="solo">Sem pull requests</option></select></label></div>'+
+  '<div class="grade-advice">'+face('oracle',44)+'<span role="status"></span></div><div class="grades"></div><div class="grade-extra" hidden></div>'+
+  '<div class="grade-suggestions"><b>Sugestões do Oráculo</b><div class="suggestions"></div></div>'+
+  '<details class="scale"><summary>Como ler as notas</summary><div class="scale-scroll"><table><thead><tr><th>Área</th>'+gradeWords.map((word,i)=>'<th>'+('ABCDE'[i])+' · '+word+'</th>').join('')+'</tr></thead><tbody><tr><th>O que fazer</th>'+gradeActions.map(x=>'<td>'+x+'</td>').join('')+'</tr>'+gradeRules.map(([area,,...rules])=>'<tr><th>'+area+'</th>'+rules.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+  '<p><b>Segurança</b> considera o pior risco aberto. <b>Qualidade</b> mede a proporção de arquivos com repetição, tamanho ou complexidade excessivos. Sem leitor para a linguagem, a área fica sem nota.</p>'+
+  '<p><b>Testes</b> usa as partes sensíveis ou, na ausência delas, o Mapa do código. A nota parcial perde um degrau se já houver testes falhando ou se a alteração passar despercebida. Sem testes, a nota é E. Sem vínculo entre testes e código, fica sem nota.</p>'+
+  '<p><b>Atividade</b> mede o tempo mediano do time com pelo menos 5 pedidos de integração em 30 dias. Um pedido aberto há mais que o dobro da mediana tira um degrau.</p>'+
+  '<p><b>Sonda</b> ignora etapas não aplicáveis e mantém o último resultado até a próxima conclusão. “Ainda não sei” indica falta de dados.</p></details>'
+ }
+ function bindGrades(content){
+  const mode=content.querySelector('.grade-mode')
+  const cards=content.querySelector('.grades')
+  const extra=content.querySelector('.grade-extra')
+  const suggestions=content.querySelector('.suggestions')
+  const responses=new Map()
+  const key=box=>mode.value+'-'+box.dataset.finding
+  function render(){
+   const data=gradeData(mode.value)
+   const partial=mode.value==='before'
+   extra.hidden=true
+   cards.after(extra)
+   extra.replaceChildren()
+   content.querySelector('.grade-advice span').textContent=mode.value==='critical'?'Eu começaria pelas duas falhas graves de segurança.':partial?'Confira o alerta da biblioteca e rode a Sonda para testar a entrega.':'Eu começaria pelo filtro de datas. Um pedido de fevereiro apareceu em janeiro.'
+   cards.innerHTML=data.map(({id,area,level,text})=>{
+    const grade=level===null?'':('ABCDE'[level])
+    const title=grade?gradeWords[level]:'Ainda não sei'
+    return '<div class="grade" data-grade="'+grade+'"><div class="grade-top">'+kit.Icons.icon(gradeRules[id][1])+area+(partial&&id===1?'<small>Parcial</small>':'')+'<button data-info="'+id+'" aria-label="Como avaliar '+area+'?" aria-expanded="false">'+kit.Icons.icon('help')+'</button></div>'+
+    '<div class="score">'+(grade?'<b>'+grade+'</b>':'')+'<div>'+title+'<div class="ticks" aria-hidden="true">'+Array.from({length:5},(_,j)=>'<i'+(grade&&j<5-level?' class="lit"':'')+'></i>').join('')+'</div></div></div>'+
+    '<p>'+text+'</p>'+(partial&&id===4?'<a href="#sonda">Rodar a Sonda →</a>':'<button class="more" data-proof="'+id+'" aria-label="Ver evidência de '+area+'" aria-expanded="false">Ver mais →</button>')+'</div>'
+   }).join('')
+   suggestions.innerHTML=data.filter(f=>f.finding!==null).map(f=>{
+    const title=['Testar os limites do filtro de datas',mode.value==='critical'?'Investigar as duas falhas graves':'Verificar a biblioteca de relatórios','Unificar a regra de datas'][f.finding]
+    return '<div class="suggest"><div><small>'+f.area+'</small>'+title+'</div><div data-finding="'+f.finding+'"><button class="btn" data-probe="check">Consultar o PO</button></div></div>'
+   }).join('')
+   suggestions.querySelectorAll('[data-finding]').forEach(box=>{if(responses.has(key(box)))box.innerHTML=responses.get(key(box))})
+  }
+  mode.onchange=render
+  cards.onclick=e=>{
+   const b=e.target.closest('[data-proof],[data-info]')
+   if(!b)return
+   const open=b.getAttribute('aria-expanded')==='true'
+   cards.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded','false'))
+   cards.after(extra)
+   extra.hidden=open
+   if(open)return
+   b.setAttribute('aria-expanded','true')
+   const info=b.hasAttribute('data-info')
+   const f=gradeData(mode.value).find(x=>x.id===Number(b.dataset.info??b.dataset.proof))
+   extra.setAttribute('role','status')
+   extra.innerHTML='<div><b>'+f.area+' · '+(info?(gradeActions[f.level]||'Dados insuficientes'):'Evidência')+'</b><p>'+(info?f.why:f.evidence)+'</p></div><button aria-label="Fechar detalhe">×</button>'
+   extra.querySelector('button').onclick=event=>{event.stopPropagation();b.click();b.focus({preventScroll:true})}
+   const card=b.closest('.grade')
+   const rowEnd=Array.from(cards.querySelectorAll('.grade')).filter(x=>x.offsetTop===card.offsetTop).pop()
+   rowEnd.after(extra)
+   extra.scrollIntoView({block:'nearest'})
+  }
+  render()
+  return box=>responses.set(key(box),box.innerHTML)
  }
  function bindProbeReport(content){
+  const remember=bindGrades(content)
   content.addEventListener('click',e=>{
    const button=e.target.closest('[data-probe]')
    if(!button)return
    const box=button.closest('[data-finding]')
-   const f=findings[box.dataset.finding]
+   const f=box.dataset.finding==='1'&&content.querySelector('.grade-mode').value==='critical'?{title:'Corrigir as duas falhas graves',acceptance:'As duas dependências passam na verificação de segurança.'}:findings[box.dataset.finding]
    const created=button.dataset.probe==='create'
    const title=f.existing?'Issue #42 já registrada':created?'Issue simulada criada no backlog':'Rascunho do PO · Nenhuma duplicata encontrada'
    const note=f.existing?'A issue existente já trata deste alerta. Acrescente a evidência à #42 em vez de criar outra.':created?'O item ficou no backlog. O roadmap continua igual.':'<b>Critério de aceite</b> · '+f.acceptance
    box.innerHTML='<div class="probe-po">'+face('po',36)+'<div><b tabindex="-1">'+title+'</b><strong>'+esc(f.existing||f.title)+'</strong><p>'+note+'</p>'+
     (created||f.existing?'':'<button class="btn primary" data-probe="create">Simular criação da issue</button>')+'</div></div>'
+   remember(box)
    box.querySelector('[tabindex]').focus()
   })
  }
@@ -5888,7 +5980,7 @@ function onboardingDemo(host,page){
    title='Execução da Sonda'
    body=preview+runMarkup()
   }else{
-   title='Os testes não detectaram um erro no filtro de datas'
+   title='O que importa'
    body=probeReport()
   }
   const top=setup?'<ol class="setup-stepper" aria-label="Configuração">'+stepperHtml()+'</ol>':importing?'<div class="phase">Importação de projeto</div>':'<div class="phase probe-phase">'+kit.Icons.icon('comet')+(step===6?'Execuções':'Sonda')+'</div>'
@@ -5896,7 +5988,11 @@ function onboardingDemo(host,page){
   const content=panel.querySelector('.setup-body')
   content.classList.add('project-import');content.innerHTML=body
   if(step===6)probeRun()
-  if(step===7)bindProbeReport(content)
+  if(step===7){
+   panel.querySelector('.setup-top').remove()
+   panel.querySelector('.setup-head').remove()
+   bindProbeReport(content)
+  }
   if(importing&&step===2)scan()
   const current=setup?step:0
   panel.querySelectorAll('.setup-step').forEach((el,i)=>{if(i===current)el.setAttribute('aria-current','step');if(i<current)el.classList.add('done')})

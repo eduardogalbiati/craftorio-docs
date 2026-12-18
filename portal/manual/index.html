@@ -2005,7 +2005,7 @@ const startGuides={
  ['engine','Comparar','As evidências distinguem falhas anteriores da alteração proposital.'],
  ['pet','Investigar','Peça à IA o impacto e possíveis duplicatas. Descarte problemas de ambiente.'],
  ['po','Conferir backlog','Nesta prévia, o PO procura duplicatas e propõe um rascunho quando não encontra uma issue equivalente.'],
- ['user','Priorizar','Revise o rascunho antes de confirmar. Criar a issue não inicia o desenvolvimento.']
+ ['user','Priorizar','Só registrar mantém a issue no backlog. Neste exemplo, “Iniciar desenvolvimento” também prioriza a correção no Roadmap ativo.']
  ],'<p>Compare os comandos de teste e verificação com os da primeira execução. Você pode desfazer os ajustes da Sonda.</p><p>'+sourceLink('packages/engine/domains/probe/report.js','Relatório')+' · '+sourceLink('packages/engine/fronts/analyser/areas/probe.js','Ajustes')+'</p>'],
  backlog:['Backlog','Procure duplicatas antes de priorizar. Se já existe uma issue, complemente o texto ou comente.',[
  ['user','Sincronizar','Confira o projeto. Sincronize GitHub ou GitLab, ou use o Backlog local sem repositório.'],
@@ -2052,8 +2052,19 @@ function showFinding(i){
  const [,title,desc,href,label]=examples[i]
  $('findings').innerHTML='<div class="modes">'+examples.map(([name],j)=>'<button aria-pressed="'+(i===j)+'" onclick="showFinding('+j+')">'+name+'</button>').join('')+'</div><div class="partner" aria-live="polite"><small>Exemplo</small><p><b>'+title+'</b></p><p>'+desc+'</p><a href="#'+href+'">'+label+' →</a></div>'
 }
+const deliveryPages=[
+ ['primeira-issue','Issue e Roadmap','criacao','roadmap'],
+ ['primeira-execucao','Execução da correção','execucao','workflows'],
+ ['primeiro-merge','Integração e merge','pr','merge'],
+ ['primeira-release','Primeira release','release']
+]
+for(const [key,label,...refs] of deliveryPages){
+ ids.push(key);names.push(label);titles.push(label)
+ pages.push('<h1>'+label+'</h1><div class="phaseLinks">'+refs.map(ref=>'<a href="#'+ref+'">'+names[ids.indexOf(ref)]+' →</a>').join('')+'</div>')
+}
+const deliveryKeys=deliveryPages.map(([key])=>key)
 const guideGroups=[
- ['Primeiros passos',['boas-vindas','instale-o-craftorio','importe-seu-projeto','sonda','execucao-da-sonda','resultados-iniciais']],
+ ['Primeiros passos',['boas-vindas','instale-o-craftorio','importe-seu-projeto','sonda','execucao-da-sonda','resultados-iniciais',...deliveryKeys]],
  ['Da issue à release',['criacao','backlog','roadmap','pr','release']],
  ['Documentos',['intent','spec','plano','issues-do-plano']]
 ]
@@ -5287,6 +5298,19 @@ function onboardingDemo(host,page){
  }
  .probe-preview{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel));border-radius:16px;padding:4px 10px;align-self:flex-start}
  .rnb-lane .rnb-dot.probe-alert{background:#fff1cf;border:2px solid #cf770c;color:#814000;font:bold 14px/1 system-ui}
+ .release-note:not([hidden]){display:flex;align-items:center;gap:14px;border-radius:12px;padding:16px;background:color-mix(in srgb,var(--green) 10%,var(--panel))}
+ .release-note svg{color:var(--green);flex:none}
+ .delivery-focus{display:flex;gap:16px;align-items:center;padding:15px 0}
+ .delivery-focus h3{font-size:clamp(18px,2.3cqw,24px);line-height:1.3;margin:5px 0 8px;letter-spacing:-.035em}
+ .delivery-focus small{font-weight:700;color:var(--accent);font-size:14px}
+ .delivery-note{color:var(--muted);overflow-wrap:anywhere}
+ .delivery-agent{flex:none;line-height:0}
+ .delivery-queue{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:14px}
+ .delivery-queue span{border:1px solid var(--border);background:var(--panel-2);padding:7px 12px;border-radius:9px}
+ .delivery-queue span:first-of-type{color:var(--cr-on-blue);background:var(--accent)}
+ .delivery-confirm .btn{height:auto;min-height:42px;white-space:normal}
+ @media(prefers-reduced-motion:no-preference){.delivery-agent svg,.delivery-queue span:first-of-type{animation:arrive .35s ease-out}}
+ @container(max-width:545px){.delivery-focus{align-items:flex-start;gap:10px}.delivery-agent svg{width:36px}.delivery-queue b{width:100%}}
  .grade-heading,.grade-heading label,.grade-top,.grade-advice,.score,.suggest,.grade-extra:not([hidden]){display:flex;align-items:center;gap:9px}
  .grade-heading,.suggest,.grade-extra{justify-content:space-between}
  .grade-heading,.suggest{flex-wrap:wrap}
@@ -5350,7 +5374,7 @@ function onboardingDemo(host,page){
  let mounted=null,confirmAnswer
  const repos=['loja-web','relatorios']
  const setup=page==='instale-o-craftorio'
- const start=({'importe-seu-projeto':2,sonda:5,'execucao-da-sonda':6,'resultados-iniciais':7})[page]??0
+ const start=deliveryKeys.includes(page)?9+deliveryKeys.indexOf(page):({'importe-seu-projeto':2,sonda:5,'execucao-da-sonda':6,'resultados-iniciais':7})[page]??0
  let step=page==='importe-seu-projeto'?demoState.resume:start,{ai,provider,repo}=demoState
  const save=()=>{Object.assign(demoState,{ai,provider,repo})}
  const oracle=text=>'<div class="hint">'+face('oracle',46)+'<span><b>Oráculo</b>'+text+'</span></div>'
@@ -5648,7 +5672,7 @@ function onboardingDemo(host,page){
   '<div class="grade-advice">'+face('oracle',44)+'<span role="status"></span></div><div class="grades"></div><div class="grade-extra" hidden></div>'+
   '<div class="grade-suggestions"><b>Sugestões do Oráculo</b><div class="suggestions"></div></div>'+
   '<details class="scale"><summary>Como ler as notas</summary><div class="scale-scroll"><table><thead><tr><th>Área</th>'+gradeWords.map((word,i)=>'<th>'+('ABCDE'[i])+' · '+word+'</th>').join('')+'</tr></thead><tbody><tr><th>O que fazer</th>'+gradeActions.map(x=>'<td>'+x+'</td>').join('')+'</tr>'+gradeRules.map(([area,,...rules])=>'<tr><th>'+area+'</th>'+rules.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
-  '<p>Em B, a issue fica no backlog. Em C, entra no fim do Roadmap. Em D, vai para o início. Em E, a simulação inicia o desenvolvimento após sua confirmação.</p>'+
+  '<p>Em B, a issue fica no backlog. Em C, entra no fim do Roadmap. Em D, vai para o início. Em E, “Iniciar desenvolvimento” simula a criação da issue, a prioridade no Roadmap e o início da execução.</p>'+
   '<p><b>Segurança</b> considera o pior risco aberto. <b>Qualidade</b> mede a proporção de arquivos com repetição, tamanho ou complexidade excessivos. Sem leitor para a linguagem, a área fica sem nota.</p>'+
   '<p><b>Testes</b> usa as partes sensíveis ou, na ausência delas, o Mapa do código. A nota parcial perde um degrau se já houver testes falhando ou se a alteração passar despercebida. Sem testes, a nota é E. Sem vínculo entre testes e código, fica sem nota.</p>'+
   '<p><b>Atividade</b> mede o tempo mediano do time com pelo menos 5 pedidos de integração em 30 dias. Um pedido aberto há mais que o dobro da mediana tira um degrau.</p>'+
@@ -5712,6 +5736,11 @@ function onboardingDemo(host,page){
    const box=button.closest('[data-finding]')
    const f=findings[box.dataset.finding]
    const level=Number(box.dataset.level)
+   if(level===4){
+    demoState.followSecurity=true
+    location.hash=deliveryKeys[0]
+    return
+   }
    const confirmed=button.dataset.probe==='create'
    const result=['','Issue registrada no backlog, sem agendamento.','Issue priorizada no backlog e incluída no fim do Roadmap.','Issue #42 movida para o início do Roadmap.','Desenvolvimento iniciado na simulação. As correções ainda estão pendentes.'][level]
    const title=confirmed?'Simulação · '+result:f.existing?'Issue #42 já registrada':'Rascunho do PO · Nenhuma duplicata encontrada'
@@ -5735,6 +5764,9 @@ function onboardingDemo(host,page){
    ['Oráculo','Reunindo as evidências','O Oráculo recomenda revogar a credencial e atualizar a biblioteca de PDF.',1250],
    ['Relatório','Preparando o relatório','Relatório gerado e cópia descartada.',550]
   ]
+  runStations(stages)
+ }
+ function runStations(stages,ending,onProgress){
   const marker=alert=>alert?'!':icon('check')
   const board=panel.querySelector('.rnb-lane')
   const next=panel.querySelector('[data-action=next]')
@@ -5752,17 +5784,17 @@ function onboardingDemo(host,page){
   function schedule(){
    if(!paused&&n<stages.length)scanTimer=setTimeout(()=>{if(board.isConnected)complete(false)},stages[n][3])
   }
-  function renderRun(){
+  function renderRun(skipped=false){
    const done=n===stages.length
    const percent=Math.round(100*n/stages.length)
    ring.style.setProperty('--p',percent)
    ring.textContent=percent+'%'
-   status.textContent=done?'Concluída com alertas':paused?'Pausada':'Em execução'
+   status.textContent=done?(ending?'Concluída':'Concluída com alertas'):paused?'Pausada':'Em execução'
    board.dataset.state=done?'done':paused?'paused':'running'
    next.disabled=!done
    pause.textContent=done?'Repetir':paused?'Retomar':'Pausar'
    skip.hidden=done
-   activity.textContent=done?'Duas falhas graves de segurança. Veja o relatório.':(n+1)+' de '+stages.length+' · '+stages[n][1]+'…'
+   activity.textContent=done?(ending||'Duas falhas graves de segurança. Veja o relatório.'):(n+1)+' de '+stages.length+' · '+stages[n][1]+'…'
    Array.from(track.children).forEach((el,i)=>{
     const dot=el.lastElementChild
     const alert=stages[i][4]
@@ -5773,6 +5805,7 @@ function onboardingDemo(host,page){
     dot.setAttribute('aria-label',label)
     el.toggleAttribute('data-active',i===n)
    })
+   onProgress?.(n,done,skipped)
   }
   function complete(all){
    clearTimeout(scanTimer)
@@ -5784,7 +5817,7 @@ function onboardingDemo(host,page){
     log.append(item)
     n++
    }while(all&&n<stages.length)
-   renderRun()
+   renderRun(all)
    log.parentElement.scrollTop=log.parentElement.scrollHeight
    schedule()
   }
@@ -5834,8 +5867,109 @@ function onboardingDemo(host,page){
     </div>`;
 
 
+ function deliveryDemo(){
+  const index=deliveryPages.findIndex(([id])=>id===page)
+  const {value,facts}=read()
+  const local=R.modeOfChanges(value('changes'))==='local'
+  const review=provider==='GitLab'?'MR !18':'PR #18'
+  const target=value('work_branch')||facts.baseBranch
+  const stable=value('production_branch')||facts.releaseBranch
+  const approval=value('ai_merge')==='see_first'||!value('ai_merge')
+  const release=value('release')
+  const publishReason=({'per-merge':'Merge concluído',train:'Janela de release aberta',milestone:'Marco de segurança concluído','rc-stable':'Versão candidata validada'})[release]||'Correção aprovada'
+  const auto=index===0&&demoState.followSecurity
+  demoState.followSecurity=false
+  const title='Proteger a credencial e atualizar a biblioteca de PDF'
+  const workflows=[
+   [
+    ['Triagem','PO · Procurando duplicatas','Nenhuma issue ou revisão aberta cobre as duas falhas.',1500,false,'po'],
+    ['Issue','PO · Registrando a issue de segurança','Issue #43 criada no backlog com os critérios de aceite.',1700,false,'po'],
+    ['Roadmap','PO · Priorizando a correção','A #43 entrou na primeira etapa do Roadmap ativo.',1700,false,'po'],
+    ['Validação','Motor · Conferindo a próxima issue','Sem dependências pendentes ou conflitos. Há uma vaga livre.',1600,false,'engine'],
+    ['Início','Motor · Iniciando a execução','Execução #108 iniciada no workflow Fix.',1000,false,'engine']
+   ],
+   [
+    ['Preparo','Motor · Preparando a cópia de trabalho','Branch fix/43-seguranca criada a partir de '+target+'.',1150,false,'engine'],
+    ['Testes','Test Writer · Reproduzindo o problema','O teste de configuração detectou a credencial no código.',1500,false,'agent'],
+    ['Correção','Developer · Corrigindo as duas falhas','A aplicação lê o segredo do ambiente e usa a biblioteca corrigida.',1900,false,'agent'],
+    ['Revisão','Code Reviewer · Revisando as alterações','Nenhum segredo novo no diff. A exportação usa a versão corrigida.',1350,false,'agent'],
+    ['Validação','Motor · Repetindo as verificações','Testes e verificações de segurança passaram.',1500,false,'engine']
+   ],
+   [
+    [local?'Branch':review,'Motor · '+(local?'Conferindo a branch local':'Abrindo '+review+' no '+provider),local?'Branch pronta para integração local.':review+' vinculado à issue #43.',1150,false,'engine'],
+    ['Verificações','Motor · Validando a integração',local?'Testes locais aprovados.':'Verificações do '+provider+' concluídas.',1300,false,'engine'],
+    ['Merge','Motor · Integrando a correção','Correção integrada em '+target+'.',1150,false,'engine'],
+    ...(stable===target?[]:[['Estável','Motor · Preparando a versão estável','Neste exemplo, a correção também foi integrada em '+stable+'.',1100,false,'engine']])
+   ],
+   [
+    ['Notas','Motor · Reunindo as mudanças','Notas da versão preparadas com a correção #43.',1100,false,'engine'],
+    ['Tag','Motor · Criando a tag','Tag v1.1.0 criada em '+stable+'.',1150,false,'engine'],
+    ['Release','Motor · Publicando a release','Release v1.1.0 publicada na simulação.',1000,false,'engine']
+   ]
+  ]
+  const labels=['Segurança · Fix','Execução #108 · Fix',local?'Merge local':review+' · '+provider,'Release v1.1.0']
+  const ends=['O motor iniciou a execução #108.','Correção pronta para integração.','Merge concluído. A correção está pronta para a release.','Release v1.1.0 publicada. A simulação terminou.']
+  const pagesBack=index?deliveryPages[index-1][0]:'resultados-iniciais'
+  const forward=index===3?'resultados-iniciais':deliveryPages[index+1][0]
+  const go=()=>{if(host.isConnected&&location.hash==='#'+page)location.hash=forward}
+  panel.innerHTML='<div class="phase probe-phase">'+kit.Icons.icon(index===2?'git-merge':'branch')+'<span></span></div>'+
+   '<div class="delivery-focus"><div class="delivery-agent"></div><div><small></small><h3 tabindex="-1">'+title+'</h3><div class="delivery-note"></div></div></div>'+
+   (index===0?'<div class="delivery-queue"><b>Roadmap</b><span hidden>#43 · Segurança</span><span>#39 · Filtros</span><span>#41 · Exportação</span></div>':'')+
+   '<div class="setup-body"></div><div class="setup-actions modal-actions">'+button('previous-stage','Voltar')+'<span class="spacer"></span>'+button('next',['Acompanhar execução','Ver integração','Preparar release','Voltar ao diagnóstico'][index],true)+'</div>'
+  panel.querySelector('.phase span').textContent=repoPath()+' · '+labels[index]
+  const back=panel.querySelector('[data-action=previous-stage]')
+  const next=panel.querySelector('[data-action=next]')
+  back.onclick=e=>{e.stopPropagation();clearTimeout(scanTimer);location.hash=pagesBack}
+  next.onclick=e=>{e.stopPropagation();clearTimeout(scanTimer);go()}
+  const note=panel.querySelector('.delivery-note')
+  const actor=panel.querySelector('.delivery-agent')
+  const label=panel.querySelector('small')
+  const body=panel.querySelector('.setup-body')
+  const queue=panel.querySelector('.delivery-queue span')
+  const heading=panel.querySelector('h3')
+  const version=document.createElement('div')
+  version.className='release-note'
+  version.hidden=true
+  version.innerHTML=kit.Icons.icon('check')+'<div><b>v1.1.0 · Segurança</b><div>#43 · A credencial do banco saiu do código e a biblioteca de PDF foi atualizada.</div></div>'
+  if(index===3)body.before(version)
+  function startRun(){
+   body.innerHTML=runMarkup()
+   body.querySelector('.rnb-lane').setAttribute('aria-label',labels[index])
+   body.querySelector('.run-tools b').textContent='Histórico'
+   runStations(workflows[index],ends[index],(n,done,skipped)=>{
+    const current=workflows[index][Math.min(n,workflows[index].length-1)]
+    const role=current[5]
+    if(actor.dataset.role!==role){actor.dataset.role=role;actor.innerHTML=face(role,52)}
+    label.textContent=done?ends[index]:current[1].split(' · ')[0]
+    note.textContent=[
+     n<1?'A Sonda encontrou uma credencial no código e uma biblioteca vulnerável.':n<2?'Critérios de aceite · Credencial revogada, segredo fora do código e biblioteca corrigida.':n<3?'#43 · Backlog · Segurança · Prioridade máxima':'#43 · Primeira da fila · Roadmap ativo',
+     '#43 · A equipe já revogou a credencial exposta neste exemplo. A execução corrige o código.',
+     '#43 · '+(local?'Integração local':'Revisão no '+provider)+' → '+target,
+     publishReason+' · #43 · Credencial fora do código e biblioteca de PDF atualizada.'
+    ][index]
+    if(queue){
+     heading.textContent=(n>=2?'#43 · ':'')+title
+     queue.hidden=n<3
+     queue.textContent=done?'#43 · Em execução':'#43 · Segurança'
+    }
+    if(index===3)version.hidden=!done
+    if(done&&auto&&!skipped)scanTimer=setTimeout(go,1100)
+   })
+  }
+  function ready(who,text,action){
+   actor.innerHTML=face(who,52)
+   label.textContent=who==='user'?'Você':'Motor'
+   note.textContent=text
+   body.innerHTML='<div class="delivery-confirm">'+button('confirm-stage',action,true)+'</div>'
+   next.disabled=true
+   body.querySelector('button').onclick=e=>{e.stopPropagation();startRun();panel.querySelector('h3').focus({preventScroll:true})}
+  }
+  if(index===2&&approval)ready('user','A correção passou nas verificações. Autorize a integração '+(local?'local':'via '+provider)+' em '+target+'.','Autorizar integração')
+  else if(index===3)ready('user',publishReason+'. Confira a correção #43 antes de publicar a versão simulada.','Simular publicação da release')
+  else startRun()
+ }
  const stageSelect=root.querySelector('.stage-switch select')
- const stages=['instale-o-craftorio','importe-seu-projeto','sonda','execucao-da-sonda','resultados-iniciais']
+ const stages=['instale-o-craftorio','importe-seu-projeto','sonda','execucao-da-sonda','resultados-iniciais',...deliveryKeys]
  function updateStages(current){
   const {order,view}=read()
   const groups=[
@@ -5843,7 +5977,8 @@ function onboardingDemo(host,page){
    ['Importação',[[2,'Escolher repositório'],['analysis','Análise do projeto'],...order.map((id,i)=>[id,(i+1)+'. '+(view[id].short||view[id].title)]),['summary','Revisar projeto'],['activated','Projeto ativado']]],
    ['Sonda',[[5,'Convite da Sonda'],[8,'Sonda adiada']]],
    ['Execução',[[6,'Execução da Sonda']]],
-   ['Resultados',[[7,'Resultados iniciais']]]
+   ['Resultados',[[7,'Resultados iniciais']]],
+   ...deliveryPages.map(([,label],i)=>[label,[[9+i,label]]])
   ]
   stageSelect.replaceChildren()
   groups.forEach(([label,entries],i)=>{
@@ -5892,7 +6027,7 @@ function onboardingDemo(host,page){
   },2400)
  }
 
- const actions=['Avançar','Avançar','Continuar','Avançar','Ativar projeto','Rodar agora','Ver relatório','Ver guia de issues','Rodar agora']
+ const actions=['Avançar','Avançar','Continuar','Avançar','Ativar projeto','Rodar agora','Ver relatório','Ver issue e Roadmap','Rodar agora']
  const footer=(action,label,back=true)=>'<div class="modal-actions setup-actions">'+(back?button('back','Voltar'):'')+'<span class="spacer"></span>'+(action==='answer'?'<button class="btn ghost" type="button" data-action="recommend" title="Substitui todas as respostas pelas recomendações e abre a revisão">Aceitar todos os recomendados</button>':'')+button(action,label,true)+'</div>'
  const button=(key,title,primary=false)=>'<button type="button" class="btn '+(primary?'primary':'ghost')+'" data-action="'+key+'">'+(key==='back'?icon('arrow-left'):'')+title+(primary?icon(step===8?'play':'arrow-right'):'')+'</button>'
  function analyzeProject(){
@@ -5942,6 +6077,7 @@ function onboardingDemo(host,page){
   mounted?.destroy();mounted=null
   panel.classList.toggle('is-offer',step===5)
   panel.classList.toggle('picking',!setup&&step===2)
+  if(deliveryKeys.includes(page)){deliveryDemo();return}
   if(step===5){
    demoState.probePR=false
    panel.innerHTML=probeMarkup({repo:repoPath(),platform:provider})
@@ -6006,6 +6142,10 @@ function onboardingDemo(host,page){
   const b=e.target.closest('button')
   if(!b||!b.dataset.action&&!b.dataset.repo&&!b.dataset.provider)return
   const {action,provider:p,repo:r,field}=b.dataset
+  if(deliveryKeys.includes(page)){
+   if(action==='reset'){clearTimeout(scanTimer);draw()}
+   return
+  }
   if(action==='recommend'){
    demoState.answers={}
    let current=read()
@@ -6055,7 +6195,7 @@ function onboardingDemo(host,page){
   }else if((setup&&step===2)||step>=5){
    save()
    if(setup)demoState.resume=2
-   location.hash=({2:'importe-seu-projeto',5:'execucao-da-sonda',8:'execucao-da-sonda',6:'resultados-iniciais',7:'criacao'})[step];return
+   location.hash=({2:'importe-seu-projeto',5:'execucao-da-sonda',8:'execucao-da-sonda',6:'resultados-iniciais',7:deliveryKeys[0]})[step];return
   }else step++
   draw()
  })
@@ -6125,10 +6265,10 @@ if(cur===18||cur===19){
 }
 if(cur>=5&&cur<=17){openProcess();$('status').nextSibling.textContent=cur===5?'Guia de uso · Craftorio':cur===17?'Serviço externo · Após a release':'Guia de uso · Craftorio'}
 if(Object.hasOwn(startGuides,ids[cur]))startGuide(ids[cur])
-if(['instale-o-craftorio','importe-seu-projeto','sonda','execucao-da-sonda','resultados-iniciais'].includes(ids[cur])){
+if(['instale-o-craftorio','importe-seu-projeto','sonda','execucao-da-sonda','resultados-iniciais',...deliveryKeys].includes(ids[cur])){
  const demo=document.createElement('section')
  demo.setAttribute('aria-label','Simulação do primeiro projeto')
- if(ids[cur]==='sonda')a.querySelector('.meta').after(demo)
+ if(ids[cur]==='sonda'||deliveryKeys.includes(ids[cur]))a.querySelector('.meta').after(demo)
  else a.querySelector('.quickGuide').before(demo)
  onboardingDemo(demo,ids[cur])
 }

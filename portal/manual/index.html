@@ -1994,6 +1994,7 @@ const startGuides={
  ],'<p><a href="#workflows#probe">Workflow da Sonda →</a></p>'],
  'execucao-da-sonda':['Execução','Em <b>Entender → Sonda → Ver execução</b>, acompanhe os comandos e responda às pendências.',[
  ['engine','Preparar','Instala dependências e compila quando há comandos disponíveis.'],
+ ['engine','Diagnosticar','Nesta prévia, o motor procura alertas em dependências e regras duplicadas antes de alterar a cópia.'],
  ['engine','Testar','Registra falhas anteriores e pode continuar.'],
  ['engine','Provocar falha','Quando possível, altera uma condição e repete os testes procurando uma nova falha.'],
  ['agent','Ensaiar','Simula uma mudança na cópia. Só abre PR com autorização.'],
@@ -2003,7 +2004,8 @@ const startGuides={
  ['user','Conferir','Execução real? Etapas opcionais dispensadas não contam como falhas.'],
  ['engine','Comparar','As evidências distinguem falhas anteriores da alteração proposital.'],
  ['pet','Investigar','Peça à IA o impacto e possíveis duplicatas. Descarte problemas de ambiente.'],
- ['user','Priorizar','Registre no Backlog ou escolha a posição no Roadmap.']
+ ['po','Conferir backlog','Nesta prévia, o PO procura duplicatas e propõe um rascunho quando não encontra uma issue equivalente.'],
+ ['user','Priorizar','Revise o rascunho antes de confirmar. Criar a issue não inicia o desenvolvimento.']
  ],'<p>Compare os comandos de teste e verificação com os da primeira execução. Você pode desfazer os ajustes da Sonda.</p><p>'+sourceLink('packages/engine/domains/probe/report.js','Relatório')+' · '+sourceLink('packages/engine/fronts/analyser/areas/probe.js','Ajustes')+'</p>'],
  backlog:['Backlog','Procure duplicatas antes de priorizar. Se já existe uma issue, complemente o texto ou comente.',[
  ['user','Sincronizar','Confira o projeto. Sincronize GitHub ou GitLab, ou use o Backlog local sem repositório.'],
@@ -5075,7 +5077,8 @@ function onboardingDemo(host,page){
  .run-status{color:var(--accent);font-weight:650;font-size:13px}
  .rnb-ring{width:46px;height:46px}
  .rnb-lane[data-state=done] .rnb-ring{--c:var(--green)}
- .rnb-lane[data-state=done] .run-status{color:var(--green)}
+ .rnb-lane[data-state=done] .run-status{color:#975000}
+ :host-context([data-tema=escuro]) .rnb-lane[data-state=done] .run-status{color:#ffbf79}
  .run-track{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));padding:0 10px 18px}
  .run-station{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;position:relative;font-size:12px;color:var(--muted);text-align:center}
  .run-station[data-active]{color:var(--accent);font-weight:700}
@@ -5280,6 +5283,39 @@ function onboardingDemo(host,page){
  @media(prefers-reduced-motion:no-preference){
   .reading-status span{transition:opacity .2s ease-out}
   .reading-status span[aria-hidden=false]{transition:opacity .28s ease-in .16s}
+ }
+ .probe-preview{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel));border-radius:16px;padding:4px 10px;align-self:flex-start}
+ .rnb-lane .rnb-dot.probe-alert{background:#fff1cf;border:2px solid #cf770c;color:#814000;font:bold 14px/1 system-ui}
+ .probe-brief{display:flex;gap:14px;align-items:center;padding:16px;border-radius:14px;background:linear-gradient(105deg,color-mix(in srgb,var(--accent) 11%,var(--panel)),var(--panel-2));overflow-wrap:anywhere}
+ .probe-brief .oracle-portrait{width:68px;height:68px;flex:none}
+ .probe-brief b{display:block;color:var(--accent);margin-bottom:3px}
+ .probe-report{border:1px solid var(--border);border-radius:14px;overflow:hidden}
+ .probe-report details+details{border-top:1px solid var(--border)}
+ .probe-report summary{cursor:pointer;display:grid;grid-template-columns:112px 122px 1fr 18px;align-items:center;gap:12px;padding:16px;list-style:none}
+ .probe-report summary::-webkit-details-marker{display:none}
+ .probe-report summary::after{content:'';width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:center}
+ .probe-report [open] summary::after{transform:rotate(225deg)}
+ .probe-report summary:hover,.probe-report [open] summary{background:var(--panel-2)}
+ .probe-report summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+ .probe-report summary strong{font-size:12px;padding:4px 10px;background:color-mix(in srgb,currentColor 10%,var(--panel));border-radius:14px;justify-self:start;color:var(--accent)}
+ .probe-report .warn{color:#995008}.probe-report .risk{color:#ad3343}.probe-report .pass{color:#127044}
+ :host-context([data-tema=escuro]) .probe-report .warn{color:#ffbf79}
+ :host-context([data-tema=escuro]) .probe-report .risk{color:#ff9ca6}
+ :host-context([data-tema=escuro]) .probe-report .pass{color:#73dbaa}
+ .probe-proof{padding:16px;display:grid;gap:10px}
+ .probe-proof p{margin:0}.probe-proof button{justify-self:start;white-space:normal;height:auto;min-height:40px}
+ .probe-po{display:grid;grid-template-columns:38px 1fr;gap:12px;border-top:1px solid var(--border);padding-top:14px}
+ .probe-po>div{display:grid;gap:8px}
+ .probe-po b{color:var(--accent)}
+ .probe-offer-card .probe-preview{margin:0 0 12px}
+ .probe-offer .probe-offer-face .oracle-portrait{width:96px;height:96px}
+ @container(max-width:710px){
+  .probe-report summary{grid-template-columns:1fr auto 15px;gap:9px;padding:14px}
+  .probe-report summary::after{grid-area:1/3}
+  .probe-report summary span{grid-column:1/-1}
+  .probe-brief{align-items:flex-start;gap:9px;padding:12px}
+  .probe-brief .oracle-portrait{width:42px;height:42px}
+  .probe-po{grid-template-columns:1fr}
  }
  </style><div class="frame"><div class="bar"><b>Simulação</b><span>Dados fictícios · Sem ações reais</span><span class="spacer"></span><label class="stage-switch">Etapa<select></select></label><button data-action="reset">${icon('refresh')} Reiniciar</button></div><div class="modal-card setup-card"></div></div>`
  const panel=root.querySelector('.setup-card')
@@ -5550,18 +5586,64 @@ function onboardingDemo(host,page){
   }).join('')+'</div>']
  }
 
-  function probeRun(){
+ const preview='<span class="probe-preview">Prévia do diagnóstico ampliado</span>'
+ const findings=[
+  {area:'Testes',tone:'warn',status:'Atenção',text:'Os testes passaram mesmo com o filtro de datas invertido.',
+   evidence:'Escolhi janeiro e incluí um pedido de fevereiro na cópia. Com a regra invertida, o pedido apareceu na lista e nenhum teste falhou.',
+   advice:'Teste os limites do período e inclua um pedido fora dele.',
+   title:'Garantir que a lista mostre apenas pedidos do período escolhido',
+   acceptance:'Ao selecionar janeiro, incluir pedidos de 1º e 31 de janeiro e excluir o de 1º de fevereiro. O teste deve falhar com a condição invertida.'},
+  {area:'Segurança',tone:'risk',status:'Investigar',text:'Uma dependência tem um alerta de segurança.',
+   evidence:'O verificador sinalizou a biblioteca de exportação de relatórios. A versão está no projeto, mas ainda não sabemos se a aplicação usa a função afetada.',
+   advice:'Confirme a exposição antes de propor uma atualização. Nenhum pacote foi alterado.',
+   existing:'Verificar o alerta na biblioteca de exportação de relatórios'},
+  {area:'Qualidade',tone:'',status:'Melhoria',text:'A lista e a exportação repetem a regra de datas.',
+   evidence:'As duas rotinas calculam o início e o fim do período separadamente. Uma correção em apenas uma delas pode gerar resultados diferentes.',
+   advice:'Cubra os dois caminhos com testes antes de unificar a regra.',
+   title:'Usar o mesmo critério de datas na lista e na exportação',
+   acceptance:'A lista e o arquivo exportado devem conter os mesmos pedidos para o mesmo período, inclusive nos dias de início e fim.'}
+ ]
+ function probeReport(){
+  const review=provider==='GitLab'?'MR':'PR'
+  const delivery={area:'Entrega',tone:'pass',status:'Concluída',text:demoState.probePR?review+' de teste fechado sem merge.':'Ensaio local concluído sem abrir '+review+'.',
+   evidence:'A instalação e o build terminaram na cópia descartável. '+(demoState.probePR?'A branch de teste foi removida.':'A etapa remota era opcional e não foi solicitada.'),
+   advice:'A cópia foi descartada. O código original foi preservado.'}
+  return preview+'<div class="probe-brief">'+oraclePortrait('attention')+
+   '<div><b>Oráculo · '+esc(repoPath())+'</b>Inverti a regra de datas na cópia e o filtro passou a exibir pedidos fora do período. Eu começaria por um teste que detecte esse erro. Também vale investigar o alerta de segurança.</div></div>'+
+   '<div class="probe-report">'+[...findings,delivery].map((f,i)=>
+    '<details><summary><b>'+f.area+'</b><strong class="'+f.tone+'">'+f.status+'</strong><span>'+f.text+'</span></summary>'+
+    '<div class="probe-proof"><p><b>Evidência</b> · '+f.evidence+'</p><p>'+f.advice+'</p>'+
+    (i<findings.length?'<div data-finding="'+i+'"><button class="btn" data-probe="check">Consultar o PO sobre '+f.area.toLowerCase()+'</button></div>':'')+
+    '</div></details>').join('')+'</div><p class="muted">Abra um achado para ver a evidência e simular a consulta ao PO. Nenhuma issue real será criada.</p>'
+ }
+ function bindProbeReport(content){
+  content.addEventListener('click',e=>{
+   const button=e.target.closest('[data-probe]')
+   if(!button)return
+   const box=button.closest('[data-finding]')
+   const f=findings[box.dataset.finding]
+   const created=button.dataset.probe==='create'
+   const title=f.existing?'Issue #42 já registrada':created?'Issue simulada criada no backlog':'Rascunho do PO · Nenhuma duplicata encontrada'
+   const note=f.existing?'A issue existente já trata deste alerta. Acrescente a evidência à #42 em vez de criar outra.':created?'O item ficou no backlog. O roadmap continua igual.':'<b>Critério de aceite</b> · '+f.acceptance
+   box.innerHTML='<div class="probe-po">'+face('po',36)+'<div><b tabindex="-1">'+title+'</b><strong>'+esc(f.existing||f.title)+'</strong><p>'+note+'</p>'+
+    (created||f.existing?'':'<button class="btn primary" data-probe="create">Simular criação da issue</button>')+'</div></div>'
+   box.querySelector('[tabindex]').focus()
+  })
+ }
+ function probeRun(){
   const review=provider==='GitLab'?'MR':'PR'
   const stages=[
    ['Cópia','Preparando a cópia descartável','Cópia criada. Os testes apontam para o ambiente de teste.',850],
    ['Preparo','Instalando dependências e preparando o build','Dependências instaladas e build concluído.',1450],
-   ['Verificações','Verificando o código','Análise estática concluída.',1000],
+   ['Diagnóstico','Verificando dependências e qualidade do código','Um alerta de segurança na biblioteca de exportação e uma regra de datas duplicada.',1800,true],
    ['Testes','Executando npm test','Os testes passaram antes da alteração.',2500],
-   ['Alteração','Invertendo o filtro de datas e repetindo os testes','Os testes passaram mesmo com o filtro invertido.',1900],
+   ['Alteração','Invertendo o filtro de datas e repetindo os testes','Os testes passaram mesmo com o filtro invertido.',1900,true],
    ['Entrega','Simulando uma entrega na cópia','Entrega de teste concluída na cópia.',650],
    ...(demoState.probePR?[[review+' de teste','Verificando o '+review+' de teste',review+' de teste aberto e fechado sem merge. Branch removida.',1200]]:[]),
+   ['Oráculo','Reunindo as evidências','O Oráculo recomenda testar os limites do período e investigar o alerta de segurança.',1250],
    ['Relatório','Preparando o relatório','Relatório gerado e cópia descartada.',550]
   ]
+  const marker=alert=>alert?'!':icon('check')
   const board=panel.querySelector('.rnb-lane')
   const next=panel.querySelector('[data-action=next]')
   const pause=board.querySelector('.run-pause')
@@ -5583,17 +5665,18 @@ function onboardingDemo(host,page){
    const percent=Math.round(100*n/stages.length)
    ring.style.setProperty('--p',percent)
    ring.textContent=percent+'%'
-   status.textContent=done?'Concluída':paused?'Pausada':'Em execução'
+   status.textContent=done?'Concluída com alertas':paused?'Pausada':'Em execução'
    board.dataset.state=done?'done':paused?'paused':'running'
    next.disabled=!done
    pause.textContent=done?'Repetir':paused?'Retomar':'Pausar'
    skip.hidden=done
-   activity.textContent=done?'A Sonda encontrou uma falha na cobertura dos testes.':(n+1)+' de '+stages.length+' · '+stages[n][1]+'…'
+   activity.textContent=done?'Diagnóstico concluído. Abra o relatório para explorar os três achados.':(n+1)+' de '+stages.length+' · '+stages[n][1]+'…'
    Array.from(track.children).forEach((el,i)=>{
     const dot=el.lastElementChild
-    const label=i<n?'Concluída':i===n?status.textContent:'Pendente'
-    dot.className='rnb-dot'+(i<n?' ok':i===n?' live':'')
-    dot.innerHTML=i<n?icon('check'):''
+    const alert=stages[i][4]
+    const label=i<n?(alert?'Concluída com alerta':'Concluída'):i===n?status.textContent:'Pendente'
+    dot.className='rnb-dot'+(i<n?(alert?' probe-alert':' ok'):i===n?' live':'')
+    dot.innerHTML=i<n?marker(alert):''
     dot.setAttribute('role','img')
     dot.setAttribute('aria-label',label)
     el.toggleAttribute('data-active',i===n)
@@ -5602,9 +5685,9 @@ function onboardingDemo(host,page){
   function complete(all){
    clearTimeout(scanTimer)
    do{
-    const [name,,result]=stages[n]
+    const [name,,result,,alert]=stages[n]
     const item=document.createElement('li')
-    item.innerHTML='<span class="rnb-dot ok">'+icon('check')+'</span><b>'+name+'</b><span>'+result+'</span>'
+    item.innerHTML='<span class="rnb-dot '+(alert?'probe-alert':'ok')+'">'+marker(alert)+'</span><b>'+name+'</b><span>'+result+'</span>'
     if(!all)item.classList.add('recorded')
     log.append(item)
     n++
@@ -5771,7 +5854,13 @@ function onboardingDemo(host,page){
    demoState.probePR=false
    panel.innerHTML=probeMarkup({repo:repoPath(),platform:provider})
    panel.querySelector('.probe-offer-run').insertAdjacentHTML('afterbegin',kit.Icons.icon('comet'))
-   panel.querySelector('#probe-offer-title').textContent='Posso testar o caminho inteiro?'
+   panel.querySelector('.probe-offer-face').innerHTML=oraclePortrait('analyzing')
+   const heading=panel.querySelector('#probe-offer-title')
+   heading.insertAdjacentHTML('beforebegin',preview)
+   heading.textContent='Vamos testar seu projeto?'
+   panel.querySelector('.probe-what').textContent='Nesta simulação, vou procurar alertas de segurança e avaliar o código em uma cópia. Depois vou provocar um erro para testar a cobertura e ensaiar uma entrega.'
+   panel.querySelector('.probe-strong').textContent='São dados fictícios. Nenhum comando será executado.'
+   panel.querySelector('.probe-offer-limits').textContent='No aplicativo, uma execução real pode consumir créditos e acessar serviços externos.'
    return
   }
   const importing=page==='importe-seu-projeto'
@@ -5797,16 +5886,17 @@ function onboardingDemo(host,page){
    body=oracle('Você pode iniciar a Sonda quando quiser em Entender → Sonda.')+'<p class="muted">Aqui, nenhum comando será executado. No aplicativo, uma Sonda real pode consumir créditos e acessar serviços externos.</p>'
   }else if(step===6){
    title='Execução da Sonda'
-   body=runMarkup()
+   body=preview+runMarkup()
   }else{
-   title='A mudança passou despercebida'
-   body=oracle('Inverti o filtro de datas em '+repo+' e os testes continuaram passando. Falta um teste para esse caso.')+'<p><b>Próximo passo</b> · Confira se já existe uma issue. Se precisar, peça ao PO um teste que detecte a mudança.</p>'
+   title='Os testes não detectaram um erro no filtro de datas'
+   body=probeReport()
   }
   const top=setup?'<ol class="setup-stepper" aria-label="Configuração">'+stepperHtml()+'</ol>':importing?'<div class="phase">Importação de projeto</div>':'<div class="phase probe-phase">'+kit.Icons.icon('comet')+(step===6?'Execuções':'Sonda')+'</div>'
   panel.innerHTML='<div class="setup-top">'+top+'</div><div class="setup-head"><div class="setup-head-text"><h3 tabindex="-1">'+title+'</h3></div></div><div class="setup-body"></div>' +footer('next',step===8?'Abrir Sonda':setup&&step===2?'Novo projeto':importing?(step==='summary'?'Ativar projeto':'Continuar'):actions[step],!!step)
   const content=panel.querySelector('.setup-body')
   content.classList.add('project-import');content.innerHTML=body
   if(step===6)probeRun()
+  if(step===7)bindProbeReport(content)
   if(importing&&step===2)scan()
   const current=setup?step:0
   panel.querySelectorAll('.setup-step').forEach((el,i)=>{if(i===current)el.setAttribute('aria-current','step');if(i<current)el.classList.add('done')})

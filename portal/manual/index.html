@@ -5340,6 +5340,176 @@ function onboardingDemo(host,page){
   .po-facts{gap:6px 12px}
   .po-scene+.setup-actions .primary{width:100%}
  }
+.topbar {
+  /* #208: a narrow window wraps the bar onto a second line instead of widening the page */
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; min-width: 0;
+  padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--panel);
+}
+.topbar-main { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.brand { display: inline-flex; align-items: center; flex: none; }
+.nav-rail {
+  width: var(--rail-width); flex: none; display: flex; flex-direction: column; align-items: center;
+  padding: 8px 0; gap: 12px; background: var(--panel); border-right: 1px solid var(--border);
+  overflow-y: auto; overflow-x: hidden;
+}
+.nav-rail-areas, .nav-rail-foot, .nav-rail-foot > span { width: 100%; }
+.nav-rail-areas, .nav-rail-foot {
+  display: flex; flex: none; flex-direction: column; align-items: center; gap: 4px;
+}
+.nav-rail-foot { margin-top: auto; }
+.rail-btn {
+  position: relative; width: calc(100% - 10px); margin-inline: auto; min-height: 54px; padding: 6px 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; flex: none;
+  border: none; border-radius: 8px; background: none;
+  color: color-mix(in srgb, var(--muted), var(--text) 16%); cursor: pointer;
+}
+.rail-btn svg { width: 20px; height: 20px; }
+.rm-stage { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; background: var(--panel); display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.rm-stage.current { border-color: var(--accent); }
+.rm-stage-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.rm-group { border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); min-width: 0; }
+.rm-lane { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-width: 0; }
+.rm-station { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 64px; }
+.rm-station::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--border); }
+.rm-station.first::before { left: 50%; }
+.rm-station.last::before { right: 50%; }
+.rm-st-glyph { position: relative; box-sizing: border-box; display: grid; place-items: center; width: 10px; height: 10px; border: 2px solid color-mix(in srgb, var(--muted) 60%, var(--border)); border-radius: 50%; background: var(--rm-row); }
+.rnb-summary { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.rnb-kpi { background: var(--panel-2); border-radius: var(--radius); padding: 12px 14px; min-width: 0; min-height: 96px; }
+.rnb-kpi-head, .rnb-kpi-foot { color: var(--muted); font-size: 12px; }
+.rnb-kpi-big { font-size: 22px; font-weight: 700; margin: 6px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rnb-kpi-foot { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rnb-tag { flex: none; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--border); background: var(--panel-2); }
+.setup-card.app-shell{padding:0;gap:0;--rail-width:54px;--rm-row:var(--panel);font-family:inherit;font-size:13px;line-height:1.45}
+.app-shell:fullscreen,.app-shell.large-preview{background:var(--bg);overflow:auto;height:100%;max-width:none}
+.app-shell .topbar-main{justify-content:space-between}
+.app-shell .brand svg{width:126px;height:auto;display:block}
+.app-shell .brand path[fill="#E6E8EE"]{fill:var(--text)}
+.app-shell .header-project,.app-usage,.app-crumb,.app-head,.app-controls:not([hidden]),.app-filters,.rm-tools,.rm-open-body:not([hidden]){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.header-project{color:var(--muted)}
+.app-shell .header-project select,.app-controls button,.app-filters button,.app-usage span{font:inherit;color:var(--text);border:1px solid var(--border);padding:7px 11px;border-radius:8px;background:var(--panel)}
+.app-shell .header-project select{max-width:155px}
+.app-usage{margin-left:auto}
+.app-usage span{color:var(--muted);font-size:12px}
+.app-shell button{cursor:pointer}
+.app-shell button:disabled{cursor:default}
+.app-shell .shell{display:flex;min-height:550px;position:relative;flex:1;isolation:isolate}
+.app-shell .nav-rail{flex-shrink:0}
+.app-shell .rail-btn{min-height:40px;padding:0}
+.app-shell .rail-btn:is(:hover,[aria-expanded=true],[aria-current]),.app-menu a:hover,.app-menu a[aria-current],.app-filters button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--accent)}
+.app-shell button:focus-visible,.app-shell a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.app-menu:not([hidden]){position:absolute;left:var(--rail-width);top:0;bottom:0;background:var(--panel);border-right:1px solid var(--border);padding:16px 10px;width:188px;z-index:3;box-shadow:12px 0 24px #0001}
+.app-menu a,.app-menu strong{display:block;padding:10px;text-decoration:none;color:var(--text);border-radius:8px}
+.app-shell .app-main{min-width:0;flex:1;background:var(--bg);container:workspace / inline-size}
+.app-crumb{padding:10px 16px;border-bottom:1px solid var(--border);background:var(--panel)}
+.app-shell :is(.expand-app,.area-menu-toggle,.rm-open,.app-expand){display:flex;align-items:center;gap:6px;border:none;font:inherit;color:var(--text);background:none;text-align:left;padding:4px}
+.app-shell .area-menu-toggle,.app-shell .expand-app,.app-shell .board-screen small,.app-shell .rm-tools,.app-shell .rm-titlebar{color:var(--muted);font-size:12px}
+.app-page{padding:18px}
+.app-head,.rm-tools,.rm-open-body{justify-content:space-between}
+.app-head{margin-bottom:14px}
+.app-head h3{font-size:22px;margin:0;letter-spacing:-.03em}
+.app-view{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.rm-stage-head{padding:5px 0}
+.rm-stage-head .rnb-tag,.app-crumb .rnb-tag{color:var(--muted);font-size:11px}
+.rm-state,.app-history span{color:var(--green);font-weight:600}
+.rm-stage.current .rnb-tag,.app-shell .rm-st-pill{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+.rm-titlebar,.rm-entry{display:grid;grid-template-columns:minmax(180px,1fr) minmax(315px,1.7fr) 70px;align-items:center;text-align:center;gap:8px;padding:0 10px}
+.rm-titlebar{padding-block:8px;font-size:11px}
+.rm-titlebar>span:first-child{text-align:left;font-weight:650;padding-left:6px}
+.rm-entry{border-top:1px solid var(--border);background:var(--panel);border-radius:0 0 10px 10px}
+.app-shell .rm-open{flex-wrap:wrap;line-height:1.45}
+.app-shell .rm-open b,.app-shell .rm-open-body a{color:var(--accent)}
+.app-shell .rm-open:hover,.app-expand:hover{text-decoration:underline}
+.app-shell .rm-st-pill{position:relative;padding:4px 6px;border-radius:18px;font-size:11px;text-decoration:none;font-weight:700}
+.rm-open-body:not([hidden]){border-top:1px solid var(--border);padding:12px;font-size:12px}
+.app-shell .rnb-ring{justify-self:center}
+.app-shell .rnb-lane,.app-history{background:var(--panel);border-radius:12px;border:1px solid var(--border)}
+.app-shell .app-expand{width:100%;padding:0 16px 16px;font-weight:600}
+.app-expand svg{margin-left:auto;flex:none}
+.app-shell .rnb-kpi{min-height:80px;padding:9px}
+.app-shell .rnb-kpi-head,.app-shell .rnb-kpi-foot{font-size:11px}
+.app-shell .rnb-kpi-big{font-size:18px}
+.app-history{padding:12px 16px}
+.app-history summary{cursor:pointer;font-weight:650}
+.board-screen .setup-actions{padding:14px}
+.app-shell [hidden]{display:none!important}
+@container workspace (max-width:760px){
+ .app-page{padding:10px}
+ .app-shell .rnb-summary{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px;gap:6px}
+ .app-shell .rm-entry{grid-template-columns:1fr auto;padding:8px}
+ .rm-titlebar{display:none}
+ .rm-entry .rm-lane{grid-column:1/-1;grid-row:2}
+ .rm-station{min-height:38px}
+ .app-shell .rm-st-pill{font-size:10px}
+ .app-shell .run-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .run-station:after{display:none}
+}
+@container workspace (max-width:450px){
+ .app-shell .rnb-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .rnb-kpi:last-child{grid-column:1/-1}
+ .app-crumb{padding:8px;gap:4px}
+ .app-crumb .rnb-tag{display:none}
+ .app-shell .rm-stage{padding:6px}
+ .app-controls button,.app-filters button{padding:6px;font-size:12px}
+}
+@container (max-width:690px){
+ .app-usage{display:none}.app-shell .header-project{font-size:0;gap:0}.app-shell .header-project select{font-size:12px;max-width:110px}
+ .setup-card.app-shell{--rail-width:44px}
+ .app-shell .topbar{padding:9px}
+ .app-shell .setup-actions{padding:10px}
+ .app-shell .setup-actions .btn{height:auto;white-space:normal}
+}
+
+.app-shell.large-preview{position:fixed;inset:0;z-index:10;width:100vw;height:100dvh;overflow:auto}
+.app-shell .app-main .rnb-lane-head{flex-wrap:wrap}
+.app-shell .run-repo{overflow-wrap:anywhere;min-width:120px}
+.app-shell .rm-entry .rm-lane{min-width:0}
+.app-shell .app-controls button{height:auto}
+.app-shell .app-controls button:hover,.app-shell .app-filters button:hover{border-color:var(--accent)}
+.app-shell .rm-open-body a{font-weight:650}
+@container workspace (max-width:760px){
+ .rm-entry .rm-station{flex-direction:column;gap:5px;min-height:55px}
+ .rm-entry .rm-station::before{top:68%}
+ .rm-entry .rm-station:after{content:attr(data-step);position:absolute;top:0;font-size:10px;color:var(--muted)}
+ .rm-entry .rm-station>*{margin-top:19px}
+}
+ .app-shell .topbar-main{min-width:0;gap:8px 12px}
+ .app-shell .app-main .stage-switch{min-width:0}
+ .app-shell .app-main .simulation-content{overflow-wrap:anywhere}
+ @container workspace (max-width:440px){
+  .app-shell .simulation-content .grades{grid-template-columns:minmax(0,1fr)}
+  .app-shell .grade-heading select{max-width:100%}
+  .app-shell .header-project{min-width:0}
+  .app-shell .app-main .setup-tools{grid-template-columns:minmax(0,1fr)}
+  .app-shell .app-main .grade-heading label{flex-wrap:wrap}
+  .app-shell .app-main .grade-heading label,.app-shell .app-main .grade-heading select{min-width:0}
+ }
+ .app-shell .simulation-content{min-width:0;flex:1;padding:clamp(12px,2cqw,22px);font-size:14px;line-height:1.5;background:var(--panel)}
+ .app-shell .simulation-content.board-screen{padding:0;gap:0;background:var(--bg);font-size:13px}
+ .app-shell .app-main{display:flex;flex-direction:column}
+ .app-shell .app-page{flex:1}
+ .app-shell .simulation-content.is-offer{justify-content:center}
+ .app-shell .app-crumb{font-size:13px}
+ .app-shell .simulation-content>.setup-actions{margin-top:auto}
+ .app-shell .app-main .setup-body{min-width:0}
+ .app-shell .header-project select:disabled{opacity:1;color:var(--muted)}
+ .app-shell .rail-btn[aria-current=true]{background:var(--panel-2)}
+ .app-shell .rail-btn[aria-expanded=true]{background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
+ .app-shell .app-main .delivery-focus{align-items:center;padding:10px 0 16px}
+ .app-shell .delivery-detail{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--panel-2);border-radius:10px;overflow-wrap:anywhere}
+ .app-shell .delivery-detail code{font:600 13px var(--mono);color:var(--accent);white-space:normal;overflow-wrap:anywhere}
+ .app-shell .delivery-detail .rnb-tag{margin-left:auto}
+ .app-shell .delivery-confirm{display:flex;justify-content:flex-end}
+ @container workspace (max-width:520px){
+  .app-shell .simulation-content .setup-actions{gap:8px;padding-inline:0}
+  .app-shell .simulation-content.board-screen .setup-actions{padding:10px}
+  .app-shell .setup-actions button{max-width:100%;white-space:normal;height:auto;overflow-wrap:anywhere}
+  .app-shell .app-crumb{gap:4px;flex-wrap:wrap}
+  .app-shell .delivery-detail .rnb-tag{margin:0}
+  .app-shell .app-main .run-log li{grid-template-columns:20px minmax(0,1fr)}
+  .app-shell .app-main .run-log li>span:last-child{grid-column:2}
+  .app-shell .delivery-focus h3{font-size:17px}
+ }
  .delivery-focus{display:flex;gap:16px;align-items:center;padding:15px 0}
  .delivery-focus h3{font-size:clamp(18px,2.3cqw,24px);line-height:1.3;margin:5px 0 8px;letter-spacing:-.035em}
  .delivery-focus small{font-weight:700;color:var(--accent);font-size:14px}
@@ -5410,13 +5580,14 @@ function onboardingDemo(host,page){
   .probe-po{grid-template-columns:1fr}
  }
  </style><div class="frame"><div class="bar"><b>Simulação</b><span>Dados fictícios · Sem ações reais</span><span class="spacer"></span><label class="stage-switch">Etapa<select></select></label><button data-action="reset">${icon('refresh')} Reiniciar</button></div><div class="modal-card setup-card"></div></div>`
- const panel=root.querySelector('.setup-card')
+ const frame=root.querySelector('.setup-card')
  let mounted=null,confirmAnswer
  const repos=['loja-web','relatorios']
  const setup=page==='instale-o-craftorio'
  const start=deliveryKeys.includes(page)?9+deliveryKeys.indexOf(page):({'importe-seu-projeto':2,sonda:5,'execucao-da-sonda':6,'resultados-iniciais':7})[page]??0
  let step=page==='importe-seu-projeto'?demoState.resume:start,{ai,provider,repo}=demoState
- const save=()=>{Object.assign(demoState,{ai,provider,repo})}
+ const {content:panel,syncProject}=mountSimulationShell(frame)
+ const save=()=>{Object.assign(demoState,{ai,provider,repo});syncProject()}
  const oracle=text=>'<div class="hint">'+face('oracle',46)+'<span><b>Oráculo</b>'+text+'</span></div>'
  const line=(key,value)=>'<div class="line"><span class="muted">'+key+'</span><strong>'+value+'</strong></div>'
  const domain=()=>provider==='GitHub'?'github.com':'gitlab.com'
@@ -5809,8 +5980,8 @@ function onboardingDemo(host,page){
   const marker=alert=>alert?'!':icon('check')
   const board=panel.querySelector('.rnb-lane')
   const next=panel.querySelector('[data-action=next]')
-  const pause=board.querySelector('.run-pause')
-  const skip=board.querySelector('.run-skip')
+  const pause=panel.querySelector('.run-pause')
+  const skip=panel.querySelector('.run-skip')
   const track=board.querySelector('.run-track')
   const ring=board.querySelector('.rnb-ring')
   const status=board.querySelector('.run-status')
@@ -5959,6 +6130,150 @@ function onboardingDemo(host,page){
   if(reduced)reveal()
   else scanTimer=setTimeout(reveal,1800)
  }
+ function mountSimulationShell(frame){
+  const svg=kit.Icons.icon
+  const areas=[
+   ['house','Início',[['Boas-vindas','boas-vindas'],['Resultados','resultados-iniciais']]],
+   ['pencil','Planejar',[['Intent','intent'],['Especificação','spec'],['Plano','plano']]],
+   ['code','Construir',[['Priorização com o PO','priorizacao-po'],['Backlog','backlog'],['Roadmap','primeira-issue'],['Integração','primeiro-merge'],['Releases','primeira-release']]],
+   ['eye','Entender',[['O que importa','resultados-iniciais'],['Sonda','sonda']]],
+   ['folder','Projetos',[['Importar projeto','importe-seu-projeto']]],
+   ['flow','Automação',[['Execuções','primeira-execucao'],['Execução da Sonda','execucao-da-sonda'],['Workflows','workflows'],['Agentes','agentes'],['Skills','skills']]],
+   ['terminal','Terminais',[['Execução simulada','primeira-execucao']]],
+   ['settings','Configurações',[['Conectar IAs','instale-o-craftorio'],['Configurar projeto','importe-seu-projeto']]]
+  ]
+  const [active,name]={
+   'instale-o-craftorio':[7,'Configuração'],
+   'importe-seu-projeto':[4,'Importar projeto'],
+   sonda:[3,'Sonda'],
+   'execucao-da-sonda':[5,'Execução da Sonda'],
+   'resultados-iniciais':[3,'O que importa'],
+   'priorizacao-po':[2,'Priorização com o PO'],
+   'primeira-issue':[2,'Roadmap'],
+   'primeira-execucao':[5,'Execuções'],
+   'primeiro-merge':[2,'Integração e merge'],
+   'primeira-release':[2,'Releases']
+  }[page]
+  const rail=(entry,i)=>'<button class="rail-btn" data-area="'+i+'" aria-label="'+entry[1]+'" title="'+entry[1]+'" aria-expanded="false" '+(i===active?'aria-current="true"':'')+'>'+svg(entry[0])+'</button>'
+  frame.classList.add('app-shell')
+  frame.innerHTML='<header class="topbar"><div class="topbar-main"><div class="brand"><svg role="img" aria-label="Craftorio" xmlns="http://www.w3.org/2000/svg" width="487" height="100" viewBox="0 0 487 100"><path d="M42 5 Q50 .5 58 5 L90 23 Q95 26 90 29 L76 37 Q72 39 68 37 L54 29 Q50 26.5 46 29 L33 36 Q29 38.5 29 43 V57 Q29 61.5 33 64 L46 71 Q50 73.5 54 71 L68 63 Q72 61 76 63 L90 71 Q95 74 90 77 L58 95 Q50 99.5 42 95 L14 79 Q7 75 7 67 V33 Q7 25 14 21 Z" fill="#7C9CFF" /><path d="M47 36Q50 34 53 36L62 41Q64 42 64 45V55Q64 58 62 59L53 64Q50 66 47 64L38 59Q36 58 36 55V45Q36 42 38 41Z" fill="#FB923C" /><path fill="#E6E8EE" d="M151.18 83.03Q144.32 83.03 138.47 80.55Q132.62 78.06 128.27 73.6Q123.92 69.14 121.49 63.13Q119.06 57.11 119.06 49.97Q119.06 42.83 121.46 36.78Q123.85 30.73 128.2 26.3Q132.55 21.87 138.4 19.42Q144.25 16.97 151.18 16.97Q158.08 16.97 163.57 19.29Q169.06 21.61 172.88 25.44Q176.7 29.28 178.32 33.9L167.35 39.14Q165.6 34.36 161.39 31.26Q157.18 28.16 151.18 28.16Q145.31 28.16 140.83 30.92Q136.36 33.69 133.88 38.57Q131.41 43.44 131.41 49.97Q131.41 56.49 133.88 61.4Q136.36 66.32 140.83 69.08Q145.31 71.84 151.18 71.84Q157.18 71.84 161.39 68.75Q165.6 65.65 167.35 60.87L178.32 66.12Q176.7 70.72 172.88 74.56Q169.06 78.39 163.57 80.71Q158.08 83.03 151.18 83.03ZM183.75 82.0V35.22H194.94V45.92L194.08 44.37Q195.64 38.84 199.17 36.77Q202.69 34.7 207.56 34.7H210.34V45.15H206.3Q201.54 45.15 198.6 48.06Q195.67 50.97 195.67 56.28V82.0ZM227.98 83.03Q223.02 83.03 219.36 81.39Q215.71 79.75 213.73 76.72Q211.76 73.69 211.76 69.55Q211.76 65.65 213.52 62.61Q215.29 59.57 218.95 57.51Q222.62 55.45 228.13 54.59L243.03 52.17V61.08L230.33 63.32Q227.24 63.88 225.67 65.29Q224.1 66.7 224.1 69.14Q224.1 71.43 225.86 72.78Q227.61 74.12 230.24 74.12Q233.65 74.12 236.22 72.65Q238.79 71.18 240.22 68.66Q241.65 66.13 241.65 63.09V50.97Q241.65 48.09 239.41 46.17Q237.17 44.25 233.38 44.25Q229.83 44.25 227.13 46.17Q224.42 48.09 223.17 51.22L213.53 46.59Q214.89 42.79 217.87 40.02Q220.84 37.25 224.96 35.72Q229.08 34.19 233.89 34.19Q239.69 34.19 244.15 36.32Q248.61 38.44 251.09 42.21Q253.57 45.98 253.57 50.97V82.0H242.38V74.2L245.01 73.9Q243.07 76.91 240.58 78.95Q238.08 80.98 234.94 82.0Q231.8 83.03 227.98 83.03ZM266.42 82.0V45.68H258.33V35.22H266.42V34.02Q266.42 28.55 268.61 24.77Q270.79 20.99 274.82 18.98Q278.86 16.97 284.43 16.97Q285.51 16.97 286.77 17.1Q288.03 17.23 288.87 17.4V27.62Q288.04 27.45 287.34 27.41Q286.64 27.36 285.99 27.36Q282.31 27.36 280.32 29.01Q278.34 30.66 278.34 34.02V35.22H288.57V45.68H278.34V82.0ZM318.65 82.52Q310.49 82.52 306.01 78.07Q301.53 73.62 301.53 65.6V45.68H293.53V35.22H294.22Q297.73 35.22 299.63 33.4Q301.53 31.58 301.53 28.07V24.57H313.45V35.22H324.31V45.68H313.45V64.87Q313.45 67.27 314.28 68.88Q315.11 70.5 316.9 71.31Q318.68 72.12 321.37 72.12Q321.99 72.12 322.79 72.04Q323.58 71.95 324.42 71.86V82.0Q323.17 82.18 321.59 82.35Q320.01 82.52 318.65 82.52ZM352.9 83.03Q346.01 83.03 340.35 79.86Q334.7 76.69 331.34 71.16Q327.99 65.63 327.99 58.6Q327.99 51.51 331.34 46.02Q334.68 40.54 340.33 37.37Q345.98 34.19 352.9 34.19Q359.82 34.19 365.43 37.36Q371.04 40.52 374.38 46.01Q377.73 51.49 377.73 58.6Q377.73 65.64 374.37 71.17Q371.0 76.7 365.39 79.87Q359.78 83.03 352.9 83.03ZM352.9 72.21Q356.59 72.21 359.38 70.47Q362.16 68.74 363.77 65.65Q365.38 62.56 365.38 58.6Q365.38 54.64 363.77 51.6Q362.16 48.56 359.38 46.79Q356.59 45.02 352.9 45.02Q349.21 45.02 346.39 46.79Q343.56 48.56 341.95 51.6Q340.34 54.64 340.34 58.6Q340.34 62.56 341.95 65.65Q343.56 68.74 346.39 70.47Q349.21 72.21 352.9 72.21ZM383.22 82.0V35.22H394.41V45.92L393.55 44.37Q395.11 38.84 398.64 36.77Q402.17 34.7 407.04 34.7H409.81V45.15H405.77Q401.01 45.15 398.08 48.06Q395.14 50.97 395.14 56.28V82.0ZM413.12 82.0V35.22H425.04V82.0ZM413.12 30.37V18.0H425.04V30.37ZM455.39 83.03Q448.49 83.03 442.84 79.86Q437.18 76.69 433.83 71.16Q430.47 65.63 430.47 58.6Q430.47 51.51 433.82 46.02Q437.17 40.54 442.82 37.37Q448.47 34.19 455.39 34.19Q462.31 34.19 467.92 37.36Q473.53 40.52 476.87 46.01Q480.21 51.49 480.21 58.6Q480.21 65.64 476.85 71.17Q473.49 76.7 467.88 79.87Q462.27 83.03 455.39 83.03ZM455.39 72.21Q459.08 72.21 461.86 70.47Q464.65 68.74 466.26 65.65Q467.86 62.56 467.86 58.6Q467.86 54.64 466.26 51.6Q464.65 48.56 461.86 46.79Q459.08 45.02 455.39 45.02Q451.7 45.02 448.87 46.79Q446.05 48.56 444.43 51.6Q442.82 54.64 442.82 58.6Q442.82 62.56 444.43 65.65Q446.05 68.74 448.87 70.47Q451.7 72.21 455.39 72.21Z"/></svg></div><label class="header-project">Projeto <select aria-label="Projeto"></select></label><div class="app-usage"><span>24/7 · 68%</span><span>Hoje · US$ 0,42</span></div><button class="expand-app" aria-label="Alternar tela cheia" title="Alternar tela cheia">'+svg('expand')+'</button></div></header>'+
+   '<div class="shell menu-collapsed"><nav class="nav-rail" aria-label="Áreas da simulação"><div class="nav-rail-areas">'+areas.slice(0,6).map(rail).join('')+'</div><div class="nav-rail-foot">'+areas.slice(6).map((x,i)=>rail(x,i+6)).join('')+'</div></nav>'+
+   '<nav class="app-menu" hidden></nav><section class="app-main"><div class="app-crumb"><button class="area-menu-toggle">'+areas[active][1]+' '+svg('chevron-right')+'</button><b>'+name+'</b><span class="spacer"></span><span class="rnb-tag">Simulação</span></div>'+
+   '<div class="simulation-content setup-card"></div></section></div>'
+  const q=s=>frame.querySelector(s)
+  const project=q('.header-project select')
+  function syncProject(){
+   project.replaceChildren()
+   for(const item of new Set([repo,...repos]))project.add(new Option(item,item))
+   project.value=repo
+   project.disabled=setup||page==='importe-seu-projeto'
+   if(setup){project.replaceChildren(new Option('Configuração',''))}
+  }
+  syncProject()
+  project.onchange=()=>{
+   repo=project.value;demoState.customPath='';demoState.answers={};demoState.resume=2;demoState.queuePaused=false;save();draw(false)
+  }
+  const menu=q('.app-menu')
+  function toggle(i){
+   const open=menu.hidden||menu.dataset.area!==String(i)
+   menu.hidden=!open
+   menu.dataset.area=i
+   q('.shell').classList.toggle('menu-collapsed',!open)
+   menu.innerHTML='<strong>'+areas[i][1]+'</strong>'+areas[i][2].map(([label,key])=>'<a href="#'+key+'" '+(key===page?'aria-current="page"':'')+'>'+label+'</a>').join('')
+   frame.querySelectorAll('.rail-btn').forEach(b=>b.setAttribute('aria-expanded',String(open&&Number(b.dataset.area)===i)))
+  }
+  frame.querySelectorAll('.rail-btn').forEach(b=>b.onclick=()=>toggle(Number(b.dataset.area)))
+  q('.area-menu-toggle').onclick=()=>toggle(active)
+  frame.onkeydown=e=>{
+   if(e.key!=='Escape')return
+   if(!menu.hidden){const i=Number(menu.dataset.area);toggle(i);q('[data-area="'+i+'"]').focus()}
+   else frame.classList.remove('large-preview')
+  }
+  q('.app-main').addEventListener('click',e=>{
+   if(!menu.hidden&&!e.target.closest('.area-menu-toggle'))toggle(Number(menu.dataset.area))
+  })
+  q('.expand-app').onclick=()=>{
+   if(document.fullscreenElement)document.exitFullscreen()
+   else if(frame.requestFullscreen)frame.requestFullscreen().catch(()=>frame.classList.toggle('large-preview'))
+   else frame.classList.toggle('large-preview')
+  }
+
+  return {content:q('.simulation-content'),syncProject}
+ }
+ function appPreview(isRun,workflow,ending){
+  const svg=kit.Icons.icon
+  const name=isRun?'Execuções':'Roadmap'
+  const runLink='#primeira-execucao'
+  const issue='Corrigir credencial e biblioteca de PDF'
+  panel.classList.add('board-screen')
+  panel.innerHTML='<div class="app-page"><div class="app-head"><h3 tabindex="-1">'+name+'</h3><div class="app-controls"></div></div><div class="app-view"></div></div>'+
+   '<div class="setup-actions modal-actions">'+button('back','Voltar')+'<span class="spacer"></span>'+button('next',isRun?'Ver integração':'Abrir execução',true)+'</div>'
+  const q=s=>panel.querySelector(s)
+  const next=q('[data-action=next]')
+  q('[data-action=back]').onclick=()=>location.hash=isRun?'primeira-issue':'priorizacao-po'
+  next.onclick=()=>location.hash=isRun?'primeiro-merge':'primeira-execucao'
+  const main=q('.app-view')
+  const controls=q('.app-controls')
+  if(!isRun){
+   demoState.followSecurity=false
+   controls.innerHTML='<span class="rm-state">Ativo</span><button class="btn ghost rm-switch">Pausar Roadmap</button>'
+   const plans=[['Segurança','LOCAL-43',issue,'Fix','Pequeno','US$ 0,18'],['Filtros','#39','Filtrar pedidos por período','Feature','Médio','US$ 0,36'],['Relatórios','#41','Exportar pedidos em PDF','Feature','Médio','US$ 0,44']]
+   const stations=['Plano','Código','Revisão','Testes','Merge']
+   main.innerHTML='<div class="rm-tools"><b>3 etapas · 3 issues</b><span>Estimativa · US$ 0,98</span></div>'+plans.map(([stage,num,text,flow,effort,cost],i)=>
+    '<section class="rm-stage '+(!i?'current':'')+'"><div class="rm-stage-head"><small>Etapa '+(i+1)+'</small><b>'+stage+'</b><span class="rnb-tag">'+(i?'Planejada':'Em execução')+'</span><span class="spacer"></span><small>'+cost+'</small></div>'+
+    '<div class="rm-group"><div class="rm-titlebar"><span>'+flow+'</span><div class="rm-lane">'+stations.map(x=>'<span>'+x+'</span>').join('')+'</div><span>Progresso</span></div>'+
+    '<div class="rm-entry"><button class="rm-open" aria-expanded="false"><b>'+num+'</b> '+text+'</button><div class="rm-lane">'+stations.map((x,j)=>'<div data-step="'+x+'" class="rm-station '+(!j?'first':j===4?'last':'')+'">'+(!i&&!j?'<a class="rm-st-pill" href="'+runLink+'">Rodando</a>':'<span class="rm-st-glyph" title="'+x+' · Pendente"></span>')+'</div>').join('')+'</div><span class="rnb-ring" style="--p:'+(!i?10:0)+'">'+(!i?'10%':'0%')+'</span></div>'+
+    '<div class="rm-open-body" hidden><span>Esforço · '+effort+'</span><span>'+(!i?'Somente local · Impacto alto':'Aguarda a etapa anterior')+'</span>'+(!i?'<a href="'+runLink+'">Abrir execução #108 →</a>':'')+'</div></div></section>').join('')
+   main.querySelectorAll('.rm-open').forEach(b=>b.onclick=()=>{
+    const body=b.closest('.rm-group').querySelector('.rm-open-body')
+    body.hidden=!body.hidden;b.setAttribute('aria-expanded',String(!body.hidden))
+   })
+   q('.rm-switch').onclick=e=>{
+    const paused=e.target.textContent==='Pausar Roadmap'
+    demoState.queuePaused=paused
+    e.target.textContent=paused?'Retomar Roadmap':'Pausar Roadmap'
+    q('.rm-state').textContent=paused?'Pausado · execução atual continua':'Ativo'
+   }
+   if(demoState.queuePaused)q('.rm-switch').click()
+   return
+  }
+  const metrics=[['Agora','1','Em execução'],['Esperando você','0','Nada pendente'],['Últimas 24h','4 / 4','100% de sucesso'],['Gasto hoje','US$ 0,42','Dados de exemplo'],['Duração média','8 min','Últimas 24h']]
+  main.innerHTML='<section class="rnb-summary">'+metrics.map(([label,big,foot])=>'<div class="rnb-kpi"><div class="rnb-kpi-head">'+label+'</div><div class="rnb-kpi-big">'+big+'</div><div class="rnb-kpi-foot">'+foot+'</div></div>').join('')+'</section>'+
+   '<div class="app-filters"><button aria-pressed="true">Todas</button><button aria-pressed="false">Em execução</button><button aria-pressed="false">Concluídas</button></div>'+
+   '<div class="app-run">'+runMarkup()+'</div><details class="app-history"><summary>Concluídas · últimas 24h</summary><div></div></details><p class="app-empty" hidden>Nenhuma execução em andamento.</p>'
+  const heading=q('.rnb-lane-head')
+  heading.insertAdjacentHTML('afterend','<button class="app-expand" aria-expanded="true">LOCAL-43 · '+issue+' '+svg('chevron-down')+'</button>')
+  const details=q('.run-log')
+  const expand=q('.app-expand')
+  expand.onclick=()=>{details.hidden=!details.hidden;expand.setAttribute('aria-expanded',String(!details.hidden))}
+  controls.append(q('.run-pause'),q('.run-skip'))
+  let filter=0,finished=false
+  function update(){
+   q('.app-run').hidden=filter===1&&finished||filter===2&&!finished
+   q('.app-history').hidden=filter===1
+   q('.app-empty').hidden=filter!==1||!finished
+   controls.hidden=q('.app-run').hidden
+  }
+  const filters=main.querySelectorAll('.app-filters button')
+  filters.forEach((btn,i)=>btn.onclick=()=>{
+   filter=i;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+   q('.app-history').open=i===2
+   update()
+  })
+  q('.app-history div').innerHTML=['Sonda','Fix','Feature','Chore'].map((x,i)=>'<div class="line">#'+(107-i)+' · '+x+'<span>'+svg('check')+' Concluída</span></div>').join('')
+  q('.rnb-lane').setAttribute('aria-label','Execução #108')
+
+  runStations(workflow,ending,(n,done)=>{
+   finished=done
+   q('.run-repo').textContent='Fix · #108 · '+repo
+   q('.rnb-kpi-big').textContent=done?'0':'1'
+   q('.rnb-kpi-foot').textContent=done?'Fila livre':'Execução ativa'
+   main.querySelectorAll('.rnb-kpi-big')[2].textContent=done?'5 / 5':'4 / 4'
+    q('.run-tools b').textContent='Atividade · '+(done?'Finalizada':workflow[n][1].split(' · ')[0])
+   update()
+  })
+
+ }
  function deliveryDemo(){
   if(page==='priorizacao-po')return priorityDemo()
   const route=deliveryPages.slice(1)
@@ -5971,7 +6286,6 @@ function onboardingDemo(host,page){
   const approval=value('ai_merge')==='see_first'||!value('ai_merge')
   const release=value('release')
   const publishReason=({'per-merge':'Merge concluído',train:'Janela de release aberta',milestone:'Marco de segurança concluído','rc-stable':'Versão candidata validada'})[release]||'Correção aprovada'
-  const auto=index===0&&demoState.followSecurity
   demoState.followSecurity=false
   const title='Proteger a credencial e atualizar a biblioteca de PDF'
   const workflows=[
@@ -6001,12 +6315,13 @@ function onboardingDemo(host,page){
   ]
   const labels=['Segurança · Fix','Execução #108 · Fix',local?'Merge local':review+' · '+provider,'Release v1.1.0']
   const ends=['O motor iniciou a execução #108.','Correção pronta para integração.','Merge concluído. A correção está pronta para a release.','Release v1.1.0 publicada. A simulação terminou.']
-  const pagesBack=index?route[index-1][0]:'priorizacao-po'
+  if(index<2)return appPreview(index===1,workflows[index],ends[index])
+  const pagesBack=route[index-1][0]
   const forward=index===3?'resultados-iniciais':route[index+1][0]
   const go=()=>{if(host.isConnected&&location.hash==='#'+page)location.hash=forward}
-  panel.innerHTML='<div class="phase probe-phase">'+kit.Icons.icon(index===2?'git-merge':'branch')+'<span></span></div>'+
+  panel.innerHTML='<div class="phase probe-phase">'+kit.Icons.icon(index===2?'git-merge':'tag')+'<span></span></div>'+
    '<div class="delivery-focus"><div class="delivery-agent"></div><div><small></small><h3 tabindex="-1">'+title+'</h3><div class="delivery-note"></div></div></div>'+
-   (index===0?'<div class="delivery-queue"><b>Roadmap</b><span>LOCAL-43 · Segurança</span><span>#39 · Filtros</span><span>#41 · Exportação</span></div>':'')+
+   '<div class="delivery-detail">'+kit.Icons.icon(index===2?'git-merge':'tag')+'<code></code><span class="rnb-tag"></span></div>'+
    '<div class="setup-body"></div><div class="setup-actions modal-actions">'+button('previous-stage','Voltar')+'<span class="spacer"></span>'+button('next',['Acompanhar execução','Ver integração','Preparar release','Voltar ao diagnóstico'][index],true)+'</div>'
   panel.querySelector('.phase span').textContent=repoPath()+' · '+labels[index]
   const back=panel.querySelector('[data-action=previous-stage]')
@@ -6017,8 +6332,10 @@ function onboardingDemo(host,page){
   const actor=panel.querySelector('.delivery-agent')
   const label=panel.querySelector('small')
   const body=panel.querySelector('.setup-body')
-  const queue=panel.querySelector('.delivery-queue span')
-  const heading=panel.querySelector('h3')
+  const detail=panel.querySelector('.delivery-detail')
+  const state=detail.querySelector('.rnb-tag')
+  detail.querySelector('code').textContent=index===2?'fix/configuracao → '+target:'v1.1.0 · '+stable
+  state.textContent=index===2?'Aguarda aprovação':'Rascunho'
   const version=document.createElement('div')
   version.className='release-note'
   version.hidden=true
@@ -6028,7 +6345,7 @@ function onboardingDemo(host,page){
    body.innerHTML=runMarkup()
    body.querySelector('.rnb-lane').setAttribute('aria-label',labels[index])
    body.querySelector('.run-tools b').textContent='Histórico'
-   runStations(workflows[index],ends[index],(n,done,skipped)=>{
+   runStations(workflows[index],ends[index],(n,done)=>{
     const current=workflows[index][Math.min(n,workflows[index].length-1)]
     const role=current[5]
     if(actor.dataset.role!==role){actor.dataset.role=role;actor.innerHTML=face(role,52)}
@@ -6039,12 +6356,8 @@ function onboardingDemo(host,page){
      'LOCAL-43 · '+(local?'Integração local':'Revisão no '+provider)+' → '+target,
      publishReason+' · LOCAL-43 · Credencial fora do código e biblioteca de PDF atualizada.'
     ][index]
-    if(queue){
-     heading.textContent='LOCAL-43 · '+title
-     queue.textContent=done?'LOCAL-43 · Em execução':'LOCAL-43 · Segurança'
-    }
+    state.textContent=done?(index===2?'Integrada':'Publicada'):current[0]
     if(index===3)version.hidden=!done
-    if(done&&auto&&!skipped)scanTimer=setTimeout(go,1100)
    })
   }
   function ready(who,text,action){
@@ -6162,6 +6475,7 @@ function onboardingDemo(host,page){
   scanTimer=setTimeout(advance,1650)
  }
  function draw(focus=true){
+  syncProject()
   updateStages(step)
   const old=interviewFrame()
   clearTimeout(scanTimer)
@@ -6234,7 +6548,7 @@ function onboardingDemo(host,page){
   if(!b||!b.dataset.action&&!b.dataset.repo&&!b.dataset.provider)return
   const {action,provider:p,repo:r,field}=b.dataset
   if(deliveryKeys.includes(page)){
-   if(action==='reset'){clearTimeout(scanTimer);draw()}
+   if(action==='reset'){clearTimeout(scanTimer);if(page==='primeira-issue')demoState.queuePaused=false;draw()}
    return
   }
   if(action==='recommend'){

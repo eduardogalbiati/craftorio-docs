@@ -2021,6 +2021,8 @@ const order=[...guideRoute.map(key=>ids.indexOf(key)),11,14,0,8,9,17,1,2,3,18,19
  $('next').href='#agentes#'+nextKey
  $('next').textContent=$('agentNav').querySelector('a[href="#agentes#'+nextKey+'"]').textContent+' →'
 }
+const firstPanel=a.querySelector('details:not(details details, [hidden], [hidden] *)')
+if(firstPanel)firstPanel.open=true
 const disclosure=(anchor||section)&&$(slug(anchor||section))
 if(disclosure?.matches('details.quickGuide')&&a.contains(disclosure))disclosure.open=true
 window.scrollTo(0,0);if(anchor)$(slug(anchor))?.scrollIntoView();else if(section&&!agentPage&&!flowKey)$(slug(section))?.scrollIntoView();restoreMap();highlight()

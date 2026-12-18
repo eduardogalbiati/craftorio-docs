@@ -713,6 +713,12 @@ html:has(#skillDrawer[open]){overflow:hidden;scrollbar-gutter:stable}
 
 @media(prefers-reduced-motion:no-preference){#sayStory .sayEnter{animation:sayIn .24s ease-out both}@keyframes sayIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}}
 </style>
+<style>
+html:has(#simulationFocus[open]){overflow:hidden}
+dialog#simulationFocus{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:transparent;overflow:hidden;color:var(--cr-text);animation:none}
+#simulationFocus::backdrop{background:transparent}
+#simulationFocus>[data-simulation]{margin:0}
+</style>
 <header><div class="flex"><button id="menu" aria-label="Menu" onclick="$('nav').classList.toggle('open')">☰</button><a class="brand" href="#boas-vindas"><svg role="img" aria-label="Craftorio" xmlns="http://www.w3.org/2000/svg" width="487" height="100" viewBox="0 0 487 100"><path d="M42 5 Q50 .5 58 5 L90 23 Q95 26 90 29 L76 37 Q72 39 68 37 L54 29 Q50 26.5 46 29 L33 36 Q29 38.5 29 43 V57 Q29 61.5 33 64 L46 71 Q50 73.5 54 71 L68 63 Q72 61 76 63 L90 71 Q95 74 90 77 L58 95 Q50 99.5 42 95 L14 79 Q7 75 7 67 V33 Q7 25 14 21 Z" fill="#4F8CFF" /><path d="M47 36Q50 34 53 36L62 41Q64 42 64 45V55Q64 58 62 59L53 64Q50 66 47 64L38 59Q36 58 36 55V45Q36 42 38 41Z" fill="#FB923C" /><path fill="#1B2233" d="M151.18 83.03Q144.32 83.03 138.47 80.55Q132.62 78.06 128.27 73.6Q123.92 69.14 121.49 63.13Q119.06 57.11 119.06 49.97Q119.06 42.83 121.46 36.78Q123.85 30.73 128.2 26.3Q132.55 21.87 138.4 19.42Q144.25 16.97 151.18 16.97Q158.08 16.97 163.57 19.29Q169.06 21.61 172.88 25.44Q176.7 29.28 178.32 33.9L167.35 39.14Q165.6 34.36 161.39 31.26Q157.18 28.16 151.18 28.16Q145.31 28.16 140.83 30.92Q136.36 33.69 133.88 38.57Q131.41 43.44 131.41 49.97Q131.41 56.49 133.88 61.4Q136.36 66.32 140.83 69.08Q145.31 71.84 151.18 71.84Q157.18 71.84 161.39 68.75Q165.6 65.65 167.35 60.87L178.32 66.12Q176.7 70.72 172.88 74.56Q169.06 78.39 163.57 80.71Q158.08 83.03 151.18 83.03ZM183.75 82.0V35.22H194.94V45.92L194.08 44.37Q195.64 38.84 199.17 36.77Q202.69 34.7 207.56 34.7H210.34V45.15H206.3Q201.54 45.15 198.6 48.06Q195.67 50.97 195.67 56.28V82.0ZM227.98 83.03Q223.02 83.03 219.36 81.39Q215.71 79.75 213.73 76.72Q211.76 73.69 211.76 69.55Q211.76 65.65 213.52 62.61Q215.29 59.57 218.95 57.51Q222.62 55.45 228.13 54.59L243.03 52.17V61.08L230.33 63.32Q227.24 63.88 225.67 65.29Q224.1 66.7 224.1 69.14Q224.1 71.43 225.86 72.78Q227.61 74.12 230.24 74.12Q233.65 74.12 236.22 72.65Q238.79 71.18 240.22 68.66Q241.65 66.13 241.65 63.09V50.97Q241.65 48.09 239.41 46.17Q237.17 44.25 233.38 44.25Q229.83 44.25 227.13 46.17Q224.42 48.09 223.17 51.22L213.53 46.59Q214.89 42.79 217.87 40.02Q220.84 37.25 224.96 35.72Q229.08 34.19 233.89 34.19Q239.69 34.19 244.15 36.32Q248.61 38.44 251.09 42.21Q253.57 45.98 253.57 50.97V82.0H242.38V74.2L245.01 73.9Q243.07 76.91 240.58 78.95Q238.08 80.98 234.94 82.0Q231.8 83.03 227.98 83.03ZM266.42 82.0V45.68H258.33V35.22H266.42V34.02Q266.42 28.55 268.61 24.77Q270.79 20.99 274.82 18.98Q278.86 16.97 284.43 16.97Q285.51 16.97 286.77 17.1Q288.03 17.23 288.87 17.4V27.62Q288.04 27.45 287.34 27.41Q286.64 27.36 285.99 27.36Q282.31 27.36 280.32 29.01Q278.34 30.66 278.34 34.02V35.22H288.57V45.68H278.34V82.0ZM318.65 82.52Q310.49 82.52 306.01 78.07Q301.53 73.62 301.53 65.6V45.68H293.53V35.22H294.22Q297.73 35.22 299.63 33.4Q301.53 31.58 301.53 28.07V24.57H313.45V35.22H324.31V45.68H313.45V64.87Q313.45 67.27 314.28 68.88Q315.11 70.5 316.9 71.31Q318.68 72.12 321.37 72.12Q321.99 72.12 322.79 72.04Q323.58 71.95 324.42 71.86V82.0Q323.17 82.18 321.59 82.35Q320.01 82.52 318.65 82.52ZM352.9 83.03Q346.01 83.03 340.35 79.86Q334.7 76.69 331.34 71.16Q327.99 65.63 327.99 58.6Q327.99 51.51 331.34 46.02Q334.68 40.54 340.33 37.37Q345.98 34.19 352.9 34.19Q359.82 34.19 365.43 37.36Q371.04 40.52 374.38 46.01Q377.73 51.49 377.73 58.6Q377.73 65.64 374.37 71.17Q371.0 76.7 365.39 79.87Q359.78 83.03 352.9 83.03ZM352.9 72.21Q356.59 72.21 359.38 70.47Q362.16 68.74 363.77 65.65Q365.38 62.56 365.38 58.6Q365.38 54.64 363.77 51.6Q362.16 48.56 359.38 46.79Q356.59 45.02 352.9 45.02Q349.21 45.02 346.39 46.79Q343.56 48.56 341.95 51.6Q340.34 54.64 340.34 58.6Q340.34 62.56 341.95 65.65Q343.56 68.74 346.39 70.47Q349.21 72.21 352.9 72.21ZM383.22 82.0V35.22H394.41V45.92L393.55 44.37Q395.11 38.84 398.64 36.77Q402.17 34.7 407.04 34.7H409.81V45.15H405.77Q401.01 45.15 398.08 48.06Q395.14 50.97 395.14 56.28V82.0ZM413.12 82.0V35.22H425.04V82.0ZM413.12 30.37V18.0H425.04V30.37ZM455.39 83.03Q448.49 83.03 442.84 79.86Q437.18 76.69 433.83 71.16Q430.47 65.63 430.47 58.6Q430.47 51.51 433.82 46.02Q437.17 40.54 442.82 37.37Q448.47 34.19 455.39 34.19Q462.31 34.19 467.92 37.36Q473.53 40.52 476.87 46.01Q480.21 51.49 480.21 58.6Q480.21 65.64 476.85 71.17Q473.49 76.7 467.88 79.87Q462.27 83.03 455.39 83.03ZM455.39 72.21Q459.08 72.21 461.86 70.47Q464.65 68.74 466.26 65.65Q467.86 62.56 467.86 58.6Q467.86 54.64 466.26 51.6Q464.65 48.56 461.86 46.79Q459.08 45.02 455.39 45.02Q451.7 45.02 448.87 46.79Q446.05 48.56 444.43 51.6Q442.82 54.64 442.82 58.6Q442.82 62.56 444.43 65.65Q446.05 68.74 448.87 70.47Q451.7 72.21 455.39 72.21Z"/></svg><span>Manual</span></a></div>
 <div class="flex"><button class="flex search" aria-label="Buscar" onclick="searchDocs()"><i data-icon="3"></i><span class="wide">Buscar na documentação</span><kbd>⌘ K</kbd></button><a class="btn primary" href="/" style="text-decoration:none">Portal ↗</a></div></header>
 <div class="layout"><nav id="nav"><div id="guideNav"></div>
@@ -2055,8 +2061,7 @@ function showFinding(i){
 const deliveryPages=[
  ['priorizacao-po','Priorização com o PO','criacao','backlog'],
  ['primeira-issue','Roadmap da correção','roadmap'],
- ['primeira-execucao','Execução da correção','execucao','workflows'],
- ['primeiro-merge','Integração e merge','pr','merge'],
+ ['primeira-execucao','Execução e merge','execucao','workflows','pr','merge'],
  ['primeira-release','Primeira release','release']
 ]
 for(const [key,label,...refs] of deliveryPages){
@@ -2130,7 +2135,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  */
-const demoDefaults=()=>({ai:'claude',provider:'GitHub',repo:'loja-web',customPath:'',probePR:false,answers:{},resume:2})
+const demoDefaults=()=>({ai:'claude',provider:'GitHub',repo:'loja-web',customPath:'',probePR:false,answers:{}})
 let demoState=demoDefaults(),demoJump=null
 function onboardingDemo(host,page){
  const paths={"eye": "<path d=\"M1.375 8.232a0.667 0.667 0 0 1 0-0.464 7.167 7.167 0 0 1 13.251 0 0.667 0.667 0 0 1 0 0.464 7.167 7.167 0 0 1-13.251 0\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/>", "help": "<circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"M6.06 6a2 2 0 0 1 3.887 0.667c0 1.333-2 2-2 2\"/><path d=\"M8 11.333h0.007\"/>", "git-merge": "<circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"4\" cy=\"4\" r=\"2\"/><path d=\"M4 14V6a6 6 0 0 0 6 6\"/>", "check": "<path d=\"M13.333 4 6 11.333l-3.333-3.333\"/>", "refresh": "<path d=\"M2 8a6 6 0 0 1 6-6 6.5 6.5 0 0 1 4.493 1.827L14 5.333\"/><path d=\"M14 2v3.333h-3.333\"/><path d=\"M14 8a6 6 0 0 1-6 6 6.5 6.5 0 0 1-4.493-1.827L2 10.667\"/><path d=\"M5.333 10.667H2v3.333\"/>", "arrow-left": "<path d=\"m8 12.667-4.667-4.667 4.667-4.667\"/><path d=\"M12.667 8H3.333\"/>", "arrow-right": "<path d=\"M3.333 8h9.333\"/><path d=\"m8 3.333 4.667 4.667-4.667 4.667\"/>", "branch": "<line x1=\"4\" x2=\"4\" y1=\"2\" y2=\"10\"/><circle cx=\"12\" cy=\"4\" r=\"2\"/><circle cx=\"4\" cy=\"12\" r=\"2\"/><path d=\"M12 6a6 6 0 0 1-6 6\"/>", "circle-check": "<circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"m6 8 1.333 1.333 2.667-2.667\"/>", "play": "<polygon points=\"4 2 13.333 8 4 14 4 2\"/>"}
@@ -4612,7 +4617,7 @@ function onboardingDemo(host,page){
   else root.Question = api;
 })(kit);
 
- const STEPS=['agents','versioning','project'].map(id=>({id,name:()=>t('setup.'+id+'.name')}))
+ const STEPS=['agents','versioning'].map(id=>({id,name:()=>t('setup.'+id+'.name')}))
  const stepperHtml=()=>STEPS.map((s, i) => `<li class="setup-step" data-step="${s.id}" data-testid="setup-step-${s.id}"><span class="setup-num" aria-hidden="true">${i + 1}</span>${esc(s.name())}</li>`).join('')
  const names={claude:'Claude Code',codex:'Codex CLI',grok:'Grok Build',git:'Git',gitleaks:'Gitleaks',gh:'GitHub CLI',glab:'GitLab CLI'}
  const cardDetail=()=>'',actionButton=()=>'',modelsWarning=()=>'',identityWarning=()=>''
@@ -5142,7 +5147,7 @@ function onboardingDemo(host,page){
 
 /* #627 The probe's offer (project-probe-offer.js): the Oracle's face of 96 over its balloon, a card of 528 (the approved
    design, craftorio-docs assets/issues/new-menu/mockup.html). */
-.probe-offer { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); width: var(--oracle-card-width); max-width: 90vw; max-height: 96vh; }
+.probe-offer { display: flex; flex-direction: column; align-items: center; gap: 20px; width: var(--oracle-card-width); max-width: 90vw; max-height: 96vh; }
 .probe-offer-face { flex: none; width: 96px; height: 96px; }
 .probe-offer-face svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .probe-offer-card {
@@ -5251,7 +5256,7 @@ function onboardingDemo(host,page){
  .probe-choice:has(:checked){border-color:var(--accent)}
  .probe-offer-run{justify-content:center}
  .probe-offer-later{min-height:36px;margin-top:6px}
- @media(max-height:720px){.probe-offer{gap:12px}.probe-offer-face{width:68px;height:68px}.probe-offer-card{padding:16px}.probe-offer-title{font-size:19px}.probe-choice{padding:10px}}
+ @media(max-height:720px){.probe-offer{gap:20px}.probe-offer-face{width:68px;height:68px}.probe-offer-card{padding:16px}.probe-offer-title{font-size:19px}.probe-choice{padding:10px}}
  .repo-layout .pi-column{width:100%;min-width:0}
  .repo-layout .pi-pill svg{width:18px;height:18px}
  .repo-layout .pi-repo-slot[hidden]{display:none}
@@ -5578,30 +5583,89 @@ function onboardingDemo(host,page){
  .probe-po>div{display:grid;gap:8px}
  .probe-po b{color:var(--accent)}
  .probe-offer-card .probe-preview{margin:0 0 12px}
- .probe-offer .probe-offer-face .oracle-portrait{width:96px;height:96px}
  @container(max-width:710px){
   .probe-po{grid-template-columns:1fr}
  }
+ .merge-example{display:flex;gap:8px;align-items:center;color:var(--muted);flex-wrap:wrap}
+ .merge-example select{font:inherit;color:var(--text);background:var(--panel);padding:6px 10px;border:1px solid var(--border);border-radius:8px}
+ .run-notice{--tone:var(--accent);margin-bottom:12px;color:var(--text);background:color-mix(in srgb,var(--tone) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--tone) 35%,var(--border));border-radius:10px}
+ .run-notice[data-pr-tone=yellow]{--tone:#936000;background:#fff6d7;border-color:#e8c76a}
+ .run-notice[data-pr-tone=green]{--tone:var(--green)}
+ .run-notice[data-pr-tone=red]{--tone:#b52c42;background:#fff1f0;border-color:#f5acb0}
+ :host-context([data-tema=escuro]) .run-notice[data-pr-tone=red]{--tone:#ff929b;background:#2b1e26;border-color:#75414a}
+ .pr-state{font-size:12px;border-radius:20px;padding:2px 9px;background:color-mix(in srgb,var(--tone) 13%,transparent)}
+ .pr-review{border-top:1px solid var(--border);padding:10px 18px;line-height:1.55}
+ .pr-summary{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:space-between}
+ .pr-summary span{font-weight:600}
+ .pr-thread{margin-top:8px}
+ .pr-thread b{margin-right:6px}
+ .pr-thread div+div{margin-top:4px}
+ .pr-approved{color:var(--green);font-weight:600}
+ .rb-bars [data-state=failed]{border-color:var(--tone);color:var(--tone);font-weight:bold}
+ .merge-example select{max-width:100%;min-width:0}
+ .merge-example{min-width:0;max-width:100%}
+ :host-context([data-tema=escuro]) .run-notice[data-pr-tone=yellow]{--tone:#f6c466;background:#29251e;border-color:#615235}
+ :host-context([data-tema=escuro]) .run-notice[data-pr-tone=green]{--tone:#53d99a;background:#162922}
+ .rb-banner{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:18px;padding:15px 18px;line-height:1.45}
+ .rb-head,.rb-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .rb-head{color:var(--tone);font-size:15px}
+ .rb-base{font:12px var(--mono);color:var(--muted)}
+ .rb-bars{display:flex;gap:5px;margin-top:6px;font-size:12px}
+ .rb-bars span{flex:1;border-top:5px solid var(--border);padding-top:4px}
+ .rb-bars [data-state=ok]{color:var(--green);border-color:currentColor}
+ .rb-bars [data-state=active]{border-color:var(--tone);font-weight:600}
+ .rb-act button{font-size:13px;padding:8px 12px;white-space:normal;height:auto}
+ .rb-act button[hidden],.app-controls button[hidden]{display:none}
+ @container workspace (max-width:880px){.rb-banner{grid-template-columns:1fr 1fr;gap:12px}.rb-act{grid-column:1/-1;justify-content:space-between}.app-run .run-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.app-run .run-station:after{display:none}}
+ @container workspace (max-width:490px){.rb-banner{grid-template-columns:1fr}}
  .app-viewport{display:contents}
- @media screen and (min-width: 1024px) and (min-height: 520px){
-  /* Keep 12px above and below the app under the manual's 68px header. */
-  .frame{height:calc(100dvh - 92px);display:flex;flex-direction:column}
-  .frame>.bar,.app-shell .topbar,.app-shell .app-crumb{flex:none}
-  .frame>.app-shell,.app-shell .shell{flex:1;min-height:0}
-  .app-shell .app-viewport{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;scrollbar-gutter:stable}
-  .app-viewport>.simulation-content{flex:1 0 auto}
-  .app-viewport .setup-body{flex:1 0 auto}
-  .app-shell .nav-rail{scrollbar-width:none}
-  .app-shell .rail-btn{min-height:clamp(26px,calc((100dvh - 335px)/10),40px)}
+ .focus-switch,.focus-brand{display:none}
+ :host([data-focus]) .app-viewport:focus{outline:none}
+ @media screen and (min-width:1024px) and (min-height:520px){
+  .focus-switch{display:inline-flex;align-items:center;gap:7px;color:var(--accent);padding:7px 12px;border:1px solid var(--border);border-radius:9px}
+  .bar>span:first-of-type{display:none}
  }
- </style><div class="frame"><div class="bar"><b>Simulação</b><span>Dados fictícios · Sem ações reais</span><span class="spacer"></span><label class="stage-switch">Etapa<select></select></label><button data-action="reset">${icon('refresh')} Reiniciar</button></div><div class="modal-card setup-card"></div></div>`
+ :host([data-focus]) .frame{display:flex;flex-direction:column;height:100dvh;border:0;border-radius:0}
+ :host([data-focus]) .bar{flex:none;gap:16px;background:var(--panel);padding:12px 22px}
+ :host([data-focus]) .focus-brand{display:flex;align-items:center}
+ .focus-brand svg{width:126px;height:auto}
+ .focus-brand path[fill="#E6E8EE"]{fill:var(--text)}
+ :host([data-focus]) .bar>b{font-weight:600;font-size:12px;padding:3px 9px;border-radius:20px;background:var(--panel-2)}
+ :host([data-focus]) .bar>span:first-of-type{display:inline}
+ :host([data-focus]) .app-shell :is(.topbar,.app-crumb){display:none}
+ :host([data-focus]) :is(.frame>.app-shell,.app-shell .shell){flex:1;min-height:0}
+ :host([data-focus]) .app-shell .app-viewport{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+ .app-viewport>.simulation-content{flex:1 0 auto}
+ .app-viewport .setup-body{flex:1 0 auto}
+ :host([data-focus]) .app-shell .nav-rail{scrollbar-width:none}
+ :host([data-focus]) .app-shell .rail-btn{min-height:clamp(28px,calc((100dvh - 155px)/10),40px)}
+ @container(max-width:1130px){:host([data-focus]) .bar>span:first-of-type{display:none}}
+ </style><div class="frame"><div class="bar"><b>Simulação</b><span>Dados fictícios · Sem ações reais</span><span class="spacer"></span><label class="stage-switch">Etapa<select></select></label><button data-action="reset">${icon('refresh')} Reiniciar</button><button class="focus-switch" type="button">Modo foco</button></div><div class="modal-card setup-card"></div></div>`
  const frame=root.querySelector('.setup-card')
  let mounted=null,confirmAnswer
  const repos=['loja-web','relatorios']
  const setup=page==='instale-o-craftorio'
  const start=deliveryKeys.includes(page)?9+deliveryKeys.indexOf(page):({'importe-seu-projeto':2,sonda:5,'execucao-da-sonda':6,'resultados-iniciais':7})[page]??0
- let step=page==='importe-seu-projeto'?demoState.resume:start,{ai,provider,repo}=demoState
+ let step=start,{ai,provider,repo}=demoState
  const {content:panel,syncProject}=mountSimulationShell(frame)
+ function afterExpansion(advance){
+  if(host.inert)return
+  if(page==='primeira-release')return advance()
+  const zoom=desktopDemo.matches&&!host.dataset.focusTried&&host.isConnected&&toggleSimulationFocus(host,true)
+  if(!zoom)return advance()
+  // Keep the current view mounted until the expanded frame has been painted.
+  host.inert=true
+  zoom.finished.then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   host.inert=false
+   if(host.isConnected&&host.hasAttribute('data-focus'))advance()
+  })),()=>{host.inert=false})
+ }
+ const focusSwitch=root.querySelector('.focus-switch')
+ const logo=frame.querySelector('.brand').cloneNode(true)
+ logo.className='focus-brand'
+ logo.setAttribute('aria-hidden','true')
+ root.querySelector('.bar').prepend(logo)
+ focusSwitch.onclick=()=>toggleSimulationFocus(host,!host.hasAttribute('data-focus'))
  const save=()=>{Object.assign(demoState,{ai,provider,repo});syncProject()}
  const oracle=text=>'<div class="hint">'+face('oracle',46)+'<span><b>Oráculo</b>'+text+'</span></div>'
  const line=(key,value)=>'<div class="line"><span class="muted">'+key+'</span><strong>'+value+'</strong></div>'
@@ -5840,14 +5904,14 @@ function onboardingDemo(host,page){
    return {...o,icon:o.icon||(o.id==='platform'?'list-checks':'desktop'),oracleSays:o.oracleSays||(texts['project_import.'+k+'_says']?label(k+'_says'):o.line),howItWorks:texts['project_import.'+k+'_how']?label(k+'_how'):undefined}
   })
   const why=q.recommended.reason||'Confira esta opção antes de continuar.'
-  const go=choice=>{
+  const go=choice=>afterExpansion(()=>{
    if(value(id)!==choice){
     for(const k of order.slice(index+1))delete answers[k]
    }
    answers[id]=choice
    const next=read().order[index+1]
    step=next||'summary';draw()
-  }
+  })
   panel.innerHTML=interviewProgress(info,index)+'<div class="ask"></div>'+footer('answer',index===order.length-1?'Revisar projeto':'Continuar')
   const spec={heading:{level:3},title:q.title,options,chosen:value(id),recommended:{...q.recommended,reason:why,selected:true},onChoose:go,readyQuestions:[{question:'O que muda se eu escolher outra opção?',answer:options.filter(o=>o.id!==q.recommended.id).map(o=>o.label+' · '+(o.oracleSays||o.line||o.label)).join('\n')||why},{question:'Posso revisar antes de ativar?',answer:'Sim. No resumo, escolha Editar. Se mudar uma resposta, vamos conferir as perguntas seguintes novamente.'}]}
   mounted=kit.Question.mount(panel.querySelector('.ask'),spec)
@@ -5965,14 +6029,16 @@ function onboardingDemo(host,page){
     location.hash=deliveryKeys[0]
     return
    }
-   const confirmed=button.dataset.probe==='create'
-   const result=['','Issue registrada no backlog, sem agendamento.','Issue priorizada no backlog e incluída no fim do Roadmap.','Issue local LOCAL-42 movida para o início do Roadmap.','Desenvolvimento iniciado na simulação. As correções ainda estão pendentes.'][level]
-   const title=confirmed?'Simulação · '+result:f.existing?'Issue local LOCAL-42 já registrada':'Rascunho do PO · Nenhuma duplicata encontrada'
-   const note=f.existing?'Usar a issue existente, sem criar outra.':'<b>Critério de aceite</b> · '+f.acceptance
-   box.innerHTML='<div class="probe-po">'+face('po',36)+'<div><b tabindex="-1">'+title+'</b><strong>'+esc(f.title)+'</strong>'+
-    (confirmed?'':'<p>'+note+'</p><button class="btn primary" data-probe="create">Simular · '+gradeActions[level]+'</button>')+'</div></div>'
-   remember(box)
-   box.querySelector('[tabindex]').focus({preventScroll:true})
+   afterExpansion(()=>{
+    const confirmed=button.dataset.probe==='create'
+    const result=['','Issue registrada no backlog, sem agendamento.','Issue priorizada no backlog e incluída no fim do Roadmap.','Issue local LOCAL-42 movida para o início do Roadmap.','Desenvolvimento iniciado na simulação. As correções ainda estão pendentes.'][level]
+    const title=confirmed?'Simulação · '+result:f.existing?'Issue local LOCAL-42 já registrada':'Rascunho do PO · Nenhuma duplicata encontrada'
+    const note=f.existing?'Usar a issue existente, sem criar outra.':'<b>Critério de aceite</b> · '+f.acceptance
+    box.innerHTML='<div class="probe-po">'+face('po',36)+'<div><b tabindex="-1">'+title+'</b><strong>'+esc(f.title)+'</strong>'+
+     (confirmed?'':'<p>'+note+'</p><button class="btn primary" data-probe="create">Simular · '+gradeActions[level]+'</button>')+'</div></div>'
+    remember(box)
+    box.querySelector('[tabindex]').focus({preventScroll:true})
+   })
   })
  }
  function probeRun(){
@@ -5990,7 +6056,7 @@ function onboardingDemo(host,page){
   ]
   runStations(stages)
  }
- function runStations(stages,ending,onProgress){
+ function runStations(stages,ending,onProgress,gate,display){
   const marker=alert=>alert?'!':icon('check')
   const board=panel.querySelector('.rnb-lane')
   const next=panel.querySelector('[data-action=next]')
@@ -6002,36 +6068,49 @@ function onboardingDemo(host,page){
   const log=board.querySelector('ol')
   const activity=board.querySelector('.run-activity')
   board.querySelector('.run-repo').textContent=repoPath()
-  track.style.setProperty('--count',stages.length)
-  track.innerHTML=stages.map(([name])=>'<div class="run-station"><span>'+name+'</span><span class="rnb-dot"></span></div>').join('')
-  let n=0,paused=false
-  function schedule(){
-   if(!paused&&n<stages.length)scanTimer=setTimeout(()=>{if(board.isConnected)complete(false)},stages[n][3])
+  const labels=display?.timeline||stages.map(([name])=>name)
+  track.style.setProperty('--count',labels.length)
+  track.innerHTML=labels.map(name=>'<div class="run-station"><span>'+name+'</span><span class="rnb-dot"></span></div>').join('')
+  let n=0,paused=false,approved=false
+  const waiting=()=>gate&&n===gate.index&&!approved
+  if(gate)gate.button.onclick=()=>{
+   if(!waiting())return
+   approved=true
+   renderRun()
+   schedule()
+   pause.focus({preventScroll:true})
   }
-  function renderRun(skipped=false){
+  function schedule(){
+   if(!paused&&!waiting()&&n<stages.length)scanTimer=setTimeout(()=>{if(board.isConnected)complete(false)},stages[n][3])
+  }
+  function renderRun(){
    const done=n===stages.length
+   const blocked=!!waiting()
    const percent=Math.round(100*n/stages.length)
    ring.style.setProperty('--p',percent)
    ring.textContent=percent+'%'
-   status.textContent=done?(ending?'Concluída':'Concluída com alertas'):paused?'Pausada':'Em execução'
+   status.textContent=done?(ending?'Concluída':'Concluída com alertas'):blocked?'Aguarda aprovação':paused?'Pausada':'Em execução'
    board.dataset.state=done?'done':paused?'paused':'running'
-   next.disabled=!done
+   next.disabled=page!=='execucao-da-sonda'&&!done
    pause.textContent=done?'Repetir':paused?'Retomar':'Pausar'
-   skip.hidden=done
-   activity.textContent=done?(ending||'Duas falhas graves de segurança. Veja o relatório.'):(n+1)+' de '+stages.length+' · '+stages[n][1]+'…'
+   pause.hidden=blocked
+   skip.hidden=done||blocked
+   activity.textContent=done?(ending||'Duas falhas graves de segurança. Veja o relatório.'):blocked?'Confira as verificações e aprove o merge no painel acima.':(n+1)+' de '+stages.length+' · '+stages[n][1]+'…'
+   const current=display?display.position(n):n
    Array.from(track.children).forEach((el,i)=>{
     const dot=el.lastElementChild
-    const alert=stages[i][4]
-    const label=i<n?(alert?'Concluída com alerta':'Concluída'):i===n?status.textContent:'Pendente'
-    dot.className='rnb-dot'+(i<n?(alert?' probe-alert':' ok'):i===n?' live':'')
-    dot.innerHTML=i<n?marker(alert):''
+    const alert=!display&&stages[i][4]
+    const label=i<current?(alert?'Concluída com alerta':'Concluída'):i===current?status.textContent:'Pendente'
+    dot.className='rnb-dot'+(i<current?(alert?' probe-alert':' ok'):i===current?' live':'')
+    dot.innerHTML=i<current?marker(alert):''
     dot.setAttribute('role','img')
     dot.setAttribute('aria-label',label)
-    el.toggleAttribute('data-active',i===n)
+    el.toggleAttribute('data-active',i===current)
    })
-   onProgress?.(n,done,skipped)
+   onProgress?.(n,done,blocked,paused)
   }
   function complete(all){
+   if(waiting()||n>=stages.length)return
    clearTimeout(scanTimer)
    do{
     const [name,,result,,alert]=stages[n]
@@ -6040,18 +6119,18 @@ function onboardingDemo(host,page){
     if(!all)item.classList.add('recorded')
     log.append(item)
     n++
-   }while(all&&n<stages.length)
-   renderRun(all)
+   }while(all&&!waiting()&&n<stages.length)
+   renderRun()
    log.parentElement.scrollTop=log.parentElement.scrollHeight
    schedule()
   }
   pause.onclick=()=>{
    clearTimeout(scanTimer)
-   if(n===stages.length){n=0;log.replaceChildren();paused=false}
+   if(n===stages.length){n=0;log.replaceChildren();paused=false;approved=false}
    else paused=!paused
    renderRun();schedule()
   }
-  skip.onclick=()=>{complete(true);next.focus({preventScroll:true})}
+  skip.onclick=()=>afterExpansion(()=>{complete(true);(waiting()?gate.button:next).focus({preventScroll:true})})
   renderRun();schedule()
  }
  const runMarkup=()=>'<section class="rnb-lane" aria-label="Execução simulada da Sonda">'+
@@ -6135,10 +6214,12 @@ function onboardingDemo(host,page){
   }
   action.onclick=()=>{
    if(confirmed)return roadmap()
-   confirmed=true
-   answer.innerHTML=face('po',34)+'<div><b>PO</b>Coloquei a LOCAL-43 no topo do Roadmap. É a próxima da fila.</div>'
-   action.innerHTML='Ver Roadmap '+icon('arrow-right')
-   scanTimer=setTimeout(roadmap,2700)
+   afterExpansion(()=>{
+    confirmed=true
+    answer.innerHTML=face('po',34)+'<div><b>PO</b>Coloquei a LOCAL-43 no topo do Roadmap. É a próxima da fila.</div>'
+    action.innerHTML='Ver Roadmap '+icon('arrow-right')
+    scanTimer=setTimeout(roadmap,2700)
+   })
   }
   if(reduced)reveal()
   else scanTimer=setTimeout(reveal,1800)
@@ -6156,7 +6237,6 @@ function onboardingDemo(host,page){
    'priorizacao-po':[2,'Priorização com o PO'],
    'primeira-issue':[2,'Roadmap'],
    'primeira-execucao':[5,'Execuções'],
-   'primeiro-merge':[2,'Integração e merge'],
    'primeira-release':[2,'Releases']
   }[page]
   const rail=(entry,i)=>'<span class="rail-btn'+(i===active?' current':'')+'">'+svg(entry[0])+'</span>'
@@ -6172,18 +6252,18 @@ function onboardingDemo(host,page){
   syncProject()
   return {content:q('.simulation-content'),syncProject}
  }
- function appPreview(isRun,workflow,ending){
+ function appPreview(isRun,workflow,ending,integration){
   const svg=kit.Icons.icon
   const name=isRun?'Execuções':'Roadmap'
   const runLink='#primeira-execucao'
   const issue='Corrigir credencial e biblioteca de PDF'
   panel.classList.add('board-screen')
   panel.innerHTML='<div class="app-page"><div class="app-head"><h3 tabindex="-1">'+name+'</h3><div class="app-controls"></div></div><div class="app-view"></div></div>'+
-   '<div class="setup-actions modal-actions">'+button('back','Voltar')+'<span class="spacer"></span>'+button('next',isRun?'Ver integração':'Abrir execução',true)+'</div>'
+   '<div class="setup-actions modal-actions">'+button('back','Voltar')+'<span class="spacer"></span>'+button('next',isRun?'Preparar release':'Abrir execução',true)+'</div>'
   const q=s=>panel.querySelector(s)
   const next=q('[data-action=next]')
   q('[data-action=back]').onclick=()=>location.hash=isRun?'primeira-issue':'priorizacao-po'
-  next.onclick=()=>location.hash=isRun?'primeiro-merge':'primeira-execucao'
+  next.onclick=()=>location.hash=isRun?'primeira-release':'primeira-execucao'
   const main=q('.app-view')
   const controls=q('.app-controls')
   if(!isRun){
@@ -6235,67 +6315,147 @@ function onboardingDemo(host,page){
   q('.app-history div').innerHTML=['Sonda','Fix','Feature','Chore'].map((x,i)=>'<div class="line">#'+(107-i)+' · '+x+'<span>'+svg('check')+' Concluída</span></div>').join('')
   q('.rnb-lane').setAttribute('aria-label','Execução #108')
 
-  runStations(workflow,ending,(n,done)=>{
+  const {local,review,remote,target,approval,checkStart,mergeIndex,checks,retry,lastRun,readyAt}=integration
+  const mode=document.createElement('label')
+  mode.className='merge-example'
+  mode.innerHTML='Integração <select><option value="github">GitHub · PR com falha no CI</option><option value="project">Do projeto</option><option value="review">'+(provider==='GitLab'?'MR':'PR')+' com aprovação</option><option value="auto">Merge automático</option><option value="local">Merge local</option></select>'
+  const selector=mode.querySelector('select')
+  selector.value=mergeExample
+  selector.onchange=()=>{
+   mergeExample=selector.value
+   draw(false)
+   q('.merge-example select').focus({preventScroll:true})
+  }
+  q('.app-head').insertBefore(mode,controls)
+  const banner=document.createElement('section')
+  banner.className='run-notice'
+  banner.setAttribute('aria-label','Verificações e merge')
+  banner.innerHTML='<div class="rb-banner"><div><div class="rb-head">'+svg('git-merge')+'<b></b></div><span class="rb-base"></span></div>'+
+   '<div class="rb-ci"><strong></strong><div class="rb-bars"></div></div>'+
+   '<div class="rb-act"><span role="status"></span><button type="button" class="btn primary">Aprovar e fazer o merge</button></div></div>'
+  q('.app-run').prepend(banner)
+  const merge=banner.querySelector('button')
+  q('.rb-head b').textContent=local?'Merge local':review+' · '+remote
+  q('.rb-base').textContent='fix/configuracao → '+target
+  const reviewBox=document.createElement('div')
+  if(!local){
+   q('.rb-head').insertAdjacentHTML('beforeend','<span class="pr-state"></span>')
+   reviewBox.className='pr-review'
+   reviewBox.innerHTML='<div class="pr-summary"><b></b><span></span></div>'+
+    '<div class="pr-thread"><div><b>Ana</b> A exportação de um PDF vazio tem teste de regressão?</div>'+
+    '<div><b>Developer</b> Sim. O novo teste falhou antes da correção e passou no último commit.</div>'+
+    '<div class="pr-approved">✓ Ana aprovou as alterações.</div></div>'
+   banner.append(reviewBox)
+  }
+  const timeline=['Preparo','Testes','Correção','Revisão',local?'Branch':review,'CI',...(!local?['Aprovação']:[]),'Merge',...(workflow.length>mergeIndex+1?['Estável']:[])]
+  const position=n=>n<checkStart?n:n<lastRun&&n>=checkStart+2?(n===checkStart+2?2:4):n<readyAt?5:n<mergeIndex?6:timeline.indexOf('Merge')+n-mergeIndex
+  q('.rb-bars').innerHTML=checks.map(([name])=>'<span>'+name+'</span>').join('')
+  const kpis=main.querySelectorAll('.rnb-kpi')
+  runStations(workflow,ending,(n,done,blocked,paused)=>{
+   const failed=retry&&n>=checkStart+2&&n<lastRun
+   const second=retry&&n>=lastRun
+   const passed=failed?1:Math.min(checks.length,Math.max(0,n-(second?lastRun:checkStart)))
+   const merged=n>mergeIndex
+   banner.hidden=n<checkStart
+   banner.dataset.prTone=merged?'green':failed?'red':blocked||n>=readyAt&&n<mergeIndex?'yellow':'blue'
+   merge.hidden=!blocked
+   q('.rb-ci strong').textContent=(local?'Verificações locais':retry?'CI · Rodada '+(second?2:1):'CI')+' · '+passed+'/'+checks.length
+   if(!local){
+    const draft=n<readyAt
+    q('.pr-state').textContent=merged?'Merge concluído':draft?'Draft':n>=mergeIndex?'Aprovado':'Em revisão'
+    const comments=Math.max(0,Math.min(2,n-readyAt-1))
+    const approved=n>=mergeIndex
+    const userApproved=approved&&approval&&!blocked
+    q('.pr-summary b').textContent=failed?'Teste falhou · PDF vazio':second?'1ª rodada falhou · PDF vazio corrigido no mesmo PR':draft?'Aguardando o CI':'Revisão do código'
+    q('.pr-summary span').textContent=(userApproved?'2 aprovações':approved?'1 aprovação':'0 aprovações')+' · '+comments+(comments===1?' comentário':' comentários')
+    q('.pr-approved').textContent=userApproved?'✓ Ana e você aprovaram as alterações.':'✓ Ana aprovou as alterações.'
+    q('.pr-thread').hidden=!comments
+    Array.from(q('.pr-thread').children).forEach((el,i)=>el.hidden=i===2?!approved:i>=comments)
+   }
+   Array.from(q('.rb-bars').children).forEach((el,i)=>{
+    const state=i<passed?'ok':i>passed?'pending':failed?'failed':'active'
+    el.dataset.state=state
+    el.textContent=(state==='ok'?'✓ ':state==='active'?'● ':state==='failed'?'✕ ':'○ ')+checks[i][0]
+   })
+   q('.rb-act span').textContent=merged?'Merge concluído em '+target:blocked?(local?'Tudo pronto para o merge.':'Falta sua aprovação para o merge.'):paused?'Execução pausada':n===mergeIndex?'Integrando em '+target+'…':workflow[n][1].split(' · ')[1]+'…'
+   if(!paused&&failed)q('.rb-act span').textContent=n===checkStart+2?'Teste falhou. De volta ao Developer.':'Novo commit no mesmo PR. O CI vai rodar de novo.'
+   if(!paused&&!local&&n===readyAt)q('.rb-act span').textContent='CI aprovado. Pronto para revisão.'
+   kpis[1].querySelector('.rnb-kpi-big').textContent=blocked?'1':'0'
+   kpis[1].querySelector('.rnb-kpi-foot').textContent=blocked?'Aprovar merge':'Nada pendente'
+   if(blocked&&filter===2)filters[0].click()
    finished=done
    q('.run-repo').textContent='Fix · #108 · '+repo
-   q('.rnb-kpi-big').textContent=done?'0':'1'
-   q('.rnb-kpi-foot').textContent=done?'Fila livre':'Execução ativa'
+   q('.rnb-kpi-big').textContent=done||blocked?'0':'1'
+   q('.rnb-kpi-foot').textContent=done?'Fila livre':blocked?'Aguardando':'Execução ativa'
    main.querySelectorAll('.rnb-kpi-big')[2].textContent=done?'5 / 5':'4 / 4'
     q('.run-tools b').textContent='Atividade · '+(done?'Finalizada':workflow[n][1].split(' · ')[0])
    update()
-  })
+  },approval?{index:mergeIndex,button:merge}:null,{timeline,position})
 
  }
+ let mergeExample='github'
  function deliveryDemo(){
   if(page==='priorizacao-po')return priorityDemo()
-  const route=deliveryPages.slice(1)
-  const index=route.findIndex(([id])=>id===page)
+  if(page==='primeira-issue')return appPreview(false)
   const {value,facts}=read()
-  const local=R.modeOfChanges(value('changes'))==='local'
-  const review=provider==='GitLab'?'MR !18':'PR #18'
-  const target=value('work_branch')||facts.baseBranch
+  const configured=mergeExample==='project'
+  const local=configured?R.modeOfChanges(value('changes'))==='local':mergeExample==='local'
+  const retry=mergeExample==='github'
+  const remote=retry?'GitHub':provider
+  const review=remote==='GitLab'?'MR !18':'PR #18'
+  const target=retry?'main':value('work_branch')||facts.baseBranch
   const stable=value('production_branch')||facts.releaseBranch
-  const approval=value('ai_merge')==='see_first'||!value('ai_merge')
+  const approval=configured?(demoState.answers.ai_merge??'see_first')==='see_first':mergeExample!=='auto'
   const release=value('release')
   const publishReason=({'per-merge':'Merge concluído',train:'Janela de release aberta',milestone:'Marco de segurança concluído','rc-stable':'Versão candidata validada'})[release]||'Correção aprovada'
   demoState.followSecurity=false
   const title='Proteger a credencial e atualizar a biblioteca de PDF'
-  const workflows=[
-   [
-    ['Fila','Motor · Lendo o Roadmap','LOCAL-43 é a primeira da fila. O Roadmap está ativo.',1500,false,'engine'],
-    ['Validação','Motor · Conferindo a próxima issue','Sem dependências pendentes ou conflitos. Há uma vaga livre.',1600,false,'engine'],
-    ['Início','Motor · Iniciando a execução','Execução #108 iniciada no workflow Fix.',1000,false,'engine']
-   ],
-   [
+  if(page==='primeira-execucao'){
+   const workflow=[
     ['Preparo','Motor · Preparando a cópia de trabalho','Branch fix/configuracao criada a partir de '+target+'.',1150,false,'engine'],
     ['Testes','Test Writer · Reproduzindo o problema','O teste de configuração detectou a credencial no código.',1500,false,'agent'],
     ['Correção','Developer · Corrigindo as duas falhas','A aplicação lê o segredo do ambiente e usa a biblioteca corrigida.',1900,false,'agent'],
     ['Revisão','Code Reviewer · Revisando as alterações','Nenhum segredo novo no diff. A exportação usa a versão corrigida.',1350,false,'agent'],
-    ['Validação','Motor · Repetindo as verificações','Testes e verificações de segurança passaram.',1500,false,'engine']
-   ],
-   [
-    [local?'Branch':review,'Motor · '+(local?'Conferindo a branch local':'Abrindo '+review+' no '+provider),local?'Branch pronta para integração local.':review+' aberto para a correção, sem publicar a issue local.',1150,false,'engine'],
-    ['Verificações','Motor · Validando a integração',local?'Testes locais aprovados.':'Verificações do '+provider+' concluídas.',1300,false,'engine'],
+    [local?'Branch':review,'Motor · Preparando a integração',local?'Branch pronta para integração local.':review+' aberto em draft no '+remote+'. A issue permanece local.',1100]
+   ]
+   const checkStart=workflow.length
+   const checks=[
+    ['Lint','Motor · Conferindo o estilo','Análise estática aprovada.',1150],
+    ['Testes','Motor · Rodando a suíte','Testes e verificações de segurança passaram.',1900],
+    ['Build','Motor · Gerando o build','Build aprovado.',1300]]
+   if(retry)workflow.push(
+    checks[0],
+    ['Testes','Motor · Testando a exportação','Falha ao exportar um PDF vazio. O PR continua em draft.',1900,true],
+    ['Correção','Developer · Corrigindo a exportação de PDF vazio','Correção validada com um teste de regressão.',2700],
+    ['Novo commit','Developer · Enviando a correção para o mesmo PR','Novo commit enviado ao PR #18. CI reiniciado.',1500])
+   const lastRun=workflow.length
+   workflow.push(...checks)
+   const readyAt=workflow.length
+   if(!local)workflow.push(
+    ['Revisão','Motor · Liberando a mudança para revisão','CI aprovado. '+review+' saiu do draft.',1000],
+    ['Comentário','Ana · Revisando o teste de regressão','Ana perguntou sobre a cobertura de PDF vazio.',1500],
+    ['Resposta','Developer · Respondendo à revisão','Developer confirmou a cobertura do caso vazio.',1700],
+    ['Aprovação','Ana · Conferindo o novo commit','Ana aprovou a alteração.',1500])
+   const mergeIndex=workflow.length
+   workflow.push(
     ['Merge','Motor · Integrando a correção','Correção integrada em '+target+'.',1150,false,'engine'],
     ...(stable===target?[]:[['Estável','Motor · Preparando a versão estável','Neste exemplo, a correção também foi integrada em '+stable+'.',1100,false,'engine']])
-   ],
-   [
+   )
+   return appPreview(true,workflow,'Merge concluído. A correção está pronta para a release.',{local,review,remote,target,approval,checkStart,mergeIndex,checks,retry,lastRun,readyAt})
+  }
+  const releaseSteps=[
     ['Notas','Motor · Reunindo as mudanças','Notas da versão preparadas sem detalhes privados.',1100,false,'engine'],
     ['Tag','Motor · Criando a tag','Tag v1.1.0 criada em '+stable+'.',1150,false,'engine'],
     ['Release','Motor · Publicando a release','Release v1.1.0 publicada na simulação.',1000,false,'engine']
-   ]
   ]
-  const labels=['Segurança · Fix','Execução #108 · Fix',local?'Merge local':review+' · '+provider,'Release v1.1.0']
-  const ends=['O motor iniciou a execução #108.','Correção pronta para integração.','Merge concluído. A correção está pronta para a release.','Release v1.1.0 publicada. A simulação terminou.']
-  if(index<2)return appPreview(index===1,workflows[index],ends[index])
-  const pagesBack=route[index-1][0]
-  const forward=index===3?'resultados-iniciais':route[index+1][0]
-  const go=()=>{if(host.isConnected&&location.hash==='#'+page)location.hash=forward}
-  panel.innerHTML='<div class="phase probe-phase">'+kit.Icons.icon(index===2?'git-merge':'tag')+'<span></span></div>'+
+  const ending='Release v1.1.0 publicada. A simulação terminou.'
+  const pagesBack='primeira-execucao'
+  const go=()=>{if(host.isConnected&&location.hash==='#'+page)location.hash='resultados-iniciais'}
+  panel.innerHTML='<div class="phase probe-phase">'+kit.Icons.icon('tag')+'<span></span></div>'+
    '<div class="delivery-focus"><div class="delivery-agent"></div><div><small></small><h3 tabindex="-1">'+title+'</h3><div class="delivery-note"></div></div></div>'+
-   '<div class="delivery-detail">'+kit.Icons.icon(index===2?'git-merge':'tag')+'<code></code><span class="rnb-tag"></span></div>'+
-   '<div class="setup-body"></div><div class="setup-actions modal-actions">'+button('previous-stage','Voltar')+'<span class="spacer"></span>'+button('next',['Acompanhar execução','Ver integração','Preparar release','Voltar ao diagnóstico'][index],true)+'</div>'
-  panel.querySelector('.phase span').textContent=repoPath()+' · '+labels[index]
+   '<div class="delivery-detail">'+kit.Icons.icon('tag')+'<code></code><span class="rnb-tag"></span></div>'+
+   '<div class="setup-body"></div><div class="setup-actions modal-actions">'+button('previous-stage','Voltar')+'<span class="spacer"></span>'+button('next','Voltar ao diagnóstico',true)+'</div>'
+  panel.querySelector('.phase span').textContent=repoPath()+' · '+'Release v1.1.0'
   const back=panel.querySelector('[data-action=previous-stage]')
   const next=panel.querySelector('[data-action=next]')
   back.onclick=e=>{e.stopPropagation();clearTimeout(scanTimer);location.hash=pagesBack}
@@ -6306,30 +6466,25 @@ function onboardingDemo(host,page){
   const body=panel.querySelector('.setup-body')
   const detail=panel.querySelector('.delivery-detail')
   const state=detail.querySelector('.rnb-tag')
-  detail.querySelector('code').textContent=index===2?'fix/configuracao → '+target:'v1.1.0 · '+stable
-  state.textContent=index===2?'Aguarda aprovação':'Rascunho'
+  detail.querySelector('code').textContent='v1.1.0 · '+stable
+  state.textContent='Rascunho'
   const version=document.createElement('div')
   version.className='release-note'
   version.hidden=true
   version.innerHTML=kit.Icons.icon('check')+'<div><b>v1.1.0 · Segurança</b><div>Melhorias de segurança na configuração e na exportação de PDF.</div></div>'
-  if(index===3)body.before(version)
+  body.before(version)
   function startRun(){
    body.innerHTML=runMarkup()
-   body.querySelector('.rnb-lane').setAttribute('aria-label',labels[index])
+   body.querySelector('.rnb-lane').setAttribute('aria-label','Release v1.1.0')
    body.querySelector('.run-tools b').textContent='Histórico'
-   runStations(workflows[index],ends[index],(n,done)=>{
-    const current=workflows[index][Math.min(n,workflows[index].length-1)]
+   runStations(releaseSteps,ending,(n,done)=>{
+    const current=releaseSteps[Math.min(n,releaseSteps.length-1)]
     const role=current[5]
     if(actor.dataset.role!==role){actor.dataset.role=role;actor.innerHTML=face(role,52)}
-    label.textContent=done?ends[index]:current[1].split(' · ')[0]
-    note.textContent=[
-     'Issue local · Primeira da fila · Roadmap ativo',
-     'LOCAL-43 · A equipe já revogou a credencial exposta neste exemplo. A execução corrige o código.',
-     'LOCAL-43 · '+(local?'Integração local':'Revisão no '+provider)+' → '+target,
-     publishReason+' · LOCAL-43 · Credencial fora do código e biblioteca de PDF atualizada.'
-    ][index]
-    state.textContent=done?(index===2?'Integrada':'Publicada'):current[0]
-    if(index===3)version.hidden=!done
+    label.textContent=done?ending:current[1].split(' · ')[0]
+    note.textContent=publishReason+' · LOCAL-43 · Credencial fora do código e biblioteca de PDF atualizada.'
+    state.textContent=done?'Publicada':current[0]
+    version.hidden=!done
    })
   }
   function ready(who,text,action){
@@ -6338,18 +6493,16 @@ function onboardingDemo(host,page){
    note.textContent=text
    body.innerHTML='<div class="delivery-confirm">'+button('confirm-stage',action,true)+'</div>'
    next.disabled=true
-   body.querySelector('button').onclick=e=>{e.stopPropagation();startRun();panel.querySelector('h3').focus({preventScroll:true})}
+   body.querySelector('button').onclick=e=>{e.stopPropagation();afterExpansion(()=>{startRun();panel.querySelector('h3').focus({preventScroll:true})})}
   }
-  if(index===2&&approval)ready('user','A correção passou nas verificações. Autorize a integração '+(local?'local':'via '+provider)+' em '+target+'.','Autorizar integração')
-  else if(index===3)ready('user',publishReason+'. Confira a correção local antes de publicar a versão simulada.','Simular publicação da release')
-  else startRun()
+  ready('user',publishReason+'. Confira a correção local antes de publicar a versão simulada.','Simular publicação da release')
  }
  const stageSelect=root.querySelector('.stage-switch select')
  const stages=['instale-o-craftorio','importe-seu-projeto','sonda','execucao-da-sonda','resultados-iniciais',...deliveryKeys]
  function updateStages(current){
   const {order,view}=read()
   const groups=[
-   ['Configuração',[[0,'Conecte suas IAs'],[1,'Versionamento'],[2,'Primeiro projeto']]],
+   ['Configuração',[[0,'Conecte suas IAs'],[1,'Versionamento']]],
    ['Importação',[[2,'Escolher repositório'],['analysis','Análise do projeto'],...order.map((id,i)=>[id,(i+1)+'. '+(view[id].short||view[id].title)]),['summary','Revisar projeto'],['activated','Projeto ativado']]],
    ['Sonda',[[5,'Convite da Sonda'],[8,'Sonda adiada']]],
    ['Execução',[[6,'Execução da Sonda']]],
@@ -6468,7 +6621,6 @@ function onboardingDemo(host,page){
    return
   }
   const importing=page==='importe-seu-projeto'
-  if(importing)demoState.resume=step
   const info=importing?read():null
   if(info?.order.includes(step)){ask(info,step,old);return}
   let title,body
@@ -6477,9 +6629,6 @@ function onboardingDemo(host,page){
    title=t(step?'setup.versioning.title':'setup.agents.title')
    body='<div class="setup-tools" data-count="'+tools.length+'">'+tools.map(card).join('')+'</div>'
    if(step)body+=oracle('Neste exemplo, o Git já está pronto. A escolha do repositório vem na etapa 03.')
-  }else if(setup){
-   title=t('setup.project.title')
-   body=oracle('Configuração pronta com '+names[ai]+'. Agora vamos importar um repositório na etapa 03.')
   }else if(step===2){
    title=t('project_import.choose_title')
    body=picker()
@@ -6496,7 +6645,7 @@ function onboardingDemo(host,page){
    body=probeReport()
   }
   const top=setup?'<ol class="setup-stepper" aria-label="Configuração">'+stepperHtml()+'</ol>':importing?'<div class="phase">Importação de projeto</div>':'<div class="phase probe-phase">'+kit.Icons.icon('comet')+(step===6?'Execuções':'Sonda')+'</div>'
-  panel.innerHTML='<div class="setup-top">'+top+'</div><div class="setup-head"><div class="setup-head-text"><h3 tabindex="-1">'+title+'</h3></div></div><div class="setup-body"></div>' +footer('next',step===8?'Abrir Sonda':setup&&step===2?'Novo projeto':importing?(step==='summary'?'Ativar projeto':'Continuar'):actions[step],!!step)
+  panel.innerHTML='<div class="setup-top">'+top+'</div><div class="setup-head"><div class="setup-head-text"><h3 tabindex="-1">'+title+'</h3></div></div><div class="setup-body"></div>' +footer('next',step===8?'Abrir Sonda':setup&&step===1?'Importar projeto':importing?(step==='summary'?'Ativar projeto':'Continuar'):actions[step],!!step)
   const content=panel.querySelector('.setup-body')
   content.classList.add('project-import');content.innerHTML=body
   if(step===6)probeRun()
@@ -6519,10 +6668,10 @@ function onboardingDemo(host,page){
   if(!b||!b.dataset.action&&!b.dataset.repo&&!b.dataset.provider)return
   const {action,provider:p,repo:r,field}=b.dataset
   if(deliveryKeys.includes(page)){
-   if(action==='reset'){clearTimeout(scanTimer);if(page==='primeira-issue')demoState.queuePaused=false;draw()}
+   if(action==='reset'){clearTimeout(scanTimer);mergeExample='github';if(page==='primeira-issue')demoState.queuePaused=false;draw()}
    return
   }
-  if(action==='recommend'){
+  if(action==='recommend')return afterExpansion(()=>{
    demoState.answers={}
    let current=read()
    for(let i=0;i<current.order.length;i++){
@@ -6532,8 +6681,7 @@ function onboardingDemo(host,page){
    }
    step='summary'
    draw()
-   return
-  }
+  })
   if(action==='answer'){confirmAnswer();return}
   if(p||r){
    if(p===provider||r&&!scanned)return
@@ -6550,7 +6698,7 @@ function onboardingDemo(host,page){
    location.hash='execucao-da-sonda'
    return
   }
-  if(step===8&&action==='next'){step=5;draw();return}
+  if(step===8&&action==='next')return afterExpansion(()=>{step=5;draw()})
   if(action==='reset'){
    if(setup)demoState=demoDefaults()
    if(page==='importe-seu-projeto'){scanned=false;demoState={...demoDefaults(),ai}}
@@ -6559,20 +6707,25 @@ function onboardingDemo(host,page){
    const info=read(),route=[2,...info.order,'summary']
    if(step===2&&action==='next'){
     if(!useURL())return
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)return analyzeProject()
-    step=read().order[0]||'summary'
+    return afterExpansion(()=>{
+     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)return analyzeProject()
+     step=read().order[0]||'summary'
+     draw()
+    })
    }else if(action==='edit')step=field
-   else if(action==='back'&&step===2){location.hash='instale-o-craftorio';return}
-   else if(action==='next'&&step==='summary')return showActivation()
+   else if(action==='back'&&step===2){demoJump={page:'instale-o-craftorio',key:'1'};location.hash=demoJump.page;return}
+   else if(action==='next'&&step==='summary')return afterExpansion(()=>showActivation())
    else step=route[route.indexOf(step)+(action==='back'?-1:1)]
   }else if(action==='back'){
    if(step===start){location.hash=({5:'importe-seu-projeto',6:'sonda',7:'execucao-da-sonda'})[step];return}
    step=step===8?5:step-1
-  }else if((setup&&step===2)||step>=5){
+  }else if((setup&&step===1)||step>=5){
    save()
-   if(setup)demoState.resume=2
-   location.hash=({2:'importe-seu-projeto',5:'execucao-da-sonda',8:'execucao-da-sonda',6:'resultados-iniciais',7:deliveryKeys[0]})[step];return
-  }else step++
+   location.hash=({1:'importe-seu-projeto',5:'execucao-da-sonda',8:'execucao-da-sonda',6:'resultados-iniciais',7:deliveryKeys[0]})[step];return
+  }else{
+   if(action==='next')return afterExpansion(()=>{step++;draw()})
+   step++
+  }
   draw()
  })
  const pending=demoJump
@@ -6581,12 +6734,63 @@ function onboardingDemo(host,page){
  else draw(false)
 }
 
+const desktopDemo=matchMedia('(min-width:1024px) and (min-height:520px)')
+let focusSession=false
+function motionAllowed(){
+ return desktopDemo.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+function zoomSimulation(host,from){
+ if(!motionAllowed()||!host.animate||!from?.width)return
+ const target=host.getBoundingClientRect()
+ if(!target.width||!target.height)return
+ const scale=from.width/target.width
+ const x=from.left-target.left
+ const y=Math.max(-target.height*.3,from.top-target.top)
+ return host.animate([{transformOrigin:'0 0',transform:'translate('+x+'px,'+y+'px) scale('+scale+')',opacity:.75},
+  {transformOrigin:'0 0',transform:'none',opacity:1}],{duration:390,easing:'cubic-bezier(.2,.76,.24,1)'})
+}
+function toggleSimulationFocus(host,enter){
+ const button=host.shadowRoot.querySelector('.focus-switch')
+ const from=host.getBoundingClientRect()
+ host.dataset.focusTried='true'
+ focusSession=enter
+ host.toggleAttribute('data-focus',enter)
+ button.textContent=enter?'← Voltar ao manual':'Modo foco'
+ button.title=enter?'Voltar ao manual (Esc)':'Abrir simulação em tela cheia'
+ if(enter){
+  const dialog=document.createElement('dialog')
+  dialog.id='simulationFocus'
+  dialog.setAttribute('aria-label','Simulação do Craftorio')
+  dialog.oncancel=e=>{e.preventDefault();toggleSimulationFocus(host,false)}
+  host.before(dialog)
+  dialog.append(host)
+  dialog.showModal()
+  host.shadowRoot.querySelector('.app-viewport').focus({preventScroll:true})
+ }else{
+  const dialog=host.parentElement
+  dialog.close()
+  dialog.replaceWith(host)
+  button.focus({preventScroll:true})
+  host.scrollIntoView({block:'start',behavior:'instant'})
+ }
+ return zoomSimulation(host,from)
+}
+desktopDemo.addEventListener('change',()=>{
+ const host=document.querySelector('#simulationFocus [data-simulation]')
+ if(host&&!desktopDemo.matches)toggleSimulationFocus(host,false)
+})
 function render(){
 const previousDemo=document.querySelector('#article [data-simulation]')
 const previousBox=previousDemo?.getBoundingClientRect()
+const leavingFocus=focusSession
+if(leavingFocus){
+ focusSession=false
+ document.getElementById('simulationFocus')?.close()
+}
 if(skillDrawer.open)skillDrawer.close()
 docMotion.reset()
 let [id,section,anchor]=decodeURIComponent(location.hash.slice(1)).split('#');if(id==='fluxo'&&['roadmap','combinados','mes','estados-da-issue'].includes(section)){id={roadmap:'roadmap',combinados:'boas-vindas',mes:'execucao','estados-da-issue':'criacao'}[section]}
+if(id==='primeiro-merge'){id='primeira-execucao';history.replaceState(history.state,'','#'+id)}
 cur=ids.includes(id)?ids.indexOf(id):5
 if(id==='agentes'&&section?.startsWith('equipe-')&&Object.hasOwn(journeys,section.slice(7))){cur=19;section=section.slice(7)}
 const flowKey=cur===19&&workflowKeys.includes(section)?section:''
@@ -6669,15 +6873,16 @@ if(firstPanel)firstPanel.open=true
 const disclosure=(anchor||section)&&$(slug(anchor||section))
 if(disclosure?.matches('details.quickGuide')&&a.contains(disclosure))disclosure.open=true
 const currentDemo=a.querySelector('[data-simulation]')
-if(currentDemo&&!section&&!anchor&&matchMedia('(min-width: 1024px) and (min-height: 520px)').matches){
- const offset=currentDemo.getBoundingClientRect().top-80
- if(Math.abs(offset)>0.5)window.scrollBy({top:offset,behavior:'instant'})
-}else if(previousBox&&currentDemo&&!section&&previousBox.bottom>0&&previousBox.top<window.innerHeight){
- // Keep the simulated app anchored, even when the new page has a different intro height.
- const top=currentDemo.getBoundingClientRect().top
- const offset=top-previousBox.top
- if(Math.abs(offset)>0.5)window.scrollBy({top:offset,behavior:'instant'})
-}else window.scrollTo(0,0)
+window.scrollTo(0,0)
+if(currentDemo&&!section&&!anchor&&desktopDemo.matches&&previousDemo&&previousDemo.dataset.simulation!==currentDemo.dataset.simulation){
+ if(leavingFocus)zoomSimulation(currentDemo,previousBox)
+ const heading=a.querySelector('h1')
+ heading.tabIndex=-1
+ heading.focus({preventScroll:true})
+ if(motionAllowed()&&activeLink?.animate)activeLink.animate(
+  [{opacity:.55,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],
+  {duration:420,delay:leavingFocus?140:0,easing:'ease-out',fill:'backwards'})
+}
 if(anchor)$(slug(anchor))?.scrollIntoView();else if(section&&!agentPage&&!flowKey)$(slug(section))?.scrollIntoView();restoreMap();highlight()
 }
 function highlight(){let i=0;document.querySelectorAll('article h2').forEach((h,j)=>{if(h.getBoundingClientRect().top<145)i=j});document.querySelectorAll('#toc a').forEach((a,j)=>a.classList.toggle('current',j===i))}
@@ -6691,5 +6896,5 @@ for(let e of d.children){if(e.tagName==='H2')section='#'+slug(e.textContent);if(
 let b=document.createElement('button'),sub=document.createElement('small');b.textContent=titles[i];sub.textContent=q?t.slice(Math.max(j-48,0),j+96):names[i];b.append(sub);let url='#'+ids[i]+section;b.onclick=()=>{$('modal').close();if(location.hash===url)render();else location.hash=url};r.append(b);if(!q)break}}
 );if(!r.children.length)r.textContent='Nenhum resultado. Tente outro termo.'}
 $('query').oninput=search;$('query').onkeydown=e=>{if(e.key==='Enter')$('results').firstElementChild?.click()};search()}
-addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='k'&&!$('modal').open){e.preventDefault();searchDocs()}})
+addEventListener('keydown',e=>{if(!focusSession&&(e.metaKey||e.ctrlKey)&&e.key==='k'&&!$('modal').open){e.preventDefault();searchDocs()}})
 </script></html>

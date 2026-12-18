@@ -5179,7 +5179,7 @@ function onboardingDemo(host,page){
  :host{display:block;scroll-margin-top:90px;container-type:inline-size;margin:24px 0;--panel:var(--cr-panel);--panel-2:var(--cr-raised);--text:var(--cr-text);--muted:var(--cr-copy);--border:var(--cr-line);--bg:var(--cr-bg);--accent:var(--cr-blue);--green:#168055;--orange:var(--cr-signal);--radius:12px;color:var(--text);font-size:14px;line-height:1.5}
  :host-context([data-tema=escuro]){--green:#67dea4;--orange:#ffae68}
  *{box-sizing:border-box}
- .frame{border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--panel)}
+ .frame{overflow-anchor:none;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--panel)}
  .bar,.modal-actions,.setup-tool-top,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  .bar{padding:10px 20px;background:var(--panel-2);border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
  .bar b{color:var(--accent)}.spacer{flex:1}
@@ -5381,29 +5381,22 @@ function onboardingDemo(host,page){
 .rnb-kpi-foot { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rnb-tag { flex: none; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--border); background: var(--panel-2); }
 .setup-card.app-shell{padding:0;gap:0;--rail-width:54px;--rm-row:var(--panel);font-family:inherit;font-size:13px;line-height:1.45}
-.app-shell:fullscreen,.app-shell.large-preview{background:var(--bg);overflow:auto;height:100%;max-width:none}
+
 .app-shell .topbar-main{justify-content:space-between}
 .app-shell .brand svg{width:126px;height:auto;display:block}
 .app-shell .brand path[fill="#E6E8EE"]{fill:var(--text)}
-.app-shell .header-project,.app-usage,.app-crumb,.app-head,.app-controls:not([hidden]),.app-filters,.rm-tools,.rm-open-body:not([hidden]){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.app-shell .header-project,.app-crumb,.app-head,.app-controls:not([hidden]),.app-filters,.rm-tools,.rm-open-body:not([hidden]){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .header-project{color:var(--muted)}
-.app-shell .header-project select,.app-controls button,.app-filters button,.app-usage span{font:inherit;color:var(--text);border:1px solid var(--border);padding:7px 11px;border-radius:8px;background:var(--panel)}
-.app-shell .header-project select{max-width:155px}
-.app-usage{margin-left:auto}
-.app-usage span{color:var(--muted);font-size:12px}
 .app-shell button{cursor:pointer}
 .app-shell button:disabled{cursor:default}
 .app-shell .shell{display:flex;min-height:550px;position:relative;flex:1;isolation:isolate}
 .app-shell .nav-rail{flex-shrink:0}
 .app-shell .rail-btn{min-height:40px;padding:0}
-.app-shell .rail-btn:is(:hover,[aria-expanded=true],[aria-current]),.app-menu a:hover,.app-menu a[aria-current],.app-filters button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--accent)}
 .app-shell button:focus-visible,.app-shell a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.app-menu:not([hidden]){position:absolute;left:var(--rail-width);top:0;bottom:0;background:var(--panel);border-right:1px solid var(--border);padding:16px 10px;width:188px;z-index:3;box-shadow:12px 0 24px #0001}
-.app-menu a,.app-menu strong{display:block;padding:10px;text-decoration:none;color:var(--text);border-radius:8px}
 .app-shell .app-main{min-width:0;flex:1;background:var(--bg);container:workspace / inline-size}
 .app-crumb{padding:10px 16px;border-bottom:1px solid var(--border);background:var(--panel)}
-.app-shell :is(.expand-app,.area-menu-toggle,.rm-open,.app-expand){display:flex;align-items:center;gap:6px;border:none;font:inherit;color:var(--text);background:none;text-align:left;padding:4px}
-.app-shell .area-menu-toggle,.app-shell .expand-app,.app-shell .board-screen small,.app-shell .rm-tools,.app-shell .rm-titlebar{color:var(--muted);font-size:12px}
+.app-shell :is(.rm-open,.app-expand){display:flex;align-items:center;gap:6px;border:none;font:inherit;color:var(--text);background:none;text-align:left;padding:4px}
+.app-shell .board-screen small,.app-shell .rm-tools,.app-shell .rm-titlebar{color:var(--muted);font-size:12px}
 .app-page{padding:18px}
 .app-head,.rm-tools,.rm-open-body{justify-content:space-between}
 .app-head{margin-bottom:14px}
@@ -5453,14 +5446,13 @@ function onboardingDemo(host,page){
  .app-controls button,.app-filters button{padding:6px;font-size:12px}
 }
 @container (max-width:690px){
- .app-usage{display:none}.app-shell .header-project{font-size:0;gap:0}.app-shell .header-project select{font-size:12px;max-width:110px}
+
  .setup-card.app-shell{--rail-width:44px}
  .app-shell .topbar{padding:9px}
  .app-shell .setup-actions{padding:10px}
  .app-shell .setup-actions .btn{height:auto;white-space:normal}
 }
 
-.app-shell.large-preview{position:fixed;inset:0;z-index:10;width:100vw;height:100dvh;overflow:auto}
 .app-shell .app-main .rnb-lane-head{flex-wrap:wrap}
 .app-shell .run-repo{overflow-wrap:anywhere;min-width:120px}
 .app-shell .rm-entry .rm-lane{min-width:0}
@@ -5492,9 +5484,6 @@ function onboardingDemo(host,page){
  .app-shell .app-crumb{font-size:13px}
  .app-shell .simulation-content>.setup-actions{margin-top:auto}
  .app-shell .app-main .setup-body{min-width:0}
- .app-shell .header-project select:disabled{opacity:1;color:var(--muted)}
- .app-shell .rail-btn[aria-current=true]{background:var(--panel-2)}
- .app-shell .rail-btn[aria-expanded=true]{background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
  .app-shell .app-main .delivery-focus{align-items:center;padding:10px 0 16px}
  .app-shell .delivery-detail{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--panel-2);border-radius:10px;overflow-wrap:anywhere}
  .app-shell .delivery-detail code{font:600 13px var(--mono);color:var(--accent);white-space:normal;overflow-wrap:anywhere}
@@ -5510,6 +5499,20 @@ function onboardingDemo(host,page){
   .app-shell .app-main .run-log li>span:last-child{grid-column:2}
   .app-shell .delivery-focus h3{font-size:17px}
  }
+ .app-shell :is(.topbar,.nav-rail){pointer-events:none;user-select:none}
+ .app-controls button,.app-filters button{font:inherit;color:var(--text);border:1px solid var(--border);padding:7px 11px;border-radius:8px;background:var(--panel)}
+ @container workspace (max-width:450px){.app-controls button,.app-filters button{padding:6px;font-size:12px}}
+ .app-filters button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--accent)}
+ .app-shell .topbar-main{justify-content:flex-start;gap:18px}
+ .app-shell .brand{opacity:.55}
+ .app-shell .header-project{display:flex;align-items:baseline;gap:6px;min-width:0;font-size:12px;color:var(--muted)}
+ .app-shell .header-project b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+ .app-shell .nav-rail{background:color-mix(in srgb,var(--panel) 55%,var(--bg))}
+ .app-shell .nav-rail .rail-btn{opacity:.42;cursor:default}
+ .app-shell .nav-rail .rail-btn.current{opacity:.72;background:var(--panel-2);color:var(--accent)}
+ .app-shell .app-crumb .area-name{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+ .app-shell .app-crumb{padding-block:9px}
+ @container(max-width:480px){.app-shell .header-project{display:none}.app-shell .brand svg{width:105px}}
  .delivery-focus{display:flex;gap:16px;align-items:center;padding:15px 0}
  .delivery-focus h3{font-size:clamp(18px,2.3cqw,24px);line-height:1.3;margin:5px 0 8px;letter-spacing:-.035em}
  .delivery-focus small{font-weight:700;color:var(--accent);font-size:14px}
@@ -5839,7 +5842,7 @@ function onboardingDemo(host,page){
   interviewMotion(index,old)
   confirmAnswer=()=>go(mounted.choice())
   const heading=panel.querySelector('h3')
-  heading.focus({preventScroll:true});if(!old||heading.getBoundingClientRect().top<0)host.scrollIntoView({block:'start'})
+  heading.focus({preventScroll:true})
  }
  function importContent(info){
   const {facts,order,view,answers,value}=info
@@ -5934,7 +5937,6 @@ function onboardingDemo(host,page){
    const card=b.closest('.grade')
    const rowEnd=Array.from(cards.querySelectorAll('.grade')).filter(x=>x.offsetTop===card.offsetTop).pop()
    rowEnd.after(extra)
-   extra.scrollIntoView({block:'nearest'})
   }
   render()
   return box=>responses.set(key(box),box.innerHTML)
@@ -5958,7 +5960,7 @@ function onboardingDemo(host,page){
    box.innerHTML='<div class="probe-po">'+face('po',36)+'<div><b tabindex="-1">'+title+'</b><strong>'+esc(f.title)+'</strong>'+
     (confirmed?'':'<p>'+note+'</p><button class="btn primary" data-probe="create">Simular · '+gradeActions[level]+'</button>')+'</div></div>'
    remember(box)
-   box.querySelector('[tabindex]').focus()
+   box.querySelector('[tabindex]').focus({preventScroll:true})
   })
  }
  function probeRun(){
@@ -6124,7 +6126,6 @@ function onboardingDemo(host,page){
    confirmed=true
    answer.innerHTML=face('po',34)+'<div><b>PO</b>Coloquei a LOCAL-43 no topo do Roadmap. É a próxima da fila.</div>'
    action.innerHTML='Ver Roadmap '+icon('arrow-right')
-   answer.scrollIntoView({block:'nearest'})
    scanTimer=setTimeout(roadmap,2700)
   }
   if(reduced)reveal()
@@ -6132,16 +6133,8 @@ function onboardingDemo(host,page){
  }
  function mountSimulationShell(frame){
   const svg=kit.Icons.icon
-  const areas=[
-   ['house','Início',[['Boas-vindas','boas-vindas'],['Resultados','resultados-iniciais']]],
-   ['pencil','Planejar',[['Intent','intent'],['Especificação','spec'],['Plano','plano']]],
-   ['code','Construir',[['Priorização com o PO','priorizacao-po'],['Backlog','backlog'],['Roadmap','primeira-issue'],['Integração','primeiro-merge'],['Releases','primeira-release']]],
-   ['eye','Entender',[['O que importa','resultados-iniciais'],['Sonda','sonda']]],
-   ['folder','Projetos',[['Importar projeto','importe-seu-projeto']]],
-   ['flow','Automação',[['Execuções','primeira-execucao'],['Execução da Sonda','execucao-da-sonda'],['Workflows','workflows'],['Agentes','agentes'],['Skills','skills']]],
-   ['terminal','Terminais',[['Execução simulada','primeira-execucao']]],
-   ['settings','Configurações',[['Conectar IAs','instale-o-craftorio'],['Configurar projeto','importe-seu-projeto']]]
-  ]
+  const areas=[['house','Início'],['pencil','Planejar'],['code','Construir'],['eye','Entender'],
+   ['folder','Projetos'],['flow','Automação'],['terminal','Terminais'],['settings','Configurações']]
   const [active,name]={
    'instale-o-craftorio':[7,'Configuração'],
    'importe-seu-projeto':[4,'Importar projeto'],
@@ -6154,50 +6147,17 @@ function onboardingDemo(host,page){
    'primeiro-merge':[2,'Integração e merge'],
    'primeira-release':[2,'Releases']
   }[page]
-  const rail=(entry,i)=>'<button class="rail-btn" data-area="'+i+'" aria-label="'+entry[1]+'" title="'+entry[1]+'" aria-expanded="false" '+(i===active?'aria-current="true"':'')+'>'+svg(entry[0])+'</button>'
+  const rail=(entry,i)=>'<span class="rail-btn'+(i===active?' current':'')+'">'+svg(entry[0])+'</span>'
   frame.classList.add('app-shell')
-  frame.innerHTML='<header class="topbar"><div class="topbar-main"><div class="brand"><svg role="img" aria-label="Craftorio" xmlns="http://www.w3.org/2000/svg" width="487" height="100" viewBox="0 0 487 100"><path d="M42 5 Q50 .5 58 5 L90 23 Q95 26 90 29 L76 37 Q72 39 68 37 L54 29 Q50 26.5 46 29 L33 36 Q29 38.5 29 43 V57 Q29 61.5 33 64 L46 71 Q50 73.5 54 71 L68 63 Q72 61 76 63 L90 71 Q95 74 90 77 L58 95 Q50 99.5 42 95 L14 79 Q7 75 7 67 V33 Q7 25 14 21 Z" fill="#7C9CFF" /><path d="M47 36Q50 34 53 36L62 41Q64 42 64 45V55Q64 58 62 59L53 64Q50 66 47 64L38 59Q36 58 36 55V45Q36 42 38 41Z" fill="#FB923C" /><path fill="#E6E8EE" d="M151.18 83.03Q144.32 83.03 138.47 80.55Q132.62 78.06 128.27 73.6Q123.92 69.14 121.49 63.13Q119.06 57.11 119.06 49.97Q119.06 42.83 121.46 36.78Q123.85 30.73 128.2 26.3Q132.55 21.87 138.4 19.42Q144.25 16.97 151.18 16.97Q158.08 16.97 163.57 19.29Q169.06 21.61 172.88 25.44Q176.7 29.28 178.32 33.9L167.35 39.14Q165.6 34.36 161.39 31.26Q157.18 28.16 151.18 28.16Q145.31 28.16 140.83 30.92Q136.36 33.69 133.88 38.57Q131.41 43.44 131.41 49.97Q131.41 56.49 133.88 61.4Q136.36 66.32 140.83 69.08Q145.31 71.84 151.18 71.84Q157.18 71.84 161.39 68.75Q165.6 65.65 167.35 60.87L178.32 66.12Q176.7 70.72 172.88 74.56Q169.06 78.39 163.57 80.71Q158.08 83.03 151.18 83.03ZM183.75 82.0V35.22H194.94V45.92L194.08 44.37Q195.64 38.84 199.17 36.77Q202.69 34.7 207.56 34.7H210.34V45.15H206.3Q201.54 45.15 198.6 48.06Q195.67 50.97 195.67 56.28V82.0ZM227.98 83.03Q223.02 83.03 219.36 81.39Q215.71 79.75 213.73 76.72Q211.76 73.69 211.76 69.55Q211.76 65.65 213.52 62.61Q215.29 59.57 218.95 57.51Q222.62 55.45 228.13 54.59L243.03 52.17V61.08L230.33 63.32Q227.24 63.88 225.67 65.29Q224.1 66.7 224.1 69.14Q224.1 71.43 225.86 72.78Q227.61 74.12 230.24 74.12Q233.65 74.12 236.22 72.65Q238.79 71.18 240.22 68.66Q241.65 66.13 241.65 63.09V50.97Q241.65 48.09 239.41 46.17Q237.17 44.25 233.38 44.25Q229.83 44.25 227.13 46.17Q224.42 48.09 223.17 51.22L213.53 46.59Q214.89 42.79 217.87 40.02Q220.84 37.25 224.96 35.72Q229.08 34.19 233.89 34.19Q239.69 34.19 244.15 36.32Q248.61 38.44 251.09 42.21Q253.57 45.98 253.57 50.97V82.0H242.38V74.2L245.01 73.9Q243.07 76.91 240.58 78.95Q238.08 80.98 234.94 82.0Q231.8 83.03 227.98 83.03ZM266.42 82.0V45.68H258.33V35.22H266.42V34.02Q266.42 28.55 268.61 24.77Q270.79 20.99 274.82 18.98Q278.86 16.97 284.43 16.97Q285.51 16.97 286.77 17.1Q288.03 17.23 288.87 17.4V27.62Q288.04 27.45 287.34 27.41Q286.64 27.36 285.99 27.36Q282.31 27.36 280.32 29.01Q278.34 30.66 278.34 34.02V35.22H288.57V45.68H278.34V82.0ZM318.65 82.52Q310.49 82.52 306.01 78.07Q301.53 73.62 301.53 65.6V45.68H293.53V35.22H294.22Q297.73 35.22 299.63 33.4Q301.53 31.58 301.53 28.07V24.57H313.45V35.22H324.31V45.68H313.45V64.87Q313.45 67.27 314.28 68.88Q315.11 70.5 316.9 71.31Q318.68 72.12 321.37 72.12Q321.99 72.12 322.79 72.04Q323.58 71.95 324.42 71.86V82.0Q323.17 82.18 321.59 82.35Q320.01 82.52 318.65 82.52ZM352.9 83.03Q346.01 83.03 340.35 79.86Q334.7 76.69 331.34 71.16Q327.99 65.63 327.99 58.6Q327.99 51.51 331.34 46.02Q334.68 40.54 340.33 37.37Q345.98 34.19 352.9 34.19Q359.82 34.19 365.43 37.36Q371.04 40.52 374.38 46.01Q377.73 51.49 377.73 58.6Q377.73 65.64 374.37 71.17Q371.0 76.7 365.39 79.87Q359.78 83.03 352.9 83.03ZM352.9 72.21Q356.59 72.21 359.38 70.47Q362.16 68.74 363.77 65.65Q365.38 62.56 365.38 58.6Q365.38 54.64 363.77 51.6Q362.16 48.56 359.38 46.79Q356.59 45.02 352.9 45.02Q349.21 45.02 346.39 46.79Q343.56 48.56 341.95 51.6Q340.34 54.64 340.34 58.6Q340.34 62.56 341.95 65.65Q343.56 68.74 346.39 70.47Q349.21 72.21 352.9 72.21ZM383.22 82.0V35.22H394.41V45.92L393.55 44.37Q395.11 38.84 398.64 36.77Q402.17 34.7 407.04 34.7H409.81V45.15H405.77Q401.01 45.15 398.08 48.06Q395.14 50.97 395.14 56.28V82.0ZM413.12 82.0V35.22H425.04V82.0ZM413.12 30.37V18.0H425.04V30.37ZM455.39 83.03Q448.49 83.03 442.84 79.86Q437.18 76.69 433.83 71.16Q430.47 65.63 430.47 58.6Q430.47 51.51 433.82 46.02Q437.17 40.54 442.82 37.37Q448.47 34.19 455.39 34.19Q462.31 34.19 467.92 37.36Q473.53 40.52 476.87 46.01Q480.21 51.49 480.21 58.6Q480.21 65.64 476.85 71.17Q473.49 76.7 467.88 79.87Q462.27 83.03 455.39 83.03ZM455.39 72.21Q459.08 72.21 461.86 70.47Q464.65 68.74 466.26 65.65Q467.86 62.56 467.86 58.6Q467.86 54.64 466.26 51.6Q464.65 48.56 461.86 46.79Q459.08 45.02 455.39 45.02Q451.7 45.02 448.87 46.79Q446.05 48.56 444.43 51.6Q442.82 54.64 442.82 58.6Q442.82 62.56 444.43 65.65Q446.05 68.74 448.87 70.47Q451.7 72.21 455.39 72.21Z"/></svg></div><label class="header-project">Projeto <select aria-label="Projeto"></select></label><div class="app-usage"><span>24/7 · 68%</span><span>Hoje · US$ 0,42</span></div><button class="expand-app" aria-label="Alternar tela cheia" title="Alternar tela cheia">'+svg('expand')+'</button></div></header>'+
-   '<div class="shell menu-collapsed"><nav class="nav-rail" aria-label="Áreas da simulação"><div class="nav-rail-areas">'+areas.slice(0,6).map(rail).join('')+'</div><div class="nav-rail-foot">'+areas.slice(6).map((x,i)=>rail(x,i+6)).join('')+'</div></nav>'+
-   '<nav class="app-menu" hidden></nav><section class="app-main"><div class="app-crumb"><button class="area-menu-toggle">'+areas[active][1]+' '+svg('chevron-right')+'</button><b>'+name+'</b><span class="spacer"></span><span class="rnb-tag">Simulação</span></div>'+
+  frame.innerHTML='<header class="topbar" inert aria-hidden="true"><div class="topbar-main"><div class="brand"><svg role="img" aria-label="Craftorio" xmlns="http://www.w3.org/2000/svg" width="487" height="100" viewBox="0 0 487 100"><path d="M42 5 Q50 .5 58 5 L90 23 Q95 26 90 29 L76 37 Q72 39 68 37 L54 29 Q50 26.5 46 29 L33 36 Q29 38.5 29 43 V57 Q29 61.5 33 64 L46 71 Q50 73.5 54 71 L68 63 Q72 61 76 63 L90 71 Q95 74 90 77 L58 95 Q50 99.5 42 95 L14 79 Q7 75 7 67 V33 Q7 25 14 21 Z" fill="#7C9CFF" /><path d="M47 36Q50 34 53 36L62 41Q64 42 64 45V55Q64 58 62 59L53 64Q50 66 47 64L38 59Q36 58 36 55V45Q36 42 38 41Z" fill="#FB923C" /><path fill="#E6E8EE" d="M151.18 83.03Q144.32 83.03 138.47 80.55Q132.62 78.06 128.27 73.6Q123.92 69.14 121.49 63.13Q119.06 57.11 119.06 49.97Q119.06 42.83 121.46 36.78Q123.85 30.73 128.2 26.3Q132.55 21.87 138.4 19.42Q144.25 16.97 151.18 16.97Q158.08 16.97 163.57 19.29Q169.06 21.61 172.88 25.44Q176.7 29.28 178.32 33.9L167.35 39.14Q165.6 34.36 161.39 31.26Q157.18 28.16 151.18 28.16Q145.31 28.16 140.83 30.92Q136.36 33.69 133.88 38.57Q131.41 43.44 131.41 49.97Q131.41 56.49 133.88 61.4Q136.36 66.32 140.83 69.08Q145.31 71.84 151.18 71.84Q157.18 71.84 161.39 68.75Q165.6 65.65 167.35 60.87L178.32 66.12Q176.7 70.72 172.88 74.56Q169.06 78.39 163.57 80.71Q158.08 83.03 151.18 83.03ZM183.75 82.0V35.22H194.94V45.92L194.08 44.37Q195.64 38.84 199.17 36.77Q202.69 34.7 207.56 34.7H210.34V45.15H206.3Q201.54 45.15 198.6 48.06Q195.67 50.97 195.67 56.28V82.0ZM227.98 83.03Q223.02 83.03 219.36 81.39Q215.71 79.75 213.73 76.72Q211.76 73.69 211.76 69.55Q211.76 65.65 213.52 62.61Q215.29 59.57 218.95 57.51Q222.62 55.45 228.13 54.59L243.03 52.17V61.08L230.33 63.32Q227.24 63.88 225.67 65.29Q224.1 66.7 224.1 69.14Q224.1 71.43 225.86 72.78Q227.61 74.12 230.24 74.12Q233.65 74.12 236.22 72.65Q238.79 71.18 240.22 68.66Q241.65 66.13 241.65 63.09V50.97Q241.65 48.09 239.41 46.17Q237.17 44.25 233.38 44.25Q229.83 44.25 227.13 46.17Q224.42 48.09 223.17 51.22L213.53 46.59Q214.89 42.79 217.87 40.02Q220.84 37.25 224.96 35.72Q229.08 34.19 233.89 34.19Q239.69 34.19 244.15 36.32Q248.61 38.44 251.09 42.21Q253.57 45.98 253.57 50.97V82.0H242.38V74.2L245.01 73.9Q243.07 76.91 240.58 78.95Q238.08 80.98 234.94 82.0Q231.8 83.03 227.98 83.03ZM266.42 82.0V45.68H258.33V35.22H266.42V34.02Q266.42 28.55 268.61 24.77Q270.79 20.99 274.82 18.98Q278.86 16.97 284.43 16.97Q285.51 16.97 286.77 17.1Q288.03 17.23 288.87 17.4V27.62Q288.04 27.45 287.34 27.41Q286.64 27.36 285.99 27.36Q282.31 27.36 280.32 29.01Q278.34 30.66 278.34 34.02V35.22H288.57V45.68H278.34V82.0ZM318.65 82.52Q310.49 82.52 306.01 78.07Q301.53 73.62 301.53 65.6V45.68H293.53V35.22H294.22Q297.73 35.22 299.63 33.4Q301.53 31.58 301.53 28.07V24.57H313.45V35.22H324.31V45.68H313.45V64.87Q313.45 67.27 314.28 68.88Q315.11 70.5 316.9 71.31Q318.68 72.12 321.37 72.12Q321.99 72.12 322.79 72.04Q323.58 71.95 324.42 71.86V82.0Q323.17 82.18 321.59 82.35Q320.01 82.52 318.65 82.52ZM352.9 83.03Q346.01 83.03 340.35 79.86Q334.7 76.69 331.34 71.16Q327.99 65.63 327.99 58.6Q327.99 51.51 331.34 46.02Q334.68 40.54 340.33 37.37Q345.98 34.19 352.9 34.19Q359.82 34.19 365.43 37.36Q371.04 40.52 374.38 46.01Q377.73 51.49 377.73 58.6Q377.73 65.64 374.37 71.17Q371.0 76.7 365.39 79.87Q359.78 83.03 352.9 83.03ZM352.9 72.21Q356.59 72.21 359.38 70.47Q362.16 68.74 363.77 65.65Q365.38 62.56 365.38 58.6Q365.38 54.64 363.77 51.6Q362.16 48.56 359.38 46.79Q356.59 45.02 352.9 45.02Q349.21 45.02 346.39 46.79Q343.56 48.56 341.95 51.6Q340.34 54.64 340.34 58.6Q340.34 62.56 341.95 65.65Q343.56 68.74 346.39 70.47Q349.21 72.21 352.9 72.21ZM383.22 82.0V35.22H394.41V45.92L393.55 44.37Q395.11 38.84 398.64 36.77Q402.17 34.7 407.04 34.7H409.81V45.15H405.77Q401.01 45.15 398.08 48.06Q395.14 50.97 395.14 56.28V82.0ZM413.12 82.0V35.22H425.04V82.0ZM413.12 30.37V18.0H425.04V30.37ZM455.39 83.03Q448.49 83.03 442.84 79.86Q437.18 76.69 433.83 71.16Q430.47 65.63 430.47 58.6Q430.47 51.51 433.82 46.02Q437.17 40.54 442.82 37.37Q448.47 34.19 455.39 34.19Q462.31 34.19 467.92 37.36Q473.53 40.52 476.87 46.01Q480.21 51.49 480.21 58.6Q480.21 65.64 476.85 71.17Q473.49 76.7 467.88 79.87Q462.27 83.03 455.39 83.03ZM455.39 72.21Q459.08 72.21 461.86 70.47Q464.65 68.74 466.26 65.65Q467.86 62.56 467.86 58.6Q467.86 54.64 466.26 51.6Q464.65 48.56 461.86 46.79Q459.08 45.02 455.39 45.02Q451.7 45.02 448.87 46.79Q446.05 48.56 444.43 51.6Q442.82 54.64 442.82 58.6Q442.82 62.56 444.43 65.65Q446.05 68.74 448.87 70.47Q451.7 72.21 455.39 72.21Z"/></svg></div><span class="header-project">Projeto <b></b></span></div></header>'+
+   '<div class="shell menu-collapsed"><div class="nav-rail" inert aria-hidden="true"><div class="nav-rail-areas">'+areas.slice(0,6).map(rail).join('')+'</div><div class="nav-rail-foot">'+areas.slice(6).map((x,i)=>rail(x,i+6)).join('')+'</div></div>'+
+   '<section class="app-main"><div class="app-crumb"><span class="area-name">'+areas[active][1]+' '+svg('chevron-right')+'</span><b>'+name+'</b></div>'+
    '<div class="simulation-content setup-card"></div></section></div>'
   const q=s=>frame.querySelector(s)
-  const project=q('.header-project select')
   function syncProject(){
-   project.replaceChildren()
-   for(const item of new Set([repo,...repos]))project.add(new Option(item,item))
-   project.value=repo
-   project.disabled=setup||page==='importe-seu-projeto'
-   if(setup){project.replaceChildren(new Option('Configuração',''))}
+   q('.header-project b').textContent=setup?'Configuração':repo
   }
   syncProject()
-  project.onchange=()=>{
-   repo=project.value;demoState.customPath='';demoState.answers={};demoState.resume=2;demoState.queuePaused=false;save();draw(false)
-  }
-  const menu=q('.app-menu')
-  function toggle(i){
-   const open=menu.hidden||menu.dataset.area!==String(i)
-   menu.hidden=!open
-   menu.dataset.area=i
-   q('.shell').classList.toggle('menu-collapsed',!open)
-   menu.innerHTML='<strong>'+areas[i][1]+'</strong>'+areas[i][2].map(([label,key])=>'<a href="#'+key+'" '+(key===page?'aria-current="page"':'')+'>'+label+'</a>').join('')
-   frame.querySelectorAll('.rail-btn').forEach(b=>b.setAttribute('aria-expanded',String(open&&Number(b.dataset.area)===i)))
-  }
-  frame.querySelectorAll('.rail-btn').forEach(b=>b.onclick=()=>toggle(Number(b.dataset.area)))
-  q('.area-menu-toggle').onclick=()=>toggle(active)
-  frame.onkeydown=e=>{
-   if(e.key!=='Escape')return
-   if(!menu.hidden){const i=Number(menu.dataset.area);toggle(i);q('[data-area="'+i+'"]').focus()}
-   else frame.classList.remove('large-preview')
-  }
-  q('.app-main').addEventListener('click',e=>{
-   if(!menu.hidden&&!e.target.closest('.area-menu-toggle'))toggle(Number(menu.dataset.area))
-  })
-  q('.expand-app').onclick=()=>{
-   if(document.fullscreenElement)document.exitFullscreen()
-   else if(frame.requestFullscreen)frame.requestFullscreen().catch(()=>frame.classList.toggle('large-preview'))
-   else frame.classList.toggle('large-preview')
-  }
-
   return {content:q('.simulation-content'),syncProject}
  }
  function appPreview(isRun,workflow,ending){
@@ -6424,7 +6384,6 @@ function onboardingDemo(host,page){
    '<div class="probe-offer-card"><h2 class="probe-offer-title" tabindex="-1">Projeto ativado com sucesso</h2></div></div>'
   const card=panel.querySelector('.activation')
   card.querySelector('h2').focus({preventScroll:true})
-  host.scrollIntoView({block:'start'})
   if(paused)return
   scanTimer=setTimeout(()=>{
    if(card.isConnected&&location.hash==='#importe-seu-projeto')location.hash='sonda'
@@ -6445,7 +6404,6 @@ function onboardingDemo(host,page){
   const title=panel.querySelector('h2')
   title.textContent='Analisando '+repo+'…'
   title.focus({preventScroll:true})
-  host.scrollIntoView({block:"nearest"})
   const messages=[
    'Lendo o histórico de commits…',
    'Contando os autores dos commits…',
@@ -6537,7 +6495,7 @@ function onboardingDemo(host,page){
   if(importing&&step===2)scan()
   const current=setup?step:0
   panel.querySelectorAll('.setup-step').forEach((el,i)=>{if(i===current)el.setAttribute('aria-current','step');if(i<current)el.classList.add('done')})
-  if(focus){panel.querySelector('h3').focus({preventScroll:true});host.scrollIntoView({block:'nearest'})}
+  if(focus){panel.querySelector('h3').focus({preventScroll:true})}
  }
  root.addEventListener('change',e=>{
   if(e.target.name!=='orchestrator')return
@@ -6611,6 +6569,8 @@ function onboardingDemo(host,page){
 }
 
 function render(){
+const previousDemo=document.querySelector('#article [data-simulation]')
+const previousBox=previousDemo?.getBoundingClientRect()
 if(skillDrawer.open)skillDrawer.close()
 docMotion.reset()
 let [id,section,anchor]=decodeURIComponent(location.hash.slice(1)).split('#');if(id==='fluxo'&&['roadmap','combinados','mes','estados-da-issue'].includes(section)){id={roadmap:'roadmap',combinados:'boas-vindas',mes:'execucao','estados-da-issue':'criacao'}[section]}
@@ -6673,6 +6633,7 @@ if(Object.hasOwn(startGuides,ids[cur]))startGuide(ids[cur])
 if(['instale-o-craftorio','importe-seu-projeto','sonda','execucao-da-sonda','resultados-iniciais',...deliveryKeys].includes(ids[cur])){
  const demo=document.createElement('section')
  demo.setAttribute('aria-label','Simulação do primeiro projeto')
+ demo.dataset.simulation=ids[cur]
  if(ids[cur]==='sonda'||deliveryKeys.includes(ids[cur]))a.querySelector('.meta').after(demo)
  else a.querySelector('.quickGuide').before(demo)
  onboardingDemo(demo,ids[cur])
@@ -6694,7 +6655,14 @@ const firstPanel=a.querySelector('details:not(details details, [hidden], [hidden
 if(firstPanel)firstPanel.open=true
 const disclosure=(anchor||section)&&$(slug(anchor||section))
 if(disclosure?.matches('details.quickGuide')&&a.contains(disclosure))disclosure.open=true
-window.scrollTo(0,0);if(anchor)$(slug(anchor))?.scrollIntoView();else if(section&&!agentPage&&!flowKey)$(slug(section))?.scrollIntoView();restoreMap();highlight()
+const currentDemo=a.querySelector('[data-simulation]')
+if(previousBox&&currentDemo&&!section&&previousBox.bottom>0&&previousBox.top<window.innerHeight){
+ // Keep the simulated app anchored, even when the new page has a different intro height.
+ const top=currentDemo.getBoundingClientRect().top
+ const offset=top-previousBox.top
+ if(Math.abs(offset)>0.5)window.scrollBy({top:offset,behavior:'instant'})
+}else window.scrollTo(0,0)
+if(anchor)$(slug(anchor))?.scrollIntoView();else if(section&&!agentPage&&!flowKey)$(slug(section))?.scrollIntoView();restoreMap();highlight()
 }
 function highlight(){let i=0;document.querySelectorAll('article h2').forEach((h,j)=>{if(h.getBoundingClientRect().top<145)i=j});document.querySelectorAll('#toc a').forEach((a,j)=>a.classList.toggle('current',j===i))}
 addEventListener('scroll',highlight);addEventListener('hashchange',render);render()

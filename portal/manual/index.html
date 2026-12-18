@@ -4,6 +4,7 @@ const root=document.documentElement, pref=matchMedia('(prefers-color-scheme: dar
 let mode='sistema'
 try{const saved=localStorage.getItem(key);if(['claro','escuro','sistema'].includes(saved))mode=saved}catch{}
 function paint(){root.dataset.tema=mode==='sistema'?(pref.matches?'escuro':'claro'):mode
+ document.dispatchEvent(new Event('craftorio-theme'))
  document.querySelector('meta[name=theme-color]').content=root.dataset.tema==='escuro'?'#0E1014':'#4F8CFF'
 }
 function apply(){
@@ -761,9 +762,26 @@ const cat=buddy.slice(buddy.indexOf('>')+1,-6)
 // Shared SVG for platform and workflow agents, including the onboarding shadow root.
 function bot(ink){return '<g style="color:var(--agent-ink,'+ink+')"><g stroke="currentColor" stroke-width="2.6"><path d="M30 5V12"/><rect x="7" y="11" width="46" height="38" rx="13" fill="none"/></g><g fill="currentColor"><circle data-part="light" cx="30" cy="4" r="3.3"/><g data-part="eyes"><rect x="20" y="24" width="5" height="10" rx="2.5"/><rect x="35" y="24" width="5" height="10" rx="2.5"/></g></g></g>'}
 
-function oraclePortrait(state){
- return '<img class="oracle-portrait" data-state="'+state+'" alt="" aria-hidden="true" src="'+oracleSprites[state]+'">'
+const oracleLightSprites=new Map()
+function oracleSource(state){
+ const src=oracleSprites[state]
+ if(document.documentElement.dataset.tema==='escuro')return src
+ if(!oracleLightSprites.has(state)){
+  const [prefix,data]=src.split(',')
+  const art=atob(data).replace('.rb-visor-screen{fill:#112347}', '.rb-visor-screen{fill:none}')
+  oracleLightSprites.set(state,prefix+','+btoa(art))
+ }
+ return oracleLightSprites.get(state)
 }
+function oraclePortrait(state){
+ return '<img class="oracle-portrait" data-state="'+state+'" alt="" aria-hidden="true" src="'+oracleSource(state)+'">'
+}
+document.addEventListener('craftorio-theme',()=>{
+ const demo=document.querySelector('[aria-label="Simulação do primeiro projeto"]')
+ demo?.shadowRoot?.querySelectorAll('.oracle-portrait').forEach(img=>{
+  img.src=oracleSource(img.dataset.state)
+ })
+})
 
 const people={
 user:['Você','#254d96','#edf4ff',human],pet:['Sua IA pessoal','#92500b','#fff3da',cat],po:['PO','#00796d','#e1f6f2',bot('#008579')],engine:['Motor','#196245','#e9f6eb',cog],github:['GitHub','#435069','#eff2f7',branch],agent:['Agentes do Craftorio','#6542a2','#f3eeff',bot('#7652ba')],oracle:['Oráculo','#4265bf','#ecf2ff',bot('#5579da')],team:['Equipe','#254d96','#edf4ff',human]}

@@ -715,6 +715,16 @@ html:has(#skillDrawer[open]){overflow:hidden;scrollbar-gutter:stable}
 </style>
 <style>
 html:has(#simulationFocus[open]){overflow:hidden}
+#article .install-request{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#article .install-request.prompt-focus{outline:2px solid var(--cr-blue);outline-offset:4px;border-radius:14px}
+@media(prefers-reduced-motion:no-preference){
+ #article .install-request.prompt-focus{animation:install-halo 1.5s ease-out 2}
+ @keyframes install-halo{from{box-shadow:0 0 0 5px color-mix(in srgb,var(--cr-blue) 26%,transparent)}to{box-shadow:0 0 0 20px transparent}}
+}
+#article .install-request>div{flex:1 1 290px;min-width:0}
+#article #installPrompt{margin:4px 0 0;overflow-wrap:anywhere;user-select:all}
+#copyInstall{background:var(--cr-panel);color:var(--cr-blue);border:1px solid var(--cr-line);padding:10px 14px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+#copyInstall:hover{text-decoration:underline}
 dialog#simulationFocus{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:transparent;overflow:hidden;color:var(--cr-text);animation:none}
 #simulationFocus::backdrop{background:transparent}
 #simulationFocus>[data-simulation]{margin:0}
@@ -1980,8 +1990,8 @@ names.push('Agentes','Workflows')
 titles.push('Agentes','Workflows')
 pages.push(makeAgents(),makeWorkflows())
 const startGuides={
- 'instale-o-craftorio':['Instale o Craftorio','“Siga o guia oficial do Craftorio. Confira os requisitos e peça autorização antes de instalar.”',[
- ['user','Escolher','Escolha o aplicativo ou o código-fonte (Git, Node.js e npm).'],
+ 'instale-o-craftorio':['Instale o Craftorio','Clone a branch stable de https://github.com/eduardogalbiati/craftorio e instale o Craftorio pelo código-fonte seguindo o INSTALL.md',[
+ ['user','Pedir à sua IA','Cole a instrução acima na conversa com sua IA pessoal.'],
  ['pet','Conferir requisitos','A IA verifica as ferramentas. Faça os logins e confirme os avisos de confiança pessoalmente.'],
  ['user','Configurar','Abra o app, escolha a pasta de trabalho e confira as conexões. Importe o repositório depois.'],
  ['pet','Testar conexão','Peça a lista de projetos. Ela pode estar vazia.']
@@ -2011,7 +2021,7 @@ const startGuides={
  ['engine','Comparar','As evidências distinguem falhas anteriores da alteração proposital.'],
  ['pet','Investigar','Peça à IA o impacto e possíveis duplicatas. Descarte problemas de ambiente.'],
  ['po','Conferir backlog','Nesta prévia, o PO procura duplicatas e propõe um rascunho quando não encontra uma issue equivalente.'],
- ['user','Priorizar','Só registrar mantém a issue no backlog. Neste exemplo, “Iniciar desenvolvimento” abre a análise do PO. Você decide se a correção vai para o topo.']
+ ['user','Priorizar','Só registrar mantém a issue no backlog. Neste exemplo, “Priorizar com o PO” abre a análise do PO. Você decide se a correção vai para o topo.']
  ],'<p>Compare os comandos de teste e verificação com os da primeira execução. Você pode desfazer os ajustes da Sonda.</p><p>'+sourceLink('packages/engine/domains/probe/report.js','Relatório')+' · '+sourceLink('packages/engine/fronts/analyser/areas/probe.js','Ajustes')+'</p>'],
  backlog:['Backlog','Procure duplicatas antes de priorizar. Se já existe uma issue, complemente o texto ou comente.',[
  ['user','Sincronizar','Confira o projeto. Sincronize GitHub ou GitLab, ou use o Backlog local sem repositório.'],
@@ -2039,10 +2049,26 @@ for(const [key,[title,intro,,after]] of Object.entries(startGuides)){
  ids.push(key);titles.push(title);names.push(title)
  const [label,notice]=guideExtras[key]
  const examples=key==='resultados-iniciais'?'<details class="quickGuide" id="proxima-acao"><summary>Exemplos e próximos passos</summary><div id="findings"></div></details>':''
- const lead=key==='resultados-iniciais'?'':key==='instale-o-craftorio'?'<div class="partner">'+face('pet',48)+'<p>'+intro+'</p></div>':'<p>'+intro+'</p>'
+ const lead=key==='resultados-iniciais'?'':key==='instale-o-craftorio'?'<div class="partner install-request">'+face('pet',48)+'<div><strong>Cole este texto na conversa com sua IA pessoal</strong><p id="installPrompt">'+intro+'</p></div><button type="button" id="copyInstall" aria-live="polite">Copiar texto</button></div>':'<p>'+intro+'</p>'
  pages.push('<h1>'+title+'</h1>'+lead+(key==='resultados-iniciais'?'':notice)+'<details class="quickGuide"><summary>'+label+'</summary><div class="originBox"><div id="shipCards" class="entryGrid mcpPath"></div><div id="shipDetail" aria-live="polite"></div></div>'+after+'</details>'+examples)
 }
+function bindInstallCopy(button,prompt){
+  button.onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(prompt.textContent)
+    button.textContent='Copiado!'
+    setTimeout(()=>button.textContent='Copiar texto',2200)
+   }catch{
+    const range=document.createRange(),selection=window.getSelection()
+    range.selectNodeContents(prompt)
+    selection.removeAllRanges()
+    selection.addRange(range)
+    button.textContent='Copie a seleção'
+   }
+  }
+}
 function startGuide(key){
+ if(key==='instale-o-craftorio')bindInstallCopy($('copyInstall'),$('installPrompt'))
  const cards=startGuides[key][2].map(([r,t,d])=>[r,r==='agent'?(key==='pr'?'CI Pusher':'Developer'):people[r][0],t,d])
  renderCards('shipCards','shipDetail',cards,0,'')
  if(key==='resultados-iniciais')showFinding(0)
@@ -2135,8 +2161,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  */
-const demoDefaults=()=>({ai:'claude',provider:'GitHub',repo:'loja-web',customPath:'',probePR:false,answers:{}})
+const demoDefaults=()=>({ai:'claude',installed:[],provider:'GitHub',repo:'loja-web',customPath:'',probePR:false,answers:{}})
 let demoState=demoDefaults(),demoJump=null
+const simulationPages=guideGroups[0][1].slice(1)
+const visitedScreens=new Set()
+let compactSteps=false
 function onboardingDemo(host,page){
  const paths={"eye": "<path d=\"M1.375 8.232a0.667 0.667 0 0 1 0-0.464 7.167 7.167 0 0 1 13.251 0 0.667 0.667 0 0 1 0 0.464 7.167 7.167 0 0 1-13.251 0\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/>", "help": "<circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"M6.06 6a2 2 0 0 1 3.887 0.667c0 1.333-2 2-2 2\"/><path d=\"M8 11.333h0.007\"/>", "git-merge": "<circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"4\" cy=\"4\" r=\"2\"/><path d=\"M4 14V6a6 6 0 0 0 6 6\"/>", "check": "<path d=\"M13.333 4 6 11.333l-3.333-3.333\"/>", "refresh": "<path d=\"M2 8a6 6 0 0 1 6-6 6.5 6.5 0 0 1 4.493 1.827L14 5.333\"/><path d=\"M14 2v3.333h-3.333\"/><path d=\"M14 8a6 6 0 0 1-6 6 6.5 6.5 0 0 1-4.493-1.827L2 10.667\"/><path d=\"M5.333 10.667H2v3.333\"/>", "arrow-left": "<path d=\"m8 12.667-4.667-4.667 4.667-4.667\"/><path d=\"M12.667 8H3.333\"/>", "arrow-right": "<path d=\"M3.333 8h9.333\"/><path d=\"m8 3.333 4.667 4.667-4.667 4.667\"/>", "branch": "<line x1=\"4\" x2=\"4\" y1=\"2\" y2=\"10\"/><circle cx=\"12\" cy=\"4\" r=\"2\"/><circle cx=\"4\" cy=\"12\" r=\"2\"/><path d=\"M12 6a6 6 0 0 1-6 6\"/>", "circle-check": "<circle cx=\"8\" cy=\"8\" r=\"6.667\"/><path d=\"m6 8 1.333 1.333 2.667-2.667\"/>", "play": "<polygon points=\"4 2 13.333 8 4 14 4 2\"/>"}
  const icon=name=>'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>'
@@ -4620,14 +4649,15 @@ function onboardingDemo(host,page){
  const STEPS=['agents','versioning'].map(id=>({id,name:()=>t('setup.'+id+'.name')}))
  const stepperHtml=()=>STEPS.map((s, i) => `<li class="setup-step" data-step="${s.id}" data-testid="setup-step-${s.id}"><span class="setup-num" aria-hidden="true">${i + 1}</span>${esc(s.name())}</li>`).join('')
  const names={claude:'Claude Code',codex:'Codex CLI',grok:'Grok Build',git:'Git',gitleaks:'Gitleaks',gh:'GitHub CLI',glab:'GitLab CLI'}
- const cardDetail=()=>'',actionButton=()=>'',modelsWarning=()=>'',identityWarning=()=>''
+ const needsInstall=id=>['claude','codex'].includes(id)&&!demoState.installed.includes(id)
+ const cardDetail=()=>'',actionButton=tool=>needsInstall(tool.id)?'<button class="btn primary" data-action="install" data-tool="'+tool.id+'" aria-label="Instalar '+names[tool.id]+'">Instalar</button>':'',modelsWarning=()=>'',identityWarning=()=>''
  function orchestratorRadio(tool,chosen){
   if(!['claude','codex'].includes(tool.id))return ''
-  const ready=true,testid=null,tip=''
+  const ready=!needsInstall(tool.id),testid=null,tip=''
   return `<label class="setup-orchestrator${ready ? '' : ' off'}"${testid ? ` data-testid="${esc(testid)}"` : ''}${tip}><input type="radio" name="orchestrator" value="${esc(tool.id)}" data-testid="setup-orchestrator-${esc(tool.id)}"${chosen === tool.id ? ' checked' : ''}${ready ? '' : ' disabled'}><span>${esc(t('setup.use_as_orchestrator'))}</span></label>`;
  }
  function card(id){
-  const tool={id},name=names[id],badge={state:'ready',label:t('setup.status.ready')},chosen=ai,required=id==='git'||id===ai,command='',detail=''
+  const tool={id},name=names[id],badge=needsInstall(id)?{state:'missing',label:'Não instalada'}:{state:'ready',label:t('setup.status.ready')},chosen=needsInstall(ai)?null:ai,required=id==='git'||(id===ai&&!needsInstall(id)),command='',detail=''
   return `
       <div class="setup-tool" data-testid="setup-cli-${esc(tool.id)}" data-state="${badge.state}"${required ? ' data-required' : ''}${chosen === tool.id ? ' data-orchestrator' : ''}>
         <div class="setup-tool-top">
@@ -5304,8 +5334,20 @@ function onboardingDemo(host,page){
  }
  .probe-preview{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel));border-radius:16px;padding:4px 10px;align-self:flex-start}
  .rnb-lane .rnb-dot.probe-alert{background:#fff1cf;border:2px solid #cf770c;color:#814000;font:bold 14px/1 system-ui}
- .release-note:not([hidden]){display:flex;align-items:center;gap:14px;border-radius:12px;padding:16px;background:color-mix(in srgb,var(--green) 10%,var(--panel))}
- .release-note svg{color:var(--green);flex:none}
+ .release-note:not([hidden]){display:flex;align-items:center;gap:16px;padding:10px 4px}
+ .release-note .oracle-portrait{flex:none;width:clamp(52px,8cqw,78px);height:auto;display:block}
+ .release-speech{position:relative;background:color-mix(in srgb,var(--green) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--green) 32%,var(--border));border-radius:14px;padding:14px 18px;line-height:1.5}
+ .release-speech::before{content:'';position:absolute;top:50%;left:-6px;width:10px;height:10px;background:inherit;border:inherit;border-width:0 0 1px 1px;transform:translateY(-50%) rotate(45deg)}
+ :is(.grade-advice,.release-speech) .reveal-line{position:relative}
+ :is(.grade-advice,.release-speech) .reveal-line>span{position:absolute;inset:0;color:var(--text)}
+ :is(.grade-advice,.release-speech) .reveal-line{color:transparent}
+ .release-speech b{display:block;font-size:16px;margin-bottom:3px}
+ @media(prefers-reduced-motion:no-preference){
+  .release-note:not([hidden]) .oracle-portrait{animation:oracle-cheer 1s ease-in-out both;transform-origin:50% 90%}
+  .release-note:not([hidden]) .release-speech{animation:release-greeting .36s ease-out .24s both}
+  @keyframes oracle-cheer{0%,48%,80%,100%{transform:none}12%{transform:scale(1.04,.91)}30%{transform:translateY(-12px) rotate(-9deg)}64%{transform:translateY(-6px) rotate(7deg)}90%{transform:rotate(-3deg)}}
+  @keyframes release-greeting{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+ }
  .po-scene{--agent-ink:#087b56;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;position:relative;max-width:730px;width:100%;margin:12px auto 22px;line-height:1.5}
  :host-context([data-tema=escuro]) .po-scene{--agent-ink:#55dba6}
  .po-avatar{width:56px;line-height:0;transform-origin:top left}
@@ -5318,10 +5360,26 @@ function onboardingDemo(host,page){
  .po-dialog{display:grid;grid-column:2;gap:12px;font-size:15px}
  .po-dialog[inert]{visibility:hidden}
  .po-bubble,.po-ticket{padding:14px 18px;border-radius:16px;background:var(--panel-2)}
- .po-ticket{background:var(--panel);border:1px solid var(--border)}
- .po-ticket small,.po-facts,.po-answer:not(:empty){display:flex;align-items:center;gap:8px}
- .po-ticket small{font-weight:650;color:var(--muted)}
- .po-ticket h3{margin:8px 0 14px;line-height:1.35;font-size:18px}
+ .po-ticket{padding:0;background:var(--panel);border:1px solid var(--border);overflow:hidden}
+ .po-ticket header,.po-facts,.po-turn,.po-choices,.po-user{display:flex;align-items:center;gap:8px}
+ .po-ticket header{padding:9px 16px;background:var(--panel-2);border-bottom:1px solid var(--border);color:var(--muted);font-size:12px;font-weight:600;flex-wrap:wrap}
+ .po-ticket header strong{color:var(--text);font:650 12px var(--mono);margin-right:auto}
+ .po-ticket header svg{width:15px;height:15px}
+ .po-ticket h3{margin:14px 16px 10px;line-height:1.35;font-size:17px}
+ .po-ticket .po-facts{margin:0 16px 14px}
+ .po-question{margin:0 0 10px;font-weight:600}
+ .po-choices{flex-wrap:wrap}
+ .po-choices .btn,.po-answer .btn{white-space:normal;min-height:38px;height:auto;font-size:13px;padding:8px 12px}
+ .po-choices .btn:not(.primary){background:var(--panel);color:var(--accent)}
+ .po-choices .btn:last-child{color:var(--muted);background:transparent;border-color:transparent}
+ .po-dialog .po-answer:not(:empty){display:grid;gap:12px}
+ .po-user{justify-content:flex-end}
+ .po-user .po-bubble{background:color-mix(in srgb,var(--accent) 14%,var(--panel));border-radius:15px 15px 3px 15px}
+ .po-turn{align-items:flex-start;gap:12px}
+ .po-turn .po-bubble{border-radius:3px 15px 15px;display:grid;gap:6px;justify-items:start}
+ .po-turn .btn{margin-top:4px}
+ .po-scene .po-dialog{min-width:0}
+ @container(max-width:600px){.po-choices{display:grid}.po-choices .btn{width:100%}}
  .po-facts{flex-wrap:wrap;gap:8px 18px;font-size:13px}
  .po-facts strong{padding:3px 10px;border-radius:20px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
  .po-answer:empty{display:none}
@@ -5333,17 +5391,19 @@ function onboardingDemo(host,page){
   .chat-open .po-dialog>.po-bubble{animation-delay:.18s}
   .chat-open .po-dialog>.po-ticket{animation-delay:.38s}
   .chat-open .po-ticket+.po-bubble{animation-delay:.58s}
-  .chat-open .po-answer:not(:empty){animation:say-ok .35s ease-out both}
+  .chat-open .po-dialog>.po-prompt{animation-delay:.72s}
+  .chat-open .po-user,.chat-open .po-turn{animation:say-ok .28s ease-out both}
+  .chat-open .po-turn{animation-delay:.36s}
   @keyframes say-ok{from{opacity:0;transform:translateY(6px)}}
  }
  @container(max-width:560px){
   .po-scene{grid-template-columns:38px minmax(0,1fr);gap:8px}
   .po-avatar{width:38px}
   .po-dialog{font-size:14px}
-  .po-ticket,.po-bubble{padding:12px}
+  .po-bubble{padding:12px}
   .po-ticket h3{font-size:16px}
   .po-facts{gap:6px 12px}
-  .po-scene+.setup-actions .primary{width:100%}
+  .po-ticket header{padding:8px 12px}
  }
 .topbar {
   /* #208: a narrow window wraps the bar onto a second line instead of widening the page */
@@ -5400,7 +5460,7 @@ function onboardingDemo(host,page){
 .app-shell button:focus-visible,.app-shell a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .app-shell .app-main{min-width:0;flex:1;background:var(--bg);container:workspace / inline-size}
 .app-crumb{padding:10px 16px;border-bottom:1px solid var(--border);background:var(--panel)}
-.app-shell :is(.rm-open,.app-expand){display:flex;align-items:center;gap:6px;border:none;font:inherit;color:var(--text);background:none;text-align:left;padding:4px}
+.app-shell .rm-open{display:flex;align-items:center;gap:6px;border:none;font:inherit;color:var(--text);background:none;text-align:left;padding:4px}
 .app-shell .board-screen small,.app-shell .rm-tools,.app-shell .rm-titlebar{color:var(--muted);font-size:12px}
 .app-page{padding:18px}
 .app-head,.rm-tools,.rm-open-body{justify-content:space-between}
@@ -5416,14 +5476,13 @@ function onboardingDemo(host,page){
 .rm-titlebar>span:first-child{text-align:left;font-weight:650;padding-left:6px}
 .rm-entry{border-top:1px solid var(--border);background:var(--panel);border-radius:0 0 10px 10px}
 .app-shell .rm-open{flex-wrap:wrap;line-height:1.45}
-.app-shell .rm-open b,.app-shell .rm-open-body a{color:var(--accent)}
-.app-shell .rm-open:hover,.app-expand:hover{text-decoration:underline}
+.app-shell .rm-open b{color:var(--accent)}
+.app-shell .rm-open:hover{text-decoration:underline}
 .app-shell .rm-st-pill{position:relative;padding:4px 6px;border-radius:18px;font-size:11px;text-decoration:none;font-weight:700}
 .rm-open-body:not([hidden]){border-top:1px solid var(--border);padding:12px;font-size:12px}
 .app-shell .rnb-ring{justify-self:center}
 .app-shell .rnb-lane,.app-history{background:var(--panel);border-radius:12px;border:1px solid var(--border)}
-.app-shell .app-expand{width:100%;padding:0 16px 16px;font-weight:600}
-.app-expand svg{margin-left:auto;flex:none}
+.app-shell .run-issue{width:100%;padding:0 16px 16px;font-weight:600}
 .app-shell .rnb-kpi{min-height:80px;padding:9px}
 .app-shell .rnb-kpi-head,.app-shell .rnb-kpi-foot{font-size:11px}
 .app-shell .rnb-kpi-big{font-size:18px}
@@ -5463,7 +5522,7 @@ function onboardingDemo(host,page){
 .app-shell .rm-entry .rm-lane{min-width:0}
 .app-shell .app-controls button{height:auto}
 .app-shell .app-controls button:hover,.app-shell .app-filters button:hover{border-color:var(--accent)}
-.app-shell .rm-open-body a{font-weight:650}
+.app-shell .rm-open-body .btn{margin-left:auto;font-size:13px;min-height:36px;padding:6px 14px}
 @container workspace (max-width:760px){
  .rm-entry .rm-station{flex-direction:column;gap:5px;min-height:55px}
  .rm-entry .rm-station::before{top:68%}
@@ -5535,9 +5594,16 @@ function onboardingDemo(host,page){
  .grade-heading h3{font-size:22px;letter-spacing:-.04em;overflow-wrap:anywhere}
  .grade-heading small,.grade-heading label,.scale{color:var(--muted);font-weight:500;font-size:13px;letter-spacing:0}
  .grade-heading select,.grade-extra{border:1px solid var(--border);border-radius:10px;background:var(--panel-2);color:var(--text);font:inherit;padding:9px}
+ .report-next:not([hidden]){display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+ .report-next .oracle-portrait{width:64px;height:auto}
+ .report-next .release-speech{flex:1 1 230px;min-width:0}
+ .report-next nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+ .report-next a.btn.primary{background:var(--cr-blue);color:var(--cr-on-blue)}
+ .report-next a.btn{color:var(--text);font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:normal;height:auto;min-height:40px}
+ @media(prefers-reduced-motion:no-preference){.report-next:not([hidden]) .oracle-portrait{animation:oracle-cheer 1s ease-in-out}}
  .grade-advice{margin:5px 0 8px;max-width:690px}
  .grade-advice svg{flex:none}
- .grade-advice span{padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--panel-2)}
+ .grade-advice>span{padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--panel-2)}
  .grades{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
  .grade{--tone:var(--muted);background:color-mix(in srgb,var(--tone) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--tone) 32%,var(--border));border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:15px;min-width:0}
  .grade[data-grade=A]{--tone:#12a578}.grade[data-grade=B]{--tone:#438ced}.grade[data-grade=C]{--tone:#d7a315}.grade[data-grade=D]{--tone:#ed801e}.grade[data-grade=E]{--tone:#e2233b;background:color-mix(in srgb,var(--tone) 15%,var(--panel));border-color:var(--tone)}
@@ -5546,6 +5612,13 @@ function onboardingDemo(host,page){
  :host-context([data-tema=escuro]) .grade[data-grade=E] :is(.score b,.grade-top){color:#ff909c}
  .suggest [data-level="4"] button.btn{background:#bb1631;color:white;border-color:#bb1631}
  .suggest [data-level="4"] button.btn:hover{background:#991028}
+ .suggest [data-level="4"]{display:flex;align-items:center;gap:14px;flex:none}
+ .po-hint{font-size:13px;font-weight:650;color:var(--text);cursor:pointer;white-space:nowrap}
+ .po-hint::after{content:" →";color:var(--accent)}
+ @container(max-width:740px){
+  .suggest:has(.po-hint){flex-wrap:wrap}
+  .suggest [data-level="4"]{margin-left:auto;flex-wrap:wrap;max-width:100%;justify-content:flex-end}
+ }
  @container(max-width:565px){.setup-actions [data-action=recommend]{order:4;width:100%;justify-content:center;white-space:normal}}
  .grade-top{gap:6px;font-weight:650;font-size:13px}
  .grade-top svg{flex:none}
@@ -5558,16 +5631,175 @@ function onboardingDemo(host,page){
  .ticks{display:flex;gap:4px;margin-top:7px}
  .ticks i{width:13px;height:5px;border-radius:4px;background:color-mix(in srgb,var(--muted) 22%,transparent)}
  .ticks .lit{background:var(--tone)}
+ .install-terminal{flex:none;min-width:0;border-top:1px solid var(--border);background:var(--bg);color:var(--text)}
+ .install-terminal .term-bar{display:flex;align-items:center;justify-content:space-between;background:var(--panel);border-bottom:1px solid var(--border)}
+ .install-terminal .term-tab{display:flex;align-items:center;gap:7px;padding:0 12px;height:34px;font-size:12px;background:var(--bg);border-right:1px solid var(--border);border-top:2px solid var(--accent)}
+ .install-terminal .term-tab svg{width:16px;height:16px}
+ .install-terminal .term-close{display:grid;place-items:center;width:34px;height:34px;padding:0;color:var(--muted);border-radius:5px;font:20px/1 system-ui}
+ .install-terminal .term-close:hover{color:var(--text);background:var(--panel-2);text-decoration:none}
+ .install-terminal pre{font:13px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:9px 12px;min-height:7.5em}
+ .install-terminal pre:after{content:"";display:inline-block;width:.58em;height:1.08em;vertical-align:text-bottom;background:currentColor}
+ .install-terminal.done pre:after{display:none}
+ .install-terminal.done pre span:last-child{color:var(--green)}
+ .app-shell .simulation-content>.install-terminal:not([hidden])+.setup-actions{margin-top:0;border-top:1px solid var(--border)}
+ .setup-conn[data-state=missing]{color:var(--muted)}
+ .grade.secured{--tone:#119763;border-color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,var(--panel))}
+ .secured :is(.grade-top,.score b){color:#087447}
+ :host-context([data-tema=escuro]) .secured :is(.grade-top,.score b){color:#68edaf}
+ @media(prefers-reduced-motion:no-preference){
+  .secured .score b{position:relative}
+  .secured:is(.waiting,.celebrate) .score b+div{animation:showOrder 1.2s both}
+  .secured.waiting .score b+div{animation-play-state:paused}
+  @keyframes showOrder{0%,62%{color:transparent}}
+  .secured .score b:after{content:'E';position:absolute;inset:0;color:#e74655;opacity:0}
+  .secured:is(.waiting,.celebrate) .score b:after{animation:oldGrade 1.15s both}
+  .secured:is(.waiting,.celebrate) .score b{animation:newGrade 1.4s both}
+  .secured:is(.waiting,.celebrate) .ticks i{animation:fillGrade .38s ease-out both;transform-origin:left}
+  .secured:is(.waiting,.celebrate) .ticks i:nth-child(2){animation-delay:.23s}
+  .secured:is(.waiting,.celebrate) .ticks i:nth-child(3){animation-delay:.46s}
+  .secured:is(.waiting,.celebrate) .ticks i:nth-child(4){animation-delay:.69s}
+  .secured:is(.waiting,.celebrate) .ticks i:nth-child(5){animation-delay:.92s}
+  .secured:is(.waiting,.celebrate){animation:secureGlow 1.65s ease-out both}
+  .secured.waiting,.secured.waiting .score b,.secured.waiting .score b:after,.secured.waiting .ticks i{animation-play-state:paused}
+  @keyframes oldGrade{0%,48%{opacity:1}100%{opacity:0;transform:translateY(-9px)}}
+  @keyframes newGrade{0%,60%{color:transparent}85%{transform:scale(1.15)}}
+  @keyframes fillGrade{from{transform:scaleX(0);background:#e74655}}
+  @keyframes secureGlow{0%{border-color:#e74655;background:color-mix(in srgb,#e74655 12%,var(--panel))}75%{box-shadow:0 0 0 5px #12a57833}}
+ }
  .grade p,.grade-extra p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
- .grade .more,.grade a{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
  .grade-extra{grid-column:1/-1;padding:14px 18px;gap:15px}
  .grade-extra button{font-size:22px;min-width:32px}
- .grade-suggestions{margin-top:12px}
- .suggest{border-top:1px solid var(--border);padding:10px 0;gap:8px}
- .suggestions{margin-top:10px}
- .suggest small{display:inline-block;min-width:100px;color:var(--muted);font-size:13px}
- .suggest button.btn{padding:7px 12px;min-height:34px;font-size:13px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--accent)}
- .suggest button.btn:hover{background:var(--panel-2)}
+ .grade{position:relative;isolation:isolate;cursor:pointer}
+ .grade button.grade-hit{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;cursor:pointer}
+ .grade-top button{position:relative;z-index:1}
+ .grade:not(.selected):has(.grade-hit:hover){box-shadow:inset 0 0 0 1px var(--tone)}
+ .grade.selected{outline:2px solid var(--accent);outline-offset:1px}
+ .grade.selected::after{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--accent);border-bottom:0;pointer-events:none}
+ .grade.selected .grade-hit:focus-visible{outline-offset:-5px;outline-color:var(--text)}
+ .grade .grade-hit:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ .grades .grade-extra:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;scroll-margin:86px 0 18px}
+ :host([data-focus]) .grades .grade-extra{scroll-margin-top:12px}
+ .grade-extra .proof-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:10px 0 0}
+ .grade-extra dt{font-weight:600;font-size:13px}
+ .grade-extra dd{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+ .grade-extra p{margin-top:5px}
+ .grade-extra a{color:var(--accent)}
+ .grade-extra:has(.security-list)>div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+ .security-counts{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+ .security-counts b{color:var(--text);font-variant-numeric:tabular-nums}
+ .security-counts span:last-child{margin-left:auto}
+ .security-list{display:grid;gap:8px;margin:0;grid-column:1/-1}
+ .security-row{position:relative;padding:9px 10px 9px 60px;border:1px solid var(--border);border-radius:7px;background:var(--bg);overflow:hidden;--severity:#aa4700}
+ :host-context([data-tema=escuro]) .security-row{--severity:#ffa44c}
+ .security-row .security-symbol{position:absolute;inset:0 auto 0 0;width:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 16px/1.2 var(--mono)}
+ .security-row:not(.resolved) .security-symbol{--risk:#ed801e;background:color-mix(in srgb,var(--risk) 17%,var(--panel));color:var(--severity);border:1px solid color-mix(in srgb,var(--risk) 55%,var(--border));border-radius:6px 0 0 6px}
+ .security-row.credential:not(.resolved) .security-symbol{--risk:#e2233b;color:#ad1026;border-color:var(--risk);background:color-mix(in srgb,var(--risk) 24%,var(--panel))}
+ :host-context([data-tema=escuro]) .security-row.credential:not(.resolved) .security-symbol{--risk:#ff5265;color:#ff909c}
+ .security-row .security-symbol small{font:700 9px/1.2 system-ui}
+ .security-row.resolved .security-symbol{background:#82d9b5;color:#0d3e2d}
+ .security-row.resolved .security-action,.security-row.resolved dt>small{color:#10744f}
+ :host-context([data-tema=escuro]) .security-row.resolved :is(.security-action,dt>small){color:#6feab3}
+ .security-list .security-row :is(dt,dd){display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;font-size:13px;font-weight:400;overflow-wrap:anywhere}
+ .security-list .security-row dd{margin:6px 0 0;font-size:12px}
+ .security-row code,.security-row dt>small,.security-row dd strong{font:500 11px/1.45 var(--mono);border-radius:4px}
+ .security-row dt code{font-size:12px;font-weight:700}
+ .security-row dd code,.security-row dt>small{padding:1px 6px;background:var(--panel-2);border:1px solid var(--border)}
+ .security-row dd strong{padding:1px 6px;color:var(--severity);border:1px solid currentColor}
+ .security-action{color:var(--text);font-weight:550}
+ @container(max-width:760px){
+  .grade-extra:has(.security-list)>div{grid-template-columns:minmax(0,1fr)}
+  .security-counts{gap:6px 12px}
+  .security-row{padding-left:50px}
+  .security-row .security-symbol{width:40px}
+  .security-row .security-action{flex-basis:100%}
+ }
+ .quality-list{display:grid;gap:9px;margin-top:10px;min-width:0}
+ .quality-list details{position:relative;min-width:0;padding:0 10px 0 58px;border:1px solid var(--border);border-radius:7px;background:var(--bg);overflow-wrap:anywhere}
+ .quality-list summary{cursor:pointer;list-style:none;padding:10px 0;font-size:13px}
+ .quality-list summary::-webkit-details-marker{display:none}
+ .quality-list summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+ .quality-score{position:absolute;inset:0 auto 0 0;width:48px;display:grid;place-items:center;font:700 16px var(--mono);background:color-mix(in srgb,var(--level,var(--border)) 16%,var(--panel));color:var(--text);border:1px solid var(--level,var(--border));border-radius:6px 0 0 6px}
+ .quality-list .high,.test-list .limited{--level:#ed801e}
+ .quality-list .medium,.test-list .partial{--level:#d7a315}
+ .quality-title,.quality-meta{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+ .quality-meta{margin-top:6px;font-size:12px}
+ .quality-files{display:flex;gap:5px 12px;flex-wrap:wrap;font-size:11px;margin-bottom:8px}
+ .quality-path,.quality-toggle{color:var(--accent);font-weight:600}
+ .quality-title small,.quality-meta code,.quality-meta b{padding:1px 6px;background:var(--panel-2);border:1px solid var(--border);border-radius:4px;font:500 11px/1.45 var(--mono)}
+ .quality-toggle{font-size:12px;margin-left:auto}
+ .quality-toggle::after{content:"Ler mais"}
+ .quality-list details[open] .quality-toggle::after{content:"Ler menos"}
+ .quality-list dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 10px}
+ .quality-list dl div{border:1px solid var(--border);border-radius:6px;background:var(--panel-2);padding:9px 11px}
+ .quality-list dt{color:#985200}
+ .quality-list dl div+div dt{color:#087447}
+ :host-context([data-tema=escuro]) .quality-list dt{color:#ffbc52}
+ :host-context([data-tema=escuro]) .quality-list dl div+div dt{color:#68edaf}
+ @container(max-width:740px){
+  .quality-list dl{grid-template-columns:1fr}
+  .quality-list details{padding-left:44px}
+  .quality-score{width:36px;font-size:14px}
+ }
+ .test-overview{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .test-overview>div{padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;min-width:0}
+ .test-overview span{display:block;font-size:12px;color:var(--muted)}
+ .test-overview b{display:block;font-size:21px;font-variant-numeric:tabular-nums;line-height:1.4}
+ .test-overview .pass b{color:#087447}
+ .test-overview .miss b{color:#ad1026}
+ :host-context([data-tema=escuro]) .test-overview .pass b{color:#68edaf}
+ :host-context([data-tema=escuro]) .test-overview .miss b{color:#ff909c}
+ .test-overview .coverage b{color:#906000}
+ :host-context([data-tema=escuro]) .test-overview .coverage b{color:#ffcc63}
+ .test-list .quality-score{font-size:13px}
+ .test-list .missing{--level:#e74655}
+ .test-list .covered{--level:#12a578}
+ .test-overview .coverage{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
+ .test-overview .coverage b{font-size:24px}
+ .grade-extra .test-duration{margin-top:10px;font-size:12px}
+ .test-list .quality-title{gap:5px 12px}
+ .test-list .quality-path{font:600 12px var(--mono)}
+ .grade-extra .test-note{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:10px 0}
+ .test-note small{margin-left:auto;font-size:12px}
+ @container(max-width:740px){
+  .test-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .test-list .quality-score{width:44px;font-size:11px}
+  .test-list details{padding-left:53px}
+  .test-list .quality-path{flex-basis:100%}
+ }
+ .activity-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 6px}
+ .activity-caption strong{color:var(--text);font-weight:600}
+ .activity-stats>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+ .activity-stats span{width:100%}
+ .activity-stats small{font-weight:600;color:#087447}
+ :host-context([data-tema=escuro]) .activity-stats small{color:#68edaf}
+ .activity-days{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:4px}
+ .activity-days span{display:grid;place-items:center;border-radius:4px;background:var(--panel);height:24px;font:600 11px var(--mono);color:var(--muted)}
+ .activity-days [data-band="1"]{background:#c6f3dd;color:#095139}
+ .activity-days [data-band="2"]{background:#79d7aa;color:#093926}
+ .activity-days [data-band="3"]{background:#16805b;color:white}
+ .activity-days [data-band="4"]{background:#09563f;color:white}
+ .activity-list details{padding-left:83px}
+ .activity-list .quality-score{width:72px;font:650 12px var(--mono);color:var(--text);background:color-mix(in srgb,var(--level) 16%,var(--panel));border:1px solid var(--level)}
+ .activity-list .recent{--level:#12a578}
+ .activity-list .quality-title small{font-family:inherit;font-size:12px}
+ @container(max-width:830px){.activity-days{grid-template-columns:repeat(15,minmax(0,1fr))}}
+ @container(max-width:480px){
+  .activity-days{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+  .activity-list details{padding-left:62px}
+  .activity-list .quality-score{width:54px;font-size:11px}
+  .activity-list .quality-title{gap:5px}
+  .activity-list .quality-path{flex-basis:100%}
+  .activity-stats>div{padding:8px}
+  .activity-stats b{font-size:17px}
+ }
+ .grade-extra .proof-close{line-height:1;min-height:32px;margin-top:-5px}
+
+ .grade-extra .suggest{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding:12px 0 2px;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+ .suggest .po-context{display:flex;align-items:center;gap:9px}
+ .po-context svg{flex:none}
+ .suggest button.btn{font:inherit;font-weight:650;padding:8px 14px;min-height:36px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--accent)}
+ .suggest button.btn:disabled{background:transparent;color:var(--muted);opacity:.66;cursor:not-allowed;text-decoration:none;filter:none}
+ .suggest>div:last-child{margin-left:auto}
  .suggest [data-finding]:has(.probe-po){width:100%}
  .probe-po button{justify-self:start}
  .probe-po p{margin:0}
@@ -5577,7 +5809,7 @@ function onboardingDemo(host,page){
  .scale th,.scale td{padding:9px;border-bottom:1px solid var(--border);min-width:112px;vertical-align:top}
  .scale th{color:var(--text)}
  @container(max-width:1000px){.grades{grid-template-columns:repeat(3,minmax(0,1fr))}}
- @container(max-width:660px){.grades{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grade{padding:10px;gap:10px}.grade-top{flex-wrap:wrap}.suggest small{display:block}.grade-top small{order:4;width:100%}}
+ @container(max-width:660px){.grades{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grade{padding:10px;gap:10px}.grade-top{flex-wrap:wrap}.grade-top small{order:4;width:100%}}
  @container(max-width:385px){.grades{grid-template-columns:1fr}.grade{gap:6px}.grade-top small{order:0;width:auto}}
  .probe-po{display:grid;grid-template-columns:38px 1fr;gap:12px;border-top:1px solid var(--border);padding-top:14px}
  .probe-po>div{display:grid;gap:8px}
@@ -5594,9 +5826,14 @@ function onboardingDemo(host,page){
  .run-notice[data-pr-tone=red]{--tone:#b52c42;background:#fff1f0;border-color:#f5acb0}
  :host-context([data-tema=escuro]) .run-notice[data-pr-tone=red]{--tone:#ff929b;background:#2b1e26;border-color:#75414a}
  .pr-state{font-size:12px;border-radius:20px;padding:2px 9px;background:color-mix(in srgb,var(--tone) 13%,transparent)}
+ .run-notice .rb-release[hidden]{display:none}
+ .run-notice .rb-release{display:flex;margin:0 18px 16px auto;max-width:calc(100% - 36px)}
  .pr-review{border-top:1px solid var(--border);padding:10px 18px;line-height:1.55}
  .pr-summary{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:space-between}
- .pr-summary span{font-weight:600}
+ .pr-summary{align-items:center}
+ .pr-summary .pr-icons,.pr-icons>span{display:inline-flex;align-items:center;gap:5px}
+ .pr-summary .pr-icons{gap:14px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+ .pr-icons svg{width:16px;height:16px;stroke:currentColor}
  .pr-thread{margin-top:8px}
  .pr-thread b{margin-right:6px}
  .pr-thread div+div{margin-top:4px}
@@ -5618,6 +5855,105 @@ function onboardingDemo(host,page){
  .rb-act button[hidden],.app-controls button[hidden]{display:none}
  @container workspace (max-width:880px){.rb-banner{grid-template-columns:1fr 1fr;gap:12px}.rb-act{grid-column:1/-1;justify-content:space-between}.app-run .run-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.app-run .run-station:after{display:none}}
  @container workspace (max-width:490px){.rb-banner{grid-template-columns:1fr}}
+ .rl-body{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);width:100%;max-width:1220px;margin:0 auto 16px;font-size:14px;overflow-wrap:anywhere}
+ .rl-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+ .rl-row h3{font-size:23px;margin:0}
+ .rl-row span,.rl-kpis span{font-size:13px;color:var(--muted)}
+ .rl-card{background:var(--panel);border:1px solid var(--border);border-radius:12px}
+ .rl-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+ .rl-kpis .rl-card,.rl-body details{padding:12px 14px}
+ .rl-kpis b{display:block;font-size:19px;margin-top:4px}
+ .rl-next{display:flex;flex-wrap:wrap;overflow:hidden}
+ .rl-next-main,.rl-ready{display:flex;flex-direction:column;gap:14px;padding:18px;min-width:0}
+ .rl-next-main{flex:3 1 430px}
+ .rl-ready{flex:1 1 260px;background:var(--panel-2)}
+ .rl-ready .delivery-confirm{margin-top:auto}
+ .rl-ready button{width:100%}
+ .rl-body strong{font-size:17px}
+ .rl-body .rl-ok,.rl-body .rl-stable{color:var(--green,#158765)}
+ .rl-bar{flex:1;height:6px;border-radius:5px;background:var(--green,#158765)}
+ .rl-change{border-block:1px solid var(--border);padding:12px 0}
+ .rl-change .rl-row{margin-bottom:6px;font-size:13px;color:var(--muted)}
+ .rl-change b{color:var(--accent)}
+ .rl-notes{margin-top:6px;color:var(--muted)}
+ .rl-kpis .rl-label{min-height:2lh}
+ .rl-body .rl-label{font-size:11px;letter-spacing:.025em;text-transform:uppercase;color:var(--muted)}
+ .rl-body small{display:block;font-size:12px;color:var(--muted)}
+ .rl-kpis .rl-card:nth-child(4) b{color:var(--green)}
+ .rl-process,.rl-steps{padding:14px 18px}
+ .rl-steps{list-style:none;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;font-size:13px}
+ .rl-steps li{display:flex;align-items:center;gap:8px}
+ .rl-steps li>span{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--border);color:var(--muted)}
+ .rl-steps li:not(:last-child)::after{content:'';height:2px;flex:1;background:var(--border)}
+ .rl-steps [data-phase=done]::after{background:var(--green)!important}
+ .rl-steps [data-phase=done]>span{color:var(--green);border-color:currentColor}
+ .rl-steps [data-phase=now]>span,.rl-steps [data-phase=now] small{color:var(--accent);font-weight:650;border-color:currentColor}
+ .rl-steps [data-phase=now]>span{border-width:2px}
+ .rl-wait{color:var(--yellow,#cc9200)}
+ .rl-cost{border-top:1px solid var(--border);padding-top:8px}
+ .rl-cost .rl-row{margin-top:5px;font-size:13px}
+ .rl-cost .rl-bar{background:var(--accent)}
+ .rl-body .rl-next[hidden]{display:none}
+ .rl-ready .run-activity{margin:0;padding:0;font-size:13px;color:var(--muted);background:none}
+ .rl-ready{gap:10px;font-size:13px}
+ @container workspace (max-width:780px){.rl-steps{grid-template-columns:1fr;gap:10px}.rl-steps li::after{display:none}.rl-steps small{display:inline;margin-left:8px}}
+ .rl-body summary{cursor:pointer;font-weight:600}
+ @container workspace (max-width:780px){.rl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rl-kpis .rl-card:last-child{grid-column:1/-1}.rl-kpis b{font-size:16px}}
+ .run-overview{margin-top:16px;border:1px solid var(--border);background:var(--panel);border-radius:12px;font-size:13px;--dev:#63bde3;--rev:var(--accent);--val:#b486eb;--merge:var(--green)}
+ .run-overview>div{padding:14px 16px}
+ .run-overview>div+div{border-top:1px solid var(--border)}
+ .ov-stats,.ov-bottom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .ov-stats small,.ov-events,.ov-agents{color:var(--muted);font-size:12px}
+ .ov-stats b{display:block;font-size:17px;margin-top:4px}
+ .ov-meta,.ov-key,.ov-agents div{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px}
+ .ov-bar{display:flex;background:var(--border);height:7px;border-radius:5px;overflow:hidden;flex:1 1 120px}
+ .ov-bar i{background:var(--tone)}
+ .ov-bar .future{background:transparent}
+ .ov-bar .present{opacity:.5}
+ .ov-time .ov-bar{margin:14px 0 10px}
+ .ov-key b{margin-left:auto}
+ .ov-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ov-bottom summary{cursor:pointer;font-weight:650}
+ .ov-agents,.ov-events{margin-top:6px;line-height:1.8}
+ .ov-agents meter{flex:1;min-width:36px}
+ .run-overview [data-phase="0"]{--tone:var(--dev)}
+ .run-overview :is([data-phase="1"],[data-kind="1"]){--tone:var(--rev)}
+ .run-overview [data-phase="2"]{--tone:var(--val)}
+ .run-overview :is([data-phase="3"],[data-kind="0"]){--tone:var(--merge)}
+ .run-overview [data-kind="2"]{--tone:#edbd37}
+ .run-overview span:before{content:'';display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:2px;background:var(--tone)}
+ @container workspace (max-width:680px){.ov-stats{grid-template-columns:1fr 1fr}.ov-bottom{grid-template-columns:1fr}.ov-meta .ov-bar{flex-basis:100%}}
+ .app-run{position:relative;min-width:0}
+ .follow-label{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;color:var(--muted)}
+ .follow-label input{margin:0;accent-color:var(--accent);width:16px;height:16px}
+ .follow-label:has(:checked){color:var(--accent)}
+ .app-run.guided{padding-top:25px}
+ .app-run.guided .run-notice{margin-bottom:28px}
+ .app-run[data-guide=approval] .guide-mark{border-radius:13px}
+ @keyframes action-pulse{
+  0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pulse-color,var(--accent)) 48%,transparent)}
+  75%{box-shadow:0 0 0 12px transparent}
+ }
+ @media(prefers-reduced-motion:no-preference){
+  .suggest [data-level="4"] button.btn{--pulse-color:#ff3855}
+  .suggest [data-level="4"] button.btn:not(:hover):not(:focus-visible),
+  .rm-open-body .btn:not(:hover):not(:focus-visible),
+  .run-notice .rb-release:not([hidden]):not(:hover):not(:focus-visible),
+  .rl-ready .delivery-confirm .btn:enabled,
+  .app-run.guided[data-guide=approval] .rb-act button{animation:action-pulse 1.6s ease-out .4s infinite}
+ }
+ .guide-mark,.guide-note{position:absolute;z-index:2;pointer-events:none;left:0;top:0}
+ .guide-mark{border:2px solid var(--guide-color,var(--accent));border-radius:15px;box-shadow:0 0 0 3px color-mix(in srgb,var(--guide-color,var(--accent)) 12%,transparent)}
+ .guide-note{max-width:calc(100% - 16px);background:var(--guide-color,var(--accent));color:var(--cr-on-blue);border-radius:9px;padding:7px 13px;font-size:13px;line-height:1.35;font-weight:600;text-align:center}
+ .app-run[data-guide=failed]{--guide-color:#c92840}
+ .app-run[data-guide=failed] .guide-mark{border-color:#f0445c}
+ .app-run[data-guide=failed] .guide-note{color:white}
+ .app-run[data-guide=merged]{--guide-color:#14734c}
+ .app-run[data-guide=merged] .guide-note{color:white}
+ @media(prefers-reduced-motion:no-preference){
+ .guide-mark,.guide-note{transition:transform .4s ease-in-out,height .4s ease-in-out,width .4s ease-in-out}
+ }
+ @container workspace (max-width:600px){.app-run.guided{padding-top:55px}.app-run.guided .run-notice{margin-bottom:47px}.guide-note{font-size:12px;padding:6px 9px}.app-head{gap:8px}}
  .app-viewport{display:contents}
  .focus-switch,.focus-brand{display:none}
  :host([data-focus]) .app-viewport:focus{outline:none}
@@ -5637,7 +5973,27 @@ function onboardingDemo(host,page){
  :host([data-focus]) .app-shell .app-viewport{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
  .app-viewport>.simulation-content{flex:1 0 auto}
  .app-viewport .setup-body{flex:1 0 auto}
- :host([data-focus]) .app-shell .nav-rail{scrollbar-width:none}
+ .journey-menu,.install-copy{display:none}
+ :host([data-focus]) .app-shell .nav-rail{display:none}
+ :host([data-focus]) .journey-menu{display:flex;flex-direction:column;flex:none;width:clamp(202px,18vw,246px);padding:16px 12px;gap:5px;border-right:1px solid var(--border);background:var(--bg);overflow-y:auto;scrollbar-width:thin}
+ .journey-menu .journey-head{display:flex;align-items:center;justify-content:space-between;padding:0 6px 10px 10px;font-weight:650;color:var(--muted)}
+ .journey-head button{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:var(--muted)}
+ .journey-head button:hover,.journey-menu a:hover{background:var(--panel-2)}
+ .journey-menu a{display:flex;align-items:center;gap:9px;min-height:40px;flex:none;padding:8px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;line-height:1.3}
+ .journey-menu a[aria-current]{background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:var(--accent);font-weight:700}
+ .journey-menu .step-num{width:24px;height:24px;flex:none;display:grid;place-items:center;border-radius:50%;font:600 11px var(--mono);background:var(--panel-2)}
+ .journey-menu .visited .step-num{background:color-mix(in srgb,var(--green) 14%,var(--bg));color:var(--green)}
+ :host-context([data-tema=escuro]) .journey-menu .visited .step-num{color:#65dbac}
+ .journey-menu a[aria-current] .step-num{background:var(--accent);color:var(--cr-on-blue)}
+ :host([data-focus]) .journey-menu.compact{width:66px}
+ .journey-menu.compact :is(.step-title,.journey-head span){display:none}
+ .journey-menu.compact .journey-head{justify-content:center;padding-inline:0}
+ .journey-menu.compact .journey-head svg{transform:rotate(180deg)}
+ :host([data-focus]) .install-copy{display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--panel-2);border-radius:12px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+ .install-copy button{flex:none;color:var(--accent)}
+ .install-copy p{margin:3px 0 0;user-select:all}
+ @media(max-height:640px){:host([data-focus]) .journey-menu{padding-block:8px;gap:2px}.journey-menu a{min-height:35px;padding-block:4px}}
+
  :host([data-focus]) .app-shell .rail-btn{min-height:clamp(28px,calc((100dvh - 155px)/10),40px)}
  @container(max-width:1130px){:host([data-focus]) .bar>span:first-of-type{display:none}}
  </style><div class="frame"><div class="bar"><b>Simulação</b><span>Dados fictícios · Sem ações reais</span><span class="spacer"></span><label class="stage-switch">Etapa<select></select></label><button data-action="reset">${icon('refresh')} Reiniciar</button><button class="focus-switch" type="button">Modo foco</button></div><div class="modal-card setup-card"></div></div>`
@@ -5648,6 +6004,27 @@ function onboardingDemo(host,page){
  const start=deliveryKeys.includes(page)?9+deliveryKeys.indexOf(page):({'importe-seu-projeto':2,sonda:5,'execucao-da-sonda':6,'resultados-iniciais':7})[page]??0
  let step=start,{ai,provider,repo}=demoState
  const {content:panel,syncProject}=mountSimulationShell(frame)
+ const menu=document.createElement('nav')
+ menu.className='journey-menu'
+ menu.setAttribute('aria-label','Etapas da simulação')
+ const labels=['Instalação','Importar projeto','Rodar a Sonda','Execução da Sonda','Resultados iniciais','Priorização com o PO','Roadmap','Execução e merge','Primeira release']
+ menu.innerHTML='<div class="journey-head"><span>Primeiros passos</span><button type="button"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M8 3v14m6-10-3 3 3 3"/></svg></button></div>'+
+  simulationPages.map((key,i)=>{
+   const current=page===key,visited=!current&&visitedScreens.has(key)
+   const text=labels[i]+(visited?' · Visitada':'')
+   return '<a href="#'+key+'" title="'+text+'" aria-label="'+text+'"'+(current?' aria-current="step"':visited?' class="visited"':'')+'><span class="step-num">'+(visited?'✓':String(i+1).padStart(2,'0'))+'</span><span class="step-title">'+labels[i]+'</span></a>'
+  }).join('')
+ const fold=menu.querySelector('button')
+ function sizeMenu(){
+  menu.classList.toggle('compact',compactSteps)
+  fold.setAttribute('aria-expanded',String(!compactSteps))
+  fold.title=compactSteps?'Expandir etapas':'Recolher etapas'
+  fold.setAttribute('aria-label',fold.title)
+ }
+ fold.onclick=()=>{compactSteps=!compactSteps;sizeMenu()}
+ sizeMenu()
+ frame.querySelector('.shell').prepend(menu)
+ visitedScreens.add(page)
  function afterExpansion(advance){
   if(host.inert)return
   if(page==='primeira-release')return advance()
@@ -5765,7 +6142,7 @@ function onboardingDemo(host,page){
    input.focus();return false
   }
   const path=parts.join('/')
-  if(path!==demoState.customPath)demoState.answers={}
+  if(path!==demoState.customPath){demoState.answers={};demoState.released=false}
   demoState.customPath=path;repo=parts.at(-1);save();return true
  }
   const R=kit.ImportRules
@@ -5776,7 +6153,6 @@ function onboardingDemo(host,page){
   if(answers.production_branch)facts.releaseBranch=answers.production_branch
   if(answers.work_branch)facts.baseBranch=answers.work_branch
   facts.n=facts.people==='many'?6:1
-  const rec=R.recommend(facts,answers,'pt-BR')
   const view=R.view(facts,answers,'pt-BR')
   const releaseChoices={milestone:['tag','milestone'],'per-merge':['git-merge','each'],train:['calendar','date'],'rc-stable':['branch','rc']}
   view.release.title='Como sai uma versão?'
@@ -5785,13 +6161,9 @@ function onboardingDemo(host,page){
    const oracleSays=R.say('project_import.release_why_'+reason,R.namesOf(facts),R.teamOfChanges(answers.changes??view.changes.recommended.id),'pt-BR')
    return {...o,icon,oracleSays}
   })
-  const order=R.questions.map(q=>q.id).filter(k=>rec[k].asked)
+  const order=['tasks','changes','test_order','ai_merge','release']
   const value=k=>answers[k]??view[k]?.recommended.id
   const label=(key)=>R.say('project_import.'+key,{...R.namesOf(facts),lands:value('work_branch')},R.teamOfChanges(value('changes')),'pt-BR')
-  if(R.modeOfChanges(value('changes'))!=='local'&&facts.ci==='pr+release'){
-   order.push('tests_where')
-   view.tests_where={title:label('tests_where_title'),recommended:{id:'local',reason:label('tests_where_why')},options:['local','ci'].map((id,i)=>({id,label:label('tests_where_'+id+'_title'),line:label('tests_where_'+id+'_line'),icon:i?'pull-request':'desktop'}))}
-  }
   for(const id of ['production_branch','work_branch']){
    const q=view[id]
    q.options=[...new Set([q.recommended.id,'main','develop'])].map(branch=>({id:branch,icon:'branch',label:branch,line:label(id+'_option_line').replace('{pick}',branch)}))
@@ -5936,7 +6308,7 @@ function onboardingDemo(host,page){
   {title:'Atualizar a biblioteca de relatórios',evidence:'A credencial já foi revogada. A exportação de PDFs ainda usa uma função vulnerável.',existing:'Atualizar a biblioteca de relatórios'}
  ]
  const gradeWords=['Em ordem','Pequenos ajustes','Pede atenção','Pede prioridade','Comece por aqui']
- const gradeActions=['Nada a fazer','Registrar no backlog','Priorizar no backlog','Subir no Roadmap','Iniciar desenvolvimento']
+ const gradeActions=['Nada a fazer','Registrar no backlog','Priorizar no backlog','Subir no Roadmap','Priorizar com o PO']
  const gradeRules=[
   ['Segurança','lock','Sem pendências','Só alertas leves','Falha com correção disponível','Uma falha grave','Duas ou mais falhas graves'],
   ['Testes','circle-check','Todas as partes cobertas','Uma com poucos testes','Uma quase sem testes','Maioria sem testes','Nenhum teste'],
@@ -5945,22 +6317,113 @@ function onboardingDemo(host,page){
   ['Sonda','comet','Passou de primeira','Lenta ou repetida','Verificação já falhava','Etapa inoperante','Falha ao instalar ou construir']
  ]
  function gradeData(mode){
+  const fixed=mode==='released'
   const before=mode==='before',remaining=mode==='remaining',solo=mode==='solo'
   const review=provider==='GitLab'?'MR':'PR'
   const remote=demoState.probePR
   const data=[
-   [remaining?3:4,remaining?'Biblioteca de PDF vulnerável.':'Credencial no código e biblioteca vulnerável.',remaining?'Atualize a biblioteca para eliminar a falha grave restante.':'Revogue a credencial exposta. Com uma falha grave restante, a nota sobe para D.',findings[remaining?3:1].evidence,remaining?3:1],
+   fixed?[0,'Credencial revogada e biblioteca atualizada.','A nova verificação não encontrou falhas abertas.','Na simulação, a credencial antiga foi revogada, o segredo saiu do código e a versão corrigida da biblioteca de PDF passou nos testes.',null]:[remaining?3:4,remaining?'Biblioteca de PDF vulnerável.':'Credencial no código e biblioteca vulnerável.',remaining?'Atualize a biblioteca para eliminar a falha grave restante.':'Revogue a credencial exposta. Com uma falha grave restante, a nota sobe para D.',findings[remaining?3:1].evidence,remaining?3:1],
    [before?1:2,before?'Poucos testes para o filtro.':'O filtro invertido passou nos testes.',before?'Cubra os limites do mês para chegar a A.':'Faça o teste detectar o filtro invertido para voltar a B.',before?findings[0].evidence:'O filtro incluiu fevereiro na lista de janeiro sem falhar nos testes. A nota parcial B caiu para C.',before?null:0],
-   [1,'Regra repetida em 3 de 100 arquivos.','Reduza a repetição a menos de 1% dos arquivos.',findings[2].evidence,2],
+   [1,'Regra repetida em 3 de 100 arquivos.','Para chegar a A, reduza a proporção de arquivos com problemas para menos de 1%.',findings[2].evidence,2],
    [solo?null:1,solo?'Você trabalha direto na main.':'Metade dos '+review+'s fecha em 1,5 dia.',solo?'São necessários 5 '+review+'s em 30 dias.':'Feche metade dos '+review+'s em até um dia. ',solo?'Sem amostra suficiente para medir o ritmo do time.':'12 '+review+'s nos últimos 30 dias. Nenhum ficou aberto por mais de 3 dias.',null],
    [before?null:0,before?'Falta a primeira execução.':'Entrega concluída de primeira.',before?'Rode a Sonda para avaliar a entrega.':'Todas as etapas aplicáveis passaram na primeira tentativa.',before?'Só a execução confirma se a entrega funciona.':'Instalação, build e entrega concluídos. '+(remote?review+' de teste fechado sem merge.':'Etapa remota pulada. Isso não reduz a nota.')+' A cópia foi descartada.',null]
   ]
-  return data.map(([level,text,why,evidence,finding],id)=>({id,level,text,why,evidence,finding,area:gradeRules[id][0]})).sort((a,b)=>(b.level??-1)-(a.level??-1))
+  return data.map(([level,text,why,evidence,finding],id)=>({id,level,text,why,evidence,finding,area:gradeRules[id][0]})).sort((a,b)=>fixed&&(!a.id||!b.id)?a.id-b.id:(b.level??-1)-(a.level??-1))
+ }
+ function securityList(mode){
+  const released=mode==='released'
+  const keyIcon='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 13a5.5 5.5 0 1 0-3-3l-8 8v4h4v-3h3v-2z"/><circle cx="16" cy="7" r="1"/></svg>'
+  const rows=[
+   {credential:true,fixed:released||mode==='remaining',symbol:keyIcon,name:'src/config/database.ts:12',description:'Senha do banco no código',state:'Novo',type:'Credencial',source:'Gitleaks',action:'Revogar a senha e usar uma variável de ambiente',done:'Senha revogada e removida do código'},
+   {fixed:released,symbol:'<b>8.1</b><small>CVSS</small>',name:'demo-pdf 2.4.0',description:'Biblioteca vulnerável na exportação de PDF',state:'Conhecido',type:'Dependência',source:'npm audit · package-lock.json',action:'Atualizar para 2.4.1',done:'Atualizada para 2.4.1'}
+  ].sort((a,b)=>Number(a.fixed)-Number(b.fixed))
+  const fixed=rows.filter(r=>r.fixed).length
+  return '<div class="security-counts"><span>Abertos <b>'+(rows.length-fixed)+'</b></span><span>Corrigidos <b>'+fixed+'</b></span><span>Dados fictícios</span></div><dl class="security-list">'+rows.map(r=>
+   '<div class="security-row'+(r.credential?' credential':'')+(r.fixed?' resolved':'')+'"><dt><span class="security-symbol">'+r.symbol+'</span><code>'+r.name+'</code><span>'+r.description+'</span><small>'+(r.fixed?'Corrigido':r.state)+'</small></dt>'+
+   '<dd><strong>Alta</strong><code>'+r.type+'</code><span class="security-action">'+(r.fixed?r.done:r.action)+'</span><span>'+r.source+'</span></dd></div>'
+  ).join('')+'</dl>'
+ }
+ function qualityList(){
+  const rows=[
+   {score:97,severity:'Alta',type:'missing-abstraction',file:'orders/list.ts +2',
+    title:'Filtro de datas duplicado',
+    paths:['orders/list.ts:42–58','reports/export.ts:67–83','orders/summary.ts:21–37'],
+    problem:'Lista e PDF podem mostrar pedidos diferentes.',
+    proposal:'Use o mesmo filtro nos três arquivos.'},
+   {score:72,severity:'Média',type:'oversized-unit',file:'reports/export.ts',
+    title:'Filtro e PDF na mesma função',
+    paths:['reports/export.ts:44–186'],
+    problem:'Testar o filtro exige gerar um PDF.',
+    proposal:'Separe o filtro da geração do PDF.'}
+  ]
+  return '<div class="quality-list"><div class="security-counts"><span>Achados <b>2</b></span><span>Arquivos afetados <b>3 de 100</b></span><span>Dados fictícios</span></div>'+rows.map((r,i)=>
+   '<details '+(i?'class="medium"':'class="high" open')+'><summary><span class="quality-title"><span class="quality-score" aria-label="Pontuação '+r.score+'">'+r.score+'</span><span class="quality-path">'+r.file+'</span>'+r.title+'<small>Novo</small><span class="quality-toggle"></span></span>'+
+   '<span class="quality-meta"><b>'+r.severity+'</b><code>'+r.type+'</code></span></summary><div class="quality-files">'+r.paths.map(path=>'<span class="quality-path">'+path+'</span>').join('')+'</div>'+
+   '<dl><div><dt>Problema</dt><dd>'+r.problem+'</dd></div><div><dt>Proposta</dt><dd>'+r.proposal+'</dd></div></dl></details>'
+  ).join('')+'</div>'
+ }
+ function testList(before){
+  const metrics=[['coverage','Cobertura de linhas','78%'],['pass','Testes aprovados','142/142'],['pass','Duração','12,4 s'],['miss','Falhas detectadas','0/1']]
+  const rows=before?[
+   [null,'orders/filter.ts','Poucos testes de datas','Faltam casos nos limites do mês.','Teste o primeiro e o último dia do mês.']
+  ]:[
+   [64,'orders/filter.ts','Filtro invertido sem alerta','O filtro de janeiro aceitou pedidos de fevereiro.','Inclua 1º e 31 de janeiro e exclua 1º de fevereiro.'],
+   [32,'reports/export.ts','Descontos sem teste','O PDF pode mostrar o valor sem desconto.','Compare o total do PDF com o valor pago.'],
+   [0,'checkout/payment.ts','Sem testes','Nenhum teste verifica um pagamento recusado.','Simule uma recusa e confira o estado do pedido.'],
+   [94,'orders/list.ts','Lista vazia sem teste','Falta verificar a busca sem resultados.','Confira se a lista volta vazia.']
+  ].sort((a,b)=>a[0]-b[0])
+  const overview=before?'':'<div class="test-overview">'+metrics.map(([tone,label,value])=>'<div class="'+tone+'"><span>'+label+'</span><b>'+value+'</b></div>').join('')+'</div>'
+  const note=before?'A Sonda ainda não mediu a cobertura nem a duração.':'Os 142 testes passaram mesmo com o erro provocado pela Sonda. A nota caiu de B para C.'
+  const duration=before?'':'<p class="test-duration"><code>orders/list.test.ts</code> · 5,2 s de 12,4 s (42% do tempo da suíte)</p>'
+  const heading=before?'Leitura parcial':'Cobertura por arquivo ↑'
+  return overview+'<p class="test-note">'+note+'<small>Dados fictícios</small></p><div class="quality-list test-list"><strong>'+heading+'</strong>'+rows.map(([coverage,file,title,problem,proposal],i)=>{
+   const tone=coverage===null?'':coverage===0?'missing':coverage<50?'limited':coverage<80?'partial':'covered'
+   const score=coverage===null?'—':coverage+'%'
+   return '<details class="'+tone+'"'+(i?'':' open')+'><summary><span class="quality-title"><span class="quality-score">'+score+'</span><code class="quality-path">'+file+'</code>'+title+'<span class="quality-toggle"></span></span></summary>'+
+   '<dl><div><dt>Problema</dt><dd>'+problem+'</dd></div><div><dt>Proposta</dt><dd>'+proposal+'</dd></div></dl></details>'
+  }).join('')+'</div>'+duration
+ }
+ function activityReport(solo){
+  const gitlab=provider==='GitLab',kind=gitlab?'MR':'PR',prefix=gitlab?'!':'#'
+  const days=[3,5,0,1,4,2,6,3,0,0,5,3,2,7,1,0,0,4,6,2,3,5,1,0,3,4,2,6,3,5]
+  const metrics=[
+   [kind+'s '+(gitlab?'integradas':'integrados'),solo?'0':'12',solo?'':'↑ 20%'],
+   ['Tempo mediano',solo?'—':'1,5 dia',solo?'':'↓ 12%'],
+   ['Commits',days.reduce((sum,n)=>sum+n,0),'↑ 8%'],
+   ['Contribuidores',solo?'1':'4','']
+  ]
+  const stats='<div class="activity-caption"><strong>Últimos 30 dias</strong><span>Variação sobre os 30 dias anteriores · Dados fictícios</span></div><div class="test-overview activity-stats">'+metrics.map(([label,value,delta])=>
+   '<div><span>'+label+'</span><b>'+value+'</b><small>'+delta+'</small></div>').join('')+'</div>'
+  const today=new Date()
+  const calendar='<div class="activity-caption"><strong>Commits por dia</strong><span>Há 29 dias → Hoje</span></div><div class="activity-days">'+days.map((count,index)=>{
+   const day=new Date(today)
+   day.setDate(today.getDate()+index-29)
+   const label=day.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})+' · '+count+(count===1?' commit':' commits')
+   return '<span role="img" aria-label="'+label+'" title="'+label+'" data-band="'+Math.ceil(count/2)+'">'+count+'</span>'
+  }).join('')+'</div>'
+  if(solo)return stats+calendar+'<dl class="proof-list"><div><dt>Sem nota de atividade</dt><dd>As mudanças entram direto na main. A mediana exige pelo menos 5 '+kind+'s em 30 dias.</dd></div></dl>'
+  const rows=[
+   ['high','2d 18h',42,'Exportação de PDF','Aguardando revisão','A revisão ainda não começou.','Peça uma revisão à equipe.'],
+   ['medium','1d 8h',45,'Filtro de pedidos','CI falhou','O teste do filtro de datas falhou.','Corrija o filtro e rode o CI novamente.'],
+   ['recent','3h',48,'Ajuste no checkout','Em revisão','A revisão está em andamento.','Aguarde o retorno da equipe.']
+  ]
+  return stats+calendar+'<div class="quality-list activity-list"><div class="activity-caption"><strong>'+kind+'s em aberto · 3</strong><span>Mais antigos primeiro</span></div>'+rows.map(([tone,age,id,title,status,problem,proposal],i)=>
+   '<details class="'+tone+'"'+(i?'':' open')+'><summary><span class="quality-title"><span class="quality-score">'+age+'</span><span class="quality-path">'+prefix+id+' · '+title+'</span><small>'+status+'</small><span class="quality-toggle"></span></span></summary>'+
+   '<dl><div><dt>'+(i===2?'Situação':'Problema')+'</dt><dd>'+problem+'</dd></div><div><dt>Proposta</dt><dd>'+proposal+'</dd></div></dl></details>'
+  ).join('')+'</div>'
+ }
+ function reportDetails(f,mode){
+  const review=provider==='GitLab'?'MR':'PR'
+  const before=mode==='before'
+  switch(f.id){
+   case 4:
+    if(before)return [['Sem execução','Ainda falta testar a instalação, o build, os testes e a entrega numa cópia descartável.']]
+    return [['Preparo e entrega','A instalação, o build e a entrega de teste passaram na primeira tentativa. A cópia foi descartada.'],['Por que A mesmo com alertas?','A Sonda concluiu o percurso. As falhas de segurança e o erro que os testes deixaram passar afetam as notas dessas áreas.'],['Etapa remota',demoState.probePR?review+' de teste fechado sem merge. A branch temporária foi removida.':'Etapa pulada por configuração. Nenhum '+review+' de teste foi aberto.']]
+  }
  }
  function probeReport(){
-  return '<div class="grade-heading"><h3 tabindex="-1">O que importa <small>· '+esc(repo)+'</small></h3><label>Exemplo <select class="grade-mode"><option value="after">Após a Sonda</option><option value="before">Antes da Sonda</option><option value="remaining">Após revogar a credencial</option><option value="solo">Sem pull requests</option></select></label></div>'+
-  '<div class="grade-advice">'+face('oracle',44)+'<span role="status"></span></div><div class="grades"></div><div class="grade-extra" hidden></div>'+
-  '<div class="grade-suggestions"><b>Sugestões do Oráculo</b><div class="suggestions"></div></div>'+
+  return '<div class="grade-heading"><h3 tabindex="-1">O que importa <small>· '+esc(repo)+'</small></h3><label>Exemplo <select class="grade-mode"><option value="after">Após a Sonda</option><option value="before">Antes da Sonda</option><option value="remaining">Após revogar a credencial</option><option value="solo">Sem '+(provider==='GitLab'?'merge requests':'pull requests')+'</option></select></label></div>'+
+  '<div class="grade-advice">'+face('oracle',44)+'<span role="status"></span></div><div class="grades"></div><div id="report-details" class="grade-extra" role="region" aria-labelledby="report-title" hidden></div>'+
   '<details class="scale"><summary>Como ler as notas</summary><div class="scale-scroll"><table><thead><tr><th>Área</th>'+gradeWords.map((word,i)=>'<th>'+('ABCDE'[i])+' · '+word+'</th>').join('')+'</tr></thead><tbody><tr><th>O que fazer</th>'+gradeActions.map(x=>'<td>'+x+'</td>').join('')+'</tr>'+gradeRules.map(([area,,...rules])=>'<tr><th>'+area+'</th>'+rules.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
   '<p>Em B, a issue fica no backlog. Em C, entra no fim do Roadmap. Em D, vai para o início. Em E, o PO registra a issue localmente e pede sua decisão antes de priorizar.</p>'+
   '<p><b>Segurança</b> considera o pior risco aberto. <b>Qualidade</b> mede a proporção de arquivos com repetição, tamanho ou complexidade excessivos. Sem leitor para a linguagem, a área fica sem nota.</p>'+
@@ -5968,51 +6431,187 @@ function onboardingDemo(host,page){
   '<p><b>Atividade</b> mede o tempo mediano do time com pelo menos 5 pedidos de integração em 30 dias. Um pedido aberto há mais que o dobro da mediana tira um degrau.</p>'+
   '<p><b>Sonda</b> ignora etapas não aplicáveis e mantém o último resultado até a próxima conclusão. “Ainda não sei” indica falta de dados.</p></details>'
  }
+  function writeGreeting(speech){
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches||typeof requestAnimationFrame!=='function')return
+   const lines=Array.from(speech.children,line=>{
+    const text=line.textContent
+    const typed=document.createElement('span')
+    typed.setAttribute('aria-hidden','true')
+    line.classList.add('reveal-line')
+    line.append(typed)
+    return {line,text,typed}
+   })
+   const start=performance.now()+380
+   function write(now){
+    if(!speech.isConnected)return
+    let elapsed=now-start
+    for(const {line,text,typed} of lines){
+     if(elapsed<0)break
+     const count=Math.floor(elapsed/22)
+     if(count<text.length){
+      typed.textContent=text.slice(0,count)
+      break
+     }
+     line.classList.remove('reveal-line')
+     typed.remove()
+     elapsed-=text.length*22+180
+    }
+    if(lines.at(-1).typed.isConnected)requestAnimationFrame(write)
+   }
+   requestAnimationFrame(write)
+  }
  function bindGrades(content){
   const mode=content.querySelector('.grade-mode')
+  if(demoState.released){
+   mode.add(new Option('Após a release v1.1.0','released'))
+   mode.value='released'
+  }
   const cards=content.querySelector('.grades')
   const extra=content.querySelector('.grade-extra')
-  const suggestions=content.querySelector('.suggestions')
+  const followup=document.createElement('div')
+  followup.className='report-next'
+  followup.hidden=true
+  extra.after(followup)
+  let pending
+  function stopOutro(){
+   pending?.abort()
+   pending=null
+  }
+  function revealNext(){
+   followup.hidden=false
+   followup.innerHTML=oraclePortrait('found')+'<div class="release-speech"><div role="status" aria-label="Oráculo"><b>Segurança passou de E para A!</b><div>O que você quer fazer agora?</div></div><nav aria-label="Próximos passos"><a class="btn primary" href="#instale-o-craftorio#prompt">1. Testar com o app</a><a class="btn ghost" href="#intent">2. Ver como criar documentos</a></nav></div>'
+   writeGreeting(followup.querySelector('[role=status]'))
+  }
+  async function resolveSecurity(){
+   const controller=new AbortController()
+   pending=controller
+   const animate=(el,frames,opts)=>{
+    const effect=el.animate(frames,{...opts,fill:'forwards',easing:'ease-in-out'})
+    controller.signal.addEventListener('abort',()=>effect.cancel(),{once:true})
+    return effect.finished.catch(()=>{})
+   }
+   const valid=()=>!controller.signal.aborted&&extra.isConnected
+   if(extra.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    await Promise.all(Array.from(extra.querySelectorAll('.security-row'),(row,i)=>animate(row,[{opacity:1},{opacity:0}],{duration:750,delay:600+i*380})))
+    if(!valid())return
+    await animate(extra,[{opacity:1,height:extra.offsetHeight+'px',overflow:'hidden'},{opacity:0,height:'0px',paddingBlock:'0px',borderWidth:'0px',overflow:'hidden'}],{duration:380})
+    if(!valid())return
+   }
+   closeDetail(extra.contains(root.activeElement))
+   if(followup.hidden)revealNext()
+  }
   const responses=new Map()
   const key=box=>mode.value+'-'+box.dataset.finding
   function render(){
    const data=gradeData(mode.value)
    const partial=mode.value==='before'
-   extra.hidden=true
-   cards.after(extra)
-   extra.replaceChildren()
-   content.querySelector('.grade-advice span').textContent=mode.value==='remaining'?'A credencial foi revogada. Agora priorize a correção da biblioteca de PDF.':'Encontrei duas falhas graves. Revogue a credencial exposta e atualize a biblioteca de PDF.'
+   const fixed=mode.value==='released'
+   followup.hidden=true
+   followup.replaceChildren()
+   closeDetail(false)
+   content.querySelector('.grade-advice span').textContent=fixed?'Segurança passou de E para A. Verifiquei a correção e as duas falhas foram resolvidas.':mode.value==='remaining'?'A credencial foi revogada. Agora priorize a correção da biblioteca de PDF.':'Encontrei duas falhas graves. Revogue a credencial exposta e atualize a biblioteca de PDF.'
+   if(fixed){
+    const advice=content.querySelector('.grade-advice span')
+    const message=document.createElement('span')
+    message.style.display='block'
+    message.textContent='Conferi a versão v1.1.0. As duas falhas foram corrigidas.'
+    advice.replaceChildren(message)
+    writeGreeting(advice)
+   }
    cards.innerHTML=data.map(({id,area,level,text})=>{
     const grade=level===null?'':('ABCDE'[level])
     const title=grade?gradeWords[level]:'Ainda não sei'
-    return '<div class="grade" data-grade="'+grade+'"><div class="grade-top">'+kit.Icons.icon(gradeRules[id][1])+area+(partial&&id===1?'<small>Parcial</small>':'')+'<button data-info="'+id+'" aria-label="Como avaliar '+area+'?" aria-expanded="false">'+kit.Icons.icon('help')+'</button></div>'+
+    return '<div class="grade'+(fixed&&id===0?' secured':'')+'" data-grade="'+grade+'"><div class="grade-top">'+kit.Icons.icon(gradeRules[id][1])+area+(partial&&id===1?'<small>Parcial</small>':'')+'<button data-info="'+id+'" aria-controls="report-details" aria-label="Como avaliar '+area+'?" aria-expanded="false">'+kit.Icons.icon('help')+'</button></div>'+
     '<div class="score">'+(grade?'<b>'+grade+'</b>':'')+'<div>'+title+'<div class="ticks" aria-hidden="true">'+Array.from({length:5},(_,j)=>'<i'+(grade&&j<5-level?' class="lit"':'')+'></i>').join('')+'</div></div></div>'+
-    '<p>'+text+'</p>'+(partial&&id===4?'<a href="#sonda">Rodar a Sonda →</a>':'<button class="more" data-proof="'+id+'" aria-label="Ver evidência de '+area+'" aria-expanded="false">Ver mais →</button>')+'</div>'
+    '<p>'+text+'</p><button type="button" class="grade-hit" data-proof="'+id+'" aria-controls="report-details" aria-label="Detalhes de '+area+'" aria-expanded="false"></button></div>'
    }).join('')
-   suggestions.innerHTML=data.filter(f=>f.finding!==null).map(f=>{
-    const title=findings[f.finding].title
-    return '<div class="suggest"><div><small>'+f.area+'</small>'+title+'</div><div data-level="'+f.level+'" data-finding="'+f.finding+'"><button class="btn" data-probe="check">'+gradeActions[f.level]+'</button></div></div>'
-   }).join('')
-   suggestions.querySelectorAll('[data-finding]').forEach(box=>{if(responses.has(key(box)))box.innerHTML=responses.get(key(box))})
+   const improved=cards.querySelector('.secured')
+   if(improved&&motionAllowed()&&typeof IntersectionObserver!=='undefined'){
+    improved.classList.add('waiting')
+    const observer=new IntersectionObserver(entries=>{
+     if(!improved.isConnected){observer.disconnect();return}
+     if(!entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.45))return
+     observer.disconnect()
+     improved.classList.remove('waiting')
+     improved.classList.add('celebrate')
+    },{threshold:.45})
+    observer.observe(improved)
+   }
+   showDetail(cards.querySelector('[data-proof="0"]'),false)
+   if(fixed)resolveSecurity()
   }
   mode.onchange=render
-  cards.onclick=e=>{
-   const b=e.target.closest('[data-proof],[data-info]')
-   if(!b)return
-   const open=b.getAttribute('aria-expanded')==='true'
-   cards.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded','false'))
+  function priorityFooter(f){
+   const security=f.id===0
+   if(security&&f.level===0)return ''
+   const prompt=!security?'Nesta simulação, priorize apenas Segurança.':f.level===4?'Uma issue local para as duas falhas.':'Biblioteca de PDF · Issue local existente'
+   const hint=security&&f.level===4?'<label class="po-hint" for="security-priority" aria-hidden="true">Clique aqui</label>':''
+   const action=security?'id="security-priority" data-probe="check"':'disabled'
+   return '<div class="suggest"><div class="po-context">'+face('po',30)+'<span id="po-context">'+prompt+'</span></div><div data-level="'+f.level+'"'+(security?' data-finding="'+f.finding+'"':'')+'>'+hint+'<button class="btn" type="button" aria-label="Priorizar com o PO" aria-describedby="po-context" '+action+'>Priorizar com o PO</button></div></div>'
+  }
+  function closeDetail(restore){
+   const interrupted=!!pending
+   stopOutro()
+   if(interrupted&&mode.value==='released'&&restore)revealNext()
+   const active=cards.querySelector('button[aria-expanded=true]')
+   if(active){
+    active.setAttribute('aria-expanded','false')
+    active.closest('.grade').classList.remove('selected')
+   }
+   extra.hidden=true
    cards.after(extra)
-   extra.hidden=open
+   extra.replaceChildren()
+   if(restore)active?.focus()
+  }
+  cards.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&!extra.hidden){
+    e.preventDefault()
+    e.stopPropagation()
+    closeDetail(true)
+   }
+  })
+  cards.onclick=e=>{
+   if(e.target.closest('.proof-close'))return closeDetail(true)
+   const card=e.target.closest('.grade')
+   if(!card)return
+   showDetail(e.target.closest('[data-info]')||card.querySelector('[data-proof]'),true)
+  }
+  function placeDetail(card){
+   cards.after(extra)
+   const sameRow=Array.from(cards.querySelectorAll('.grade')).filter(x=>x.offsetTop===card.offsetTop)
+   sameRow.at(-1).after(extra)
+  }
+  let lastWidth=0
+  const gridObserver=new ResizeObserver(([entry])=>{
+   if(!cards.isConnected)return gridObserver.disconnect()
+   if(lastWidth===entry.contentRect.width)return
+   lastWidth=entry.contentRect.width
+   const selected=cards.querySelector('.grade.selected')
+   if(selected&&!extra.hidden)placeDetail(selected)
+  })
+  gridObserver.observe(cards)
+  function showDetail(b,scroll){
+   if(scroll&&pending)revealNext()
+   const card=b.closest('.grade')
+   const open=b.getAttribute('aria-expanded')==='true'
+   closeDetail(false)
    if(open)return
-   b.setAttribute('aria-expanded','true')
    const info=b.hasAttribute('data-info')
    const f=gradeData(mode.value).find(x=>x.id===Number(b.dataset.info??b.dataset.proof))
-   extra.setAttribute('role','status')
-   extra.innerHTML='<div><b>'+f.area+' · '+(info?(gradeActions[f.level]||'Dados insuficientes'):'Evidência')+'</b><p>'+(info?f.why:f.evidence)+'</p></div><button aria-label="Fechar detalhe">×</button>'
-   extra.querySelector('button').onclick=event=>{event.stopPropagation();b.click();b.focus({preventScroll:true})}
-   const card=b.closest('.grade')
-   const rowEnd=Array.from(cards.querySelectorAll('.grade')).filter(x=>x.offsetTop===card.offsetTop).pop()
-   rowEnd.after(extra)
+   card.classList.add('selected')
+   b.setAttribute('aria-expanded','true')
+   const heading=f.area+' · '+(info?'Como ler a nota':f.level===null?'Ainda não sei':gradeWords[f.level])
+   const detail=info?'<p>'+esc(f.why)+'</p>':f.id===0?securityList(mode.value):f.id===1?testList(mode.value==='before'):f.id===2?qualityList():f.id===3?activityReport(mode.value==='solo'):'<dl class="proof-list">'+reportDetails(f,mode.value).map(([label,description])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(description)+'</dd></div>').join('')+'</dl>'
+   const run=f.id===4&&mode.value==='before'?'<p><a href="#sonda">Rodar a Sonda →</a></p>':''
+   extra.innerHTML='<div><strong id="report-title">'+esc(heading)+'</strong>'+detail+run+'</div><button class="proof-close" aria-label="Fechar detalhe">×</button>'
+   if(!info){
+    extra.insertAdjacentHTML('beforeend',priorityFooter(f))
+    const box=extra.querySelector('[data-finding]')
+    if(box&&responses.has(key(box)))box.innerHTML=responses.get(key(box))
+   }
+   placeDetail(card)
+   extra.hidden=false
+   if(scroll)extra.scrollIntoView?.({block:'nearest',behavior:motionAllowed()?'smooth':'instant'})
   }
   render()
   return box=>responses.set(key(box),box.innerHTML)
@@ -6021,7 +6620,7 @@ function onboardingDemo(host,page){
   const remember=bindGrades(content)
   content.addEventListener('click',e=>{
    const button=e.target.closest('[data-probe]')
-   if(!button)return
+   if(!button||button.disabled)return
    const box=button.closest('[data-finding]')
    const f=findings[box.dataset.finding]
    const level=Number(box.dataset.level)
@@ -6113,20 +6712,22 @@ function onboardingDemo(host,page){
    if(waiting()||n>=stages.length)return
    clearTimeout(scanTimer)
    do{
-    const [name,,result,,alert]=stages[n]
-    const item=document.createElement('li')
-    item.innerHTML='<span class="rnb-dot '+(alert?'probe-alert':'ok')+'">'+marker(alert)+'</span><b>'+name+'</b><span>'+result+'</span>'
-    if(!all)item.classList.add('recorded')
-    log.append(item)
+    if(log){
+     const [name,,result,,alert]=stages[n]
+     const item=document.createElement('li')
+     item.innerHTML='<span class="rnb-dot '+(alert?'probe-alert':'ok')+'">'+marker(alert)+'</span><b>'+name+'</b><span>'+result+'</span>'
+     if(!all)item.classList.add('recorded')
+     log.append(item)
+    }
     n++
    }while(all&&!waiting()&&n<stages.length)
    renderRun()
-   log.parentElement.scrollTop=log.parentElement.scrollHeight
+   if(log)log.parentElement.scrollTop=log.parentElement.scrollHeight
    schedule()
   }
   pause.onclick=()=>{
    clearTimeout(scanTimer)
-   if(n===stages.length){n=0;log.replaceChildren();paused=false;approved=false}
+   if(n===stages.length){n=0;log?.replaceChildren();paused=false;approved=false}
    else paused=!paused
    renderRun();schedule()
   }
@@ -6177,22 +6778,24 @@ function onboardingDemo(host,page){
    '<div class="po-intro"><b>PO</b><span class="docs-intent-wave" aria-hidden="true"></span><span role="status">Analisando as falhas e procurando issues parecidas…</span></div>'+
    '<div class="po-dialog" inert><b>PO · Segurança</b>'+
    '<div class="po-bubble">Analisei as duas falhas e não encontrei nenhuma issue parecida. Registrei a correção no backlog local.</div>'+
-   '<div class="po-ticket"><small>LOCAL-43 · '+kit.Icons.icon('lock')+' Somente local</small>'+
+   '<div class="po-ticket"><header>Issue <strong>LOCAL-43</strong>'+kit.Icons.icon('lock')+' Somente local</header>'+
    '<h3 tabindex="-1">Revogar a credencial e atualizar a biblioteca de PDF</h3>'+
    '<div class="po-facts"><span>Esforço <b>pequeno</b></span><span>Impacto <b>alto</b></span><strong>Segurança</strong></div></div>'+
    '<div class="po-bubble"><strong>Não criei uma issue no '+remote+'.</strong> Os detalhes da falha ficam no Craftorio, neste computador.</div>'+
-   '<div class="po-answer" role="status"></div></div></div>'+
-   '<div class="modal-actions setup-actions">'+button('back','Voltar')+'<span class="spacer"></span>'+button('prioritize','Colocar no topo do Roadmap',true)+'</div>'
+   '<div class="po-bubble po-prompt"><div class="po-question" id="po-question">O que você quer fazer com a correção?</div>'+
+   '<div class="po-choices" role="group" aria-labelledby="po-question">'+button('prioritize','Colocar no topo do Roadmap',true)+button('backlog-end','Colocar no final do backlog')+button('discard','Descartar')+'</div></div>'+
+   '<div class="po-answer" role="status" aria-live="polite"></div></div></div>'+
+   '<div class="modal-actions setup-actions">'+button('back','Voltar')+'</div>'
   const scene=panel.querySelector('.po-scene')
   const avatar=scene.querySelector('.po-avatar')
   const chat=scene.querySelector('.po-dialog')
   const intro=scene.querySelector('.po-intro')
-  const action=panel.querySelector('[data-action=prioritize]')
+  const choices=chat.querySelector('.po-choices')
   const back=panel.querySelector('[data-action=back]')
   const answer=scene.querySelector('.po-answer')
   const valid=()=>scene.isConnected&&location.hash==='#priorizacao-po'
-  let confirmed=false
-  action.disabled=true
+  const setDisabled=value=>choices.querySelectorAll('button').forEach(b=>b.disabled=value)
+  setDisabled(true)
   function reveal(){
    if(!scene.isConnected)return
    const first=avatar.getBoundingClientRect()
@@ -6203,22 +6806,31 @@ function onboardingDemo(host,page){
     const last=avatar.getBoundingClientRect()
     avatar.animate([{transform:'translate('+(first.left-last.left)+'px,'+(first.top-last.top)+'px) scale('+(first.width/last.width)+')'},{transform:'none'}],{duration:570,easing:'cubic-bezier(.22,.75,.22,1)'})
    }
-   action.disabled=false
+   setDisabled(false)
   }
   back.onclick=()=>{clearTimeout(scanTimer);location.hash='resultados-iniciais'}
   function roadmap(){
    if(!valid())return
    clearTimeout(scanTimer)
-   demoState.followSecurity=true
    location.hash='primeira-issue'
   }
-  action.onclick=()=>{
-   if(confirmed)return roadmap()
+  choices.onclick=e=>{
+   const selected=e.target.closest('button')
+   if(!selected||selected.disabled)return
+   const choice=selected.dataset.action
+   const prioritize=choice==='prioritize'
    afterExpansion(()=>{
-    confirmed=true
-    answer.innerHTML=face('po',34)+'<div><b>PO</b>Coloquei a LOCAL-43 no topo do Roadmap. É a próxima da fila.</div>'
-    action.innerHTML='Ver Roadmap '+icon('arrow-right')
-    scanTimer=setTimeout(roadmap,2700)
+    setDisabled(true)
+    choices.remove()
+    demoState.placement=choice
+    const message=choice==='discard'?'Descartei a sugestão. Mantive a LOCAL-43 no backlog local, sem mudar sua posição.':choice==='backlog-end'?'Coloquei a LOCAL-43 no final do backlog local. Ela ficou fora do Roadmap.':'Coloquei a LOCAL-43 no topo do Roadmap. É a próxima da fila.'
+    answer.innerHTML='<div class="po-user"><div class="po-bubble">'+esc(selected.textContent.trim())+'</div>'+face('user',34)+'</div>'+
+     '<div class="po-turn">'+face('po',34)+'<div class="po-bubble"><b>PO</b><span>'+message+'</span>'+button('po-continue',prioritize?'Ir para o Roadmap':'Voltar aos resultados',true)+'</div></div>'
+    const proceed=answer.querySelector('button')
+    proceed.onclick=prioritize?roadmap:back.onclick
+    proceed.focus({preventScroll:true})
+    answer.scrollIntoView?.({block:'nearest',behavior:reduced?'instant':'smooth'})
+    if(prioritize)scanTimer=setTimeout(roadmap,2700)
    })
   }
   if(reduced)reveal()
@@ -6267,19 +6879,34 @@ function onboardingDemo(host,page){
   const main=q('.app-view')
   const controls=q('.app-controls')
   if(!isRun){
-   demoState.followSecurity=false
+   const skipped=['discard','backlog-end'].includes(demoState.placement)
    controls.innerHTML='<span class="rm-state">Ativo</span><button class="btn ghost rm-switch">Pausar Roadmap</button>'
    const plans=[['Segurança','LOCAL-43',issue,'Fix','Pequeno','US$ 0,18'],['Filtros','#39','Filtrar pedidos por período','Feature','Médio','US$ 0,36'],['Relatórios','#41','Exportar pedidos em PDF','Feature','Médio','US$ 0,44']]
+   if(skipped){
+    plans.shift()
+    next.textContent='Rever com o PO'
+    next.onclick=()=>location.hash='priorizacao-po'
+   }
    const stations=['Plano','Código','Revisão','Testes','Merge']
-   main.innerHTML='<div class="rm-tools"><b>3 etapas · 3 issues</b><span>Estimativa · US$ 0,98</span></div>'+plans.map(([stage,num,text,flow,effort,cost],i)=>
-    '<section class="rm-stage '+(!i?'current':'')+'"><div class="rm-stage-head"><small>Etapa '+(i+1)+'</small><b>'+stage+'</b><span class="rnb-tag">'+(i?'Planejada':'Em execução')+'</span><span class="spacer"></span><small>'+cost+'</small></div>'+
+   main.innerHTML='<div class="rm-tools"><b>'+plans.length+' etapas · '+plans.length+' issues</b><span>Estimativa · US$ '+(skipped?'0,80':'0,98')+'</span></div>'+plans.map(([stage,num,text,flow,effort,cost],i)=>{
+    const current=i===0,security=num==='LOCAL-43'
+    const progress=current?10:0
+    const detail=security?'Somente local · Impacto alto':current?'Em execução':'Aguarda a etapa anterior'
+    return '<section class="rm-stage '+(current?'current':'')+'"><div class="rm-stage-head"><small>Etapa '+(i+1)+'</small><b>'+stage+'</b><span class="rnb-tag">'+(current?'Em execução':'Planejada')+'</span><span class="spacer"></span><small>'+cost+'</small></div>'+
     '<div class="rm-group"><div class="rm-titlebar"><span>'+flow+'</span><div class="rm-lane">'+stations.map(x=>'<span>'+x+'</span>').join('')+'</div><span>Progresso</span></div>'+
-    '<div class="rm-entry"><button class="rm-open" aria-expanded="false"><b>'+num+'</b> '+text+'</button><div class="rm-lane">'+stations.map((x,j)=>'<div data-step="'+x+'" class="rm-station '+(!j?'first':j===4?'last':'')+'">'+(!i&&!j?'<a class="rm-st-pill" href="'+runLink+'">Rodando</a>':'<span class="rm-st-glyph" title="'+x+' · Pendente"></span>')+'</div>').join('')+'</div><span class="rnb-ring" style="--p:'+(!i?10:0)+'">'+(!i?'10%':'0%')+'</span></div>'+
-    '<div class="rm-open-body" hidden><span>Esforço · '+effort+'</span><span>'+(!i?'Somente local · Impacto alto':'Aguarda a etapa anterior')+'</span>'+(!i?'<a href="'+runLink+'">Abrir execução #108 →</a>':'')+'</div></div></section>').join('')
+    '<div class="rm-entry"><button class="rm-open" aria-expanded="false"><b>'+num+'</b> '+text+'</button><div class="rm-lane">'+stations.map((x,j)=>'<div data-step="'+x+'" class="rm-station '+(!j?'first':j===4?'last':'')+'">'+(current&&!j?(security?'<a class="rm-st-pill" href="'+runLink+'">Rodando</a>':'<span class="rm-st-pill">Rodando</span>'):'<span class="rm-st-glyph" title="'+x+' · Pendente"></span>')+'</div>').join('')+'</div><span class="rnb-ring" style="--p:'+progress+'">'+progress+'%</span></div>'+
+    '<div class="rm-open-body" hidden><span>Esforço · '+effort+'</span><span>'+detail+'</span>'+'</div></div></section>'
+   }).join('')
    main.querySelectorAll('.rm-open').forEach(b=>b.onclick=()=>{
     const body=b.closest('.rm-group').querySelector('.rm-open-body')
     body.hidden=!body.hidden;b.setAttribute('aria-expanded',String(!body.hidden))
    })
+   if(!skipped){
+    const stage=main.querySelector('.rm-stage.current')
+    stage.querySelector('.rm-open').click()
+    next.textContent='Abrir execução #108 →'
+    stage.querySelector('.rm-open-body').append(next)
+   }
    q('.rm-switch').onclick=e=>{
     const paused=e.target.textContent==='Pausar Roadmap'
     demoState.queuePaused=paused
@@ -6289,16 +6916,14 @@ function onboardingDemo(host,page){
    if(demoState.queuePaused)q('.rm-switch').click()
    return
   }
-  const metrics=[['Agora','1','Em execução'],['Esperando você','0','Nada pendente'],['Últimas 24h','4 / 4','100% de sucesso'],['Gasto hoje','US$ 0,42','Dados de exemplo'],['Duração média','8 min','Últimas 24h']]
-  main.innerHTML='<section class="rnb-summary">'+metrics.map(([label,big,foot])=>'<div class="rnb-kpi"><div class="rnb-kpi-head">'+label+'</div><div class="rnb-kpi-big">'+big+'</div><div class="rnb-kpi-foot">'+foot+'</div></div>').join('')+'</section>'+
+  main.innerHTML=
    '<div class="app-filters"><button aria-pressed="true">Todas</button><button aria-pressed="false">Em execução</button><button aria-pressed="false">Concluídas</button></div>'+
    '<div class="app-run">'+runMarkup()+'</div><details class="app-history"><summary>Concluídas · últimas 24h</summary><div></div></details><p class="app-empty" hidden>Nenhuma execução em andamento.</p>'
   const heading=q('.rnb-lane-head')
-  heading.insertAdjacentHTML('afterend','<button class="app-expand" aria-expanded="true">LOCAL-43 · '+issue+' '+svg('chevron-down')+'</button>')
-  const details=q('.run-log')
-  const expand=q('.app-expand')
-  expand.onclick=()=>{details.hidden=!details.hidden;expand.setAttribute('aria-expanded',String(!details.hidden))}
+  heading.insertAdjacentHTML('afterend','<div class="run-issue">LOCAL-43 · '+issue+'</div>')
   controls.append(q('.run-pause'),q('.run-skip'))
+  q('.run-tools').remove()
+  q('.run-log').remove()
   let filter=0,finished=false
   function update(){
    q('.app-run').hidden=filter===1&&finished||filter===2&&!finished
@@ -6330,7 +6955,7 @@ function onboardingDemo(host,page){
   const banner=document.createElement('section')
   banner.className='run-notice'
   banner.setAttribute('aria-label','Verificações e merge')
-  banner.innerHTML='<div class="rb-banner"><div><div class="rb-head">'+svg('git-merge')+'<b></b></div><span class="rb-base"></span></div>'+
+  banner.innerHTML='<div class="rb-banner"><div><div class="rb-head">'+svg(local?'git-merge':'pull-request')+'<b></b></div><span class="rb-base"></span></div>'+
    '<div class="rb-ci"><strong></strong><div class="rb-bars"></div></div>'+
    '<div class="rb-act"><span role="status"></span><button type="button" class="btn primary">Aprovar e fazer o merge</button></div></div>'
   q('.app-run').prepend(banner)
@@ -6341,16 +6966,114 @@ function onboardingDemo(host,page){
   if(!local){
    q('.rb-head').insertAdjacentHTML('beforeend','<span class="pr-state"></span>')
    reviewBox.className='pr-review'
-   reviewBox.innerHTML='<div class="pr-summary"><b></b><span></span></div>'+
+   reviewBox.innerHTML='<div class="pr-summary"><b></b><div class="pr-icons">'+['git-merge','user','chat'].map(name=>'<span role="img">'+svg(name)+'<span></span></span>').join('')+'</div></div>'+
     '<div class="pr-thread"><div><b>Ana</b> A exportação de um PDF vazio tem teste de regressão?</div>'+
     '<div><b>Developer</b> Sim. O novo teste falhou antes da correção e passou no último commit.</div>'+
     '<div class="pr-approved">✓ Ana aprovou as alterações.</div></div>'
    banner.append(reviewBox)
   }
+  next.classList.add('rb-release')
+  banner.append(next)
   const timeline=['Preparo','Testes','Correção','Revisão',local?'Branch':review,'CI',...(!local?['Aprovação']:[]),'Merge',...(workflow.length>mergeIndex+1?['Estável']:[])]
-  const position=n=>n<checkStart?n:n<lastRun&&n>=checkStart+2?(n===checkStart+2?2:4):n<readyAt?5:n<mergeIndex?6:timeline.indexOf('Merge')+n-mergeIndex
+  const position=n=>n<checkStart?n:n<lastRun&&n>=checkStart+2?2:n<readyAt?5:n<mergeIndex?6:timeline.indexOf('Merge')+n-mergeIndex
   q('.rb-bars').innerHTML=checks.map(([name])=>'<span>'+name+'</span>').join('')
-  const kpis=main.querySelectorAll('.rnb-kpi')
+  const run=q('.app-run')
+  const toggle=document.createElement('label')
+  toggle.className='follow-label'
+  toggle.innerHTML='<input type="checkbox"> Explicações'
+  q('.app-filters').append(toggle)
+  const enabled=toggle.querySelector('input')
+  enabled.checked=followLive
+  const mark=document.createElement('div'),note=document.createElement('div')
+  mark.className='guide-mark'
+  mark.setAttribute('aria-hidden','true')
+  note.className='guide-note'
+  note.setAttribute('aria-hidden','true')
+  run.append(mark,note)
+  let activeTarget,caption
+  function locate(){
+   const hide=!followLive||!activeTarget||!activeTarget.getClientRects().length
+   mark.hidden=hide
+   note.hidden=hide||!caption
+   if(hide)return
+   const box=run.getBoundingClientRect(),r=activeTarget.getBoundingClientRect()
+   const scale=box.width/run.offsetWidth||1
+   const width=r.width/scale,height=r.height/scale
+   const x=(r.left-box.left)/scale,y=(r.top-box.top)/scale
+   const left=(run.clientWidth-note.offsetWidth)/2
+   const top=y-note.offsetHeight+5
+   mark.style.width=(width+8)+'px'
+   mark.style.height=(height+8)+'px'
+   mark.style.transform='translate('+(x-4)+'px,'+(y-4)+'px)'
+   note.style.transform='translate('+left+'px,'+top+'px)'
+  }
+  function explain(target,text,tone='normal'){
+   activeTarget=target
+   run.dataset.guide=tone
+   if(text!==caption){
+    caption=text
+    note.textContent=text
+   }
+   locate()
+  }
+  run.classList.toggle('guided',followLive)
+  enabled.onchange=()=>{
+   followLive=enabled.checked
+   run.classList.toggle('guided',followLive)
+   locate()
+  }
+  const observer=new ResizeObserver(locate)
+  observer.observe(run)
+  observer.observe(note)
+  mounted={destroy:()=>observer.disconnect()}
+  heading.closest('.rnb-lane').insertAdjacentHTML('afterend',`
+   <section class="run-overview" aria-label="Visão geral da execução">
+    <div class="ov-stats"></div>
+    <div class="ov-meta"></div>
+    <div class="ov-time"><b>Linha do tempo</b><div class="ov-bar"></div><div class="ov-key"></div></div>
+    <div class="ov-bottom"><div><b>Ocorrências</b><div class="ov-events"></div></div>
+     <details><summary>Tokens por agente</summary><div class="ov-agents"></div></details></div>
+   </section>`)
+  const number=n=>n.toLocaleString('pt-BR')
+  const clock=s=>Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s'
+  const phases=['Desenvolver','Revisar','Validar','Merge']
+  const kinds=['Determinísticas','Com IA','Humanas']
+  const records=workflow.map(([name,line],i)=>{
+   const actor=line.split(' · ')[0]
+   const kind=actor==='Motor'?0:actor==='Ana'?2:1
+   const phase=i<3||retry&&i>=checkStart+2&&i<lastRun?0:i===3||i>=readyAt&&i<mergeIndex?1:i>=mergeIndex?3:2
+   return {actor,kind,phase,name,seconds:[14,48,95,42,10,20,53,44,12,14,54,24,6,28,10,15,9,8][i]||10,tokens:kind===1?({'Test Writer':2450,Developer:5200,'Code Reviewer':3800}[actor]||0):0}
+  })
+  if(approval)records.splice(mergeIndex,0,{actor:'Você',name:'Aprovação',phase:3,kind:2,seconds:18,tokens:0})
+  const allTokens=records.reduce((sum,r)=>sum+r.tokens,0)
+  function overview(n,blocked,done){
+   const count=n+(approval&&n>=mergeIndex&&!blocked?1:0)
+   const complete=records.slice(0,count)
+   const seconds=complete.reduce((sum,r)=>sum+r.seconds,0)
+   const tokens=complete.reduce((sum,r)=>sum+r.tokens,0)
+   const cost=(.18*tokens/allTokens).toFixed(2).replace('.',',')
+   const stats=[['Duração simulada',clock(seconds)],['Custo acumulado','US$ '+cost],['Tokens · entrada + saída',number(tokens)],['Etapa',done?'Concluída':blocked?'Sua aprovação':records[count].name]]
+   q('.ov-stats').innerHTML=stats.map(([label,value])=>'<div><small>'+label+'</small><b>'+value+'</b></div>').join('')
+   const counts=kinds.map((_,i)=>complete.filter(r=>r.kind===i).length)
+   q('.ov-meta').innerHTML='<b>'+count+' etapas concluídas</b><div class="ov-bar">'+counts.map((c,i)=>'<i data-kind="'+i+'" style="flex:'+c+'"></i>').join('')+'</div>'+kinds.map((k,i)=>'<span data-kind="'+i+'">'+k+' '+counts[i]+'</span>').join('')
+   q('.ov-time .ov-bar').innerHTML=records.map((r,i)=>'<i data-phase="'+r.phase+'" style="flex:'+r.seconds+'" class="'+(i<count?'past':i===count?'present':'future')+'" title="'+r.name+'"></i>').join('')
+   q('.ov-key').innerHTML=phases.map((k,i)=>'<span data-phase="'+i+'">'+k+'</span>').join('')+'<b>'+clock(seconds)+'</b>'
+   const events=[]
+   if(retry&&n>=checkStart+2)events.push('↩ Teste falhou · retorno ao Developer')
+   if(retry&&n>=lastRun)events.push('↻ Novo commit · CI reiniciado')
+   if(n>=readyAt)events.push('✓ '+(local?'Verificações locais aprovadas':'CI aprovado · '+review+' saiu do draft'))
+   if(blocked)events.push('Aguardando sua aprovação')
+   if(n>mergeIndex)events.push('✓ Merge em '+target)
+   q('.ov-events').innerHTML=''
+   for(const text of events.length?events:['Nenhuma ocorrência até agora.']){
+    const row=document.createElement('div')
+    row.textContent=text
+    q('.ov-events').append(row)
+   }
+   const agents=new Map()
+   for(const r of complete)if(r.tokens)agents.set(r.actor,(agents.get(r.actor)||0)+r.tokens)
+   q('.ov-agents').innerHTML=Array.from(agents).sort((a,b)=>b[1]-a[1]).map(([actor,total])=>'<div>'+actor+'<meter min="0" max="'+tokens+'" value="'+total+'"></meter>'+number(total)+'</div>').join('')||'Aguardando a primeira etapa com IA.'
+  }
   runStations(workflow,ending,(n,done,blocked,paused)=>{
    const failed=retry&&n>=checkStart+2&&n<lastRun
    const second=retry&&n>=lastRun
@@ -6358,7 +7081,9 @@ function onboardingDemo(host,page){
    const merged=n>mergeIndex
    banner.hidden=n<checkStart
    banner.dataset.prTone=merged?'green':failed?'red':blocked||n>=readyAt&&n<mergeIndex?'yellow':'blue'
+   next.hidden=!done
    merge.hidden=!blocked
+   q('.rb-act span').hidden=blocked
    q('.rb-ci strong').textContent=(local?'Verificações locais':retry?'CI · Rodada '+(second?2:1):'CI')+' · '+passed+'/'+checks.length
    if(!local){
     const draft=n<readyAt
@@ -6367,7 +7092,13 @@ function onboardingDemo(host,page){
     const approved=n>=mergeIndex
     const userApproved=approved&&approval&&!blocked
     q('.pr-summary b').textContent=failed?'Teste falhou · PDF vazio':second?'1ª rodada falhou · PDF vazio corrigido no mesmo PR':draft?'Aguardando o CI':'Revisão do código'
-    q('.pr-summary span').textContent=(userApproved?'2 aprovações':approved?'1 aprovação':'0 aprovações')+' · '+comments+(comments===1?' comentário':' comentários')
+    const approvals=userApproved?2:approved?1:0
+    const labels=[q('.rb-base').textContent,approvals+(approvals===1?' aprovação':' aprovações'),comments+(comments===1?' comentário':' comentários')]
+    q('.pr-icons').querySelectorAll(':scope > span').forEach((item,i)=>{
+     item.title=labels[i]
+     item.setAttribute('aria-label',labels[i])
+     item.querySelector('span').textContent=['',approvals,comments][i]
+    })
     q('.pr-approved').textContent=userApproved?'✓ Ana e você aprovaram as alterações.':'✓ Ana aprovou as alterações.'
     q('.pr-thread').hidden=!comments
     Array.from(q('.pr-thread').children).forEach((el,i)=>el.hidden=i===2?!approved:i>=comments)
@@ -6380,19 +7111,26 @@ function onboardingDemo(host,page){
    q('.rb-act span').textContent=merged?'Merge concluído em '+target:blocked?(local?'Tudo pronto para o merge.':'Falta sua aprovação para o merge.'):paused?'Execução pausada':n===mergeIndex?'Integrando em '+target+'…':workflow[n][1].split(' · ')[1]+'…'
    if(!paused&&failed)q('.rb-act span').textContent=n===checkStart+2?'Teste falhou. De volta ao Developer.':'Novo commit no mesmo PR. O CI vai rodar de novo.'
    if(!paused&&!local&&n===readyAt)q('.rb-act span').textContent='CI aprovado. Pronto para revisão.'
-   kpis[1].querySelector('.rnb-kpi-big').textContent=blocked?'1':'0'
-   kpis[1].querySelector('.rnb-kpi-foot').textContent=blocked?'Aprovar merge':'Nada pendente'
-   if(blocked&&filter===2)filters[0].click()
+   overview(n,blocked,done)
+   if((blocked&&filter===2)||(done&&filter===1))filters[0].click()
    finished=done
    q('.run-repo').textContent='Fix · #108 · '+repo
-   q('.rnb-kpi-big').textContent=done||blocked?'0':'1'
-   q('.rnb-kpi-foot').textContent=done?'Fila livre':blocked?'Aguardando':'Execução ativa'
-   main.querySelectorAll('.rnb-kpi-big')[2].textContent=done?'5 / 5':'4 / 4'
-    q('.run-tools b').textContent='Atividade · '+(done?'Finalizada':workflow[n][1].split(' · ')[0])
    update()
+   const execution=q('.rnb-lane')
+   if(n<checkStart)explain(execution,'Os agentes preparam e revisam a correção.')
+   else if(merged)explain(banner,'Merge concluído em '+target+'.','merged')
+   else if(failed&&n===checkStart+2)explain(banner,'O teste de exportação de PDF falhou.','failed')
+   else if(failed)explain(execution,'O Developer corrige e envia um novo commit.')
+   else if(blocked)explain(merge,'','approval')
+   else if(n===mergeIndex)explain(banner,'Integrando a correção em '+target+'…')
+   else if(local)explain(banner,'O motor verifica a correção antes do merge local.')
+   else if(n>=readyAt)explain(banner,'CI aprovado. '+review+' em revisão.')
+   else if(second)explain(banner,'O CI roda de novo no mesmo PR.')
+   else explain(banner,review+' fica em draft até o CI passar.')
   },approval?{index:mergeIndex,button:merge}:null,{timeline,position})
 
  }
+ let followLive=true
  let mergeExample='github'
  function deliveryDemo(){
   if(page==='priorizacao-po')return priorityDemo()
@@ -6408,7 +7146,6 @@ function onboardingDemo(host,page){
   const approval=configured?(demoState.answers.ai_merge??'see_first')==='see_first':mergeExample!=='auto'
   const release=value('release')
   const publishReason=({'per-merge':'Merge concluído',train:'Janela de release aberta',milestone:'Marco de segurança concluído','rc-stable':'Versão candidata validada'})[release]||'Correção aprovada'
-  demoState.followSecurity=false
   const title='Proteger a credencial e atualizar a biblioteca de PDF'
   if(page==='primeira-execucao'){
    const workflow=[
@@ -6426,8 +7163,8 @@ function onboardingDemo(host,page){
    if(retry)workflow.push(
     checks[0],
     ['Testes','Motor · Testando a exportação','Falha ao exportar um PDF vazio. O PR continua em draft.',1900,true],
-    ['Correção','Developer · Corrigindo a exportação de PDF vazio','Correção validada com um teste de regressão.',2700],
-    ['Novo commit','Developer · Enviando a correção para o mesmo PR','Novo commit enviado ao PR #18. CI reiniciado.',1500])
+    ['Correção','Developer · Corrigindo a exportação de PDF vazio','Correção validada com um teste de regressão.',1900],
+    ['Novo commit','Developer · Enviando a correção para o mesmo PR','Novo commit enviado ao PR #18. CI reiniciado.',2500])
    const lastRun=workflow.length
    workflow.push(...checks)
    const readyAt=workflow.length
@@ -6443,62 +7180,101 @@ function onboardingDemo(host,page){
    )
    return appPreview(true,workflow,'Merge concluído. A correção está pronta para a release.',{local,review,remote,target,approval,checkStart,mergeIndex,checks,retry,lastRun,readyAt})
   }
-  const releaseSteps=[
-    ['Notas','Motor · Reunindo as mudanças','Notas da versão preparadas sem detalhes privados.',1100,false,'engine'],
-    ['Tag','Motor · Criando a tag','Tag v1.1.0 criada em '+stable+'.',1150,false,'engine'],
-    ['Release','Motor · Publicando a release','Release v1.1.0 publicada na simulação.',1000,false,'engine']
-  ]
-  const ending='Release v1.1.0 publicada. A simulação terminou.'
-  const pagesBack='primeira-execucao'
-  const go=()=>{if(host.isConnected&&location.hash==='#'+page)location.hash='resultados-iniciais'}
-  panel.innerHTML='<div class="phase probe-phase">'+kit.Icons.icon('tag')+'<span></span></div>'+
-   '<div class="delivery-focus"><div class="delivery-agent"></div><div><small></small><h3 tabindex="-1">'+title+'</h3><div class="delivery-note"></div></div></div>'+
-   '<div class="delivery-detail">'+kit.Icons.icon('tag')+'<code></code><span class="rnb-tag"></span></div>'+
-   '<div class="setup-body"></div><div class="setup-actions modal-actions">'+button('previous-stage','Voltar')+'<span class="spacer"></span>'+button('next','Voltar ao diagnóstico',true)+'</div>'
-  panel.querySelector('.phase span').textContent=repoPath()+' · '+'Release v1.1.0'
-  const back=panel.querySelector('[data-action=previous-stage]')
-  const next=panel.querySelector('[data-action=next]')
-  back.onclick=e=>{e.stopPropagation();clearTimeout(scanTimer);location.hash=pagesBack}
-  next.onclick=e=>{e.stopPropagation();clearTimeout(scanTimer);go()}
-  const note=panel.querySelector('.delivery-note')
-  const actor=panel.querySelector('.delivery-agent')
-  const label=panel.querySelector('small')
-  const body=panel.querySelector('.setup-body')
-  const detail=panel.querySelector('.delivery-detail')
-  const state=detail.querySelector('.rnb-tag')
-  detail.querySelector('code').textContent='v1.1.0 · '+stable
-  state.textContent='Rascunho'
-  const version=document.createElement('div')
-  version.className='release-note'
-  version.hidden=true
-  version.innerHTML=kit.Icons.icon('check')+'<div><b>v1.1.0 · Segurança</b><div>Melhorias de segurança na configuração e na exportação de PDF.</div></div>'
-  body.before(version)
-  function startRun(){
-   body.innerHTML=runMarkup()
-   body.querySelector('.rnb-lane').setAttribute('aria-label','Release v1.1.0')
-   body.querySelector('.run-tools b').textContent='Histórico'
-   runStations(releaseSteps,ending,(n,done)=>{
-    const current=releaseSteps[Math.min(n,releaseSteps.length-1)]
-    const role=current[5]
-    if(actor.dataset.role!==role){actor.dataset.role=role;actor.innerHTML=face(role,52)}
-    label.textContent=done?ending:current[1].split(' · ')[0]
-    note.textContent=publishReason+' · LOCAL-43 · Credencial fora do código e biblioteca de PDF atualizada.'
-    state.textContent=done?'Publicada':current[0]
-    version.hidden=!done
+  const flow=({'per-merge':'Por merge',train:'Janela de release',milestone:'Milestones (roadmap)','rc-stable':'Candidata → estável'})[release]||'Milestones (roadmap)'
+  const origin=local?'Merge local':review+' · '+remote
+  const notes='Melhorias de segurança na configuração e na exportação de PDF.'
+  const steps=[['Merges','Correção em '+stable],['Versão e notas','v1.1.0'],['Checagens','Unit e E2E'],['Ship','Push + tag, sua decisão'],['Estável','Release mais recente']]
+  panel.innerHTML=`
+   <div class="rl-body">
+    <div class="rl-row"><h3 tabindex="-1">Releases</h3><span class="rnb-tag">${esc(repoPath())}</span><span class="spacer"></span><span>Fluxo de release · ${flow}</span><b class="rl-ok">● Estável <span class="rl-stable">v1.0.0</span></b></div>
+    <div class="rl-kpis"></div>
+    <ol class="rl-card rl-steps" aria-label="Etapas da release">${steps.map(([name,hint])=>`<li><span></span><div><b>${name}</b><small>${esc(hint)}</small></div></li>`).join('')}</ol>
+    <div class="rl-card rl-process"><div class="rl-row"><b>Processo de release</b><span class="spacer"></span><span>${publishReason}</span></div><div class="rl-notes">${local?'Merge local':'CI no '+remote} · Testes unitários e E2E · Push e tag só após seu Ship.</div></div>
+    <div class="rl-card rl-next">
+     <div class="rl-next-main">
+      <div class="rl-row"><strong>Release de segurança</strong><span class="rnb-tag">v1.1.0</span><span class="spacer"></span><span>Tag · v1.1.0</span></div>
+      <div class="rl-row"><div class="rl-bar"></div><b>1 de 1 pronta</b></div>
+      <div class="rl-change"><div class="rl-row"><b>LOCAL-43</b><span>Somente local</span><span class="spacer"></span>${origin}</div>${title}</div>
+      <div><b>Notas da versão</b><div class="rl-notes">${notes}</div></div>
+     </div>
+     <div class="rl-ready">
+      <b class="rl-label">Pronta para lançar?</b>
+      <div> <b class="rl-ok">✓</b> Execução #108 concluída</div>
+      <div class="rl-check"></div>
+      <div class="rl-cost"><span class="rl-label">Custo por issue</span><div class="rl-row">LOCAL-43<div class="rl-bar"></div>US$ 0,18</div></div>
+      <div class="run-activity" role="status"></div>
+      <div class="delivery-confirm">${button('confirm-stage','Rodar checagens',true)}</div>
+     </div>
+    </div>
+    <div class="release-note" role="status" aria-label="Oráculo" hidden>${oraclePortrait('found')}<div class="release-speech"><b>Parabéns pela sua primeira release!</b><div>Você corrigiu duas falhas de segurança e publicou a v1.1.0. Veja como ficou a nota de Segurança.</div></div></div>
+    <details class="rl-card"><summary>Releases publicadas</summary><div class="rl-notes" hidden><b>v1.1.0</b> · ${notes}</div><div class="rl-notes"><b>v1.0.0</b> · Primeira versão da loja.</div></details>
+   </div>
+   <div class="setup-actions modal-actions">${button('previous-stage','Voltar')}<span class="spacer"></span>${button('next','Voltar aos resultados',true)}</div>`
+  const q=sel=>panel.querySelector(sel)
+  const next=q('[data-action=next]')
+  const action=q('.delivery-confirm button')
+  next.disabled=true
+  q('[data-action=previous-stage]').onclick=e=>{e.stopPropagation();clearTimeout(scanTimer);location.hash='primeira-execucao'}
+  next.onclick=e=>{e.stopPropagation();clearTimeout(scanTimer);location.hash='resultados-iniciais'}
+  function indicators(done){
+   const data=[
+    ['Desde a última release',done?'Agora':'2d 4h',done?'v1.1.0':'v1.0.0'],
+    ['Na fila do próximo Ship',done?'0 issues':'1 issue','0 commits não enviados'],
+    ['Custo acumulado',done?'US$ 0,00':'US$ 0,18',done?'Fila vazia':'1 issue · 1 run'],
+    ['Testes na última release',done?'126 ✓':'124 ✓',done?'Unit 114 · E2E 12':'Unit 112 · E2E 12'],
+    ['Intervalo entre releases',done?'2d 4h':'—',done?'v1.0.0 → v1.1.0':'Só uma versão']
+   ]
+   q('.rl-kpis').innerHTML=data.map(([k,v,h])=>`<div class="rl-card"><div class="rl-label">${k}</div><b>${v}</b><small>${h}</small></div>`).join('')
+  }
+  function stage(i,text){
+   panel.querySelectorAll('.rl-steps li').forEach((li,j)=>{
+    li.dataset.phase=j<i?'done':j===i?'now':'later'
+    if(j===i)li.setAttribute('aria-current','step')
+    else li.removeAttribute('aria-current')
+    li.querySelector('span').textContent=j<i?'✓':j+1
+    li.querySelector('small').textContent=j===i&&i<4?'Você está aqui':steps[j][1]
    })
+   q('.rl-check').innerHTML=i<3?'<b class="rl-wait">●</b> '+(i===1?'Suítes completas pendentes':'Checagens em andamento'):'<b class="rl-ok">✓</b> 114 unitários e 12 E2E passaram'
+   q('.run-activity').textContent=text
   }
-  function ready(who,text,action){
-   actor.innerHTML=face(who,52)
-   label.textContent=who==='user'?'Você':'Motor'
-   note.textContent=text
-   body.innerHTML='<div class="delivery-confirm">'+button('confirm-stage',action,true)+'</div>'
-   next.disabled=true
-   body.querySelector('button').onclick=e=>{e.stopPropagation();afterExpansion(()=>{startRun();panel.querySelector('h3').focus({preventScroll:true})})}
+  indicators(false)
+  stage(1,'Revise as notas antes do Ship.')
+  function later(fn){scanTimer=setTimeout(()=>{if(action.isConnected)fn()},1250)}
+  action.onclick=e=>{
+   e.stopPropagation()
+   action.disabled=true
+   if(action.dataset.action==='confirm-stage'){
+    action.textContent='Verificando…'
+    stage(2,'Rodando 114 testes unitários…')
+    later(()=>{
+     stage(2,'Unitários aprovados. Rodando 12 E2E…')
+     later(()=>{
+      stage(3,'Confirme para simular o push e criar a tag v1.1.0.')
+      action.dataset.action='ship'
+      action.textContent='Ship · Publicar v1.1.0'
+      action.disabled=false
+     })
+    })
+   }else{
+    action.textContent='Publicando…'
+    stage(3,'Simulando o push e a criação da tag…')
+    later(()=>{
+     stage(4,'Release v1.1.0 publicada.')
+     indicators(true)
+     demoState.released=true
+     q('.rl-stable').textContent='v1.1.0'
+     q('.rl-next').hidden=true
+     q('.release-note').hidden=false
+     writeGreeting(q('.release-speech'))
+     q('details .rl-notes').hidden=false
+     next.disabled=false
+     next.focus({preventScroll:true})
+    })
+   }
   }
-  ready('user',publishReason+'. Confira a correção local antes de publicar a versão simulada.','Simular publicação da release')
  }
  const stageSelect=root.querySelector('.stage-switch select')
- const stages=['instale-o-craftorio','importe-seu-projeto','sonda','execucao-da-sonda','resultados-iniciais',...deliveryKeys]
+ const stages=simulationPages
  function updateStages(current){
   const {order,view}=read()
   const groups=[
@@ -6555,8 +7331,8 @@ function onboardingDemo(host,page){
   },2400)
  }
 
- const actions=['Avançar','Avançar','Continuar','Avançar','Ativar projeto','Rodar agora','Ver relatório','Priorizar com o PO','Rodar agora']
- const footer=(action,label,back=true)=>'<div class="modal-actions setup-actions">'+(back?button('back','Voltar'):'')+'<span class="spacer"></span>'+(action==='answer'?'<button class="btn ghost" type="button" data-action="recommend" title="Substitui todas as respostas pelas recomendações e abre a revisão">Aceitar todos os recomendados</button>':'')+button(action,label,true)+'</div>'
+ const actions=['Avançar','Avançar','Continuar','Avançar','Ativar projeto','Rodar agora','Ver relatório',null,'Rodar agora']
+ const footer=(action,label,back=true)=>'<div class="modal-actions setup-actions">'+(back?button('back','Voltar'):'')+'<span class="spacer"></span>'+(action==='answer'?'<button class="btn ghost" type="button" data-action="recommend" title="Aplica recomendações às perguntas ainda não respondidas e abre a revisão">'+(Object.keys(demoState.answers).length?'Aceitar recomendações restantes':'Aceitar todos os recomendados')+'</button>':'')+(label?button(action,label,true):'')+'</div>'
  const button=(key,title,primary=false)=>'<button type="button" class="btn '+(primary?'primary':'ghost')+'" data-action="'+key+'">'+(key==='back'?icon('arrow-left'):'')+title+(primary?icon(step===8?'play':'arrow-right'):'')+'</button>'
  function analyzeProject(){
   updateStages("analysis")
@@ -6628,6 +7404,7 @@ function onboardingDemo(host,page){
    const tools=step?['git','gitleaks','gh','glab']:['claude','codex','grok']
    title=t(step?'setup.versioning.title':'setup.agents.title')
    body='<div class="setup-tools" data-count="'+tools.length+'">'+tools.map(card).join('')+'</div>'
+   if(!step&&needsInstall(ai))body=oracle('Instale Claude Code ou Codex CLI para conduzir as execuções. O terminal é simulado.')+body
    if(step)body+=oracle('Neste exemplo, o Git já está pronto. A escolha do repositório vem na etapa 03.')
   }else if(step===2){
    title=t('project_import.choose_title')
@@ -6648,6 +7425,15 @@ function onboardingDemo(host,page){
   panel.innerHTML='<div class="setup-top">'+top+'</div><div class="setup-head"><div class="setup-head-text"><h3 tabindex="-1">'+title+'</h3></div></div><div class="setup-body"></div>' +footer('next',step===8?'Abrir Sonda':setup&&step===1?'Importar projeto':importing?(step==='summary'?'Ativar projeto':'Continuar'):actions[step],!!step)
   const content=panel.querySelector('.setup-body')
   content.classList.add('project-import');content.innerHTML=body
+  if(step===0)panel.querySelector('[data-action=next]').disabled=needsInstall(ai)
+  if(setup&&step===0){
+   const copy=document.createElement('div')
+   copy.className='install-copy'
+   copy.innerHTML='<div><strong>Cole este texto na conversa com sua IA pessoal</strong><p></p></div><button type="button" class="btn">Copiar texto</button>'
+   copy.querySelector('p').textContent=$('installPrompt').textContent
+   bindInstallCopy(copy.querySelector('button'),copy.querySelector('p'))
+   panel.querySelector('.setup-head').before(copy)
+  }
   if(step===6)probeRun()
   if(step===7){
    panel.querySelector('.setup-top').remove()
@@ -6671,10 +7457,52 @@ function onboardingDemo(host,page){
    if(action==='reset'){clearTimeout(scanTimer);mergeExample='github';if(page==='primeira-issue')demoState.queuePaused=false;draw()}
    return
   }
+  if(action==='install'){
+   const tool=b.dataset.tool
+   if(!needsInstall(tool))return
+   return afterExpansion(()=>{
+    const terminal=document.createElement('div')
+    terminal.className='install-terminal'
+    const name=names[tool]
+    terminal.innerHTML='<div class="term-bar"><span class="term-tab">'+kit.Icons.icon('terminal')+'Terminal · '+name+'</span><button type="button" class="term-close" aria-label="Fechar terminal" title="Fechar terminal">×</button></div><pre role="log" aria-label="Instalação simulada" aria-live="polite"></pre>'
+    const dock=()=>panel.querySelector('.setup-actions').before(terminal)
+    dock()
+    terminal.querySelector('button').onclick=()=>{
+     terminal.hidden=true
+     panel.querySelector(terminal.classList.contains('done')?'[data-action=next]':'h3').focus({preventScroll:true})
+    }
+    terminal.scrollIntoView?.({block:'nearest',behavior:motionAllowed()?'smooth':'instant'})
+    const log=terminal.querySelector('pre')
+    const advance=panel.querySelector('[data-action=next]')
+    advance.disabled=true
+    panel.querySelectorAll('[data-tool],input[name=orchestrator]').forEach(x=>x.disabled=true)
+    b.textContent='Instalando…'
+    const lines=['$ '+(tool==='claude'?'claude install':'npm install -g @openai/codex'),'Baixando '+name+'…','Instalando e verificando a versão…','✓ '+name+' pronta para usar.']
+    let i=0
+    function print(){
+     if(!terminal.isConnected)return
+     const line=document.createElement('span')
+     line.textContent=lines[i++]
+     if(i>1)log.append('\n')
+     log.append(line)
+     if(i<lines.length){
+      if(motionAllowed())scanTimer=setTimeout(print,650)
+      else print()
+      return
+     }
+     demoState.installed.push(tool)
+     ai=tool;save();draw(false)
+     terminal.classList.add('done')
+     dock()
+     panel.querySelector('[data-action=next]').focus({preventScroll:true})
+    }
+    print()
+   })
+  }
   if(action==='recommend')return afterExpansion(()=>{
-   demoState.answers={}
    let current=read()
    for(let i=0;i<current.order.length;i++){
+    if(Object.hasOwn(demoState.answers,current.order[i]))continue
     const field=current.order[i]
     demoState.answers[field]=current.view[field].recommended.id
     current=read()
@@ -6685,7 +7513,7 @@ function onboardingDemo(host,page){
   if(action==='answer'){confirmAnswer();return}
   if(p||r){
    if(p===provider||r&&!scanned)return
-   if(p||r!==repo||demoState.customPath)demoState.answers={}
+   if(p||r!==repo||demoState.customPath){demoState.answers={};demoState.released=false}
    demoState.customPath=''
    if(p){provider=p;scanned=false;repo=repos[0];save();draw(false)
     panel.querySelector('[data-provider][aria-pressed=true]').focus({preventScroll:true})
@@ -6694,6 +7522,8 @@ function onboardingDemo(host,page){
   }
   if(step===5&&action==='later'){step=8;draw();return}
   if(step===5&&action==='next'){
+   demoState.released=false
+   delete demoState.placement
    demoState.probePR=!!panel.querySelector('.probe-choice input')?.checked
    location.hash='execucao-da-sonda'
    return
@@ -6701,7 +7531,7 @@ function onboardingDemo(host,page){
   if(step===8&&action==='next')return afterExpansion(()=>{step=5;draw()})
   if(action==='reset'){
    if(setup)demoState=demoDefaults()
-   if(page==='importe-seu-projeto'){scanned=false;demoState={...demoDefaults(),ai}}
+   if(page==='importe-seu-projeto'){scanned=false;demoState={...demoDefaults(),ai,installed:demoState.installed}}
    step=start;({ai,provider,repo}=demoState)
   }else if(page==='importe-seu-projeto'){
    const info=read(),route=[2,...info.order,'summary']
@@ -6714,14 +7544,14 @@ function onboardingDemo(host,page){
     })
    }else if(action==='edit')step=field
    else if(action==='back'&&step===2){demoJump={page:'instale-o-craftorio',key:'1'};location.hash=demoJump.page;return}
-   else if(action==='next'&&step==='summary')return afterExpansion(()=>showActivation())
+   else if(action==='next'&&step==='summary')return afterExpansion(()=>{demoState.released=false;showActivation()})
    else step=route[route.indexOf(step)+(action==='back'?-1:1)]
   }else if(action==='back'){
    if(step===start){location.hash=({5:'importe-seu-projeto',6:'sonda',7:'execucao-da-sonda'})[step];return}
    step=step===8?5:step-1
   }else if((setup&&step===1)||step>=5){
    save()
-   location.hash=({1:'importe-seu-projeto',5:'execucao-da-sonda',8:'execucao-da-sonda',6:'resultados-iniciais',7:deliveryKeys[0]})[step];return
+   location.hash=({1:'importe-seu-projeto',5:'execucao-da-sonda',8:'execucao-da-sonda',6:'resultados-iniciais'})[step];return
   }else{
    if(action==='next')return afterExpansion(()=>{step++;draw()})
    step++
@@ -6735,7 +7565,7 @@ function onboardingDemo(host,page){
 }
 
 const desktopDemo=matchMedia('(min-width:1024px) and (min-height:520px)')
-let focusSession=false
+let focusSession=false,manualView=false,focusSlot=null
 function motionAllowed(){
  return desktopDemo.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches
 }
@@ -6753,23 +7583,36 @@ function toggleSimulationFocus(host,enter){
  const button=host.shadowRoot.querySelector('.focus-switch')
  const from=host.getBoundingClientRect()
  host.dataset.focusTried='true'
+ manualView=!enter
  focusSession=enter
  host.toggleAttribute('data-focus',enter)
  button.textContent=enter?'← Voltar ao manual':'Modo foco'
  button.title=enter?'Voltar ao manual (Esc)':'Abrir simulação em tela cheia'
  if(enter){
-  const dialog=document.createElement('dialog')
-  dialog.id='simulationFocus'
-  dialog.setAttribute('aria-label','Simulação do Craftorio')
-  dialog.oncancel=e=>{e.preventDefault();toggleSimulationFocus(host,false)}
-  host.before(dialog)
-  dialog.append(host)
-  dialog.showModal()
-  host.shadowRoot.querySelector('.app-viewport').focus({preventScroll:true})
+  let dialog=document.getElementById('simulationFocus')
+  const continuing=!!dialog
+  if(!dialog){
+   dialog=document.createElement('dialog')
+   dialog.id='simulationFocus'
+   dialog.setAttribute('aria-label','Simulação do Craftorio')
+   dialog.oncancel=e=>{e.preventDefault();toggleSimulationFocus(dialog.firstElementChild,false)}
+   document.body.append(dialog)
+  }
+  focusSlot=document.createComment('simulação')
+  host.before(focusSlot)
+  dialog.replaceChildren(host)
+  if(!continuing)dialog.showModal()
+  const viewport=host.shadowRoot.querySelector('.app-viewport')
+  viewport.focus({preventScroll:true})
+  const active=host.shadowRoot.querySelector('.journey-menu [aria-current]')
+  if(active)active.scrollIntoView({block:'nearest',behavior:'instant'})
+  if(continuing)return
  }else{
   const dialog=host.parentElement
   dialog.close()
-  dialog.replaceWith(host)
+  focusSlot.replaceWith(host)
+  focusSlot=null
+  dialog.remove()
   button.focus({preventScroll:true})
   host.scrollIntoView({block:'start',behavior:'instant'})
  }
@@ -6780,13 +7623,20 @@ desktopDemo.addEventListener('change',()=>{
  if(host&&!desktopDemo.matches)toggleSimulationFocus(host,false)
 })
 function render(){
-const previousDemo=document.querySelector('#article [data-simulation]')
-const previousBox=previousDemo?.getBoundingClientRect()
-const leavingFocus=focusSession
-if(leavingFocus){
- focusSession=false
- document.getElementById('simulationFocus')?.close()
+const previousDemo=document.querySelector('[data-simulation]')
+const destination=decodeURIComponent(location.hash.slice(1)).split('#')[0]
+const promptRoute=location.hash==='#instale-o-craftorio#prompt'
+if(promptRoute||!simulationPages.includes(destination)){
+ manualView=false
+ if(focusSession){
+  const dialog=$('simulationFocus')
+  dialog.close()
+  dialog.remove()
+  focusSession=false
+  focusSlot=null
+ }
 }
+if(destination==='boas-vindas')visitedScreens.clear()
 if(skillDrawer.open)skillDrawer.close()
 docMotion.reset()
 let [id,section,anchor]=decodeURIComponent(location.hash.slice(1)).split('#');if(id==='fluxo'&&['roadmap','combinados','mes','estados-da-issue'].includes(section)){id={roadmap:'roadmap',combinados:'boas-vindas',mes:'execucao','estados-da-issue':'criacao'}[section]}
@@ -6847,7 +7697,7 @@ if(cur===18||cur===19){
 }
 if(cur>=5&&cur<=17){openProcess();$('status').nextSibling.textContent=cur===5?'Guia de uso · Craftorio':cur===17?'Serviço externo · Após a release':'Guia de uso · Craftorio'}
 if(Object.hasOwn(startGuides,ids[cur]))startGuide(ids[cur])
-if(['instale-o-craftorio','importe-seu-projeto','sonda','execucao-da-sonda','resultados-iniciais',...deliveryKeys].includes(ids[cur])){
+if(simulationPages.includes(ids[cur])){
  const demo=document.createElement('section')
  demo.setAttribute('aria-label','Simulação do primeiro projeto')
  demo.dataset.simulation=ids[cur]
@@ -6874,14 +7724,24 @@ const disclosure=(anchor||section)&&$(slug(anchor||section))
 if(disclosure?.matches('details.quickGuide')&&a.contains(disclosure))disclosure.open=true
 const currentDemo=a.querySelector('[data-simulation]')
 window.scrollTo(0,0)
+if(currentDemo&&desktopDemo.matches&&!manualView&&(focusSession||(!section&&!anchor))){
+ toggleSimulationFocus(currentDemo,true)
+ return
+}
 if(currentDemo&&!section&&!anchor&&desktopDemo.matches&&previousDemo&&previousDemo.dataset.simulation!==currentDemo.dataset.simulation){
- if(leavingFocus)zoomSimulation(currentDemo,previousBox)
  const heading=a.querySelector('h1')
  heading.tabIndex=-1
  heading.focus({preventScroll:true})
  if(motionAllowed()&&activeLink?.animate)activeLink.animate(
   [{opacity:.55,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],
-  {duration:420,delay:leavingFocus?140:0,easing:'ease-out',fill:'backwards'})
+  {duration:420,delay:0,easing:'ease-out',fill:'backwards'})
+}
+if(promptRoute){
+ const prompt=a.querySelector('.install-request')
+ prompt.classList.add('prompt-focus')
+ prompt.scrollIntoView({block:'center',behavior:'instant'})
+ $('copyInstall').focus({preventScroll:true})
+ prompt.addEventListener('focusout',()=>prompt.classList.remove('prompt-focus'),{once:true})
 }
 if(anchor)$(slug(anchor))?.scrollIntoView();else if(section&&!agentPage&&!flowKey)$(slug(section))?.scrollIntoView();restoreMap();highlight()
 }

@@ -6694,6 +6694,7 @@ function onboardingDemo(host,page){
    pause.textContent=done?'Repetir':paused?'Retomar':'Pausar'
    pause.hidden=blocked
    skip.hidden=done||blocked
+   skip.textContent=gate&&!approved?'Avançar até a próxima decisão':'Ver conclusão'
    activity.textContent=done?(ending||'Duas falhas graves de segurança. Veja o relatório.'):blocked?'Confira as verificações e aprove o merge no painel acima.':(n+1)+' de '+stages.length+' · '+stages[n][1]+'…'
    const current=display?display.position(n):n
    Array.from(track.children).forEach((el,i)=>{
@@ -6830,7 +6831,6 @@ function onboardingDemo(host,page){
     proceed.onclick=prioritize?roadmap:back.onclick
     proceed.focus({preventScroll:true})
     answer.scrollIntoView?.({block:'nearest',behavior:reduced?'instant':'smooth'})
-    if(prioritize)scanTimer=setTimeout(roadmap,2700)
    })
   }
   if(reduced)reveal()

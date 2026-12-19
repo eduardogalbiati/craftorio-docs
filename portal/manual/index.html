@@ -5942,6 +5942,7 @@ function onboardingDemo(host,page){
   .suggest [data-level="4"] button.btn:not(:hover):not(:focus-visible),
   .rm-open-body .btn:not(:hover):not(:focus-visible),
   .run-notice .rb-release:not([hidden]):not(:hover):not(:focus-visible),
+  .probe-running .report-ready,
   .rl-ready .delivery-confirm .btn:enabled,
   .app-run.guided[data-guide=approval] .rb-act button{animation:action-pulse 1.6s ease-out .4s infinite}
  }
@@ -5976,6 +5977,17 @@ function onboardingDemo(host,page){
  :host([data-focus]) .app-shell .app-viewport{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
  .app-viewport>.simulation-content{flex:1 0 auto}
  .app-viewport .setup-body{flex:1 0 auto}
+ :host([data-focus]) .app-viewport>.probe-running{flex:1 1 0;min-height:0;padding-block:14px;gap:8px}
+ :host([data-focus]) .probe-running>.setup-body{flex:1 1 auto;min-height:0;overflow:auto;padding:0;overscroll-behavior:contain}
+ :host([data-focus]) .probe-running .rnb-lane{display:flex;flex-direction:column;min-height:min-content}
+ :host([data-focus]) .probe-running .run-log{height:clamp(84px,calc(100dvh - 570px),165px)}
+ :host([data-focus]) .probe-running>.setup-actions{flex:none;background:var(--panel);padding-block:12px 2px}
+ .probe-running .setup-actions .btn{flex-shrink:0;white-space:nowrap}
+ @media(max-height:670px){
+  :host([data-focus]) .probe-running .setup-top{display:none}
+  :host([data-focus]) .probe-running .setup-head{padding:0}
+  :host([data-focus]) .probe-running .rnb-lane-head{padding-block:6px}
+ }
  .journey-menu,.install-copy{display:none}
  :host([data-focus]) .app-shell .nav-rail{display:none}
  :host([data-focus]) .journey-menu{display:flex;flex-direction:column;flex:none;width:clamp(202px,18vw,246px);padding:16px 12px;gap:5px;border-right:1px solid var(--border);background:var(--bg);overflow-y:auto;scrollbar-width:thin}
@@ -6671,7 +6683,12 @@ function onboardingDemo(host,page){
    ['Oráculo','Reunindo as evidências','O Oráculo recomenda revogar a credencial e atualizar a biblioteca de PDF.',1250],
    ['Relatório','Preparando o relatório','Relatório gerado e cópia descartada.',550]
   ]
-  runStations(stages,null,(_,done)=>{if(done)finishStep()})
+  panel.classList.add('probe-running')
+  const report=panel.querySelector('[data-action=next]')
+  runStations(stages,null,(_,done)=>{
+   report.classList.toggle('report-ready',done)
+   if(done)finishStep()
+  })
  }
  function runStations(stages,ending,onProgress,gate,display){
   const marker=alert=>alert?'!':icon('check')
@@ -6828,10 +6845,10 @@ function onboardingDemo(host,page){
    setDisabled(false)
   }
   back.onclick=()=>{clearTimeout(scanTimer);location.hash='resultados-iniciais'}
-  function roadmap(){
+  function roadmap(execute){
    if(!valid())return
    clearTimeout(scanTimer)
-   location.hash='primeira-issue'
+   location.hash=execute?'primeira-execucao':'primeira-issue'
   }
   choices.onclick=e=>{
    const selected=e.target.closest('button')
@@ -6842,12 +6859,13 @@ function onboardingDemo(host,page){
     setDisabled(true)
     choices.remove()
     demoState.placement=choice
+    demoState.queueIndex=0
     finishStep()
-    const message=choice==='discard'?'Descartei a sugestão. Mantive a LOCAL-43 no backlog local, sem mudar sua posição.':choice==='backlog-end'?'Coloquei a LOCAL-43 no final do backlog local. Ela ficou fora do Roadmap.':'Coloquei a LOCAL-43 no topo do Roadmap. É a próxima da fila.'
+    const message=choice==='discard'?'Descartei a sugestão. Mantive a LOCAL-43 no backlog local, sem mudar sua posição.':choice==='backlog-end'?'Coloquei a LOCAL-43 no final do backlog local. Na simulação, ela entra no Roadmap depois de Filtros e Relatórios.':'Coloquei a LOCAL-43 no topo do Roadmap. É a próxima da fila.'
     answer.innerHTML='<div class="po-user"><div class="po-bubble">'+esc(selected.textContent.trim())+'</div>'+face('user',34)+'</div>'+
-     '<div class="po-turn">'+face('po',34)+'<div class="po-bubble"><b>PO</b><span>'+message+'</span>'+button('po-continue',prioritize?'Ir para o Roadmap':'Voltar aos resultados',true)+'</div></div>'
+     '<div class="po-turn">'+face('po',34)+'<div class="po-bubble"><b>PO</b><span>'+message+'</span>'+button('po-continue',prioritize?'Ir para o Roadmap':choice==='backlog-end'?'Ir para a execução':'Voltar aos resultados',true)+'</div></div>'
     const proceed=answer.querySelector('button')
-    proceed.onclick=prioritize?roadmap:back.onclick
+    proceed.onclick=choice==='discard'?back.onclick:()=>roadmap(!prioritize)
     proceed.focus({preventScroll:true})
     answer.scrollIntoView?.({block:'nearest',behavior:reduced?'instant':'smooth'})
    })
@@ -6897,10 +6915,13 @@ function onboardingDemo(host,page){
   next.onclick=()=>{finishStep();location.hash=isRun?'primeira-release':'primeira-execucao'}
   const main=q('.app-view')
   const controls=q('.app-controls')
-  if(!isRun){
-   const skipped=['discard','backlog-end'].includes(demoState.placement)
+  const queued=demoState.placement==='backlog-end'
+  const index=queued?demoState.queueIndex:0
+  if(!isRun||queued&&index<2){
+   const skipped=demoState.placement==='discard'
    controls.innerHTML='<span class="rm-state">Ativo</span><button class="btn ghost rm-switch">Pausar Roadmap</button>'
    const plans=[['Segurança','LOCAL-43',issue,'Fix','Pequeno','US$ 0,18'],['Filtros','#39','Filtrar pedidos por período','Feature','Médio','US$ 0,36'],['Relatórios','#41','Exportar pedidos em PDF','Feature','Médio','US$ 0,44']]
+   if(queued)plans.push(plans.shift())
    if(skipped){
     plans.shift()
     next.textContent='Rever com o PO'
@@ -6908,19 +6929,61 @@ function onboardingDemo(host,page){
    }
    const stations=['Plano','Código','Revisão','Testes','Merge']
    main.innerHTML='<div class="rm-tools"><b>'+plans.length+' etapas · '+plans.length+' issues</b><span>Estimativa · US$ '+(skipped?'0,80':'0,98')+'</span></div>'+plans.map(([stage,num,text,flow,effort,cost],i)=>{
-    const current=i===0,security=num==='LOCAL-43'
-    const progress=current?10:0
-    const detail=security?'Somente local · Impacto alto':current?'Em execução':'Aguarda a etapa anterior'
-    return '<section class="rm-stage '+(current?'current':'')+'"><div class="rm-stage-head"><small>Etapa '+(i+1)+'</small><b>'+stage+'</b><span class="rnb-tag">'+(current?'Em execução':'Planejada')+'</span><span class="spacer"></span><small>'+cost+'</small></div>'+
+    const current=i===index,done=i<index,security=num==='LOCAL-43'
+    const progress=done?100:current?10:0
+    const detail=done?'Concluída':security?'Somente local · Impacto alto':current?'Em execução':'Aguarda a etapa anterior'
+    return '<section class="rm-stage '+(current?'current':'')+'"><div class="rm-stage-head"><small>Etapa '+(i+1)+'</small><b>'+stage+'</b><span class="rnb-tag">'+(done?'Concluída':current?'Em execução':'Planejada')+'</span><span class="spacer"></span><small>'+cost+'</small></div>'+
     '<div class="rm-group"><div class="rm-titlebar"><span>'+flow+'</span><div class="rm-lane">'+stations.map(x=>'<span>'+x+'</span>').join('')+'</div><span>Progresso</span></div>'+
-    '<div class="rm-entry"><button class="rm-open" aria-expanded="false"><b>'+num+'</b> '+text+'</button><div class="rm-lane">'+stations.map((x,j)=>'<div data-step="'+x+'" class="rm-station '+(!j?'first':j===4?'last':'')+'">'+(current&&!j?(security?'<a class="rm-st-pill" href="'+runLink+'">Rodando</a>':'<span class="rm-st-pill">Rodando</span>'):'<span class="rm-st-glyph" title="'+x+' · Pendente"></span>')+'</div>').join('')+'</div><span class="rnb-ring" style="--p:'+progress+'">'+progress+'%</span></div>'+
+    '<div class="rm-entry"><button class="rm-open" aria-expanded="false"><b>'+num+'</b> '+text+'</button><div class="rm-lane">'+stations.map((x,j)=>'<div data-step="'+x+'" class="rm-station '+(!j?'first':j===4?'last':'')+'">'+(done?'✓':current&&!j?(security?'<a class="rm-st-pill" href="'+runLink+'">Rodando</a>':'<span class="rm-st-pill">Rodando</span>'):'<span class="rm-st-glyph" title="'+x+' · Pendente"></span>')+'</div>').join('')+'</div><span class="rnb-ring" style="--p:'+progress+'">'+progress+'%</span></div>'+
     '<div class="rm-open-body" hidden><span>Esforço · '+effort+'</span><span>'+detail+'</span>'+'</div></div></section>'
    }).join('')
    main.querySelectorAll('.rm-open').forEach(b=>b.onclick=()=>{
     const body=b.closest('.rm-group').querySelector('.rm-open-body')
     body.hidden=!body.hidden;b.setAttribute('aria-expanded',String(!body.hidden))
    })
-   if(!skipped){
+   let advanceQueue
+   if(queued&&index<2){
+    const current=q('.rm-stage.current')
+    const status=document.createElement('div')
+    status.className='run-activity'
+    status.setAttribute('role','status')
+    main.prepend(status)
+    let progress=10
+    const ring=current.querySelector('.rnb-ring')
+    const stations=current.querySelectorAll('.rm-station')
+    const pill=current.querySelector('.rm-st-pill')
+    function tick(){
+     if(!current.isConnected||demoState.queuePaused||demoState.placement!=='backlog-end'||demoState.queueIndex!==index)return
+     progress+=20
+     if(progress>=100){
+      demoState.queueIndex++
+      if(demoState.queueIndex===2){
+       completedScreens.add('primeira-issue')
+       updateProgress()
+      }
+      draw(false)
+      return
+     }
+     const j=Math.floor(progress/20)
+     stations[j-1].textContent='✓'
+     stations[j].replaceChildren(pill)
+     ring.textContent=progress+'%'
+     ring.style.setProperty('--p',progress)
+     scanTimer=setTimeout(tick,420)
+    }
+    advanceQueue=()=>{
+     clearTimeout(scanTimer)
+     status.textContent=demoState.queuePaused?'Roadmap pausado. Retome para continuar.':'Executando '+plans[index][0]+'. '+(index===0?'Depois vêm Relatórios e a LOCAL-43.':'A LOCAL-43 é a próxima.')
+     if(isRun&&!demoState.queuePaused)scanTimer=setTimeout(tick,420)
+    }
+    if(isRun){
+     next.hidden=true
+     advanceQueue()
+    }else{
+     next.textContent='Ir para a execução →'
+     next.onclick=()=>location.hash='primeira-execucao'
+    }
+   }else if(!skipped){
     const stage=main.querySelector('.rm-stage.current')
     stage.querySelector('.rm-st-pill').onclick=finishStep
     stage.querySelector('.rm-open').click()
@@ -6930,6 +6993,7 @@ function onboardingDemo(host,page){
    q('.rm-switch').onclick=e=>{
     const paused=e.target.textContent==='Pausar Roadmap'
     demoState.queuePaused=paused
+    advanceQueue?.()
     e.target.textContent=paused?'Retomar Roadmap':'Pausar Roadmap'
     q('.rm-state').textContent=paused?'Pausado · execução atual continua':'Ativo'
    }
@@ -6960,6 +7024,10 @@ function onboardingDemo(host,page){
   q('.app-history div').innerHTML=['Sonda','Fix','Feature','Chore'].map((x,i)=>'<div class="line">#'+(107-i)+' · '+x+'<span>'+svg('check')+' Concluída</span></div>').join('')
   q('.rnb-lane').setAttribute('aria-label','Execução #108')
 
+  if(queued){
+   const history=q('.app-history div')
+   history.insertAdjacentHTML('afterbegin','<div class="line">#41 · Relatórios<span>✓ Concluída</span></div><div class="line">#39 · Filtros<span>✓ Concluída</span></div>')
+  }
   const {local,review,remote,target,approval,checkStart,mergeIndex,checks,retry,lastRun,readyAt}=integration
   const mode=document.createElement('label')
   mode.className='merge-example'
@@ -7479,7 +7547,7 @@ function onboardingDemo(host,page){
   const {action,provider:p,repo:r,field}=b.dataset
   if(action==='reset')restartProgress()
   if(deliveryKeys.includes(page)){
-   if(action==='reset'){clearTimeout(scanTimer);mergeExample='github';if(page==='primeira-issue')demoState.queuePaused=false;draw()}
+   if(action==='reset'){clearTimeout(scanTimer);mergeExample='github';if(page==='primeira-issue'||page==='primeira-execucao'){demoState.queuePaused=false;demoState.queueIndex=0}draw()}
    return
   }
   if(action==='install'){
